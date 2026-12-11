@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>주담대 이자 소득공제 · 12월 31일 핵심 체크리스트 | 꿀팁저장소</title>
+  <meta name="description" content="2027년부터 달라지는 주담대 이자 소득공제 실거주 요건과 3년 유예 기준, 지금 바로 확인할 3가지 체크리스트." />
+  <style>
+    :root {
+      --bg: #0f172a;
+      --card: #1e293b;
+      --card-soft: #26334a;
+      --border: #334155;
+      --text: #f8fafc;
+      --muted: #cbd5e1;
+      --accent: #facc15;
+      --accent-dark: #ca8a04;
+      --green: #22c55e;
+      --red: #fb7185;
+      --blue: #38bdf8;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", "Noto Sans KR", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      padding: 20px 16px 48px;
+      -webkit-font-smoothing: antialiased;
+    }
+    .wrap {
+      max-width: 480px;
+      margin: 0 auto;
+    }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(250, 204, 21, 0.14);
+      border: 1px solid rgba(250, 204, 21, 0.35);
+      color: var(--accent);
+      font-size: 13px;
+      font-weight: 700;
+      padding: 6px 12px;
+      border-radius: 999px;
+      margin-bottom: 14px;
+    }
+    h1 {
+      font-size: 26px;
+      font-weight: 800;
+      line-height: 1.32;
+      letter-spacing: -0.02em;
+      margin-bottom: 10px;
+    }
+    h1 span { color: var(--accent); }
+    .lead {
+      font-size: 16px;
+      color: var(--muted);
+      margin-bottom: 18px;
+    }
+    .hero-stat {
+      background: linear-gradient(135deg, #1e293b 0%, #172554 100%);
+      border: 1px solid #3b82f6;
+      border-radius: 16px;
+      padding: 18px;
+      margin-bottom: 20px;
+    }
+    .hero-stat .label {
+      font-size: 13px;
+      color: var(--blue);
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+    .hero-stat .big {
+      font-size: 24px;
+      font-weight: 800;
+      color: #fff;
+      margin-bottom: 4px;
+    }
+    .hero-stat .sub {
+      font-size: 13px;
+      color: var(--muted);
+    }
+    .section {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 18px;
+      margin-bottom: 16px;
+    }
+    .sec-title {
+      font-size: 18px;
+      font-weight: 800;
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .sec-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 26px;
+      height: 26px;
+      border-radius: 8px;
+      background: var(--accent);
+      color: #0f172a;
+      font-size: 14px;
+      font-weight: 900;
+      flex-shrink: 0;
+    }
+    ul.bullets {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    ul.bullets li {
+      font-size: 15.5px;
+      color: var(--text);
+      padding-left: 16px;
+      position: relative;
+    }
+    ul.bullets li::before {
+      content: "•";
+      color: var(--accent);
+      font-weight: 900;
+      position: absolute;
+      left: 0;
+    }
+    .compare {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 6px;
+    }
+    .cmp-box {
+      border-radius: 12px;
+      padding: 12px;
+      border: 1px solid var(--border);
+      background: var(--card-soft);
+    }
+    .cmp-box.ok { border-color: rgba(34, 197, 94, 0.5); }
+    .cmp-box.warn { border-color: rgba(251, 113, 133, 0.5); }
+    .cmp-tag {
+      font-size: 12px;
+      font-weight: 800;
+      margin-bottom: 4px;
+    }
+    .cmp-box.ok .cmp-tag { color: var(--green); }
+    .cmp-box.warn .cmp-tag { color: var(--red); }
+    .cmp-box p {
+      font-size: 14px;
+      color: var(--text);
+      line-height: 1.45;
+    }
+
+    /* Interactive Checklist */
+    .check-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 14px;
+      border-radius: 12px;
+      background: var(--card-soft);
+      border: 1px solid var(--border);
+      margin-bottom: 10px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .check-item:last-child { margin-bottom: 0; }
+    .check-item.done {
+      border-color: var(--green);
+      background: rgba(34, 197, 94, 0.12);
+    }
+    .check-box {
+      width: 24px;
+      height: 24px;
+      border-radius: 7px;
+      border: 2px solid var(--accent);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 900;
+      font-size: 14px;
+      color: #0f172a;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+    .check-item.done .check-box {
+      background: var(--green);
+      border-color: var(--green);
+      color: #052e16;
+    }
+    .check-text strong {
+      display: block;
+      font-size: 16px;
+      margin-bottom: 2px;
+    }
+    .check-text span {
+      font-size: 14px;
+      color: var(--muted);
+    }
+
+    .cta-btn {
+      display: block;
+      width: 100%;
+      text-align: center;
+      background: var(--accent);
+      color: #0f172a;
+      font-size: 17px;
+      font-weight: 800;
+      text-decoration: none;
+      padding: 15px 18px;
+      border-radius: 14px;
+      margin-top: 16px;
+      box-shadow: 0 8px 20px rgba(250, 204, 21, 0.22);
+    }
+    .social-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 12px;
+    }
+    .social-btn {
+      display: block;
+      text-align: center;
+      padding: 12px;
+      border-radius: 12px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      color: var(--text);
+      font-size: 14px;
+      font-weight: 700;
+      text-decoration: none;
+    }
+    .footnote {
+      margin-top: 20px;
+      font-size: 12.5px;
+      color: #94a3b8;
+      line-height: 1.55;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="brand">🍯 꿀팁저장소 · @honey.tipbox</div>
+    <h1>주담대 이자 소득공제,<br/><span>12월 31일</span> 넘기면 3년치가 달라집니다</h1>
+    <p class="lead">2026년 12월 2일 국회를 통과한 소득세법 개정안으로, 2027년 이자분부터 '실거주 요건'이 붙습니다.</p>
+
+    <div class="hero-stat">
+      <div class="label">왜 지금 확인해야 할까?</div>
+      <div class="big">3년 최대 1,188만 원 차이</div>
+      <div class="sub">연이자 1,500만 원 · 세율 26.4% 기준 (시행령 공포 전 개정안 기준)</div>
+    </div>
+
+    <div class="section">
+      <div class="sec-title"><span class="sec-num">1</span> 무엇이 바뀌나요?</div>
+      <ul class="bullets">
+        <li><strong>지금까지:</strong> 세대주가 그 집에 살지 않아도(전세를 줘도) 조건 맞으면 공제 가능</li>
+        <li><strong>2027년 이자분부터:</strong> 12월 31일 기준, 대출받은 본인(차입자)이 실제 거주해야 공제</li>
+        <li>국회 심의에서 '세대구성원 전원' → <strong>'차입자 본인'</strong>으로 완화됨</li>
+        <li>취학·질병 예외와 실거주 입증 방법은 추후 시행령에서 확정 예정</li>
+      </ul>
+    </div>
+
+    <div class="section">
+      <div class="sec-title"><span class="sec-num">2</span> 12월 31일 기준, 3년 유예 차이</div>
+      <div class="compare">
+        <div class="cmp-box ok">
+          <div class="cmp-tag">✅ ~2026.12.31 설정</div>
+          <p><strong>2027~2029년</strong> 이자분은 종전 규정 적용 (3년 유예)<br/>2030년부터 실거주 필요</p>
+        </div>
+        <div class="cmp-box warn">
+          <div class="cmp-tag">⚠️ 2027.1.1~ 설정</div>
+          <p><strong>첫해부터 바로</strong> 실거주 요건 적용<br/>안 살면 공제 0원</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="sec-title"><span class="sec-num">3</span> 기준은 '계약일'이 아닙니다</div>
+      <ul class="bullets">
+        <li>매매계약일·잔금일이 아니라 <strong>등기부등본상 근저당권 설정 접수일</strong>이 기준입니다.</li>
+        <li>12월 말 잔금이라도 설정 등기가 1월에 접수되면 3년 유예 대상에서 빠집니다.</li>
+        <li>연말 잔금 예정이라면 은행·법무사에 <strong>12월 내 접수 여부</strong>를 문자로 꼭 확인하세요.</li>
+      </ul>
+    </div>
+
+    <div class="section">
+      <div class="sec-title"><span class="sec-num">4</span> 지금 바로 확인할 체크리스트 (눌러서 체크)</div>
+      <div class="check-item" onclick="toggleCheck(this)">
+        <div class="check-box"></div>
+        <div class="check-text">
+          <strong>① 근저당권 설정 접수일 확인</strong>
+          <span>등기부등본 을구에서 접수일이 2026.12.31 이전인지 확인하기</span>
+        </div>
+      </div>
+      <div class="check-item" onclick="toggleCheck(this)">
+        <div class="check-box"></div>
+        <div class="check-text">
+          <strong>② 연말 잔금이면 12월 내 접수 확약</strong>
+          <span>은행·법무사에 등기 접수 예정일을 문자·카톡으로 남겨 두기</span>
+        </div>
+      </div>
+      <div class="check-item" onclick="toggleCheck(this)">
+        <div class="check-box"></div>
+        <div class="check-text">
+          <strong>③ 기본 공제 요건 3가지 확인</strong>
+          <span>취득 당시 기준시가 6억 이하 · 1주택 세대 · 상환기간 10년 이상 (한도 연 600만~2,000만 원)</span>
+        </div>
+      </div>
+
+      <a class="cta-btn" href="https://www.iros.go.kr" target="_blank" rel="noopener">🏛️ 대법원 인터넷등기소 바로가기</a>
+    </div>
+
+    <div class="social-row">
+      <a class="social-btn" href="https://www.instagram.com/honey.tipbox/" target="_blank" rel="noopener">📸 @honey.tipbox 인스타</a>
+      <a class="social-btn" href="https://www.youtube.com/@%EA%BF%80%ED%8C%81%EC%99%94%EC%88%91" target="_blank" rel="noopener">▶️ 꿀팁왔숑 유튜브</a>
+    </div>
+
+    <p class="footnote">
+      출처: 소득세법 개정안(2026.12.2 국회 본회의 통과, 공포 전) · 정부 세제개편안 · 국회 재경위 의결안(2026.11.30). 시행령에 따라 세부 요건이 달라질 수 있습니다.
+    </p>
+  </div>
+
+  <script>
+    function toggleCheck(el) {
+      el.classList.toggle('done');
+      const box = el.querySelector('.check-box');
+      box.textContent = el.classList.contains('done') ? '✓' : '';
+    }
+  </script>
+</body>
+</html>
