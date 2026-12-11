@@ -1,0 +1,585 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>뮤즈(Muse) 첫날 세팅부터 실전 프롬프트까지 | 꿀팁저장소</title>
+  <meta name="description" content="뮤즈(Muse)를 처음 켜는 날 꼭 꺼야 할 설정 3가지와, 백지 상태의 뮤즈를 1분 만에 내 비서로 만드는 기억 이식·복붙 프롬프트 6개." />
+  <style>
+    :root {
+      --bg: #0f172a;
+      --card: #1e293b;
+      --card-soft: #26334a;
+      --border: #334155;
+      --text: #f8fafc;
+      --muted: #cbd5e1;
+      --accent: #facc15;
+      --green: #22c55e;
+      --red: #fb7185;
+      --blue: #38bdf8;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", "Noto Sans KR", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      padding: 20px 16px 48px;
+      -webkit-font-smoothing: antialiased;
+    }
+    .wrap { max-width: 480px; margin: 0 auto; }
+
+    .top-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(250, 204, 21, 0.14);
+      border: 1px solid rgba(250, 204, 21, 0.35);
+      color: var(--accent);
+      font-size: 13px;
+      font-weight: 700;
+      padding: 6px 12px;
+      border-radius: 999px;
+    }
+    .back-link {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--muted);
+      text-decoration: none;
+      white-space: nowrap;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 6px 12px;
+    }
+    .back-link:active { background: var(--card-soft); }
+
+    h1 {
+      font-size: 27px;
+      font-weight: 800;
+      line-height: 1.3;
+      letter-spacing: -0.02em;
+      margin-bottom: 10px;
+    }
+    h1 span { color: var(--accent); }
+    .lead {
+      font-size: 16px;
+      color: var(--muted);
+      margin-bottom: 20px;
+    }
+
+    .hero-stat {
+      background: linear-gradient(135deg, #1e293b 0%, #172554 100%);
+      border: 1px solid #3b82f6;
+      border-radius: 16px;
+      padding: 18px;
+      margin-bottom: 20px;
+    }
+    .hero-stat .label {
+      font-size: 13px;
+      color: var(--blue);
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+    .hero-stat .big {
+      font-size: 21px;
+      font-weight: 800;
+      color: #fff;
+      line-height: 1.4;
+      margin-bottom: 6px;
+    }
+    .hero-stat .sub {
+      font-size: 13.5px;
+      color: var(--muted);
+    }
+
+    .section {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 18px;
+      margin-bottom: 16px;
+    }
+    .sec-title {
+      font-size: 19px;
+      font-weight: 800;
+      margin-bottom: 14px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      line-height: 1.35;
+    }
+    .sec-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 26px;
+      height: 26px;
+      border-radius: 8px;
+      background: var(--accent);
+      color: #0f172a;
+      font-size: 14px;
+      font-weight: 900;
+      flex-shrink: 0;
+    }
+
+    /* 1. 설정 카드 */
+    .set-card {
+      background: var(--card-soft);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--accent);
+      border-radius: 12px;
+      padding: 14px 15px;
+      margin-bottom: 12px;
+    }
+    .set-card:last-child { margin-bottom: 0; }
+    .set-head {
+      display: flex;
+      align-items: baseline;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+    .set-no {
+      font-size: 15px;
+      font-weight: 900;
+      color: var(--accent);
+      flex-shrink: 0;
+    }
+    .set-head strong {
+      font-size: 17px;
+      font-weight: 800;
+      line-height: 1.4;
+    }
+    .set-card p {
+      font-size: 15.5px;
+      color: var(--muted);
+      line-height: 1.6;
+    }
+    .set-card p b { color: var(--text); }
+    .why {
+      display: inline-block;
+      margin-top: 8px;
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--green);
+      background: rgba(34, 197, 94, 0.12);
+      border: 1px solid rgba(34, 197, 94, 0.35);
+      border-radius: 8px;
+      padding: 4px 9px;
+    }
+
+    /* 2. 프롬프트 */
+    .step-flow {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-bottom: 16px;
+      background: var(--card-soft);
+      border: 1px dashed var(--border);
+      border-radius: 12px;
+      padding: 14px;
+    }
+    .step-flow li {
+      font-size: 15px;
+      color: var(--text);
+      padding-left: 22px;
+      position: relative;
+    }
+    .step-flow li::before {
+      content: "→";
+      position: absolute;
+      left: 0;
+      color: var(--accent);
+      font-weight: 900;
+    }
+
+    .prompt-card {
+      background: var(--card-soft);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+      margin-bottom: 12px;
+    }
+    .prompt-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 8px;
+    }
+    .prompt-label {
+      font-size: 15.5px;
+      font-weight: 800;
+      line-height: 1.4;
+    }
+    .prompt-label em {
+      font-style: normal;
+      color: var(--accent);
+      margin-right: 4px;
+    }
+    .copy-btn {
+      flex-shrink: 0;
+      border: 1px solid rgba(250, 204, 21, 0.55);
+      background: rgba(250, 204, 21, 0.12);
+      color: var(--accent);
+      font-size: 13.5px;
+      font-weight: 800;
+      font-family: inherit;
+      padding: 7px 12px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: background 0.15s ease, color 0.15s ease;
+      white-space: nowrap;
+    }
+    .copy-btn:active { transform: scale(0.97); }
+    .copy-btn.copied {
+      background: var(--green);
+      border-color: var(--green);
+      color: #052e16;
+    }
+    .prompt-text {
+      font-size: 16px;
+      line-height: 1.65;
+      color: #e2e8f0;
+      background: #16233a;
+      border: 1px solid #2c3e57;
+      border-radius: 10px;
+      padding: 12px 13px;
+      word-break: keep-all;
+    }
+    .prompt-note {
+      font-size: 13.5px;
+      color: #94a3b8;
+      margin-top: 8px;
+      line-height: 1.55;
+    }
+    .prompt-note b { color: var(--muted); }
+
+    /* 3. 역할 분담표 */
+    .compare {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 4px;
+    }
+    .cmp-box {
+      border-radius: 12px;
+      padding: 13px;
+      border: 1px solid var(--border);
+      background: var(--card-soft);
+    }
+    .cmp-box.ok { border-color: rgba(56, 189, 248, 0.55); }
+    .cmp-box.warn { border-color: rgba(250, 204, 21, 0.55); }
+    .cmp-tag {
+      font-size: 14px;
+      font-weight: 900;
+      margin-bottom: 8px;
+      line-height: 1.4;
+    }
+    .cmp-box.ok .cmp-tag { color: var(--blue); }
+    .cmp-box.warn .cmp-tag { color: var(--accent); }
+    .cmp-box ul {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+    .cmp-box li {
+      font-size: 14.5px;
+      color: var(--text);
+      line-height: 1.5;
+      padding-left: 14px;
+      position: relative;
+      word-break: keep-all;
+    }
+    .cmp-box li::before {
+      content: "•";
+      position: absolute;
+      left: 0;
+      color: var(--muted);
+      font-weight: 900;
+    }
+    .limit-note {
+      margin-top: 12px;
+      font-size: 14.5px;
+      color: var(--text);
+      line-height: 1.6;
+      background: rgba(251, 113, 133, 0.10);
+      border: 1px solid rgba(251, 113, 133, 0.45);
+      border-radius: 10px;
+      padding: 12px 13px;
+    }
+    .limit-note strong { color: var(--red); }
+    .table-title {
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--blue);
+      margin: 18px 0 8px;
+      letter-spacing: 0.02em;
+    }
+    .role-row {
+      display: grid;
+      grid-template-columns: 76px 1fr;
+      gap: 10px;
+      padding: 10px 0;
+      border-bottom: 1px solid var(--border);
+      align-items: start;
+    }
+    .role-row:last-child { border-bottom: none; padding-bottom: 0; }
+    .role-row .task {
+      font-size: 14.5px;
+      font-weight: 800;
+      color: var(--accent);
+      line-height: 1.45;
+    }
+    .role-row .who {
+      font-size: 14.5px;
+      color: var(--text);
+      line-height: 1.5;
+      word-break: keep-all;
+    }
+
+    .social-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 20px;
+    }
+    .social-btn {
+      display: block;
+      text-align: center;
+      padding: 14px 10px;
+      border-radius: 12px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      color: var(--text);
+      font-size: 14.5px;
+      font-weight: 700;
+      text-decoration: none;
+    }
+    .social-btn:active { background: var(--card-soft); }
+
+    .footnote {
+      margin-top: 20px;
+      font-size: 12.5px;
+      color: #94a3b8;
+      line-height: 1.6;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="top-bar">
+      <div class="brand">🍯 꿀팁저장소 · @honey.tipbox</div>
+      <a class="back-link" href="../">← 전체 가이드</a>
+    </div>
+
+    <h1>뮤즈(Muse) <span>첫날 세팅</span>부터<br/>실전 프롬프트까지</h1>
+    <p class="lead">처음 켜면 백지 상태인 뮤즈. 첫날 3가지만 끄고, 프롬프트 6개만 붙여넣으면 바로 내 비서가 됩니다.</p>
+
+    <div class="hero-stat">
+      <div class="label">왜 첫날이 중요할까?</div>
+      <div class="big">첫 10분에 정한 설정이<br/><span style="color:#facc15">앞으로의 모든 대화</span>를 좌우합니다</div>
+      <div class="sub">학습 설정 · 권한 · 금지선을 처음에 잡아 두면, 나중에 되돌릴 일이 없습니다.</div>
+    </div>
+
+    <!-- 섹션 1 -->
+    <div class="section">
+      <div class="sec-title"><span class="sec-num">1</span> 첫날 꼭 끄고 시작할 설정 3가지</div>
+
+      <div class="set-card">
+        <div class="set-head">
+          <span class="set-no">①</span>
+          <strong>모델 학습 설정 끄기</strong>
+        </div>
+        <p>설정 → <b>개인정보·데이터</b>에서 내 대화가 <b>모델 학습에 쓰이는 항목</b>을 찾아 끕니다. 처음 켜면 켜져 있는 경우가 많습니다.</p>
+        <span class="why">✓ 내 대화가 학습 데이터로 안 쓰입니다</span>
+      </div>
+
+      <div class="set-card">
+        <div class="set-head">
+          <span class="set-no">②</span>
+          <strong>'항상 허용' 누르지 않기</strong>
+        </div>
+        <p>메일·일정·연결 앱 권한을 물을 때 <b>'항상 허용'을 누르면</b> 그 뒤로는 확인 없이 실행됩니다. 처음엔 <b>'이번만 허용'</b>으로 시작하세요.</p>
+        <span class="why">✓ 무단 발송·삭제 사고를 막습니다</span>
+      </div>
+
+      <div class="set-card">
+        <div class="set-head">
+          <span class="set-no">③</span>
+          <strong>문장 끝에 '금지선' 적기</strong>
+        </div>
+        <p>시킬 때 <b>"보내지 말고 초안만", "해지는 하지 마"</b>처럼 <b>하지 말 것</b>을 한 줄 붙입니다. AI는 시킨 일을 '끝까지' 하려 하기 때문에, 멈출 지점을 말로 정해 줘야 합니다.</p>
+        <span class="why">✓ 결제·발송은 내가 최종 확인</span>
+      </div>
+    </div>
+
+    <!-- 섹션 2 -->
+    <div class="section">
+      <div class="sec-title"><span class="sec-num">2</span> 백지 뮤즈, 1분 만에 내 비서로</div>
+
+      <ul class="step-flow">
+        <li>기존 AI(챗GPT·제미나이 등)에 <b>①</b>을 붙여 내 프로필을 뽑기</li>
+        <li>그 결과를 뮤즈에 <b>②</b>로 붙여 이식</li>
+        <li><b>③</b>으로 금지선을 걸고, <b>④~⑥</b>으로 실전</li>
+      </ul>
+
+      <div class="prompt-card">
+        <div class="prompt-top">
+          <div class="prompt-label"><em>①</em>기존 AI 기억 추출</div>
+          <button class="copy-btn" onclick="copyPrompt(this)">복사하기</button>
+        </div>
+        <div class="prompt-text">지금까지 내가 나눈 대화 바탕으로 내 직업, 관심사, 말투, 자주 쓰는 업무 스타일을 정리해 줘.</div>
+        <div class="prompt-note">지금까지 제일 많이 쓴 AI에 붙여넣으세요. 결과를 그대로 복사해 ②에 씁니다.</div>
+      </div>
+
+      <div class="prompt-card">
+        <div class="prompt-top">
+          <div class="prompt-label"><em>②</em>뮤즈 프로필 이식</div>
+          <button class="copy-btn" onclick="copyPrompt(this)">복사하기</button>
+        </div>
+        <div class="prompt-text">이건 내 기본 프로필이야. 앞으로 이 기준으로 맞춰서 일해 줘.</div>
+        <div class="prompt-note">이 문장 아래에 ①의 결과를 <b>통째로 붙여</b> 보내세요.</div>
+      </div>
+
+      <div class="prompt-card">
+        <div class="prompt-top">
+          <div class="prompt-label"><em>③</em>안전 금지선</div>
+          <button class="copy-btn" onclick="copyPrompt(this)">복사하기</button>
+        </div>
+        <div class="prompt-text">메일·메시지·결제는 초안만 만들고 절대 먼저 실행하지 마.</div>
+        <div class="prompt-note">첫날 꼭 넣으세요. 이 한 줄이 사고를 막는 <b>안전벨트</b>입니다.</div>
+      </div>
+
+      <div class="prompt-card">
+        <div class="prompt-top">
+          <div class="prompt-label"><em>④</em>새는 구독료 찾기</div>
+          <button class="copy-btn" onclick="copyPrompt(this)">복사하기</button>
+        </div>
+        <div class="prompt-text">지난 6개월 메일 영수증 보고 매달 나가는 구독 표로 정리해 줘. 해지는 하지 마.</div>
+        <div class="prompt-note">메일을 연결해야 작동합니다. <b>'해지는 하지 마'</b>가 없으면 바로 해지할 수 있어요.</div>
+      </div>
+
+      <div class="prompt-card">
+        <div class="prompt-top">
+          <div class="prompt-label"><em>⑤</em>안 읽은 메일 3분 컷</div>
+          <button class="copy-btn" onclick="copyPrompt(this)">복사하기</button>
+        </div>
+        <div class="prompt-text">6개월 동안 한 번도 안 열어본 뉴스레터·광고 메일 발신자만 리스트로 뽑아 줘.</div>
+        <div class="prompt-note">삭제를 시키지 말고 <b>목록만</b> 받으세요. 정리는 내가 확인하고 시킵니다.</div>
+      </div>
+
+      <div class="prompt-card">
+        <div class="prompt-top">
+          <div class="prompt-label"><em>⑥</em>인스타 저장 릴스 활용</div>
+          <button class="copy-btn" onclick="copyPrompt(this)">복사하기</button>
+        </div>
+        <div class="prompt-text">내가 인스타에 저장해 둔 맛집·레시피 릴스 묶어서 이번 주말 코스랑 장보기 목록 만들어 줘.</div>
+        <div class="prompt-note">저장한 릴스가 쌓였다면, 이게 뮤즈를 가장 실용적으로 쓰는 방법입니다.</div>
+      </div>
+    </div>
+
+    <!-- 섹션 3 -->
+    <div class="section">
+      <div class="sec-title"><span class="sec-num">3</span> 한국에서 뮤즈 + 피클 역할 분담</div>
+
+      <div class="compare">
+        <div class="cmp-box ok">
+          <div class="cmp-tag">🌐 뮤즈가 강한 것</div>
+          <ul>
+            <li>내 말투·취향을 오래 기억</li>
+            <li>해외 서비스·영문 문서·번역</li>
+            <li>인스타 저장 콘텐츠 정리</li>
+            <li>아이디어·초안 대량 뽑기</li>
+          </ul>
+        </div>
+        <div class="cmp-box warn">
+          <div class="cmp-tag">🥒 피클이 강한 것</div>
+          <ul>
+            <li>한국 서비스 직접 실행</li>
+            <li>쿠팡·네이버 주문·장바구니</li>
+            <li>정부24·위택스·캘린더 업무</li>
+            <li>본인인증·간편결제 처리</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="limit-note">
+        <strong>참고:</strong> 국내 쇼핑몰 결제·간편결제·본인인증처럼 한국 계정이 필요한 일은 뮤즈가 아직 직접 처리하기 어렵습니다. 결제가 걸린 일은 뮤즈에겐 <b>초안·비교</b>까지만 시키고, 실제 주문은 피클이나 내가 확인하세요.
+      </div>
+
+      <div class="table-title">📋 이렇게 나누면 편합니다</div>
+      <div class="role-row">
+        <div class="task">아이디어</div>
+        <div class="who">뮤즈로 후보 뽑기 → 피클로 실제 형식·게시까지</div>
+      </div>
+      <div class="role-row">
+        <div class="task">메일 정리</div>
+        <div class="who">뮤즈로 분류·요약 → 발송은 내가 확인하고 피클이 실행</div>
+      </div>
+      <div class="role-row">
+        <div class="task">쇼핑</div>
+        <div class="who">뮤즈로 최저가·후기 비교 → 쿠팡 주문은 피클</div>
+      </div>
+      <div class="role-row">
+        <div class="task">일정</div>
+        <div class="who">뮤즈로 회의록 정리 → 캘린더 등록은 피클</div>
+      </div>
+      <div class="role-row">
+        <div class="task">공과금</div>
+        <div class="who">뮤즈는 계산·설명 → 위택스 납부는 피클</div>
+      </div>
+    </div>
+
+    <div class="social-row">
+      <a class="social-btn" href="https://www.instagram.com/honey.tipbox/" target="_blank" rel="noopener">📸 @honey.tipbox 인스타</a>
+      <a class="social-btn" href="https://www.youtube.com/@%EA%BF%80%ED%8C%81%EC%99%94%EC%88%91" target="_blank" rel="noopener">▶️ 꿀팁왔숑 유튜브</a>
+    </div>
+
+    <p class="footnote">
+      뮤즈의 화면·메뉴 이름은 앱 버전과 국가에 따라 다를 수 있습니다(2026년 12월 기준). 결제·발송처럼 되돌리기 어려운 일은 항상 본인이 마지막에 확인하세요.
+    </p>
+  </div>
+
+  <script>
+    function copyPrompt(btn) {
+      var card = btn.closest('.prompt-card');
+      var text = card.querySelector('.prompt-text').innerText.trim();
+      var done = function () {
+        btn.textContent = '복사됨 ✓';
+        btn.classList.add('copied');
+        setTimeout(function () {
+          btn.textContent = '복사하기';
+          btn.classList.remove('copied');
+        }, 1800);
+      };
+      var fallback = function () {
+        var ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.position = 'fixed';
+        ta.style.top = '-1000px';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.focus();
+        ta.select();
+        try { document.execCommand('copy'); done(); }
+        catch (e) { alert('복사가 안 되면 문장을 길게 눌러 직접 복사해 주세요.'); }
+        document.body.removeChild(ta);
+      };
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(done, fallback);
+      } else {
+        fallback();
+      }
+    }
+  </script>
+</body>
+</html>
