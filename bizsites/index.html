@@ -1,0 +1,900 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>지원사업 4곳 즐겨찾기 — 기업마당·K-Startup·소상공인24·판판대로 | 꿀팁저장소</title>
+  <meta name="description" content="정부 지원사업 공고·신청·판로를 한 번에 보는 공식 포털 4곳. 기업마당, K-Startup(12/13 10:00까지 점검), 소상공인24, 판판대로를 큰 글씨로 정리했습니다." />
+  <!-- Open Graph / SNS 미리보기 카드 -->
+  <link rel="canonical" href="https://honeytipbox.github.io/bizsites/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="꿀팁저장소" />
+  <meta property="og:title" content="지원사업 4곳만 즐겨찾기 — 공고·신청·판로 끝" />
+  <meta property="og:description" content="기업마당·K-Startup·소상공인24·판판대로. 정부 지원사업 공식 포털 4곳을 내 상황에 맞춰 고르는 체크리스트까지." />
+  <meta property="og:url" content="https://honeytipbox.github.io/bizsites/" />
+  <meta property="og:image" content="https://honeytipbox.github.io/og/og-bizsites.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="지원사업 4곳 즐겨찾기 — 기업마당·K-Startup·소상공인24·판판대로 가이드 카드" />
+  <meta property="og:locale" content="ko_KR" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="지원사업 4곳만 즐겨찾기 — 공고·신청·판로 끝" />
+  <meta name="twitter:description" content="기업마당·K-Startup·소상공인24·판판대로. 정부 지원사업 공식 포털 4곳을 내 상황에 맞춰 고르는 체크리스트까지." />
+  <meta name="twitter:image" content="https://honeytipbox.github.io/og/og-bizsites.png" />
+  <style>
+    :root {
+      --bg: #eef3fc;
+      --card: #ffffff;
+      --soft: #f4f8ff;
+      --line: #d3e0f4;
+      --text: #0e1e3a;
+      --muted: #44546f;
+      --blue: #2254bc;
+      --deep: #102c72;
+      --mint: #24e2b0;
+      --mint-ink: #0a7f61;
+      --mint-soft: #e3fbf3;
+      --warn: #b4530a;
+      --warn-soft: #fff3e4;
+      --warn-line: #f4c48b;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { -webkit-text-size-adjust: 100%; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", "Noto Sans KR", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      padding: 18px 14px 40px;
+      -webkit-font-smoothing: antialiased;
+      word-break: keep-all;
+    }
+    .wrap { max-width: 480px; margin: 0 auto; }
+
+    /* 상단 바 */
+    .top-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: #fff3c4;
+      border: 1px solid #f2d675;
+      color: #6a4b00;
+      font-size: 12.5px;
+      font-weight: 800;
+      padding: 6px 11px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+    .back-link {
+      font-size: 12.5px;
+      font-weight: 800;
+      color: var(--muted);
+      text-decoration: none;
+      white-space: nowrap;
+      border: 1px solid var(--line);
+      background: #fff;
+      border-radius: 999px;
+      padding: 6px 11px;
+    }
+
+    h1 {
+      font-size: 29px;
+      font-weight: 900;
+      line-height: 1.28;
+      letter-spacing: -0.03em;
+      margin-bottom: 10px;
+    }
+    h1 em { font-style: normal; color: var(--blue); }
+    .lead {
+      font-size: 16.5px;
+      color: var(--muted);
+      line-height: 1.62;
+      margin-bottom: 18px;
+      font-weight: 500;
+    }
+    .lead b { color: var(--text); }
+
+    /* 30초 핵심 요약 */
+    .hero {
+      background: linear-gradient(150deg, #2254bc 0%, #102c72 100%);
+      border-radius: 20px;
+      padding: 20px 18px 18px;
+      margin-bottom: 18px;
+      box-shadow: 0 10px 26px rgba(16, 44, 114, 0.22);
+      color: #fff;
+    }
+    .hero .label {
+      display: inline-block;
+      font-size: 12.5px;
+      font-weight: 900;
+      letter-spacing: 0.02em;
+      color: #062b21;
+      background: var(--mint);
+      border-radius: 999px;
+      padding: 5px 12px;
+      margin-bottom: 12px;
+    }
+    .hero .big {
+      font-size: 24px;
+      font-weight: 900;
+      line-height: 1.36;
+      letter-spacing: -0.02em;
+      margin-bottom: 9px;
+    }
+    .hero .big em { font-style: normal; color: var(--mint); }
+    .hero .sub {
+      font-size: 15px;
+      color: #d7e3fa;
+      line-height: 1.6;
+      margin-bottom: 15px;
+    }
+    .hero .sub b { color: #fff; }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 9px;
+    }
+    .hero-cell {
+      background: rgba(255, 255, 255, 0.10);
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      border-radius: 13px;
+      padding: 11px 12px;
+    }
+    .hero-cell .k {
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--mint);
+      margin-bottom: 3px;
+    }
+    .hero-cell .v {
+      font-size: 16.5px;
+      font-weight: 900;
+      line-height: 1.3;
+      color: #fff;
+      letter-spacing: -0.01em;
+    }
+
+    /* 섹션 */
+    .section {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      padding: 18px 16px 20px;
+      margin-bottom: 16px;
+      box-shadow: 0 2px 10px rgba(28, 53, 97, 0.05);
+    }
+    .sec-head {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      margin-bottom: 6px;
+    }
+    .sec-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 27px;
+      height: 27px;
+      border-radius: 9px;
+      background: var(--blue);
+      color: #fff;
+      font-size: 14.5px;
+      font-weight: 900;
+      flex-shrink: 0;
+    }
+    .sec-title {
+      font-size: 21px;
+      font-weight: 900;
+      line-height: 1.32;
+      letter-spacing: -0.02em;
+    }
+    .sec-sub {
+      font-size: 15px;
+      color: var(--muted);
+      margin-bottom: 15px;
+      line-height: 1.58;
+      font-weight: 500;
+    }
+    .sec-sub b { color: var(--text); }
+
+    /* 사이트 카드 */
+    .site {
+      position: relative;
+      border: 1.5px solid var(--line);
+      border-radius: 16px;
+      padding: 15px 14px 14px;
+      margin-bottom: 12px;
+      background: var(--soft);
+      transition: border-color .18s ease, box-shadow .18s ease, background .18s ease;
+    }
+    .site:last-of-type { margin-bottom: 0; }
+    .site.match {
+      border-color: var(--mint-ink);
+      background: var(--mint-soft);
+      box-shadow: 0 0 0 3px rgba(36, 226, 176, 0.28);
+    }
+    .site-top {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      margin-bottom: 4px;
+    }
+    .site-no {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 30px;
+      height: 30px;
+      border-radius: 10px;
+      background: var(--deep);
+      color: var(--mint);
+      font-size: 16px;
+      font-weight: 900;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+    .site-name {
+      font-size: 21px;
+      font-weight: 900;
+      line-height: 1.32;
+      letter-spacing: -0.02em;
+      flex: 1;
+    }
+    .site-name small {
+      display: block;
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--blue);
+      letter-spacing: 0;
+      margin-top: 2px;
+      word-break: break-all;
+    }
+    .picked {
+      display: none;
+      background: var(--mint-ink);
+      color: #fff;
+      font-size: 11.5px;
+      font-weight: 900;
+      border-radius: 999px;
+      padding: 4px 9px;
+      white-space: nowrap;
+      flex-shrink: 0;
+      margin-top: 3px;
+    }
+    .site.match .picked { display: inline-block; }
+
+    .org {
+      font-size: 13.5px;
+      color: var(--muted);
+      font-weight: 700;
+      margin: 0 0 10px 40px;
+      line-height: 1.5;
+    }
+    .rows { display: flex; flex-direction: column; gap: 7px; margin-bottom: 13px; }
+    .row {
+      display: flex;
+      gap: 8px;
+      font-size: 15.5px;
+      line-height: 1.55;
+    }
+    .row .rk {
+      flex-shrink: 0;
+      width: 42px;
+      font-size: 13px;
+      font-weight: 900;
+      color: var(--blue);
+      padding-top: 3px;
+    }
+    .row .rv { font-weight: 600; }
+    .row .rv b { font-weight: 900; }
+
+    .warn-box {
+      background: var(--warn-soft);
+      border: 1.5px solid var(--warn-line);
+      border-radius: 12px;
+      padding: 11px 12px;
+      font-size: 14.5px;
+      line-height: 1.55;
+      color: #5c2d05;
+      font-weight: 600;
+      margin-bottom: 12px;
+    }
+    .warn-box strong { color: #8a3d00; font-weight: 900; }
+
+    .site-actions {
+      display: flex;
+      gap: 8px;
+      align-items: stretch;
+    }
+    .go {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      min-height: 50px;
+      background: var(--blue);
+      color: #fff;
+      font-size: 16.5px;
+      font-weight: 900;
+      text-decoration: none;
+      border-radius: 13px;
+      letter-spacing: -0.01em;
+    }
+    .go:active { background: var(--deep); }
+    .star-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      min-height: 50px;
+      padding: 0 13px;
+      background: #fff;
+      border: 1.5px solid var(--line);
+      border-radius: 13px;
+      color: var(--muted);
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 900;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .star-btn .star { font-size: 16px; line-height: 1; }
+    .star-btn.on {
+      background: #fff8dc;
+      border-color: #e8b93a;
+      color: #6a4b00;
+    }
+
+    /* 체크리스트 */
+    .check-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      min-height: 62px;
+      padding: 14px 14px;
+      border-radius: 14px;
+      background: var(--soft);
+      border: 1.5px solid var(--line);
+      margin-bottom: 10px;
+      cursor: pointer;
+      -webkit-tap-highlight-color: transparent;
+      transition: border-color .15s ease, background .15s ease;
+    }
+    .check-item:last-of-type { margin-bottom: 0; }
+    .check-item.done {
+      background: var(--mint-soft);
+      border-color: var(--mint-ink);
+    }
+    .cbox {
+      width: 27px;
+      height: 27px;
+      border-radius: 9px;
+      border: 2.5px solid #9db4d6;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      font-size: 17px;
+      font-weight: 900;
+      flex-shrink: 0;
+      margin-top: 1px;
+      line-height: 1;
+    }
+    .check-item.done .cbox {
+      background: var(--mint-ink);
+      border-color: var(--mint-ink);
+    }
+    .ctext { flex: 1; }
+    .ctext strong {
+      display: block;
+      font-size: 16.5px;
+      font-weight: 900;
+      line-height: 1.45;
+      letter-spacing: -0.01em;
+      margin-bottom: 2px;
+    }
+    .ctext span {
+      display: block;
+      font-size: 13.5px;
+      color: var(--muted);
+      font-weight: 700;
+      line-height: 1.5;
+    }
+
+    .result {
+      margin-top: 14px;
+      background: linear-gradient(135deg, #eaf1ff 0%, #e3fbf3 100%);
+      border: 1.5px solid #b9d6ff;
+      border-radius: 14px;
+      padding: 14px 15px;
+    }
+    .result .rlabel {
+      font-size: 12.5px;
+      font-weight: 900;
+      color: var(--blue);
+      margin-bottom: 5px;
+      letter-spacing: 0.01em;
+    }
+    .result .rvalue {
+      font-size: 18px;
+      font-weight: 900;
+      line-height: 1.42;
+      letter-spacing: -0.02em;
+      color: var(--deep);
+    }
+    .result .rnote {
+      font-size: 13.5px;
+      color: var(--muted);
+      font-weight: 700;
+      line-height: 1.55;
+      margin-top: 5px;
+    }
+
+    /* 순서 안내 */
+    .steps { display: flex; flex-direction: column; gap: 10px; }
+    .step {
+      display: flex;
+      gap: 12px;
+      align-items: flex-start;
+      background: var(--soft);
+      border: 1.5px solid var(--line);
+      border-radius: 14px;
+      padding: 13px 14px;
+    }
+    .step-no {
+      width: 26px;
+      height: 26px;
+      border-radius: 999px;
+      background: var(--mint);
+      color: #06301f;
+      font-size: 14px;
+      font-weight: 900;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+    .step-text { font-size: 16px; font-weight: 700; line-height: 1.55; }
+    .step-text b { font-weight: 900; }
+
+    .tip-note {
+      margin-top: 13px;
+      font-size: 14.5px;
+      line-height: 1.6;
+      font-weight: 600;
+      color: #123b63;
+      background: #eaf4ff;
+      border: 1.5px solid #bcd9f8;
+      border-radius: 12px;
+      padding: 12px 13px;
+    }
+    .tip-note strong { color: var(--blue); font-weight: 900; }
+
+    /* CTA */
+    .cta-card {
+      background: linear-gradient(150deg, #102c72 0%, #2254bc 100%);
+      border-radius: 20px;
+      padding: 20px 18px;
+      color: #fff;
+      margin-bottom: 16px;
+      box-shadow: 0 10px 26px rgba(16, 44, 114, 0.2);
+    }
+    .cta-card .cta-title {
+      font-size: 21px;
+      font-weight: 900;
+      line-height: 1.36;
+      letter-spacing: -0.02em;
+      margin-bottom: 7px;
+    }
+    .cta-card .cta-title em { font-style: normal; color: var(--mint); }
+    .cta-card .cta-sub {
+      font-size: 14.5px;
+      color: #d7e3fa;
+      line-height: 1.58;
+      font-weight: 600;
+      margin-bottom: 14px;
+    }
+    .cta-card .cta-sub b { color: #fff; }
+    .cta-btn {
+      display: block;
+      text-align: center;
+      background: var(--mint);
+      color: #062b21;
+      font-size: 17px;
+      font-weight: 900;
+      text-decoration: none;
+      padding: 15px 14px;
+      border-radius: 13px;
+      line-height: 1.35;
+      letter-spacing: -0.01em;
+    }
+    .cta-btn:active { background: #1ac79b; }
+
+    .social-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+    .social-btn {
+      display: block;
+      text-align: center;
+      padding: 14px 8px;
+      border-radius: 13px;
+      background: #fff;
+      border: 1.5px solid var(--line);
+      color: var(--text);
+      font-size: 14.5px;
+      font-weight: 900;
+      text-decoration: none;
+      line-height: 1.4;
+    }
+
+    .footnote {
+      margin-top: 18px;
+      font-size: 12.5px;
+      color: #64748b;
+      line-height: 1.68;
+      font-weight: 500;
+    }
+    .footnote b { color: #475569; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="top-bar">
+      <div class="brand">🍯 꿀팁저장소 · @honey.tipbox</div>
+      <a class="back-link" href="../">← 전체 가이드</a>
+    </div>
+
+    <h1>지원사업, <em>4곳</em>만<br/>즐겨찾기 하면 끝</h1>
+    <p class="lead">
+      마감 다음 날에 알면 억울하죠.<br/>
+      <b>공고 찾기 · 신청 접수 · 판로</b>를 한 번에 보는<br/>
+      정부 공식 포털 4곳입니다.
+    </p>
+
+    <!-- 30초 핵심 요약 -->
+    <div class="hero">
+      <div class="label">30초 핵심 요약</div>
+      <div class="big">
+        지원사업 찾을 땐 <em>이 4곳</em>,<br/>
+        나머지는 여기서 다 시작됩니다
+      </div>
+      <div class="sub">
+        부처·지자체 공고는 <b>기업마당</b>, 창업 지원은 <b>K-Startup</b>,
+        소상공인 사업은 <b>소상공인24</b>, 홈쇼핑·입점은 <b>판판대로</b>.
+      </div>
+      <div class="hero-grid">
+        <div class="hero-cell">
+          <div class="k">① 공고 찾기</div>
+          <div class="v">기업마당</div>
+        </div>
+        <div class="hero-cell">
+          <div class="k">② 창업 접수</div>
+          <div class="v">K-Startup</div>
+        </div>
+        <div class="hero-cell">
+          <div class="k">③ 소상공인 신청</div>
+          <div class="v">소상공인24</div>
+        </div>
+        <div class="hero-cell">
+          <div class="k">④ 입점·판로</div>
+          <div class="v">판판대로</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 1. 4곳 -->
+    <div class="section">
+      <div class="sec-head">
+        <span class="sec-num">1</span>
+        <div class="sec-title">공식 포털 4곳</div>
+      </div>
+      <div class="sec-sub">버튼을 누르면 바로 열립니다. <b>★ 즐겨찾기</b>를 눌러 두면 체크가 남아요.</div>
+
+      <!-- 1. 기업마당 -->
+      <div class="site" data-site="1">
+        <div class="site-top">
+          <span class="site-no">1</span>
+          <div class="site-name">기업마당<small>bizinfo.go.kr</small></div>
+          <span class="picked">내게 맞는 곳</span>
+        </div>
+        <div class="org">중소벤처기업부 · 중소벤처기업연구원</div>
+        <div class="rows">
+          <div class="row"><span class="rk">대상</span><span class="rv">중소기업 · 소상공인</span></div>
+          <div class="row"><span class="rk">핵심</span><span class="rv"><b>부처·지자체·공공기관 공고</b>를 한 화면에서 통합 검색</span></div>
+          <div class="row"><span class="rk">신청</span><span class="rv">공고에 적힌 <b>각 기관 사이트</b>에서 (기업마당은 공고 안내 중심)</span></div>
+        </div>
+        <div class="site-actions">
+          <a class="go" href="https://www.bizinfo.go.kr" target="_blank" rel="noopener">바로가기 →</a>
+          <button class="star-btn" type="button" data-bookmark="1"><span class="star">☆</span><span>즐겨찾기</span></button>
+        </div>
+      </div>
+
+      <!-- 2. K-Startup -->
+      <div class="site" data-site="2">
+        <div class="site-top">
+          <span class="site-no">2</span>
+          <div class="site-name">K-Startup<small>k-startup.go.kr</small></div>
+          <span class="picked">내게 맞는 곳</span>
+        </div>
+        <div class="org">창업진흥원 · 중소벤처기업부</div>
+        <div class="rows">
+          <div class="row"><span class="rk">대상</span><span class="rv"><b>예비창업자 ~ 창업 7년 이내</b></span></div>
+          <div class="row"><span class="rk">핵심</span><span class="rv">창업지원사업 <b>공고 검색 → 온라인 신청·접수 → 결과·정산</b>까지 한곳에서</span></div>
+          <div class="row"><span class="rk">신청</span><span class="rv">이 사이트에서 <b>바로 온라인 접수</b></span></div>
+        </div>
+        <div class="warn-box">
+          <strong>⚠ 지금은 점검 중입니다.</strong><br/>
+          12월 12일 13:00 ~ <strong>12월 13일 10:00</strong>까지 시스템 점검(서비스 통합·보안 패치).
+          그 시간에는 K-Startup과 창업에듀·창업공간플랫폼에 접속되지 않습니다.
+        </div>
+        <div class="site-actions">
+          <a class="go" href="https://www.k-startup.go.kr" target="_blank" rel="noopener">바로가기 →</a>
+          <button class="star-btn" type="button" data-bookmark="2"><span class="star">☆</span><span>즐겨찾기</span></button>
+        </div>
+      </div>
+
+      <!-- 3. 소상공인24 -->
+      <div class="site" data-site="3">
+        <div class="site-top">
+          <span class="site-no">3</span>
+          <div class="site-name">소상공인24<small>sbiz24.kr</small></div>
+          <span class="picked">내게 맞는 곳</span>
+        </div>
+        <div class="org">소상공인시장진흥공단 · 중소벤처기업부</div>
+        <div class="rows">
+          <div class="row"><span class="rk">대상</span><span class="rv">소상공인 (사업자등록이 있는 분)</span></div>
+          <div class="row"><span class="rk">핵심</span><span class="rv">소진공·지방정부·유관기관 <b>지원사업 공고 조회</b></span></div>
+          <div class="row"><span class="rk">신청</span><span class="rv">소진공·지자체 사업은 <b>여기서 바로 온라인 신청</b> (유관기관 사업은 조회만)</span></div>
+        </div>
+        <div class="tip-note">
+          <strong>☎ 1533-0100</strong> — 소상공인 통합콜센터. 신청 과정에 수수료는 없습니다.
+        </div>
+        <div style="height:12px"></div>
+        <div class="site-actions">
+          <a class="go" href="https://www.sbiz24.kr" target="_blank" rel="noopener">바로가기 →</a>
+          <button class="star-btn" type="button" data-bookmark="3"><span class="star">☆</span><span>즐겨찾기</span></button>
+        </div>
+      </div>
+
+      <!-- 4. 판판대로 -->
+      <div class="site" data-site="4">
+        <div class="site-top">
+          <span class="site-no">4</span>
+          <div class="site-name">판판대로<small>fanfandaero.kr</small></div>
+          <span class="picked">내게 맞는 곳</span>
+        </div>
+        <div class="org">한국중소벤처기업유통원 · 중소벤처기업부</div>
+        <div class="rows">
+          <div class="row"><span class="rk">대상</span><span class="rv">중소기업 · 소상공인</span></div>
+          <div class="row"><span class="rk">핵심</span><span class="rv"><b>판로지원사업</b> 홍보·마케팅 / 유통·판로 / 교육·컨설팅 안내·신청</span></div>
+          <div class="row"><span class="rk">신청</span><span class="rv"><b>TV홈쇼핑·데이터홈쇼핑 입점지원</b> 온라인 접수처가 이곳 (판판셀러·판판소싱)</span></div>
+        </div>
+        <div class="site-actions">
+          <a class="go" href="https://www.fanfandaero.kr" target="_blank" rel="noopener">바로가기 →</a>
+          <button class="star-btn" type="button" data-bookmark="4"><span class="star">☆</span><span>즐겨찾기</span></button>
+        </div>
+      </div>
+    </div>
+
+    <!-- 2. 내 상황에 맞는 곳 고르기 -->
+    <div class="section">
+      <div class="sec-head">
+        <span class="sec-num">2</span>
+        <div class="sec-title">내 상황에 맞는 곳 고르기</div>
+      </div>
+      <div class="sec-sub">해당되는 것만 눌러 보세요. 맞는 사이트에 <b>표시가 뜹니다</b> (다음에 열어도 기억해요).</div>
+
+      <div class="check-item" data-opt="a" data-targets="1">
+        <div class="cbox"></div>
+        <div class="ctext">
+          <strong>부처·지자체 공고를 한 번에 훑고 싶다</strong>
+          <span>→ 기업마당</span>
+        </div>
+      </div>
+      <div class="check-item" data-opt="b" data-targets="2">
+        <div class="cbox"></div>
+        <div class="ctext">
+          <strong>예비창업자이거나, 창업 7년 이내다</strong>
+          <span>→ K-Startup (지금은 12/13 10:00까지 점검)</span>
+        </div>
+      </div>
+      <div class="check-item" data-opt="c" data-targets="3 1">
+        <div class="cbox"></div>
+        <div class="ctext">
+          <strong>사업자등록이 있는 소상공인이다</strong>
+          <span>→ 소상공인24 · 기업마당</span>
+        </div>
+      </div>
+      <div class="check-item" data-opt="d" data-targets="4">
+        <div class="cbox"></div>
+        <div class="ctext">
+          <strong>홈쇼핑·온라인몰 입점, 마케팅 지원이 필요하다</strong>
+          <span>→ 판판대로</span>
+        </div>
+      </div>
+      <div class="check-item" data-opt="e" data-targets="1 3">
+        <div class="cbox"></div>
+        <div class="ctext">
+          <strong>지원금·보조금 공고를 꾸준히 확인하고 싶다</strong>
+          <span>→ 기업마당 · 소상공인24 (주 1회 확인 추천)</span>
+        </div>
+      </div>
+
+      <div class="result">
+        <div class="rlabel">✔ 지금 고르신 상황에 맞는 곳</div>
+        <div class="rvalue" id="resultValue">아직 아무것도 고르지 않았어요</div>
+        <div class="rnote" id="resultNote">위에서 해당되는 항목을 눌러 보세요.</div>
+      </div>
+    </div>
+
+    <!-- 3. 이렇게 쓰세요 -->
+    <div class="section">
+      <div class="sec-head">
+        <span class="sec-num">3</span>
+        <div class="sec-title">이렇게 쓰세요</div>
+      </div>
+      <div class="sec-sub">딱 3가지만 하면 됩니다.</div>
+
+      <div class="steps">
+        <div class="step">
+          <span class="step-no">1</span>
+          <div class="step-text">폰 브라우저에서 <b>4곳 모두 ★ 즐겨찾기</b> (홈 화면에 추가하면 더 빨라요)</div>
+        </div>
+        <div class="step">
+          <span class="step-no">2</span>
+          <div class="step-text">위 체크리스트로 <b>내 상황에 맞는 곳</b>부터 열어 보기</div>
+        </div>
+        <div class="step">
+          <span class="step-no">3</span>
+          <div class="step-text">공고는 <b>마감일이 제각각</b> — 일주일에 한 번, 같은 요일에 확인하기</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 4. 주의 -->
+    <div class="section">
+      <div class="sec-head">
+        <span class="sec-num">4</span>
+        <div class="sec-title">알아 두실 것</div>
+      </div>
+      <div class="sec-sub">4곳 모두 <b>공식 사이트</b>입니다. 신청 전 한 번만 더 확인하세요.</div>
+
+      <div class="rows" style="margin-bottom:0">
+        <div class="row"><span class="rk">마감</span><span class="rv">사업마다 <b>마감일이 다릅니다.</b> 공고문에 적힌 날짜가 기준이에요.</span></div>
+        <div class="row"><span class="rk">자격</span><span class="rv">대상·지원금은 <b>해마다 바뀝니다.</b> 올해 공고를 꼭 확인하세요.</span></div>
+        <div class="row"><span class="rk">비용</span><span class="rv">공식 포털 신청은 <b>수수료 없음.</b> 돈을 먼저 달라는 곳은 사칭을 의심하세요.</span></div>
+      </div>
+    </div>
+
+    <!-- CTA -->
+    <div class="cta-card">
+      <div class="cta-title">이 페이지를 <em>즐겨찾기</em> 해두면<br/>4곳 링크를 잃어버리지 않아요</div>
+      <div class="cta-sub">영상에서 <b>댓글에 '지원사업'</b>을 남기면 이 링크를 DM으로 보내드려요.</div>
+      <a class="cta-btn" href="https://www.youtube.com/@honey.tipbox" target="_blank" rel="noopener">▶️ 꿀팁왔숑 유튜브에서 보기</a>
+    </div>
+
+    <div class="social-row">
+      <a class="social-btn" href="https://www.instagram.com/honey.tipbox/" target="_blank" rel="noopener">📸 @honey.tipbox 인스타</a>
+      <a class="social-btn" href="https://www.youtube.com/@honey.tipbox" target="_blank" rel="noopener">▶️ 꿀팁왔숑 유튜브</a>
+    </div>
+
+    <p class="footnote">
+      출처: 기업마당(bizinfo.go.kr) · K-Startup(k-startup.go.kr) · 소상공인24(sbiz24.kr) · 판판대로(fanfandaero.kr)
+      공식 홈페이지와 공지, 2026년 12월 12일 확인.<br/>
+      운영기관: 기업마당 — 중소벤처기업부(실무 중소벤처기업연구원) · K-Startup — 창업진흥원 ·
+      소상공인24 — 소상공인시장진흥공단 · 판판대로 — 한국중소벤처기업유통원.<br/>
+      사업별 자격·지원금·마감일은 공고마다 다르니, 신청 전에 공고문을 한 번 더 확인하세요.
+    </p>
+  </div>
+
+  <script>
+    (function () {
+      var OPT_KEY = 'bizsites-opt-v1';
+      var BM_KEY = 'bizsites-bookmark-v1';
+
+      function read(key) {
+        try { return localStorage.getItem(key) || ''; } catch (e) { return ''; }
+      }
+      function write(key, val) {
+        try { localStorage.setItem(key, val); } catch (e) {}
+      }
+
+      /* ---------- 체크리스트 ---------- */
+      var items = Array.prototype.slice.call(document.querySelectorAll('.check-item'));
+      var siteEls = Array.prototype.slice.call(document.querySelectorAll('.site'));
+      var valEl = document.getElementById('resultValue');
+      var noteEl = document.getElementById('resultNote');
+      var names = { 1: '기업마당', 2: 'K-Startup', 3: '소상공인24', 4: '판판대로' };
+      var tips = {
+        1: '부처·지자체·공공기관 공고를 먼저 훑어보세요.',
+        2: 'K-Startup은 12월 13일 10:00까지 점검이니 그 뒤에 접속하세요.',
+        3: '소진공·지자체 사업은 소상공인24에서 바로 신청됩니다.',
+        4: '홈쇼핑·온라인몰 입점 공고는 판판대로에서 접수합니다.'
+      };
+
+      function savedOpts() {
+        return read(OPT_KEY).split(',').filter(function (v) { return v; });
+      }
+
+      function render() {
+        var chosen = items.filter(function (el) { return el.classList.contains('done'); });
+        var counts = {};
+        chosen.forEach(function (el) {
+          el.getAttribute('data-targets').split(' ').forEach(function (n) {
+            counts[n] = (counts[n] || 0) + 1;
+          });
+        });
+        siteEls.forEach(function (el) {
+          el.classList.toggle('match', !!counts[el.getAttribute('data-site')]);
+        });
+
+        var order = Object.keys(counts).sort(function (a, b) { return counts[b] - counts[a]; });
+        if (!order.length) {
+          valEl.textContent = '아직 아무것도 고르지 않았어요';
+          noteEl.textContent = '위에서 해당되는 항목을 눌러 보세요.';
+          return;
+        }
+        var best = order[0];
+        valEl.textContent = order.map(function (n) { return names[n]; }).join(' · ');
+        noteEl.textContent = order.length === 1
+          ? tips[best]
+          : '가장 먼저 볼 곳은 ' + names[best] + '. ' + tips[best];
+
+        write(OPT_KEY, chosen.map(function (el) { return el.getAttribute('data-opt'); }).join(','));
+      }
+
+      items.forEach(function (el) {
+        el.addEventListener('click', function () {
+          el.classList.toggle('done');
+          el.querySelector('.cbox').textContent = el.classList.contains('done') ? '✓' : '';
+          render();
+        });
+      });
+
+      savedOpts().forEach(function (key) {
+        items.forEach(function (el) {
+          if (el.getAttribute('data-opt') === key) {
+            el.classList.add('done');
+            el.querySelector('.cbox').textContent = '✓';
+          }
+        });
+      });
+
+      /* ---------- 즐겨찾기 체크 ---------- */
+      var bmBtns = Array.prototype.slice.call(document.querySelectorAll('[data-bookmark]'));
+      var saved = read(BM_KEY).split(',').filter(function (v) { return v; });
+
+      function paint(btn, on) {
+        btn.classList.toggle('on', on);
+        btn.querySelector('.star').textContent = on ? '★' : '☆';
+        btn.querySelector('span:last-child').textContent = on ? '완료' : '즐겨찾기';
+      }
+
+      bmBtns.forEach(function (btn) {
+        var id = btn.getAttribute('data-bookmark');
+        paint(btn, saved.indexOf(id) !== -1);
+        btn.addEventListener('click', function () {
+          var was = btn.classList.contains('on');
+          paint(btn, !was);
+          var list = read(BM_KEY).split(',').filter(function (v) { return v && v !== id; });
+          if (!was) list.push(id);
+          write(BM_KEY, list.join(','));
+        });
+      });
+
+      render();
+    })();
+  </script>
+</body>
+</html>
