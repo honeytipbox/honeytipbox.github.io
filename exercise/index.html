@@ -1,0 +1,813 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>헬스장·수영장 운동비 돌려받기 — 30% 소득공제 + 최대 50% 감면 | 꿀팁저장소</title>
+  <meta name="description" content="문체부에 등록된 헬스장·수영장은 결제액의 30% 소득공제, 공공체육시설은 대상자면 이용료 최대 50% 감면. 2026년 귀속분이 1년 치로 처음 반영되는 해, 조건과 인정 범위·제외 항목까지 큰 글씨로 정리했습니다." />
+  <meta property="og:title" content="헬스장·수영장 운동비 돌려받기 — 30% 소득공제 + 최대 50% 감면" />
+  <meta property="og:description" content="등록 헬스장은 결제액 30% 소득공제(연 300만 원 한도), 공공체육시설은 대상자면 최대 50% 감면. 2026년 결제분부터 1년 치가 처음 반영됩니다." />
+  <meta property="og:type" content="article" />
+  <style>
+    :root {
+      --bg: #0f172a;
+      --card: #1e293b;
+      --card-soft: #26334a;
+      --border: #334155;
+      --text: #f8fafc;
+      --muted: #cbd5e1;
+      --accent: #facc15;
+      --green: #34d399;
+      --red: #fb7185;
+      --blue: #38bdf8;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { -webkit-text-size-adjust: 100%; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", "Noto Sans KR", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      padding: 20px 16px calc(118px + env(safe-area-inset-bottom));
+      -webkit-font-smoothing: antialiased;
+    }
+    .wrap { max-width: 480px; margin: 0 auto; }
+
+    .top-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(250, 204, 21, 0.14);
+      border: 1px solid rgba(250, 204, 21, 0.35);
+      color: var(--accent);
+      font-size: 13px;
+      font-weight: 700;
+      padding: 6px 12px;
+      border-radius: 999px;
+    }
+    .back-link {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--muted);
+      text-decoration: none;
+      white-space: nowrap;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 6px 12px;
+    }
+    .back-link:active { background: var(--card-soft); }
+
+    h1 {
+      font-size: 30px;
+      font-weight: 800;
+      line-height: 1.28;
+      letter-spacing: -0.02em;
+      margin-bottom: 12px;
+      word-break: keep-all;
+    }
+    h1 span { color: var(--accent); }
+    .lead {
+      font-size: 17px;
+      color: var(--muted);
+      margin-bottom: 16px;
+      line-height: 1.7;
+      word-break: keep-all;
+    }
+    .lead b { color: #fff; }
+
+    /* 상태 알약 */
+    .info-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(52, 211, 153, 0.12);
+      border: 1px solid rgba(52, 211, 153, 0.5);
+      color: #d1fae5;
+      font-size: 15px;
+      font-weight: 800;
+      padding: 8px 14px;
+      border-radius: 999px;
+      margin-bottom: 18px;
+      line-height: 1.4;
+      word-break: keep-all;
+    }
+    .info-pill .dot {
+      width: 8px; height: 8px; border-radius: 50%;
+      background: var(--green);
+      box-shadow: 0 0 0 4px rgba(52, 211, 153, 0.18);
+      flex-shrink: 0;
+    }
+
+    /* 핵심 요약 */
+    .hero-stat {
+      background: linear-gradient(135deg, #1e293b 0%, #172554 100%);
+      border: 1px solid #3b82f6;
+      border-radius: 18px;
+      padding: 20px 18px;
+      margin-bottom: 14px;
+    }
+    .hero-stat .label {
+      font-size: 13.5px;
+      color: var(--blue);
+      font-weight: 800;
+      margin-bottom: 10px;
+      letter-spacing: 0.01em;
+    }
+    .hero-stat .big {
+      font-size: 22px;
+      font-weight: 800;
+      color: #fff;
+      line-height: 1.5;
+      margin-bottom: 10px;
+      word-break: keep-all;
+    }
+    .hero-stat .big em { font-style: normal; color: var(--accent); }
+    .hero-stat .sub {
+      font-size: 15.5px;
+      color: var(--muted);
+      line-height: 1.7;
+      word-break: keep-all;
+    }
+    .hero-stat .sub b { color: #fff; }
+
+    .rate-box {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+      margin-top: 16px;
+    }
+    .rate-cell {
+      background: rgba(15, 23, 42, 0.6);
+      border: 1px solid #2f4a72;
+      border-radius: 12px;
+      padding: 13px 14px;
+    }
+    .rate-cell .who {
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--blue);
+      margin-bottom: 3px;
+    }
+    .rate-cell .val {
+      font-size: 23px;
+      font-weight: 900;
+      line-height: 1.25;
+      color: #fff;
+      letter-spacing: -0.01em;
+      word-break: keep-all;
+    }
+    .rate-cell .val.down { color: var(--accent); }
+    .rate-cell .note {
+      font-size: 13px;
+      color: var(--muted);
+      margin-top: 4px;
+      word-break: keep-all;
+      line-height: 1.55;
+    }
+
+    .section {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 18px;
+      margin-bottom: 16px;
+    }
+    .sec-title {
+      font-size: 20.5px;
+      font-weight: 800;
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      line-height: 1.4;
+      word-break: keep-all;
+    }
+    .sec-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 27px;
+      height: 27px;
+      border-radius: 9px;
+      background: var(--accent);
+      color: #0f172a;
+      font-size: 14px;
+      font-weight: 900;
+      flex-shrink: 0;
+    }
+    .sec-sub {
+      font-size: 15.5px;
+      color: var(--muted);
+      margin-bottom: 15px;
+      line-height: 1.65;
+      word-break: keep-all;
+    }
+    .sec-sub b { color: var(--text); }
+
+    /* 조건 행 */
+    .cond {
+      display: flex;
+      gap: 12px;
+      padding: 15px;
+      border-radius: 13px;
+      background: var(--card-soft);
+      border: 1px solid var(--border);
+      margin-bottom: 9px;
+    }
+    .cond:last-of-type { margin-bottom: 0; }
+    .cond-badge {
+      flex-shrink: 0;
+      width: 30px;
+      height: 30px;
+      border-radius: 9px;
+      background: var(--accent);
+      color: #0f172a;
+      font-size: 16px;
+      font-weight: 900;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-top: 2px;
+    }
+    .cond-text strong {
+      display: block;
+      font-size: 17px;
+      font-weight: 800;
+      margin-bottom: 3px;
+      line-height: 1.45;
+      word-break: keep-all;
+    }
+    .cond-text span {
+      display: block;
+      font-size: 15px;
+      color: var(--muted);
+      line-height: 1.65;
+      word-break: keep-all;
+    }
+    .cond-text span b { color: #fff; }
+    .cond-text span i { font-style: normal; color: var(--accent); font-weight: 800; }
+
+    /* 인정 범위 카드 */
+    .range-item {
+      background: var(--card-soft);
+      border: 1px solid var(--border);
+      border-radius: 13px;
+      padding: 14px 15px;
+      margin-bottom: 9px;
+    }
+    .range-item:last-of-type { margin-bottom: 0; }
+    .range-item.ok { border-color: rgba(52, 211, 153, 0.5); }
+    .range-item.half { border-color: rgba(250, 204, 21, 0.5); }
+    .range-item.no { border-color: rgba(251, 113, 133, 0.5); }
+    .range-tag {
+      display: inline-block;
+      font-size: 13px;
+      font-weight: 900;
+      padding: 2px 9px;
+      border-radius: 999px;
+      margin-bottom: 7px;
+    }
+    .range-item.ok .range-tag { color: #052e16; background: var(--green); }
+    .range-item.half .range-tag { color: #0f172a; background: var(--accent); }
+    .range-item.no .range-tag { color: #4c0519; background: var(--red); }
+    .range-item strong {
+      display: block;
+      font-size: 17px;
+      font-weight: 800;
+      line-height: 1.45;
+      margin-bottom: 4px;
+      word-break: keep-all;
+    }
+    .range-item span {
+      display: block;
+      font-size: 15px;
+      color: var(--muted);
+      line-height: 1.65;
+      word-break: keep-all;
+    }
+    .range-item span b { color: #fff; }
+
+    /* 대상 칩 */
+    .chip-wrap { display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 4px; }
+    .chip {
+      font-size: 14.5px;
+      font-weight: 700;
+      color: #fff;
+      background: rgba(250, 204, 21, 0.13);
+      border: 1px solid rgba(250, 204, 21, 0.4);
+      border-radius: 999px;
+      padding: 6px 12px;
+      word-break: keep-all;
+    }
+
+    .tip-note {
+      margin-top: 13px;
+      font-size: 15px;
+      color: var(--text);
+      line-height: 1.7;
+      background: rgba(56, 189, 248, 0.09);
+      border: 1px solid rgba(56, 189, 248, 0.42);
+      border-radius: 12px;
+      padding: 13px 14px;
+      word-break: keep-all;
+    }
+    .tip-note strong { color: var(--blue); }
+    .tip-note b { color: #fff; }
+
+    .warn-note {
+      margin-top: 13px;
+      font-size: 15px;
+      color: var(--text);
+      line-height: 1.7;
+      background: rgba(251, 113, 133, 0.10);
+      border: 1px solid rgba(251, 113, 133, 0.45);
+      border-radius: 12px;
+      padding: 13px 14px;
+      word-break: keep-all;
+    }
+    .warn-note strong { color: var(--red); }
+    .warn-note b { color: #fff; }
+
+    /* 체크리스트 */
+    .check-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 15px;
+      border-radius: 13px;
+      background: var(--card-soft);
+      border: 1px solid var(--border);
+      margin-bottom: 10px;
+      cursor: pointer;
+      transition: border-color 0.15s ease, background 0.15s ease;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .check-item:last-child { margin-bottom: 0; }
+    .check-item.done {
+      border-color: var(--green);
+      background: rgba(52, 211, 153, 0.12);
+    }
+    .check-box {
+      width: 27px;
+      height: 27px;
+      border-radius: 8px;
+      border: 2px solid var(--accent);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 900;
+      font-size: 15px;
+      color: #0f172a;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+    .check-item.done .check-box {
+      background: var(--green);
+      border-color: var(--green);
+      color: #052e16;
+    }
+    .check-text strong {
+      display: block;
+      font-size: 16.5px;
+      font-weight: 800;
+      margin-bottom: 4px;
+      line-height: 1.45;
+      word-break: keep-all;
+    }
+    .check-text span {
+      display: block;
+      font-size: 14.5px;
+      color: var(--muted);
+      line-height: 1.65;
+      word-break: keep-all;
+    }
+    .check-text span b { color: var(--text); }
+    .check-text span i { font-style: normal; color: var(--accent); font-weight: 800; }
+
+    /* 링크 */
+    .cta-btn {
+      display: block;
+      width: 100%;
+      text-align: center;
+      background: var(--accent);
+      color: #0f172a;
+      font-size: 18px;
+      font-weight: 800;
+      text-decoration: none;
+      padding: 17px 18px;
+      border-radius: 14px;
+      margin-top: 4px;
+      box-shadow: 0 8px 20px rgba(250, 204, 21, 0.22);
+      line-height: 1.4;
+    }
+    .cta-btn + .cta-btn { margin-top: 10px; }
+    .cta-btn.second {
+      background: var(--card-soft);
+      color: var(--text);
+      border: 1px solid var(--border);
+      box-shadow: none;
+    }
+    .cta-btn:active { transform: scale(0.99); }
+    .cta-sub {
+      margin-top: 10px;
+      font-size: 14px;
+      color: #94a3b8;
+      text-align: center;
+      line-height: 1.6;
+      word-break: keep-all;
+    }
+    .cta-sub b { color: var(--muted); }
+
+    .link-list { display: flex; flex-direction: column; gap: 9px; margin-top: 14px; }
+    .link-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--text);
+      background: var(--card-soft);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px 15px;
+    }
+    .link-row:active { background: #2d3c55; }
+    .link-row .lt { font-size: 15.5px; font-weight: 800; line-height: 1.42; word-break: keep-all; }
+    .link-row .lt small { display: block; font-size: 13px; color: #94a3b8; font-weight: 600; margin-top: 3px; }
+    .link-row .arrow { color: var(--accent); font-weight: 900; font-size: 17px; flex-shrink: 0; }
+
+    .social-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 20px;
+    }
+    .social-btn {
+      display: block;
+      text-align: center;
+      padding: 14px 10px;
+      border-radius: 12px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      color: var(--text);
+      font-size: 14.5px;
+      font-weight: 700;
+      text-decoration: none;
+    }
+    .social-btn:active { background: var(--card-soft); }
+
+    .footnote {
+      margin-top: 20px;
+      font-size: 12.5px;
+      color: #94a3b8;
+      line-height: 1.7;
+      word-break: keep-all;
+    }
+    .footnote strong { color: var(--muted); }
+
+    /* 하단 고정 바 */
+    .fixbar {
+      position: fixed;
+      left: 0; right: 0; bottom: 0;
+      background: rgba(15, 23, 42, 0.97);
+      border-top: 1px solid #334155;
+      padding: 10px 16px calc(10px + env(safe-area-inset-bottom));
+      z-index: 40;
+      -webkit-backdrop-filter: blur(8px);
+      backdrop-filter: blur(8px);
+    }
+    .fixbar-in {
+      max-width: 480px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .fix-txt { flex: 1; min-width: 0; }
+    .fix-txt b {
+      display: block;
+      font-size: 15px;
+      font-weight: 900;
+      color: var(--accent);
+      line-height: 1.3;
+    }
+    .fix-txt span {
+      display: block;
+      font-size: 12.5px;
+      color: var(--muted);
+      line-height: 1.3;
+      margin-top: 2px;
+    }
+    .fix-btn {
+      flex-shrink: 0;
+      background: var(--accent);
+      color: #0f172a;
+      text-decoration: none;
+      font-size: 16px;
+      font-weight: 900;
+      padding: 13px 20px;
+      border-radius: 12px;
+      white-space: nowrap;
+    }
+    .fix-btn:active { transform: scale(0.98); }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="top-bar">
+      <div class="brand">🍯 꿀팁저장소 · @honey.tipbox</div>
+      <a class="back-link" href="../">← 전체 가이드</a>
+    </div>
+
+    <h1>헬스장·수영장<br/>운동비 <span>돌려받기</span></h1>
+    <p class="lead">
+      문체부에 등록된 헬스장·수영장에서 결제하면 <b>30% 소득공제</b>,<br/>
+      공공체육시설은 대상자라면 이용료가 <b>최대 50% 감면</b>입니다.
+    </p>
+
+    <div class="info-pill"><span class="dot"></span>2026년 결제분이 1년 치로 처음 반영되는 해</div>
+
+    <!-- 30초 요약 -->
+    <div class="hero-stat">
+      <div class="label">✔ 30초 요약</div>
+      <div class="big">
+        등록된 헬스장·수영장은 <em>30% 소득공제</em>,<br/>
+        공공체육시설은 <em>최대 50% 감면</em>
+      </div>
+      <div class="sub">
+        2025년 7월 1일 결제분부터 수영장·체력단련장 이용료가 문화비 소득공제에 들어왔습니다.
+        그해는 하반기 6개월분만 반영됐지만, <b>2026년 귀속분은 1월~12월 1년 치가 처음으로 모두 반영</b>돼
+        <b>2027년 1월 연말정산</b>에서 확인할 수 있습니다.
+      </div>
+
+      <div class="rate-box">
+        <div class="rate-cell">
+          <div class="who">① 문화비 소득공제</div>
+          <div class="val down">결제액의 30%</div>
+          <div class="note">문체부 지정(참여 등록) 사업자에서 결제한 금액만</div>
+        </div>
+        <div class="rate-cell">
+          <div class="who">② 추가 한도</div>
+          <div class="val">연 300만 원</div>
+          <div class="note">전통시장·대중교통·문화체육 합산 한도 (기본한도와 별도)</div>
+        </div>
+        <div class="rate-cell">
+          <div class="who">③ 공공체육시설</div>
+          <div class="val">최대 50% 감면</div>
+          <div class="note">지자체·시설마다 대상과 감면율이 달라요 (보통 30~50%)</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 1. 소득공제 조건 -->
+    <div class="section" style="margin-top:16px;">
+      <div class="sec-title"><span class="sec-num">1</span> 30% 소득공제, 조건 3가지</div>
+      <div class="sec-sub">
+        아래 <b>세 가지를 모두</b> 채워야 30% 공제율이 붙습니다. 하나라도 빠지면 일반 카드 사용분으로 계산됩니다.
+      </div>
+
+      <div class="cond">
+        <div class="cond-badge">1</div>
+        <div class="cond-text">
+          <strong>총급여 7,000만 원 이하 근로소득자</strong>
+          <span>직장인 기준입니다. 사업소득·프리랜서는 대상이 아니고, 총급여가 7,000만 원을 넘으면 헬스장 결제도 <b>일반 사용분</b>(신용카드 15%·체크카드 30%)으로만 계산됩니다.</span>
+        </div>
+      </div>
+
+      <div class="cond">
+        <div class="cond-badge">2</div>
+        <div class="cond-text">
+          <strong>카드·현금영수증 사용액이 총급여의 25% 초과</strong>
+          <span>한 해 카드로 쓴 돈이 총급여의 25%를 넘어야, <b>넘은 금액부터</b> 공제가 시작됩니다. 문턱을 채우는 데 쓴 돈에는 공제가 없습니다. 현금은 <b>현금영수증</b>을 받아야 하고, 계좌이체도 마찬가지입니다.</span>
+        </div>
+      </div>
+
+      <div class="cond">
+        <div class="cond-badge">3</div>
+        <div class="cond-text">
+          <strong>문체부 지정 사업자에서 결제</strong>
+          <span>같은 헬스장이라도 문화비 소득공제 <b>참여 등록</b>을 하지 않았으면 공제 대상이 아닙니다. 2026년 1월 기준 등록 시설은 약 <i>1만 7,300곳</i>. 누리집 '사업자 찾기'에서 상호나 사업자등록번호로 조회하세요.</span>
+        </div>
+      </div>
+
+      <div class="tip-note">
+        <strong>얼마나 돌려받나</strong><br/>
+        연 120만 원 회원권을 등록 헬스장에서 카드로 결제했다면 → 120만 원의 30%인 <b>36만 원</b>이 과세표준에서 빠집니다.
+        실제로 줄어드는 세금은 내 세율만큼이라, 15% 구간이면 <b>약 5만 4천 원</b>입니다.
+      </div>
+
+      <div class="warn-note">
+        <strong>문화누리카드로 낸 금액은 빠집니다</strong><br/>
+        카드·현금영수증으로 낸 금액만 공제 대상입니다. 지역화폐·간편결제도 시설이 등록한 결제 방법이 아니면 일반 사용분으로 잡힙니다.
+      </div>
+    </div>
+
+    <!-- 2. 인정 범위 -->
+    <div class="section">
+      <div class="sec-title"><span class="sec-num">2</span> 어디까지 인정되나</div>
+      <div class="sec-sub">
+        같은 돈이라도 <b>어떤 항목으로 결제했는지</b>에 따라 갈립니다. 결제 전에 이 세 칸만 확인하세요.
+      </div>
+
+      <div class="range-item ok">
+        <span class="range-tag">100% 인정</span>
+        <strong>일·월 이용료, 수건·운동복·라커 대여료</strong>
+        <span>헬스장·수영장 <b>시설 이용료</b>와 시설을 쓰는 데 따라붙는 대여료입니다. 1일권·월 회원권 모두 전액 인정됩니다.</span>
+      </div>
+
+      <div class="range-item half">
+        <span class="range-tag">50% 인정</span>
+        <strong>강습비가 이용료와 구분되지 않는 통합 결제</strong>
+        <span>수영 강습·GX·필라테스·크로스핏처럼 강습과 이용료가 한 금액으로 묶여 나뉘지 않으면, <b>그 금액의 절반</b>만 이용료로 봅니다. 월 20만 원 통합 결제면 10만 원만 인정됩니다.</span>
+      </div>
+
+      <div class="range-item no">
+        <span class="range-tag">제외</span>
+        <strong>따로 낸 PT·개인강습비, 입회금, 주차, 용품, 식음료</strong>
+        <span>개인 강습비와 회원 입회금은 시설 이용과 직접 관련이 없어 빠집니다. 시설 안에서 산 <b>운동용품·음료</b>, 주차비도 제외입니다.</span>
+      </div>
+
+      <div class="tip-note">
+        <strong>PT와 회원권은 나눠서 결제하세요</strong><br/>
+        회원권 100만 원 + PT 50만 원을 한 번에 결제하면 150만 원의 절반인 75만 원만 인정됩니다.
+        <b>따로 결제</b>하면 회원권 100만 원은 전액 인정됩니다.
+      </div>
+
+      <div class="tip-note">
+        <strong>공제 연도는 '결제한 해'입니다</strong><br/>
+        이용 기간이 아니라 결제일 기준입니다. 2026년 12월에 2027년 연회원을 결제하면 <b>2026년 귀속분</b>이 되어 2027년 1월 연말정산에 들어갑니다.
+      </div>
+    </div>
+
+    <!-- 3. 공공체육시설 감면 -->
+    <div class="section">
+      <div class="sec-title"><span class="sec-num">3</span> 공공체육시설은 최대 50% 감면</div>
+      <div class="sec-sub">
+        국가가 일괄로 주는 사업이 아니라 <b>지자체·도시공사·시설관리공단이 조례·규정으로 운영</b>합니다.
+        그래서 사는 지역과 시설마다 대상과 감면율이 다릅니다.
+      </div>
+
+      <div class="chip-wrap">
+        <span class="chip">만 65세 이상</span>
+        <span class="chip">장애인</span>
+        <span class="chip">기초생활수급자·차상위</span>
+        <span class="chip">국가유공자·유족</span>
+        <span class="chip">한부모가족</span>
+        <span class="chip">다자녀가정</span>
+        <span class="chip">병역명문가</span>
+      </div>
+      <div class="sec-sub" style="margin-top:10px; margin-bottom:0;">
+        위 항목은 <b>대표적인 대상</b>입니다. 중증 장애인은 보호자 1명까지 함께 감면되는 곳도 있습니다.
+      </div>
+
+      <div class="cond" style="margin-top:14px;">
+        <div class="cond-badge">✓</div>
+        <div class="cond-text">
+          <strong>감면율은 시설마다 30~50%</strong>
+          <span>보통 <b>50%</b>가 가장 많지만, 시설에 따라 30~40%인 곳도 있습니다. 두 가지에 해당하면 <b>높은 감면율 하나만</b> 적용됩니다.</span>
+        </div>
+      </div>
+
+      <div class="cond">
+        <div class="cond-badge">✓</div>
+        <div class="cond-text">
+          <strong>신분증·증빙 챙겨 시설에 방문 접수</strong>
+          <span>상시 신청입니다. <b>신분증, 복지카드, 주민등록등본, 가족관계증명서</b> 중 해당 서류를 들고 이용할 시설 창구에서 등록하면 그날부터 적용됩니다.</span>
+        </div>
+      </div>
+
+      <div class="tip-note">
+        <strong>예) 김포한강스포츠센터 (김포도시관리공사)</strong><br/>
+        이용료 <b>50% 감면</b>, 13~55세 여성은 별도 10% 할인. 문의 031-980-9690.<br/>
+        이렇게 관리공사·시설공단이 운영하는 수영장·헬스장이 감면 대상입니다.
+      </div>
+
+      <div class="warn-note">
+        <strong>방문 전에 그 시설 안내문을 먼저 보세요</strong><br/>
+        같은 지자체 안에서도 시설별로 대상과 감면율이 다릅니다. 내가 다니는 시설이 감면 대상인지, 어떤 서류가 필요한지는 시설 홈페이지나 전화로 먼저 확인하는 게 확실합니다.
+      </div>
+    </div>
+
+    <!-- 4. 오늘 확인할 3단계 -->
+    <div class="section">
+      <div class="sec-title"><span class="sec-num">4</span> 오늘 확인할 3단계</div>
+      <div class="sec-sub">한 번 누르면 체크됩니다. 이 화면을 닫아도 남아 있습니다.</div>
+
+      <div class="check-item" data-key="ex-c1" onclick="toggleCheck(this)">
+        <div class="check-box"></div>
+        <div class="check-text">
+          <strong>① 내 헬스장·수영장이 등록 시설인지</strong>
+          <span>문화비 소득공제 누리집 <b>사업자 찾기</b>에서 상호·사업자등록번호로 조회하세요. 등록되지 않았으면 공제 대상이 아닙니다.</span>
+        </div>
+      </div>
+
+      <div class="check-item" data-key="ex-c2" onclick="toggleCheck(this)">
+        <div class="check-box"></div>
+        <div class="check-text">
+          <strong>② 결제 전에 "문화비 소득공제 적용" 요청</strong>
+          <span>등록 시설이어도 <b>전용 단말기</b>로 결제돼야 자동 집계됩니다. 현장 결제만 되는 곳도 있으니, 온라인·키오스크 결제 전에 문의하세요.</span>
+        </div>
+      </div>
+
+      <div class="check-item" data-key="ex-c3" onclick="toggleCheck(this)">
+        <div class="check-box"></div>
+        <div class="check-text">
+          <strong>③ 공공시설은 신분증·증빙 챙겨 방문</strong>
+          <span>감면은 <b>시설 창구에서 등록</b>해야 적용됩니다. 12월 안에 등록하면 남은 기간 이용료부터 바로 깎입니다.</span>
+        </div>
+      </div>
+
+      <div class="tip-note">
+        <strong>12월 결제분은 올해 공제!</strong><br/>
+        올해 카드 사용액이 총급여 25%를 넘었고 한도가 남아 있다면, <b>12월 31일까지</b> 결제한 금액이 2026년 귀속분이 됩니다.
+        반대로 이미 한도를 다 채웠다면 내년 1월 결제가 더 유리할 수 있습니다.
+      </div>
+    </div>
+
+    <!-- 5. 공식 링크 -->
+    <div class="section">
+      <div class="sec-title"><span class="sec-num">5</span> 공식 확인처 &amp; 문의</div>
+      <div class="sec-sub">등록 사업자 조회와 감면 대상 확인은 아래 공식 사이트에서만 하세요.</div>
+
+      <a class="cta-btn" href="https://www.culture.go.kr/deduction" target="_blank" rel="noopener">내 헬스장 등록됐는지 조회하기 →</a>
+      <a class="cta-btn second" href="https://www.gov.kr/portal/rcvfvrSvc/main" target="_blank" rel="noopener">보조금24 — 우리 동네 감면 찾기</a>
+      <div class="cta-sub">
+        왼쪽 버튼은 문화비 소득공제 누리집 <b>사업자 찾기</b>, 아래는 정부24 보조금24에서 '공공체육시설 사용료 감면'을 검색하는 곳입니다.
+      </div>
+
+      <div class="link-list">
+        <a class="link-row" href="https://www.culture.go.kr/deduction" target="_blank" rel="noopener">
+          <span class="lt">문화비 소득공제 누리집<small>사업자 찾기 · 제도 안내 (한국문화정보원 운영)</small></span>
+          <span class="arrow">→</span>
+        </a>
+        <a class="link-row" href="https://www.nts.go.kr" target="_blank" rel="noopener">
+          <span class="lt">국세청<small>신용카드 등 소득공제 안내 · 연말정산 간소화</small></span>
+          <span class="arrow">→</span>
+        </a>
+        <a class="link-row" href="https://www.korea.kr/news/policyNewsView.do?newsId=148945243" target="_blank" rel="noopener">
+          <span class="lt">문체부 안내 (2025.7.3. 정책브리핑)<small>헬스장·수영장 소득공제 인정 범위</small></span>
+          <span class="arrow">→</span>
+        </a>
+      </div>
+
+      <div class="cta-sub" style="margin-top:14px;">
+        문화비 소득공제 고객센터 <b>1688-0700</b> (평일 09:00~18:00)<br/>
+        공공시설 감면은 <b>이용할 시설</b>에 직접 문의하세요
+      </div>
+    </div>
+
+    <div class="social-row">
+      <a class="social-btn" href="https://www.instagram.com/honey.tipbox/" target="_blank" rel="noopener">📸 @honey.tipbox 인스타</a>
+      <a class="social-btn" href="https://www.youtube.com/@honey.tipbox" target="_blank" rel="noopener">▶️ 꿀팁왔숑 유튜브</a>
+    </div>
+
+    <p class="footnote">
+      <strong>2026년 12월 12일 기준 · 조세특례제한법 제126조의2와 시행령·시행규칙, 문체부·국세청 안내로 확인했습니다.</strong><br/>
+      총급여 기준·한도·참여 사업자 범위는 해마다 바뀔 수 있고, 제도는 2028년 사용분까지 운영됩니다.
+      공공체육시설 감면은 지자체·시설 조례에 따라 대상과 감면율이 다르니 방문 전에 해당 시설에 확인하세요.<br/><br/>
+      출처: 조세특례제한법 제126조의2 · 시행령 제121조의2 · 문체부 보도자료(2025.6.30., 2024.12.15.) · 정책브리핑(2025.7.3.) ·
+      국세청 신용카드 등 소득공제 안내 · 문화비 소득공제 누리집(2026.12.12. 확인) · 정부24 보조금24 · 김포도시관리공사 안내
+    </p>
+  </div>
+
+  <div class="fixbar">
+    <div class="fixbar-in">
+      <div class="fix-txt">
+        <b>30% 소득공제 · 최대 50% 감면</b>
+        <span>2026년 결제분 → 2027년 1월 연말정산</span>
+      </div>
+      <a class="fix-btn" href="https://www.culture.go.kr/deduction" target="_blank" rel="noopener">사업자 조회</a>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      function save(key, val) { try { localStorage.setItem(key, val); } catch (e) {} }
+      function load(key) { try { return localStorage.getItem(key); } catch (e) { return null; } }
+
+      var items = document.querySelectorAll('.check-item');
+      items.forEach(function (el) {
+        var key = el.getAttribute('data-key');
+        if (load(key) === '1') {
+          el.classList.add('done');
+          el.querySelector('.check-box').textContent = '✓';
+        }
+      });
+
+      window.toggleCheck = function (el) {
+        el.classList.toggle('done');
+        var done = el.classList.contains('done');
+        el.querySelector('.check-box').textContent = done ? '✓' : '';
+        save(el.getAttribute('data-key'), done ? '1' : '0');
+      };
+    })();
+  </script>
+</body>
+</html>
