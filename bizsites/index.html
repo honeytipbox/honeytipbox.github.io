@@ -829,6 +829,8 @@
 
       function render() {
         var chosen = items.filter(function (el) { return el.classList.contains('done'); });
+        write(OPT_KEY, chosen.map(function (el) { return el.getAttribute('data-opt'); }).join(','));
+
         var counts = {};
         chosen.forEach(function (el) {
           el.getAttribute('data-targets').split(' ').forEach(function (n) {
@@ -850,8 +852,6 @@
         noteEl.textContent = order.length === 1
           ? tips[best]
           : '가장 먼저 볼 곳은 ' + names[best] + '. ' + tips[best];
-
-        write(OPT_KEY, chosen.map(function (el) { return el.getAttribute('data-opt'); }).join(','));
       }
 
       items.forEach(function (el) {
