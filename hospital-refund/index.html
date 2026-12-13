@@ -247,6 +247,36 @@
       flex-direction: column;
       gap: 8px;
     }
+    /* 서류 안내 카드 */
+    .doc-item {
+      background: var(--card-soft);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 14px;
+      margin-bottom: 8px;
+    }
+    .doc-item:last-of-type { margin-bottom: 0; }
+    .doc-item .who {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 4px;
+    }
+    .doc-item .who strong { font-size: 15.5px; color: #fff; word-break: keep-all; }
+    .doc-item .who em {
+      font-style: normal;
+      font-size: 12.5px;
+      font-weight: 800;
+      color: var(--accent);
+      background: rgba(45, 212, 191, 0.12);
+      border: 1px solid rgba(45, 212, 191, 0.4);
+      border-radius: 999px;
+      padding: 2px 8px;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .doc-item .docs { font-size: 14px; color: var(--muted); word-break: keep-all; }
     .src-item {
       display: block;
       text-decoration: none;
@@ -441,17 +471,22 @@
         <div class="cal-row"><span class="d">지사 방문</span><span class="t">가족·제3자 계좌로 받거나 대리 신청할 때는 지사로</span></div>
       </div>
       <div class="mini-label">가족 계좌로 받으려면 (지사 제출 서류)</div>
-      <table class="tbl">
-        <thead>
-          <tr><th>누구 계좌로</th><th>기준</th><th>서류</th></tr>
-        </thead>
-        <tbody>
-          <tr><td>배우자·부모·자녀·손·조부모</td><td>30만 원 이하</td><td>신청서, 가족관계증명서</td></tr>
-          <tr><td>배우자·부모·자녀·손·조부모</td><td>30만 원 초과</td><td>신청서, 위임장, 가족관계증명서(상세), 수진자·예금주 신분증 사본</td></tr>
-          <tr><td>제3자(형제·사위·장인·장모 등)</td><td>금액 무관</td><td>신청서, 위임장 원본, 수진자·예금주 신분증 사본</td></tr>
-          <tr><td>사망한 수진자</td><td>100만 원 초과</td><td>신청서, 가족관계증명서(상세), 상속대표선정동의서</td></tr>
-        </tbody>
-      </table>
+      <div class="doc-item">
+        <div class="who"><strong>배우자·부모·자녀·손·조부모</strong><em>30만 원 이하</em></div>
+        <div class="docs">지급신청서 + 가족관계증명서 · 유선·팩스·우편·방문</div>
+      </div>
+      <div class="doc-item">
+        <div class="who"><strong>배우자·부모·자녀·손·조부모</strong><em>30만 원 초과</em></div>
+        <div class="docs">지급신청서 + 위임장 + 가족관계증명서(상세) + 수진자·예금주 신분증 사본 · 팩스·우편·방문</div>
+      </div>
+      <div class="doc-item">
+        <div class="who"><strong>제3자 (형제·사위·장인·장모 등)</strong><em>금액 무관</em></div>
+        <div class="docs">지급신청서 + 위임장 원본 + 수진자·예금주 신분증 사본 · 방문·우편</div>
+      </div>
+      <div class="doc-item">
+        <div class="who"><strong>사망한 수진자</strong><em>100만 원 초과</em></div>
+        <div class="docs">지급신청서 + 가족관계증명서(상세) + 상속대표선정동의서 · 팩스·우편·방문</div>
+      </div>
       <p class="tbl-note">※ 가족관계증명서(상세)는 신청일 기준 3개월 이내 발급분. 지급동의계좌를 함께 등록하면 다음부터는 신청 없이 자동 입금됩니다.</p>
       <div class="ok-box">
         <strong>2026년 10월 8일부터</strong>는 「국민건강보험법」 제44조 제3항 시행으로, 체납 보험료나 징수금이 있으면 <strong>체납액을 뺀 뒤</strong> 지급됩니다. 미납이 있다면 함께 정리해 두세요.
