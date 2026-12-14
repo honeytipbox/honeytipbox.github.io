@@ -196,6 +196,12 @@
     .cal-row .d { font-size: 15px; font-weight: 800; color: var(--accent); white-space: nowrap; }
     .cal-row .t { font-size: 16.5px; color: var(--text); word-break: keep-all; }
 
+    /* 좁은 화면: 라벨과 설명을 위아래로 쌓아 줄바꿈이 어색해지지 않게 */
+    @media (max-width: 430px) {
+      .cal-row { grid-template-columns: 1fr; gap: 4px; }
+      .cal-row .d { white-space: normal; }
+    }
+
     .warn-box {
       margin-top: 12px;
       background: rgba(251, 113, 133, 0.1);
@@ -221,13 +227,19 @@
     .ok-box strong { color: #99f6e4; }
 
     .ratio {
-      display: flex;
-      align-items: baseline;
-      gap: 8px;
+      display: block;
       margin: 4px 0 12px;
     }
-    .ratio .num { font-size: 40px; font-weight: 900; color: var(--accent); line-height: 1; letter-spacing: -0.02em; }
-    .ratio .txt { font-size: 15.5px; color: var(--muted); font-weight: 700; word-break: keep-all; }
+    .ratio .num {
+      display: block;
+      font-size: 40px;
+      font-weight: 900;
+      color: var(--accent);
+      line-height: 1.1;
+      letter-spacing: -0.02em;
+      margin-bottom: 6px;
+    }
+    .ratio .txt { display: block; font-size: 15.5px; color: var(--muted); font-weight: 700; word-break: keep-all; }
 
     .chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 4px; }
     .chips span {
@@ -259,9 +271,10 @@
     .doc-item:last-of-type { margin-bottom: 0; }
     .doc-item .who {
       display: flex;
+      flex-wrap: wrap;
       align-items: baseline;
       justify-content: space-between;
-      gap: 8px;
+      gap: 4px 8px;
       margin-bottom: 4px;
     }
     .doc-item .who strong { font-size: 17.5px; color: #fff; word-break: keep-all; }
