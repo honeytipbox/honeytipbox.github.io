@@ -51,7 +51,7 @@
       background: rgba(250, 204, 21, 0.14);
       border: 1px solid rgba(250, 204, 21, 0.35);
       color: var(--accent);
-      font-size: 13px;
+      font-size: 14px;
       font-weight: 700;
       padding: 6px 12px;
       border-radius: 999px;
@@ -66,13 +66,14 @@
     }
     h1 span { color: var(--accent); }
     .lead {
-      font-size: 16px;
+      font-size: 18px;
       color: var(--muted);
       margin-bottom: 24px;
+      word-break: keep-all;
     }
 
     .list-label {
-      font-size: 13px;
+      font-size: 15px;
       font-weight: 800;
       color: var(--blue);
       letter-spacing: 0.02em;
@@ -101,7 +102,7 @@
     }
     .tag {
       display: inline-block;
-      font-size: 12px;
+      font-size: 13.5px;
       font-weight: 800;
       color: #0f172a;
       background: var(--accent);
@@ -109,7 +110,7 @@
       border-radius: 999px;
     }
     .new {
-      font-size: 11.5px;
+      font-size: 12.5px;
       font-weight: 800;
       color: var(--green);
       border: 1px solid rgba(34, 197, 94, 0.5);
@@ -117,20 +118,22 @@
       padding: 2px 8px;
     }
     .guide-card h2 {
-      font-size: 19px;
+      font-size: 21px;
       font-weight: 800;
       line-height: 1.35;
       letter-spacing: -0.01em;
       margin-bottom: 6px;
+      word-break: keep-all;
     }
     .guide-card p {
-      font-size: 14.5px;
+      font-size: 16.5px;
       color: var(--muted);
+      word-break: keep-all;
     }
     .guide-card .more {
       display: inline-block;
       margin-top: 12px;
-      font-size: 14px;
+      font-size: 16px;
       font-weight: 800;
       color: var(--accent);
     }
@@ -149,7 +152,7 @@
       background: var(--card);
       border: 1px solid var(--border);
       color: var(--text);
-      font-size: 14px;
+      font-size: 15px;
       font-weight: 700;
       text-decoration: none;
     }
@@ -157,11 +160,23 @@
 
     .footnote {
       margin-top: 24px;
-      font-size: 12.5px;
+      font-size: 13.5px;
       color: #94a3b8;
       line-height: 1.6;
+      word-break: keep-all;
     }
-  </style>
+  
+    /* 제목·버튼이 한 낱말만 다음 줄로 떨어지지 않게 줄을 고르게 나눔 */
+    h1, .hero-stat .big, .hero .big, .stat-big .num, .stat-big .desc, .cond-text strong,
+    .range-item strong, .time-text strong, .check-text strong, .step-t strong, .cta-btn,
+    .cta-card .cta-title, .info-pill, .dday-pill, .prompt-label, .use-item .nm, .rate-cell .val,
+    .site-name, .fix-txt b, .ex-cell .chg, .guide-card h2, .result .rvalue, .cmp-tag {
+      text-wrap: balance;
+      word-break: keep-all;
+    }
+
+    .nw { white-space: nowrap; }
+</style>
 </head>
 <body>
   <div class="wrap">
@@ -185,8 +200,8 @@
       <div class="card-top">
         <span class="tag">병원비 환급</span>
       </div>
-      <h2>병원비 843만 원 넘으면<br/>초과금은 공단이 냅니다</h2>
-      <p>본인부담상한제 — 2026년 상한액 90만~843만 원. 비급여는 계산에서 빠지고, 2025년 진료분 226만 명에게 평균 136만 원 지급 중. 조회·신청 6가지.</p>
+      <h2>병원비 843만&nbsp;원 넘으면<br/>초과금은 공단이 냅니다</h2>
+      <p>본인부담상한제 — 2026년 상한액 90만~843만&nbsp;원. 비급여는 계산에서 빠지고, 2025년 진료분 226만 명에게 평균 136만&nbsp;원 지급 중. 조회·신청 6가지.</p>
       <span class="more">가이드 열기 →</span>
     </a>
 
@@ -194,8 +209,8 @@
       <div class="card-top">
         <span class="tag">내일배움카드</span>
       </div>
-      <h2>학원비 300만+200만 원<br/>국민내일배움카드 총정리</h2>
-      <p>5년간 300만 원, 기간제·수급자·장애인 등은 200만 원 더. 자부담 0~55%, 계좌에서 빠지는 금액과 과정 순서, 고용24 신청 4단계.</p>
+      <h2>학원비 300만+200만&nbsp;원<br/>국민내일배움카드 총정리</h2>
+      <p>5년간 300만&nbsp;원, 기간제·수급자·장애인 등은 200만&nbsp;원 더. 자부담 0~55%, 계좌에서 빠지는 금액과 과정 순서, 고용24 신청 4단계.</p>
       <span class="more">가이드 열기 →</span>
     </a>
 
@@ -213,7 +228,7 @@
         <span class="tag">2027 변경</span>
       </div>
       <h2>2027년부터 달라지는 3가지<br/>최저임금·국민연금·임플란트</h2>
-      <p>시급 10,700원(월 2,236,300원), 국민연금 보험료율 9.5→10%, 만 65세 무치악 임플란트 2개 건강보험. 2027년 1월 1일 시행 확정분만 정리.</p>
+      <p>시급 10,700원(월 2,236,300원), 국민연금 보험료율 9.5→10%, 만 65세 무치악 임플란트 2개 건강보험. 2027년&nbsp;1월&nbsp;1일 시행 확정분만 정리.</p>
       <span class="more">가이드 열기 →</span>
     </a>
 
@@ -231,7 +246,7 @@
         <span class="tag">운동비</span>
       </div>
       <h2>헬스장·수영장 운동비<br/>30% 소득공제 + 최대 50% 감면</h2>
-      <p>문체부 등록 시설 결제액 30% 소득공제(연 300만 원 한도), 공공체육시설은 대상자면 이용료 최대 50% 감면. 2026년 결제분부터 1년 치가 처음 반영.</p>
+      <p>문체부 등록 시설 결제액 30% 소득공제(연 300만&nbsp;원 한도), 공공체육시설은 대상자면 이용료 최대 50% 감면. 2026년 결제분부터 1년 치가 처음 반영.</p>
       <span class="more">가이드 열기 →</span>
     </a>
 
@@ -239,8 +254,8 @@
       <div class="card-top">
         <span class="tag">소상공인</span>
       </div>
-      <h2>소상공인 경영안정 바우처<br/>25만 원 총정리</h2>
-      <p>신청 12월 18일(금) 18시, 사용 12월 31일(목). 사업체당 25만 원, 사용처 9개와 본인 개인카드 조건까지 한 장에 정리.</p>
+      <h2>소상공인 경영안정 바우처<br/>25만&nbsp;원 총정리</h2>
+      <p>신청 12월&nbsp;18일(금) 18시, 사용 12월&nbsp;31일(목). 사업체당 25만&nbsp;원, 사용처 9개와 본인 개인카드 조건까지 한 장에 정리.</p>
       <span class="more">가이드 열기 →</span>
     </a>
 
@@ -249,7 +264,7 @@
         <span class="tag">신혼부부</span>
       </div>
       <h2>2027 신혼부부 혜택<br/>받을 돈 3가지 총정리</h2>
-      <p>아이맞이지원금 최대 2,000만 원, 아동기본수당 월 20~60만 원, 맞벌이 근로장려금 360만 원까지. 출생 시기별 조건까지 3분에 정리.</p>
+      <p>아이맞이지원금 최대 2,000만&nbsp;원, 아동기본수당 월 20~60만&nbsp;원, 맞벌이 근로장려금 360만&nbsp;원까지. 출생 시기별 조건까지 3분에 정리.</p>
       <span class="more">가이드 열기 →</span>
     </a>
 
@@ -258,7 +273,7 @@
         <span class="tag">마일리지</span>
       </div>
       <h2>아시아나·대한항공<br/>마일리지 통합 핵심 가이드</h2>
-      <p>12월 16일(수)에 진짜 마감되는 5가지와 전환 비율(탑승 1:1 / 제휴 0.82)을 3분에 정리.</p>
+      <p>12월&nbsp;16일(수)에 진짜 마감되는 5가지와 전환 비율(탑승 1:1 / 제휴 0.82)을 3분에 정리.</p>
       <span class="more">가이드 열기 →</span>
     </a>
 
@@ -275,7 +290,7 @@
       <div class="card-top">
         <span class="tag">주담대</span>
       </div>
-      <h2>주담대 이자 소득공제<br/>12월 31일 핵심 체크리스트</h2>
+      <h2>주담대 이자 소득공제<br/>12월&nbsp;31일 핵심 체크리스트</h2>
       <p>2027년부터 붙는 실거주 요건, 3년 유예 기준과 지금 확인할 3가지를 3분에 정리.</p>
       <span class="more">가이드 열기 →</span>
     </a>
