@@ -196,6 +196,12 @@
     .cal-row .t { font-size: 16.5px; color: var(--text); word-break: keep-all; }
     .cal-row.top { border-color: rgba(56, 189, 248, 0.5); }
 
+    /* 좁은 화면: 라벨과 설명을 위아래로 쌓아 줄바꿈이 어색해지지 않게 */
+    @media (max-width: 430px) {
+      .cal-row { grid-template-columns: 1fr; gap: 4px; }
+      .cal-row .d { white-space: normal; }
+    }
+
     .warn-box {
       margin-top: 12px;
       background: rgba(251, 113, 133, 0.1);
@@ -221,13 +227,19 @@
     .ok-box strong { color: #bae6fd; }
 
     .ratio {
-      display: flex;
-      align-items: baseline;
-      gap: 8px;
+      display: block;
       margin: 2px 0 12px;
     }
-    .ratio .num { font-size: 40px; font-weight: 900; color: var(--accent); line-height: 1; letter-spacing: -0.02em; }
-    .ratio .txt { font-size: 15.5px; color: var(--muted); font-weight: 700; word-break: keep-all; }
+    .ratio .num {
+      display: block;
+      font-size: 40px;
+      font-weight: 900;
+      color: var(--accent);
+      line-height: 1.1;
+      letter-spacing: -0.02em;
+      margin-bottom: 6px;
+    }
+    .ratio .txt { display: block; font-size: 15.5px; color: var(--muted); font-weight: 700; word-break: keep-all; }
 
     .chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 4px; }
     .chips span {
@@ -391,7 +403,7 @@
       <div class="sec-title"><span class="sec-num">2</span> 얼마나 깎이나요?</div>
       <div class="ratio">
         <span class="num">50%</span>
-        <span class="txt">월정액 + 국내 음성통화료 + 데이터통화료<br/>를 합친 금액의 절반 (합산 22,000원까지)</span>
+        <span class="txt">월정액·음성통화료·데이터통화료를 합친 금액의 절반 — 합산 22,000원까지</span>
       </div>
       <table class="tbl">
         <thead>
