@@ -55,7 +55,7 @@
       background: rgba(250, 204, 21, 0.14);
       border: 1px solid rgba(250, 204, 21, 0.35);
       color: var(--accent);
-      font-size: 13px;
+      font-size: 14px;
       font-weight: 700;
       padding: 6px 12px;
       border-radius: 999px;
@@ -67,12 +67,14 @@
       line-height: 1.32;
       letter-spacing: -0.02em;
       margin-bottom: 10px;
+      word-break: keep-all;
     }
     h1 span { color: var(--accent); }
     .lead {
-      font-size: 16px;
+      font-size: 18px;
       color: var(--muted);
       margin-bottom: 18px;
+      word-break: keep-all;
     }
     .hero-stat {
       background: linear-gradient(135deg, #1e293b 0%, #172554 100%);
@@ -82,20 +84,23 @@
       margin-bottom: 20px;
     }
     .hero-stat .label {
-      font-size: 13px;
+      font-size: 15px;
       color: var(--blue);
       font-weight: 700;
       margin-bottom: 4px;
     }
     .hero-stat .big {
-      font-size: 24px;
+      font-size: 28px;
       font-weight: 800;
       color: #fff;
       margin-bottom: 4px;
+      letter-spacing: -0.02em;
+      word-break: keep-all;
     }
     .hero-stat .sub {
-      font-size: 13px;
+      font-size: 16px;
       color: var(--muted);
+      word-break: keep-all;
     }
     .section {
       background: var(--card);
@@ -105,25 +110,27 @@
       margin-bottom: 16px;
     }
     .sec-title {
-      font-size: 18px;
+      font-size: 21px;
       font-weight: 800;
       margin-bottom: 12px;
       display: flex;
-      align-items: center;
+      align-items: flex-start;
       gap: 8px;
+      word-break: keep-all;
     }
     .sec-num {
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      width: 26px;
-      height: 26px;
+      width: 28px;
+      height: 28px;
       border-radius: 8px;
       background: var(--accent);
       color: #0f172a;
-      font-size: 14px;
+      font-size: 15px;
       font-weight: 900;
       flex-shrink: 0;
+      margin-top: 2px;
     }
     ul.bullets {
       list-style: none;
@@ -132,10 +139,12 @@
       gap: 10px;
     }
     ul.bullets li {
-      font-size: 15.5px;
+      font-size: 17.5px;
       color: var(--text);
       padding-left: 16px;
       position: relative;
+      line-height: 1.65;
+      word-break: keep-all;
     }
     ul.bullets li::before {
       content: "•";
@@ -159,16 +168,18 @@
     .cmp-box.ok { border-color: rgba(34, 197, 94, 0.5); }
     .cmp-box.warn { border-color: rgba(251, 113, 133, 0.5); }
     .cmp-tag {
-      font-size: 12px;
+      font-size: 14px;
       font-weight: 800;
       margin-bottom: 4px;
+      line-height: 1.4;
     }
     .cmp-box.ok .cmp-tag { color: var(--green); }
     .cmp-box.warn .cmp-tag { color: var(--red); }
     .cmp-box p {
-      font-size: 14px;
+      font-size: 16.5px;
       color: var(--text);
-      line-height: 1.45;
+      line-height: 1.55;
+      word-break: keep-all;
     }
 
     /* Interactive Checklist */
@@ -176,7 +187,7 @@
       display: flex;
       align-items: flex-start;
       gap: 12px;
-      padding: 14px;
+      padding: 16px;
       border-radius: 12px;
       background: var(--card-soft);
       border: 1px solid var(--border);
@@ -210,12 +221,14 @@
     }
     .check-text strong {
       display: block;
-      font-size: 16px;
+      font-size: 18px;
       margin-bottom: 2px;
+      word-break: keep-all;
     }
     .check-text span {
-      font-size: 14px;
+      font-size: 15.5px;
       color: var(--muted);
+      word-break: keep-all;
     }
 
     .cta-btn {
@@ -224,10 +237,10 @@
       text-align: center;
       background: var(--accent);
       color: #0f172a;
-      font-size: 17px;
+      font-size: 18px;
       font-weight: 800;
       text-decoration: none;
-      padding: 15px 18px;
+      padding: 18px 18px;
       border-radius: 14px;
       margin-top: 16px;
       box-shadow: 0 8px 20px rgba(250, 204, 21, 0.22);
@@ -246,42 +259,59 @@
       background: var(--card);
       border: 1px solid var(--border);
       color: var(--text);
-      font-size: 14px;
+      font-size: 15px;
       font-weight: 700;
       text-decoration: none;
     }
     .footnote {
       margin-top: 20px;
-      font-size: 12.5px;
+      font-size: 13.5px;
       color: #94a3b8;
       line-height: 1.55;
+      word-break: keep-all;
     }
-  </style>
+  
+    /* 제목·버튼이 한 낱말만 다음 줄로 떨어지지 않게 줄을 고르게 나눔 */
+    h1, .hero-stat .big, .hero .big, .stat-big .num, .stat-big .desc, .cond-text strong,
+    .range-item strong, .time-text strong, .check-text strong, .step-t strong, .cta-btn,
+    .cta-card .cta-title, .info-pill, .dday-pill, .prompt-label, .use-item .nm, .rate-cell .val,
+    .site-name, .fix-txt b, .ex-cell .chg, .guide-card h2, .result .rvalue, .cmp-tag {
+      text-wrap: balance;
+      word-break: keep-all;
+    }
+
+    /* 좁은 화면: 두 칸 비교는 위아래로 쌓아 글자가 눌리지 않게 */
+    @media (max-width: 430px) {
+      .compare { grid-template-columns: 1fr; }
+    }
+
+    .nw { white-space: nowrap; }
+</style>
 </head>
 <body>
   <div class="wrap">
     <div class="brand">🍯 꿀팁저장소 · @honey.tipbox</div>
-    <h1>주담대 이자 소득공제,<br/><span>12월 31일</span> 넘기면 3년치가 달라집니다</h1>
-    <p class="lead">2026년 12월 2일 국회를 통과한 소득세법 개정안으로, 2027년 이자분부터 '실거주 요건'이 붙습니다.</p>
+    <h1>주담대 이자 소득공제,<br/><span>12월&nbsp;31일</span> 넘기면 3년치가 달라집니다</h1>
+    <p class="lead">2026년&nbsp;12월&nbsp;2일 국회를 통과한 소득세법 개정안으로, 2027년 이자분부터 '실거주 요건'이 붙습니다.</p>
 
     <div class="hero-stat">
       <div class="label">왜 지금 확인해야 할까?</div>
-      <div class="big">3년 최대 1,188만 원 차이</div>
-      <div class="sub">연이자 1,500만 원 · 세율 26.4% 기준 (시행령 공포 전 개정안 기준)</div>
+      <div class="big">3년 최대 1,188만&nbsp;원 차이</div>
+      <div class="sub">연이자 1,500만&nbsp;원 · 세율 26.4% 기준 (시행령 공포 전 개정안 기준)</div>
     </div>
 
     <div class="section">
       <div class="sec-title"><span class="sec-num">1</span> 무엇이 바뀌나요?</div>
       <ul class="bullets">
         <li><strong>지금까지:</strong> 세대주가 그 집에 살지 않아도(전세를 줘도) 조건 맞으면 공제 가능</li>
-        <li><strong>2027년 이자분부터:</strong> 12월 31일 기준, 대출받은 본인(차입자)이 실제 거주해야 공제</li>
+        <li><strong>2027년 이자분부터:</strong> 12월&nbsp;31일 기준, 대출받은 본인(차입자)이 실제 거주해야 공제</li>
         <li>국회 심의에서 '세대구성원 전원' → <strong>'차입자 본인'</strong>으로 완화됨</li>
         <li>취학·질병 예외와 실거주 입증 방법은 추후 시행령에서 확정 예정</li>
       </ul>
     </div>
 
     <div class="section">
-      <div class="sec-title"><span class="sec-num">2</span> 12월 31일 기준, 3년 유예 차이</div>
+      <div class="sec-title"><span class="sec-num">2</span> 12월&nbsp;31일 기준, 3년 유예 차이</div>
       <div class="compare">
         <div class="cmp-box ok">
           <div class="cmp-tag">✅ ~2026.12.31 설정</div>
@@ -323,7 +353,7 @@
         <div class="check-box"></div>
         <div class="check-text">
           <strong>③ 기본 공제 요건 3가지 확인</strong>
-          <span>취득 당시 기준시가 6억 이하 · 1주택 세대 · 상환기간 10년 이상 (한도 연 600만~2,000만 원)</span>
+          <span>취득 당시 기준시가 6억 이하 · 1주택 세대 · 상환기간 10년 이상 (한도 연 600만~2,000만&nbsp;원)</span>
         </div>
       </div>
 
