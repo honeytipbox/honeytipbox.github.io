@@ -33,173 +33,208 @@
       font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", "Noto Sans KR", sans-serif;
       background: var(--bg);
       color: var(--text);
-      font-size: 18px;
-      line-height: 1.68;
-      padding: 24px 16px 56px;
+      font-size: 21.5px;
+      line-height: 1.72;
+      padding: 26px 16px 60px;
       -webkit-font-smoothing: antialiased;
       word-break: keep-all;
       overflow-wrap: break-word;
     }
-    .wrap { max-width: 520px; margin: 0 auto; }
+    .wrap { max-width: 560px; margin: 0 auto; }
 
     .brand {
       display: inline-flex; align-items: center; gap: 8px;
       background: rgba(250, 204, 21, 0.14);
       border: 1px solid rgba(250, 204, 21, 0.35);
-      color: var(--accent); font-size: 14px; font-weight: 700;
-      padding: 7px 13px; border-radius: 999px; margin-bottom: 16px;
+      color: var(--accent); font-size: 17px; font-weight: 700;
+      padding: 8px 15px; border-radius: 999px; margin-bottom: 16px;
     }
-    h1 { font-size: 28px; font-weight: 800; line-height: 1.34; letter-spacing: -0.02em; margin-bottom: 12px; }
+    h1 { font-size: clamp(30px, 9.2vw, 36px); font-weight: 800; line-height: 1.34; letter-spacing: -0.02em; margin-bottom: 16px; text-wrap: balance; }
     h1 span { color: var(--accent); }
-    .lead { font-size: 18px; color: var(--muted); margin-bottom: 18px; }
+    .lead { font-size: 21px; color: var(--muted); margin-bottom: 20px; }
     .lead strong { color: #fff; }
 
     .hero-stat {
       background: linear-gradient(135deg, #1e293b 0%, #0e3346 100%);
       border: 1px solid var(--accent); border-radius: 18px;
-      padding: 20px 18px; margin-bottom: 22px;
+      padding: 22px 20px; margin-bottom: 22px;
     }
-    .hero-stat .label { font-size: 15px; color: var(--accent); font-weight: 800; margin-bottom: 6px; }
-    .hero-stat .big { font-size: 34px; font-weight: 900; color: #fff; margin-bottom: 8px; letter-spacing: -0.02em; }
-    .hero-stat .sub { font-size: 17px; color: var(--muted); }
+    .hero-stat .label { font-size: 18px; color: var(--accent); font-weight: 800; margin-bottom: 9px; }
+    .hero-stat .big { font-size: clamp(31px, 9.4vw, 37px); font-weight: 900; color: #fff; margin-bottom: 12px; letter-spacing: -0.02em; line-height: 1.26; }
+    .hero-stat .sub { font-size: 20px; color: var(--muted); }
     .hero-stat .sub strong { color: #bae6fd; }
 
-    .quicknav { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 22px; }
+    .quicknav { display: flex; flex-wrap: wrap; gap: 9px; margin-bottom: 22px; }
     .quicknav a {
-      display: inline-block; text-decoration: none; font-size: 16px; font-weight: 800;
+      display: inline-block; text-decoration: none; font-size: 19px; font-weight: 800;
       color: var(--text); background: var(--card-soft); border: 1px solid var(--border);
-      border-radius: 999px; padding: 9px 15px;
+      border-radius: 999px; padding: 11px 17px;
     }
     .quicknav a:active { background: #33425c; }
 
-    .section { background: var(--card); border: 1px solid var(--border); border-radius: 18px; padding: 20px 18px; margin-bottom: 18px; }
-    .sec-title { font-size: 22px; font-weight: 800; margin-bottom: 14px; display: flex; align-items: center; gap: 10px; }
+    .section { background: var(--card); border: 1px solid var(--border); border-radius: 18px; padding: 22px 19px; margin-bottom: 18px; }
+    .sec-title { font-size: 27px; font-weight: 800; margin-bottom: 15px; display: flex; align-items: flex-start; gap: 10px; line-height: 1.38; text-wrap: balance; }
     .sec-title .badge {
-      display: inline-flex; align-items: center; justify-content: center; min-width: 30px; height: 30px;
-      border-radius: 9px; background: var(--accent); color: #0f172a; font-size: 16px; font-weight: 900; flex-shrink: 0;
+      display: inline-flex; align-items: center; justify-content: center; min-width: 35px; height: 35px;
+      border-radius: 9px; background: var(--accent); color: #0f172a; font-size: 19px; font-weight: 900; flex-shrink: 0;
+      margin-top: 3px;
     }
-    .sec-sub { font-size: 16px; color: var(--muted); margin: -6px 0 14px; }
+    .sec-sub { font-size: 20px; color: var(--muted); margin: -2px 0 16px; }
 
-    ul.bullets { list-style: none; display: flex; flex-direction: column; gap: 11px; }
-    ul.bullets li { font-size: 18px; line-height: 1.66; padding-left: 17px; position: relative; }
+    ul.bullets { list-style: none; display: flex; flex-direction: column; gap: 12px; }
+    ul.bullets li { font-size: 21px; line-height: 1.7; padding-left: 20px; position: relative; }
     ul.bullets li::before { content: "•"; color: var(--accent); font-weight: 900; position: absolute; left: 0; top: 0; }
     ul.bullets strong { color: #fff; }
 
     /* 표 */
     .tbl-wrap { overflow-x: auto; margin: 0 -4px 4px; }
-    table.tbl { width: 100%; border-collapse: collapse; font-size: 16px; }
-    table.tbl th, table.tbl td { padding: 11px 8px; border-bottom: 1px solid var(--border); text-align: left; vertical-align: top; line-height: 1.5; }
-    table.tbl th { font-size: 15px; font-weight: 800; color: var(--muted); background: var(--card-soft); white-space: nowrap; }
-    table.tbl td:first-child, table.tbl th:first-child { padding-left: 10px; }
+    table.tbl { width: 100%; border-collapse: collapse; font-size: 19px; }
+    table.tbl th, table.tbl td { padding: 14px 7px; border-bottom: 1px solid var(--border); text-align: left; vertical-align: top; line-height: 1.62; }
+    table.tbl th { font-size: 18.5px; font-weight: 800; color: var(--muted); background: var(--card-soft); }
+    table.tbl td:first-child, table.tbl th:first-child { padding-left: 9px; padding-right: 4px; min-width: 5.4em; }
     table.tbl td b { color: #fff; }
     table.tbl td .gold { color: var(--accent); font-weight: 800; }
     table.tbl td .cy { color: var(--blue); font-weight: 800; }
     table.tbl td .mt { color: var(--mint); font-weight: 800; }
-    .tbl-note { font-size: 15px; color: #94a3b8; line-height: 1.55; margin-top: 8px; }
+    .tbl-note { font-size: 18px; color: #b9c5d4; line-height: 1.65; margin-top: 12px; }
 
     /* 단계 */
     ol.steps { list-style: none; display: flex; flex-direction: column; gap: 12px; counter-reset: st; }
     ol.steps > li {
-      position: relative; padding: 15px 15px 15px 56px; border-radius: 14px;
-      background: var(--card-soft); border: 1px solid var(--border); font-size: 18px; line-height: 1.6;
+      position: relative; padding: 16px 16px 16px 62px; border-radius: 14px;
+      background: var(--card-soft); border: 1px solid var(--border); font-size: 20px; line-height: 1.65;
     }
     ol.steps > li::before {
       counter-increment: st; content: counter(st);
-      position: absolute; left: 14px; top: 14px;
-      width: 30px; height: 30px; border-radius: 50%;
-      background: var(--accent); color: #0f172a; font-weight: 900; font-size: 16px;
+      position: absolute; left: 14px; top: 16px;
+      width: 35px; height: 35px; border-radius: 50%;
+      background: var(--accent); color: #0f172a; font-weight: 900; font-size: 18px;
       display: flex; align-items: center; justify-content: center;
     }
     ol.steps > li b { color: #fff; }
     ol.steps > li em { font-style: normal; color: var(--blue); font-weight: 800; }
-    ol.steps > li .hint { display: block; font-size: 16px; color: var(--muted); margin-top: 4px; }
+    ol.steps > li .hint { display: block; font-size: 18px; color: var(--muted); margin-top: 5px; }
 
-    .warn-box { margin-top: 14px; background: rgba(251, 113, 133, 0.1); border: 1px solid rgba(251, 113, 133, 0.45); border-radius: 14px; padding: 14px 15px; font-size: 17px; }
+    .warn-box { margin-top: 18px; background: rgba(251, 113, 133, 0.1); border: 1px solid rgba(251, 113, 133, 0.45); border-radius: 14px; padding: 18px 17px; font-size: 20px; line-height: 1.7; }
     .warn-box strong { color: #fecdd3; }
-    .ok-box { margin-top: 14px; background: rgba(56, 189, 248, 0.1); border: 1px solid rgba(56, 189, 248, 0.45); border-radius: 14px; padding: 14px 15px; font-size: 17px; }
+    .ok-box { margin-top: 18px; background: rgba(56, 189, 248, 0.1); border: 1px solid rgba(56, 189, 248, 0.45); border-radius: 14px; padding: 18px 17px; font-size: 20px; line-height: 1.7; }
     .ok-box strong { color: #bae6fd; }
 
     /* 채널 카드 */
-    .chan { border: 1px solid var(--border); border-radius: 16px; padding: 16px 15px; background: var(--card-soft); margin-bottom: 14px; }
+    .chan { border: 1px solid var(--border); border-radius: 16px; padding: 18px 17px; background: var(--card-soft); margin-bottom: 14px; }
     .chan:last-child { margin-bottom: 0; }
-    .chan .who { font-size: 15px; font-weight: 800; color: var(--blue); margin-bottom: 4px; }
-    .chan .name { font-size: 22px; font-weight: 900; color: #fff; margin-bottom: 4px; letter-spacing: -0.01em; }
-    .chan .how { font-size: 18px; color: var(--accent); font-weight: 800; margin-bottom: 8px; }
-    .chan .desc { font-size: 17px; color: var(--muted); }
+    .chan .who { font-size: 18px; font-weight: 800; color: var(--blue); margin-bottom: 6px; }
+    .chan .name { font-size: 25px; font-weight: 900; color: #fff; margin-bottom: 6px; letter-spacing: -0.01em; }
+    .chan .how { font-size: 20px; color: var(--accent); font-weight: 800; margin-bottom: 9px; }
+    .chan .desc { font-size: 20px; color: var(--muted); line-height: 1.65; }
 
     /* 복사용 질문 */
-    .qlist { display: flex; flex-direction: column; gap: 10px; }
+    .qlist { display: flex; flex-direction: column; gap: 12px; }
     .q {
       display: flex; align-items: flex-start; gap: 10px; width: 100%; text-align: left;
       background: var(--card-soft); border: 1px solid var(--border); border-radius: 13px;
-      padding: 14px 14px; color: var(--text); font-size: 18px; font-weight: 700; line-height: 1.5;
+      padding: 16px 15px; color: var(--text); font-size: 20px; font-weight: 700; line-height: 1.6;
       font-family: inherit; cursor: pointer;
     }
     .q:active { background: #33425c; }
     .q .txt { flex: 1; min-width: 0; }
-    .q .txt em { display: block; font-style: normal; font-size: 15px; font-weight: 600; color: #94a3b8; margin-top: 3px; }
-    .q .cp { flex-shrink: 0; font-size: 14px; font-weight: 800; color: #0f172a; background: var(--accent); border-radius: 8px; padding: 6px 9px; margin-top: 2px; }
+    .q .txt em { display: block; font-style: normal; font-size: 18px; font-weight: 600; color: #b9c5d4; margin-top: 5px; }
+    .q .cp { flex-shrink: 0; font-size: 16px; font-weight: 800; color: #0f172a; background: var(--accent); border-radius: 8px; padding: 7px 10px; margin-top: 2px; }
     .q.copied .cp { background: var(--green); }
 
     /* 이벤트 */
-    .event { background: linear-gradient(135deg, #2a2110 0%, #1e293b 70%); border: 1px solid rgba(250, 204, 21, 0.6); border-radius: 18px; padding: 20px 18px; margin-bottom: 18px; }
-    .event .tag { display: inline-block; font-size: 14px; font-weight: 900; color: #0f172a; background: var(--accent); border-radius: 999px; padding: 5px 12px; margin-bottom: 10px; }
-    .event h3 { font-size: 23px; font-weight: 900; margin-bottom: 6px; }
-    .event .term { font-size: 18px; color: var(--accent); font-weight: 800; margin-bottom: 10px; }
-    .event .prize { font-size: 19px; font-weight: 800; color: #fff; margin-bottom: 4px; }
-    .event .prize small { display: block; font-size: 16px; font-weight: 600; color: var(--muted); margin-top: 4px; }
+    .event { background: linear-gradient(135deg, #2a2110 0%, #1e293b 70%); border: 1px solid rgba(250, 204, 21, 0.6); border-radius: 18px; padding: 22px 20px; margin-bottom: 18px; }
+    .event .tag { display: inline-block; font-size: 17px; font-weight: 900; color: #0f172a; background: var(--accent); border-radius: 999px; padding: 5px 12px; margin-bottom: 10px; }
+    .event h3 { font-size: 27px; font-weight: 900; margin-bottom: 6px; }
+    .event .term { font-size: 20px; color: var(--accent); font-weight: 800; margin-bottom: 10px; }
+    .event .prize { font-size: 22px; font-weight: 800; color: #fff; margin-bottom: 4px; }
+    .event .prize small { display: block; font-size: 18px; font-weight: 600; color: var(--muted); margin-top: 4px; }
 
     /* 체크리스트 */
     .check-item {
-      display: flex; align-items: flex-start; gap: 13px; padding: 15px 15px; border-radius: 13px;
+      display: flex; align-items: flex-start; gap: 14px; padding: 16px; border-radius: 13px;
       background: var(--card-soft); border: 1px solid var(--border); margin-bottom: 10px; cursor: pointer;
       transition: all 0.15s ease;
     }
     .check-item:last-of-type { margin-bottom: 0; }
     .check-item.done { border-color: var(--green); background: rgba(34, 197, 94, 0.12); }
     .check-box {
-      width: 26px; height: 26px; border-radius: 8px; border: 2px solid var(--accent);
+      width: 30px; height: 30px; border-radius: 8px; border: 2px solid var(--accent);
       display: inline-flex; align-items: center; justify-content: center; font-weight: 900;
-      font-size: 15px; color: #0f172a; flex-shrink: 0; margin-top: 2px;
+      font-size: 18px; color: #0f172a; flex-shrink: 0; margin-top: 3px;
     }
     .check-item.done .check-box { background: var(--green); border-color: var(--green); color: #052e16; }
-    .check-text strong { display: block; font-size: 18px; margin-bottom: 3px; }
-    .check-text span { font-size: 16px; color: var(--muted); }
+    .check-text { min-width: 0; }
+    .check-text strong { display: block; font-size: 21px; margin-bottom: 4px; line-height: 1.5; }
+    .check-text span { font-size: 19px; color: var(--muted); display: block; line-height: 1.6; }
 
     .cta-btn {
       display: block; width: 100%; text-align: center; background: var(--accent); color: #0f172a;
-      font-size: 19px; font-weight: 900; text-decoration: none; padding: 18px 18px; border-radius: 15px; margin-top: 16px;
+      font-size: 22px; font-weight: 900; text-decoration: none; padding: 20px 18px; border-radius: 15px; margin-top: 16px;
     }
     .cta-sub {
-      display: block; width: 100%; text-align: center; color: var(--text); font-size: 17px; font-weight: 800;
-      text-decoration: none; padding: 15px 18px; border-radius: 15px; margin-top: 10px; border: 1px solid var(--border);
+      display: block; width: 100%; text-align: center; color: var(--text); font-size: 20px; font-weight: 800;
+      text-decoration: none; padding: 16px 18px; border-radius: 15px; margin-top: 10px; border: 1px solid var(--border);
     }
     .cta-btn:active { filter: brightness(0.94); }
 
     .src-list { display: flex; flex-direction: column; gap: 10px; }
     .src-item {
       display: block; text-decoration: none; background: var(--card-soft); border: 1px solid var(--border);
-      border-radius: 13px; padding: 13px 15px; color: var(--text); font-size: 17px; font-weight: 800; line-height: 1.5;
+      border-radius: 13px; padding: 16px 17px; color: var(--text); font-size: 20px; font-weight: 800; line-height: 1.5;
     }
     .src-item:active { background: #33425c; }
-    .src-item em { display: block; font-style: normal; font-size: 15px; color: var(--muted); font-weight: 500; margin-top: 3px; }
+    .src-item em { display: block; font-style: normal; font-size: 18px; color: var(--muted); font-weight: 500; margin-top: 5px; line-height: 1.6; }
 
     .social-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 14px; }
     .social-btn {
-      display: block; text-align: center; padding: 12px 6px; border-radius: 13px; background: var(--card);
-      border: 1px solid var(--border); color: var(--text); font-size: 14px; font-weight: 800; text-decoration: none; line-height: 1.35;
+      display: block; text-align: center; padding: 13px 6px; border-radius: 13px; background: var(--card);
+      border: 1px solid var(--border); color: var(--text); font-size: 17px; font-weight: 800; text-decoration: none; line-height: 1.35;
+      min-width: 0;
     }
-    .social-btn em { display: block; font-style: normal; font-size: 12px; color: #94a3b8; font-weight: 500; margin-top: 2px; }
+    .social-btn em { display: block; font-style: normal; font-size: 15px; color: #b9c5d4; font-weight: 500; margin-top: 3px; overflow-wrap: anywhere; }
     .nw { white-space: nowrap; }
-    .footnote { margin-top: 22px; font-size: 14.5px; color: #94a3b8; line-height: 1.6; }
+    .footnote { margin-top: 24px; font-size: 17.5px; color: #b9c5d4; line-height: 1.7; }
 
-    @media (max-width: 374px) {
-      body { padding: 20px 13px 48px; font-size: 17.5px; }
-      h1 { font-size: 25px; }
-      .hero-stat .big { font-size: 30px; }
-      table.tbl { font-size: 15px; }
-      ol.steps > li { padding: 14px 12px 14px 52px; font-size: 17.5px; }
-      .chan .name { font-size: 21px; }
+    /* ── 모바일(≤480px): 설명이 긴 2열 표는 제목 위·설명 아래 카드형 행으로 쌓는다 ── */
+    @media (max-width: 480px) {
+      table.tbl.stack, table.tbl.stack tbody, table.tbl.stack tr, table.tbl.stack td { display: block; width: 100%; }
+      table.tbl.stack thead { display: none; }
+      table.tbl.stack { border-collapse: separate; font-size: 20px; }
+      table.tbl.stack tr {
+        background: var(--card-soft); border: 1px solid var(--border); border-radius: 13px;
+        padding: 13px 15px 14px; margin-bottom: 10px;
+      }
+      table.tbl.stack tr:last-child { margin-bottom: 0; }
+      table.tbl.stack td { border: 0; padding: 0; min-width: 0; line-height: 1.58; }
+      table.tbl.stack td:first-child { font-size: 20px; font-weight: 800; line-height: 1.42; margin-bottom: 3px; }
+      table.tbl.stack td:first-child b { color: var(--accent); }
+      table.tbl.stack td:last-child { color: var(--muted); }
+      table.tbl.stack td b { color: #fff; }
+      table.tbl.stack td .gold { color: var(--accent); }
+      table.tbl.stack td .cy { color: var(--blue); }
+      table.tbl.stack td .live { color: #86efac; }
+      table.tbl.stack td[data-label]::before { content: attr(data-label) " "; color: var(--muted); font-weight: 700; }
+
+      /* 3~4열 숫자 비교표는 열을 유지하고 글자 크기만 맞춘다 */
+      table.tbl.cmp3 { font-size: 19.5px; }
+      table.tbl.cmp3 th { font-size: 18.5px; }
+      table.tbl.cmp4 { font-size: 19px; }
+      table.tbl.cmp4 th { font-size: 18.5px; }
+      table.tbl.cmp3 td, table.tbl.cmp3 th, table.tbl.cmp4 td, table.tbl.cmp4 th { padding-left: 4px; padding-right: 4px; }
+      table.tbl.cmp3 td:first-child, table.tbl.cmp3 th:first-child,
+      table.tbl.cmp4 td:first-child, table.tbl.cmp4 th:first-child { min-width: 0; padding-left: 4px; }
+
+      /* 카드형 비교(되는 일 / 안 되는 일) 모바일 본문 20px */
+      .cmp-body li { font-size: 20px; }
+    }
+
+    /* 좁은 화면에서도 글자 크기는 줄이지 않는다 (여백만 조정) */
+    @media (max-width: 400px) {
+      body { padding: 22px 13px 52px; }
+      .hero-stat { padding: 20px 16px; }
+      .kpi { padding: 17px 14px; }
+      .section { padding: 20px 15px; }
     }
   </style>
 </head>
@@ -208,7 +243,7 @@
     <div class="brand">🍯 꿀팁저장소 · @honey.tipbox</div>
     <h1>나라가 <span>공짜</span>로 주는 AI<br/>“모두의 AI” 쓰는 법</h1>
     <p class="lead">
-      2026년 <strong>12월 15일(화) 오전 10시</strong>부터 이용할 수 있습니다. SKT·카카오·KT가 함께 만든 AI를
+      2026년 <strong>12월&nbsp;15일(화) 오전 10시</strong>부터 이용할 수 있습니다. SKT·카카오·KT가 함께 만든 AI를
       <strong>전 국민이 무료</strong>로 씁니다. 앱을 깔지 않아도 <strong>카카오톡, 전화·문자, TV</strong>로 바로 쓸 수 있어요.
     </p>
 
@@ -216,7 +251,7 @@
       <div class="label">유료 AI 구독료, 이제 그만</div>
       <div class="big">전 국민 0원</div>
       <div class="sub">
-        한 달 3만 원짜리 유료 AI를 쓰고 있었다면 <strong>1년 36만 원</strong>이 그대로 남습니다.
+        한 달 3만&nbsp;원짜리 유료 AI를 쓰고 있었다면 <strong>1년 36만&nbsp;원</strong>이 그대로 남습니다.
         가입비·월 구독료 없이 본인 인증만 하면 끝.
       </div>
     </div>
@@ -235,7 +270,7 @@
       <div class="sec-title"><span class="badge">1</span> 30초 요약 — 3사가 각자 다른 방식</div>
       <p class="sec-sub">서비스 이름은 달라도 모두 ‘모두의 AI’예요. 평소 쓰는 방식 하나만 고르면 됩니다.</p>
       <div class="tbl-wrap">
-        <table class="tbl">
+        <table class="tbl stack">
           <thead>
             <tr><th>회사</th><th>서비스</th><th>부르는 방법</th></tr>
           </thead>
@@ -309,7 +344,7 @@
     <!-- 4 -->
     <div class="section" id="s4">
       <div class="sec-title"><span class="badge">4</span> ③ KT — 100번 · 지니TV · 이음큐브</div>
-      <p class="sec-sub">KT는 전화·TV·앱 어디서든 ‘이음’을 부를 수 있습니다. 부동산·금융·교육·복지·공공행정 등 7대 생활영역을 연결해요.</p>
+      <p class="sec-sub">KT는 전화·TV·앱 어디서든 ‘이음’을 부를 수 있습니다. 부동산·<wbr/>금융·<wbr/>교육·<wbr/>복지·<wbr/>공공행정 등 7대 생활영역을 연결해요.</p>
       <div class="chan">
         <div class="who">전화로 부를 때</div>
         <div class="name">100번</div>
@@ -325,11 +360,11 @@
       <div class="chan">
         <div class="who">앱·웹으로 부를 때</div>
         <div class="name">이음큐브 앱</div>
-        <div class="how">앱스토어·플레이스토어에서 ‘이음큐브’ 설치</div>
+        <div class="how">앱스토어·<wbr/>플레이스토어에서 ‘이음큐브’ 설치</div>
         <div class="desc">검색창에서 ‘이음’을 호출해 질문하면 실시간 정보로 정리한 답변을 받습니다. 화면을 보며 쓰고 싶을 때 편해요.</div>
       </div>
       <div class="tbl-note" style="margin-top:12px">
-        ※ 정확한 접속 경로(전화번호·채널·링크)는 12월 15일 정식 출시와 함께 공식 누리집에서 최종 안내됩니다. 출시 직후 화면이 다르면 공식 안내를 먼저 확인하세요.
+        ※ 정확한 접속 경로(전화번호·<wbr/>채널·<wbr/>링크)는 12월&nbsp;15일 정식 출시와 함께 공식 누리집에서 최종 안내됩니다. 출시 직후 화면이 다르면 공식 안내를 먼저 확인하세요.
       </div>
     </div>
 
@@ -349,7 +384,7 @@
           <span class="cp">복사</span>
         </button>
         <button class="q" onclick="copyQ(this)">
-          <span class="txt">“나이 오십 대, 월 소득 200만 원인데 받을 수 있는 복지 혜택 찾아 줘.”
+          <span class="txt">“나이 오십 대, 월 소득 200만&nbsp;원인데 받을 수 있는 복지 혜택 찾아 줘.”
             <em>복지 혜택 조회·신청</em></span>
           <span class="cp">복사</span>
         </button>
@@ -370,7 +405,7 @@
         </button>
       </div>
       <div class="ok-box">
-        <strong>말 잘하는 팁</strong> — ① 누가(나이·지역·소득) ② 무엇을(신청·예매·발급) ③ 언제(이번 주·오늘)를 넣어 말하면 한 번에 끝납니다.
+        <strong>말 잘하는 팁</strong> — ① 누가(나이·<wbr/>지역·<wbr/>소득) ② 무엇을(신청·<wbr/>예매·<wbr/>발급) ③ 언제(이번 주·오늘)를 넣어 말하면 한 번에 끝납니다.
       </div>
     </div>
 
@@ -378,19 +413,19 @@
     <div class="section" id="s6">
       <div class="sec-title"><span class="badge">6</span> 되는 일 · 안 되는 일</div>
       <div class="tbl-wrap">
-        <table class="tbl">
+        <table class="tbl stack">
           <thead>
             <tr><th>하고 싶은 일</th><th>어디에 말하나</th></tr>
           </thead>
           <tbody>
-            <tr><td>기차표 조회·예매</td><td>톡톡박사 · 에이닷올 · 이음큐브</td></tr>
-            <tr><td>등본·증명서 발급</td><td>톡톡박사 · 에이닷올</td></tr>
-            <tr><td>복지 혜택 조회·신청</td><td>톡톡박사 · 이음큐브</td></tr>
-            <tr><td>공공시설 예약</td><td>톡톡박사 · 이음큐브</td></tr>
-            <tr><td>국세 상담</td><td>톡톡박사 · 이음큐브</td></tr>
-            <tr><td>전화 대신 걸기(식당·병원)</td><td>에이닷올</td></tr>
-            <tr><td>한글 문서 편집</td><td>톡톡박사</td></tr>
-            <tr><td>TV로 생활·교통 정보</td><td>이음큐브(지니TV)</td></tr>
+            <tr><td><b>기차표 조회·예매</b></td><td>톡톡박사 · 에이닷올 · 이음큐브</td></tr>
+            <tr><td><b>등본·증명서 발급</b></td><td>톡톡박사 · 에이닷올</td></tr>
+            <tr><td><b>복지 혜택 조회·신청</b></td><td>톡톡박사 · 이음큐브</td></tr>
+            <tr><td><b>공공시설 예약</b></td><td>톡톡박사 · 이음큐브</td></tr>
+            <tr><td><b>국세 상담</b></td><td>톡톡박사 · 이음큐브</td></tr>
+            <tr><td><b>전화 대신 걸기(식당·병원)</b></td><td>에이닷올</td></tr>
+            <tr><td><b>한글 문서 편집</b></td><td>톡톡박사</td></tr>
+            <tr><td><b>TV로 생활·교통 정보</b></td><td>이음큐브(지니TV)</td></tr>
           </tbody>
         </table>
       </div>
@@ -405,18 +440,18 @@
       <div class="tag">국민체험단 · 무료 이벤트</div>
       <h3>🏆 모두의 AI 칭찬왕</h3>
       <div class="term">2026. 12. 15.(화) ~ 12. 30.(수) · 16일간</div>
-      <div class="prize">3만 원 상품권 · 총 150명
-        <small>SKT·카카오·KT가 각 50건씩, 총 150건을 선정해 건당 3만 원 상품권을 줍니다. 관심 있는 국민 누구나 응모할 수 있어요.</small>
+      <div class="prize">3만&nbsp;원 상품권 · 총 150명
+        <small>SKT·카카오·KT가 각 50건씩, 총 150건을 선정해 건당 3만&nbsp;원 상품권을 줍니다. 관심 있는 국민 누구나 응모할 수 있어요.</small>
       </div>
       <ol class="steps" style="margin-top:14px">
-        <li><b>3개 서비스 중 하나를 써 봅니다.</b> 톡톡박사·에이닷올·이음큐브 중 편한 것 <em>1개만</em> 써도 응모할 수 있어요.</li>
+        <li><b>3개 서비스 중 하나를 써 봅니다.</b> 톡톡박사·<wbr/>에이닷올·<wbr/>이음큐브 중 편한 것 <em>1개만</em> 써도 응모할 수 있어요.</li>
         <li><b>좋았던 점을 정리합니다.</b> 우리말을 잘 알아듣는 점, 한국 상황을 잘 아는 점, 답변 품질, 일상 활용 사례 등.</li>
         <li><b>공식 누리집에서 [신청하기]</b>를 눌러 내용을 제출합니다. 응모할 때는 <em>사진을 첨부하지 않습니다.</em></li>
         <li><b>선정되면 이용 화면 인증 사진</b>을 요청받습니다. 기한 안에 제출해야 하며, 없으면 선정이 취소될 수 있어요.</li>
         <li><b>1월 중 선정 결과</b>를 문자로 개별 안내받고 상품권을 받습니다.</li>
       </ol>
       <p class="tbl-note" style="margin-top:12px">
-        ※ ‘모두의 AI 감정사’는 사전 등록된 AI안전지킴이 80명만 참여하며, 1인 5만 원 상품권을 받는 별도 트랙입니다.
+        ※ ‘모두의 AI 감정사’는 사전 등록된 AI안전지킴이 80명만 참여하며, 1인 5만&nbsp;원 상품권을 받는 별도 트랙입니다.
         다른 사람 사례를 옮기거나 사실과 다른 응모는 선정에서 제외됩니다.
       </p>
       <a class="cta-btn" href="https://ai4all.go.kr/" target="_blank" rel="noopener">🏆 모두의 AI 공식 누리집에서 신청하기</a>
@@ -439,12 +474,12 @@
       <div class="check-item" onclick="toggleCheck(this)">
         <div class="check-box"></div>
         <div class="check-text"><strong>③ 내가 쓰던 유료 AI 구독, 이번 달 결제일 확인</strong>
-          <span>연 36만 원. 모두의 AI로 옮기면 그대로 아낄 수 있어요</span></div>
+          <span>연 36만&nbsp;원. 모두의 AI로 옮기면 그대로 아낄 수 있어요</span></div>
       </div>
       <div class="check-item" onclick="toggleCheck(this)">
         <div class="check-box"></div>
-        <div class="check-text"><strong>④ 칭찬왕 응모는 12월 30일까지</strong>
-          <span>써 보고 좋았던 점 한 줄이면 3만 원 상품권 응모 끝</span></div>
+        <div class="check-text"><strong>④ 칭찬왕 응모는 12월&nbsp;30일까지</strong>
+          <span>써 보고 좋았던 점 한 줄이면 3만&nbsp;원 상품권 응모 끝</span></div>
       </div>
       <a class="cta-btn" href="https://ai4all.go.kr/" target="_blank" rel="noopener">▶ 모두의 AI 공식 누리집 열기</a>
       <a class="cta-sub" href="tel:15321000">📞 1532-1000 바로 걸기</a>
@@ -458,13 +493,13 @@
           <em>서비스 소개·이용 안내·국민체험단 신청·앱 내려받기 (정상 접속 확인)</em></a>
         <a class="src-item" href="https://ai4all.go.kr/page/service" target="_blank" rel="noopener">📱 3사 서비스 자세히 보기
           <em>톡톡박사 · 에이닷올 · 이음큐브 기능과 이용 방법</em></a>
-        <a class="src-item" href="https://ai4all.go.kr/page/press/experience" target="_blank" rel="noopener">🏆 국민체험단(감정사·칭찬왕) 안내
+        <a class="src-item" href="https://ai4all.go.kr/page/press/experience" target="_blank" rel="noopener">🏆 국민체험단(감정사·<wbr/>칭찬왕) 안내
           <em>기간·대상·경품·응모 방법 원문</em></a>
         <a class="src-item" href="https://www.msit.go.kr/bbs/view.do?sCode=user&amp;bbsSeqNo=94&amp;nttSeqNo=3188092" target="_blank" rel="noopener">📰 과기정통부 보도자료 (2026.12.14)
           <em>「국민과 함께 만들어 가는 ‘모두의 AI’가 여러분의 일상에 찾아옵니다」</em></a>
       </div>
       <p class="tbl-note" style="margin-top:12px">
-        ※ 웹 버전은 서비스별로 열리는 시점이 다를 수 있습니다. 12월 15일 현재 카카오 웹(AI 다음)은 로그인 후 이용 안내가 뜨고,
+        ※ 웹 버전은 서비스별로 열리는 시점이 다를 수 있습니다. 12월&nbsp;15일 현재 카카오 웹(AI 다음)은 로그인 후 이용 안내가 뜨고,
         SKT 웹 주소는 준비 중 화면입니다. 출시 안내는 공식 누리집에서 확인하세요.
       </p>
     </div>
@@ -477,9 +512,9 @@
 
     <p class="footnote">
       출처: 과학기술정보통신부 보도자료 「국민과 함께 만들어 가는 ‘모두의 AI’(약칭 “모두 아이”)가 여러분의 일상에 찾아옵니다」(2026.12.14. 배포, 2026.12.15. 조간) ·
-      모두의 AI 공식 누리집 ai4all.go.kr(서비스·국민체험단 안내) · 정책브리핑 「전화·문자·메신저·TV로 AI 쓴다…‘모두의 AI’ 15일 첫 선」(2026.12.14.).
-      서비스 이용 채널은 앱·웹, 전화·문자(SKT·KT), 메신저(카카오톡), TV(KT)이며 2026.12.15. 오전 10시부터 이용할 수 있습니다.
-      ‘월 3만 원 → 1년 36만 원’은 유료 AI 구독료와 비교한 체감 절감액으로, 공식 금액이 아닙니다.
+      모두의 AI 공식 누리집 ai4all.go.kr(서비스·<wbr/>국민체험단 안내) · 정책브리핑 「전화·<wbr/>문자·<wbr/>메신저·<wbr/>TV로 AI 쓴다…‘모두의 AI’ 15일 첫 선」(2026.12.14.).
+      서비스 이용 채널은 앱·웹, 전화·<wbr/>문자(SKT·<wbr/>KT), 메신저(카카오톡), TV(KT)이며 2026.12.15. 오전 10시부터 이용할 수 있습니다.
+      ‘월 3만&nbsp;원 → 1년 36만&nbsp;원’은 유료 AI 구독료와 비교한 체감 절감액으로, 공식 금액이 아닙니다.
       접속 번호·채널명은 출시 시점 기준이며 이후 바뀔 수 있으니 공식 누리집 안내를 함께 확인하세요. 이 페이지는 정보 안내입니다.
     </p>
   </div>

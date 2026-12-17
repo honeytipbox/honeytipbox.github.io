@@ -34,9 +34,9 @@
       font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", "Noto Sans KR", sans-serif;
       background: var(--bg);
       color: var(--text);
-      font-size: 19px;
-      line-height: 1.75;
-      padding: 24px 16px 56px;
+      font-size: 21.5px;
+      line-height: 1.72;
+      padding: 26px 16px 60px;
       -webkit-font-smoothing: antialiased;
       word-break: keep-all;
       overflow-wrap: break-word;
@@ -47,12 +47,12 @@
       display: inline-flex; align-items: center; gap: 8px;
       background: rgba(250, 204, 21, 0.14);
       border: 1px solid rgba(250, 204, 21, 0.35);
-      color: var(--accent); font-size: 15px; font-weight: 700;
-      padding: 7px 14px; border-radius: 999px; margin-bottom: 16px;
+      color: var(--accent); font-size: 17px; font-weight: 700;
+      padding: 8px 15px; border-radius: 999px; margin-bottom: 16px;
     }
-    h1 { font-size: 31px; font-weight: 800; line-height: 1.36; letter-spacing: -0.02em; margin-bottom: 14px; }
+    h1 { font-size: clamp(30px, 9.2vw, 36px); font-weight: 800; line-height: 1.34; letter-spacing: -0.02em; margin-bottom: 16px; }
     h1 span { color: var(--accent); }
-    .lead { font-size: 19px; color: var(--muted); margin-bottom: 18px; }
+    .lead { font-size: 21px; color: var(--muted); margin-bottom: 20px; }
     .lead strong { color: #fff; }
 
     .hero-stat {
@@ -60,91 +60,91 @@
       border: 2px solid var(--accent); border-radius: 18px;
       padding: 22px 20px; margin-bottom: 22px;
     }
-    .hero-stat .label { font-size: 16px; color: var(--accent); font-weight: 800; margin-bottom: 8px; }
-    .hero-stat .big { font-size: 36px; font-weight: 900; color: #fff; margin-bottom: 10px; letter-spacing: -0.02em; line-height: 1.25; }
-    .hero-stat .sub { font-size: 18px; color: var(--muted); }
+    .hero-stat .label { font-size: 18px; color: var(--accent); font-weight: 800; margin-bottom: 9px; }
+    .hero-stat .big { font-size: clamp(31px, 9.4vw, 37px); font-weight: 900; color: #fff; margin-bottom: 12px; letter-spacing: -0.02em; line-height: 1.26; }
+    .hero-stat .sub { font-size: 20px; color: var(--muted); }
     .hero-stat .sub strong { color: #bae6fd; }
 
     .quicknav { display: flex; flex-wrap: wrap; gap: 9px; margin-bottom: 22px; }
     .quicknav a {
-      display: inline-block; text-decoration: none; font-size: 17px; font-weight: 800;
+      display: inline-block; text-decoration: none; font-size: 19px; font-weight: 800;
       color: var(--text); background: var(--card-soft); border: 1px solid var(--border);
-      border-radius: 999px; padding: 10px 16px;
+      border-radius: 999px; padding: 11px 17px;
     }
     .quicknav a:active { background: #33425c; }
 
     .section { background: var(--card); border: 1px solid var(--border); border-radius: 18px; padding: 22px 19px; margin-bottom: 18px; }
-    .sec-title { font-size: 24px; font-weight: 800; margin-bottom: 14px; display: flex; align-items: flex-start; gap: 10px; line-height: 1.4; }
+    .sec-title { font-size: 27px; font-weight: 800; margin-bottom: 15px; display: flex; align-items: flex-start; gap: 10px; line-height: 1.38; text-wrap: balance; }
     .sec-title .badge {
-      display: inline-flex; align-items: center; justify-content: center; min-width: 32px; height: 32px;
-      border-radius: 9px; background: var(--accent); color: #0f172a; font-size: 17px; font-weight: 900; flex-shrink: 0; margin-top: 2px;
+      display: inline-flex; align-items: center; justify-content: center; min-width: 35px; height: 35px;
+      border-radius: 9px; background: var(--accent); color: #0f172a; font-size: 19px; font-weight: 900; flex-shrink: 0; margin-top: 3px;
     }
-    .sec-sub { font-size: 18px; color: var(--muted); margin: -4px 0 16px; }
+    .sec-sub { font-size: 20px; color: var(--muted); margin: -2px 0 16px; }
     .sec-sub strong { color: #fff; }
 
     ul.bullets { list-style: none; display: flex; flex-direction: column; gap: 12px; }
-    ul.bullets li { font-size: 19px; line-height: 1.7; padding-left: 18px; position: relative; }
+    ul.bullets li { font-size: 21px; line-height: 1.7; padding-left: 20px; position: relative; }
     ul.bullets li::before { content: "•"; color: var(--accent); font-weight: 900; position: absolute; left: 0; top: 0; }
     ul.bullets strong { color: #fff; }
 
     /* 큰 숫자 */
     .kpi { background: var(--card-soft); border: 1px solid var(--border); border-radius: 14px; padding: 18px 16px; margin-bottom: 16px; }
-    .kpi .num { font-size: 38px; font-weight: 900; color: var(--accent); line-height: 1.15; letter-spacing: -0.02em; margin-bottom: 8px; }
-    .kpi .num small { font-size: 20px; font-weight: 800; color: var(--text); margin-left: 6px; letter-spacing: 0; }
-    .kpi .cap { font-size: 17px; color: var(--muted); font-weight: 700; }
+    .kpi .num { font-size: 38px; font-weight: 900; color: var(--accent); line-height: 1.15; letter-spacing: -0.02em; margin-bottom: 9px; }
+    .kpi .num small { font-size: 22px; font-weight: 800; color: var(--text); margin-left: 7px; letter-spacing: 0; }
+    .kpi .cap { font-size: 20px; color: var(--muted); font-weight: 700; line-height: 1.68; }
     .kpi .cap strong { color: #fff; }
 
     /* 요약 카드 */
     .sum-list { display: flex; flex-direction: column; gap: 10px; }
     .sum-item { background: var(--card-soft); border: 1px solid var(--border); border-radius: 14px; padding: 16px; }
-    .sum-top { display: flex; align-items: center; gap: 9px; margin-bottom: 5px; }
-    .sum-num { font-size: 17px; font-weight: 900; color: #0f172a; background: var(--accent); border-radius: 7px; padding: 2px 9px; flex-shrink: 0; }
-    .sum-name { font-size: 20px; font-weight: 800; color: #fff; line-height: 1.4; }
-    .sum-money { font-size: 22px; font-weight: 900; color: var(--accent); margin-bottom: 4px; line-height: 1.35; }
-    .sum-meta { font-size: 17px; color: var(--muted); line-height: 1.6; }
+    .sum-top { display: flex; align-items: flex-start; gap: 9px; margin-bottom: 6px; }
+    .sum-num { font-size: 19px; font-weight: 900; color: #0f172a; background: var(--accent); border-radius: 7px; padding: 2px 10px; flex-shrink: 0; margin-top: 2px; }
+    .sum-name { font-size: 22px; font-weight: 800; color: #fff; line-height: 1.4; }
+    .sum-money { font-size: 24px; font-weight: 900; color: var(--accent); margin-bottom: 5px; line-height: 1.35; }
+    .sum-meta { font-size: 19px; color: var(--muted); line-height: 1.65; }
     .sum-meta b { color: #fff; }
 
     /* 표 */
     .tbl-wrap { overflow-x: auto; margin: 0 -4px 4px; }
-    table.tbl { width: 100%; border-collapse: collapse; font-size: 17px; }
-    table.tbl th, table.tbl td { padding: 12px 8px; border-bottom: 1px solid var(--border); text-align: left; vertical-align: top; line-height: 1.55; }
-    table.tbl th { font-size: 16px; font-weight: 800; color: var(--muted); background: var(--card-soft); }
-    table.tbl td:first-child, table.tbl th:first-child { padding-left: 10px; }
+    table.tbl { width: 100%; border-collapse: collapse; font-size: 19px; }
+    table.tbl th, table.tbl td { padding: 14px 7px; border-bottom: 1px solid var(--border); text-align: left; vertical-align: top; line-height: 1.62; }
+    table.tbl th { font-size: 18.5px; font-weight: 800; color: var(--muted); background: var(--card-soft); }
+    table.tbl td:first-child, table.tbl th:first-child { padding-left: 9px; padding-right: 4px; min-width: 5.4em; }
     table.tbl td b { color: #fff; }
     table.tbl td .gold { color: var(--accent); font-weight: 800; white-space: nowrap; }
     table.tbl td .cy { color: var(--blue); font-weight: 800; white-space: nowrap; }
     table.tbl td .mt { color: var(--mint); font-weight: 800; }
     table.tbl tr.hi td { color: var(--accent); font-weight: 800; }
-    .tbl-note { font-size: 16px; color: #a7b4c6; line-height: 1.6; margin-top: 10px; }
+    .tbl-note { font-size: 18px; color: #b9c5d4; line-height: 1.65; margin-top: 12px; }
 
     /* 단계 */
     ol.steps { list-style: none; display: flex; flex-direction: column; gap: 12px; counter-reset: st; }
     ol.steps > li {
-      position: relative; padding: 16px 16px 16px 60px; border-radius: 14px;
-      background: var(--card-soft); border: 1px solid var(--border); font-size: 19px; line-height: 1.62;
+      position: relative; padding: 16px 16px 16px 62px; border-radius: 14px;
+      background: var(--card-soft); border: 1px solid var(--border); font-size: 20px; line-height: 1.65;
     }
     ol.steps > li::before {
       counter-increment: st; content: counter(st);
-      position: absolute; left: 14px; top: 15px;
-      width: 32px; height: 32px; border-radius: 50%;
-      background: var(--accent); color: #0f172a; font-weight: 900; font-size: 17px;
+      position: absolute; left: 14px; top: 16px;
+      width: 35px; height: 35px; border-radius: 50%;
+      background: var(--accent); color: #0f172a; font-weight: 900; font-size: 18px;
       display: flex; align-items: center; justify-content: center;
     }
     ol.steps > li b { color: #fff; }
     ol.steps > li em { font-style: normal; color: var(--blue); font-weight: 800; }
-    ol.steps > li .hint { display: block; font-size: 17px; color: var(--muted); margin-top: 5px; }
+    ol.steps > li .hint { display: block; font-size: 18px; color: var(--muted); margin-top: 5px; line-height: 1.6; }
 
-    .warn-box { margin-top: 16px; background: rgba(251, 113, 133, 0.12); border: 1px solid rgba(251, 113, 133, 0.5); border-radius: 14px; padding: 16px; font-size: 18px; line-height: 1.65; }
+    .warn-box { margin-top: 18px; background: rgba(251, 113, 133, 0.12); border: 1px solid rgba(251, 113, 133, 0.5); border-radius: 14px; padding: 18px 17px; font-size: 20px; line-height: 1.7; }
     .warn-box strong { color: #fecdd3; }
-    .ok-box { margin-top: 16px; background: rgba(56, 189, 248, 0.1); border: 1px solid rgba(56, 189, 248, 0.5); border-radius: 14px; padding: 16px; font-size: 18px; line-height: 1.65; }
+    .ok-box { margin-top: 18px; background: rgba(56, 189, 248, 0.1); border: 1px solid rgba(56, 189, 248, 0.5); border-radius: 14px; padding: 18px 17px; font-size: 20px; line-height: 1.7; }
     .ok-box strong { color: #bae6fd; }
 
     /* 전화 박스 */
-    .call { display: flex; align-items: center; gap: 14px; background: var(--card-soft); border: 1px solid var(--border); border-radius: 14px; padding: 15px 16px; margin-bottom: 10px; text-decoration: none; color: var(--text); }
+    .call { display: flex; align-items: center; gap: 14px; background: var(--card-soft); border: 1px solid var(--border); border-radius: 14px; padding: 16px 17px; margin-bottom: 10px; text-decoration: none; color: var(--text); }
     .call:last-of-type { margin-bottom: 0; }
-    .call .no { font-size: 26px; font-weight: 900; color: var(--accent); letter-spacing: -0.01em; white-space: nowrap; min-width: 78px; text-align: right; }
-    .call .who { font-size: 17px; color: var(--muted); line-height: 1.5; }
-    .call .who b { display: block; color: #fff; font-size: 18px; }
+    .call .no { font-size: 28px; font-weight: 900; color: var(--accent); letter-spacing: -0.01em; white-space: nowrap; min-width: 84px; text-align: right; }
+    .call .who { font-size: 19px; color: var(--muted); line-height: 1.55; }
+    .call .who b { display: block; color: #fff; font-size: 20px; }
 
     /* 체크리스트 */
     .check-item {
@@ -155,21 +155,21 @@
     .check-item:last-of-type { margin-bottom: 0; }
     .check-item.done { border-color: var(--green); background: rgba(34, 197, 94, 0.12); }
     .check-box {
-      width: 28px; height: 28px; border-radius: 8px; border: 2px solid var(--accent);
+      width: 30px; height: 30px; border-radius: 8px; border: 2px solid var(--accent);
       display: inline-flex; align-items: center; justify-content: center; font-weight: 900;
-      font-size: 16px; color: #0f172a; flex-shrink: 0; margin-top: 3px;
+      font-size: 18px; color: #0f172a; flex-shrink: 0; margin-top: 3px;
     }
     .check-item.done .check-box { background: var(--green); border-color: var(--green); color: #052e16; }
     .check-text { min-width: 0; }
-    .check-text strong { display: block; font-size: 19px; margin-bottom: 3px; line-height: 1.5; }
-    .check-text span { font-size: 17px; color: var(--muted); line-height: 1.55; display: block; }
+    .check-text strong { display: block; font-size: 21px; margin-bottom: 4px; line-height: 1.5; }
+    .check-text span { font-size: 19px; color: var(--muted); line-height: 1.6; display: block; }
 
     .cta-btn {
       display: block; width: 100%; text-align: center; background: var(--accent); color: #0f172a;
-      font-size: 20px; font-weight: 900; text-decoration: none; padding: 19px 18px; border-radius: 15px; margin-top: 16px;
+      font-size: 22px; font-weight: 900; text-decoration: none; padding: 20px 18px; border-radius: 15px; margin-top: 16px;
     }
     .cta-sub {
-      display: block; width: 100%; text-align: center; color: var(--text); font-size: 18px; font-weight: 800;
+      display: block; width: 100%; text-align: center; color: var(--text); font-size: 20px; font-weight: 800;
       text-decoration: none; padding: 16px 18px; border-radius: 15px; margin-top: 10px; border: 1px solid var(--border);
     }
     .cta-btn:active { filter: brightness(0.94); }
@@ -177,29 +177,60 @@
     .src-list { display: flex; flex-direction: column; gap: 10px; }
     .src-item {
       display: block; text-decoration: none; background: var(--card-soft); border: 1px solid var(--border);
-      border-radius: 13px; padding: 14px 16px; color: var(--text); font-size: 18px; font-weight: 800; line-height: 1.5;
+      border-radius: 13px; padding: 16px 17px; color: var(--text); font-size: 20px; font-weight: 800; line-height: 1.5;
     }
     .src-item:active { background: #33425c; }
-    .src-item em { display: block; font-style: normal; font-size: 16px; color: var(--muted); font-weight: 500; margin-top: 4px; }
+    .src-item em { display: block; font-style: normal; font-size: 18px; color: var(--muted); font-weight: 500; margin-top: 5px; line-height: 1.6; }
 
     .social-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 14px; }
     .social-btn {
       display: block; text-align: center; padding: 13px 6px; border-radius: 13px; background: var(--card);
-      border: 1px solid var(--border); color: var(--text); font-size: 15px; font-weight: 800; text-decoration: none; line-height: 1.35;
+      border: 1px solid var(--border); color: var(--text); font-size: 17px; font-weight: 800; text-decoration: none; line-height: 1.35;
+      min-width: 0;
     }
-    .social-btn em { display: block; font-style: normal; font-size: 13px; color: #a7b4c6; font-weight: 500; margin-top: 2px; }
+    .social-btn em { display: block; font-style: normal; font-size: 15px; color: #b9c5d4; font-weight: 500; margin-top: 3px; overflow-wrap: anywhere; }
     .nw { white-space: nowrap; }
-    .footnote { margin-top: 22px; font-size: 15.5px; color: #a7b4c6; line-height: 1.65; }
+    .footnote { margin-top: 24px; font-size: 17.5px; color: #b9c5d4; line-height: 1.7; }
 
+    /* ── 모바일(≤480px): 설명이 긴 2열 표는 제목 위·설명 아래 카드형 행으로 쌓는다 ── */
+    @media (max-width: 480px) {
+      table.tbl.stack, table.tbl.stack tbody, table.tbl.stack tr, table.tbl.stack td { display: block; width: 100%; }
+      table.tbl.stack thead { display: none; }
+      table.tbl.stack { border-collapse: separate; font-size: 20px; }
+      table.tbl.stack tr {
+        background: var(--card-soft); border: 1px solid var(--border); border-radius: 13px;
+        padding: 13px 15px 14px; margin-bottom: 10px;
+      }
+      table.tbl.stack tr:last-child { margin-bottom: 0; }
+      table.tbl.stack td { border: 0; padding: 0; min-width: 0; line-height: 1.58; }
+      table.tbl.stack td:first-child { font-size: 20px; font-weight: 800; line-height: 1.42; margin-bottom: 3px; }
+      table.tbl.stack td:first-child b { color: var(--accent); }
+      table.tbl.stack td:last-child { color: var(--muted); }
+      table.tbl.stack td b { color: #fff; }
+      table.tbl.stack td .gold { color: var(--accent); }
+      table.tbl.stack td .cy { color: var(--blue); }
+      table.tbl.stack td .live { color: #86efac; }
+      table.tbl.stack td[data-label]::before { content: attr(data-label) " "; color: var(--muted); font-weight: 700; }
+
+      /* 3~4열 숫자 비교표는 열을 유지하고 글자 크기만 맞춘다 */
+      table.tbl.cmp3 { font-size: 19.5px; }
+      table.tbl.cmp3 th { font-size: 18.5px; }
+      table.tbl.cmp4 { font-size: 19px; }
+      table.tbl.cmp4 th { font-size: 18.5px; }
+      table.tbl.cmp3 td, table.tbl.cmp3 th, table.tbl.cmp4 td, table.tbl.cmp4 th { padding-left: 4px; padding-right: 4px; }
+      table.tbl.cmp3 td:first-child, table.tbl.cmp3 th:first-child,
+      table.tbl.cmp4 td:first-child, table.tbl.cmp4 th:first-child { min-width: 0; padding-left: 4px; }
+
+      /* 카드형 비교(되는 일 / 안 되는 일) 모바일 본문 20px */
+      .cmp-body li { font-size: 20px; }
+    }
+
+    /* 좁은 화면에서도 글자 크기는 줄이지 않는다 (여백만 조정) */
     @media (max-width: 400px) {
-      body { padding: 20px 13px 48px; font-size: 18.5px; }
-      h1 { font-size: 27px; }
-      .hero-stat .big { font-size: 31px; }
-      .kpi .num { font-size: 33px; }
-      table.tbl { font-size: 16px; }
-      ol.steps > li { padding: 15px 13px 15px 55px; font-size: 18.5px; }
-      .call .no { font-size: 23px; }
-      .sec-title { font-size: 22px; }
+      body { padding: 22px 13px 52px; }
+      .hero-stat { padding: 20px 16px; }
+      .kpi { padding: 17px 14px; }
+      .section { padding: 20px 15px; }
     }
   </style>
 </head>
@@ -207,19 +238,19 @@
 <body>
   <div class="wrap">
     <div class="brand">🍯 꿀팁저장소 · @honey.tipbox</div>
-    <h1>요양보호사 <span>돌봄이음통장</span><br/>월 5만 원 넣으면<br/>3년 뒤 540만 원 + 이자</h1>
+    <h1>요양보호사 <span>돌봄이음통장</span><br/>월 5만&nbsp;원 넣으면<br/>3년 뒤 540만&nbsp;원 + 이자</h1>
     <p class="lead">
-      2026년 12월 16일 <strong>보건복지부 제2차 처우개선위원회</strong>가 발표한 돌봄 종사자 매칭 통장입니다.
-      매달 <strong>5만 원</strong>씩 3년(36개월)을 넣으면 정부가 <strong>1년 차 월 5만 · 2년 차 월 10만 · 3년 차 월 15만 원</strong>을 보태
-      <strong>540만 원 + 이자</strong>를 받는 구조입니다.
+      2026년 12월&nbsp;16일 <strong>보건복지부 제2차 처우개선위원회</strong>가 발표한 돌봄 종사자 매칭 통장입니다.
+      매달 <strong>5만&nbsp;원</strong>씩 3년(36개월)을 넣으면 정부가 <strong>1년 차 월 5만 · 2년 차 월 10만 · 3년 차 월 15만&nbsp;원</strong>을 보태
+      <strong>540만&nbsp;원 + 이자</strong>를 받는 구조입니다.
       2027년 10월 시행 계획이고, 세부 조건은 2027년 하반기에 확정됩니다.
     </p>
 
     <div class="hero-stat">
       <div class="label">한 줄 요약</div>
-      <div class="big">월 5만 원 → 3년 뒤<br/>540만 원 + 이자</div>
+      <div class="big">월 5만&nbsp;원 → 3년 뒤<br/>540만&nbsp;원 + 이자</div>
       <div class="sub">
-        본인 36개월 <strong>180만 원</strong> + 정부 매칭 <strong>360만 원</strong>.
+        본인 36개월 <strong>180만&nbsp;원</strong> + 정부 매칭 <strong>360만&nbsp;원</strong>.
         시행은 <strong>2027년 10월 계획</strong>, 규모는 <strong>약 3만 명</strong>.
         대상·금리·신청 방법은 <strong>2027년 하반기 확정 전까지는 미정</strong>입니다.
       </div>
@@ -228,7 +259,7 @@
     <div class="quicknav">
       <a href="#s0">한눈에</a>
       <a href="#s1">매칭 구조</a>
-      <a href="#s2">315만 원과 차이</a>
+      <a href="#s2">315만&nbsp;원과 차이</a>
       <a href="#s3">언제·누구</a>
       <a href="#s4">미정 사항</a>
       <a href="#s5">지금 받는 장려금</a>
@@ -242,13 +273,13 @@
       <div class="sum-list">
         <div class="sum-item">
           <div class="sum-top"><span class="sum-num">①</span><span class="sum-name">무엇인가</span></div>
-          <div class="sum-money">월 5만 원 넣으면 정부가 보태 주는 통장</div>
-          <div class="sum-meta">2026년 12월 16일 보건복지부 제2차 처우개선위원회 공식 발표 · 돌봄 종사자 매칭 적립</div>
+          <div class="sum-money">월 5만&nbsp;원 넣으면 정부가 보태 주는 통장</div>
+          <div class="sum-meta">2026년 12월&nbsp;16일 보건복지부 제2차 처우개선위원회 공식 발표 · 돌봄 종사자 매칭 적립</div>
         </div>
         <div class="sum-item">
           <div class="sum-top"><span class="sum-num">②</span><span class="sum-name">얼마 받나</span></div>
-          <div class="sum-money">3년 만기 540만 원 + 이자</div>
-          <div class="sum-meta">본인 180만 원(월 5만×36개월) + 정부 매칭 360만 원(1년 차 월 5만·2년 차 10만·3년 차 15만)</div>
+          <div class="sum-money">3년 만기 540만&nbsp;원 + 이자</div>
+          <div class="sum-meta">본인 180만&nbsp;원(월 5만×36개월) + 정부 매칭 360만&nbsp;원(1년 차 월 5만·2년 차 10만·3년 차 15만)</div>
         </div>
         <div class="sum-item">
           <div class="sum-top"><span class="sum-num">③</span><span class="sum-name">언제, 누가</span></div>
@@ -257,7 +288,7 @@
         </div>
       </div>
       <p class="tbl-note">
-        ※ ‘3년 만기 540만 원 + 이자’는 가입 기간 3년(36개월)을 채웠을 때의 공식 발표 구조입니다.
+        ※ ‘3년 만기 540만&nbsp;원 + 이자’는 가입 기간 3년(36개월)을 채웠을 때의 공식 발표 구조입니다.
         금리와 이자 계산 방식은 아직 공개되지 않았습니다.
       </p>
     </div>
@@ -265,52 +296,52 @@
     <!-- 1 -->
     <div class="section" id="s1">
       <div class="sec-title"><span class="badge">1</span> 매칭 구조 — 해마다 커지는 정부 지원</div>
-      <p class="sec-sub">본인은 3년 내내 <strong>월 5만 원</strong>을 넣고, 정부 매칭은 <strong>1년 차 월 5만 → 2년 차 월 10만 → 3년 차 월 15만 원</strong>으로 커집니다.</p>
+      <p class="sec-sub">본인은 3년 내내 <strong>월 5만&nbsp;원</strong>을 넣고, 정부 매칭은 <strong>1년 차 월 5만 → 2년 차 월 10만 → 3년 차 월 15만&nbsp;원</strong>으로 커집니다.</p>
 
       <div class="tbl-wrap">
-        <table class="tbl">
+        <table class="tbl stack labels">
           <thead>
             <tr><th>구간</th><th>본인 저축</th><th>정부 매칭</th><th>정부 매칭 연간</th></tr>
           </thead>
           <tbody>
-            <tr><td>1년 차</td><td>월 5만 원</td><td class="gold">월 5만 원</td><td>60만 원</td></tr>
-            <tr><td>2년 차</td><td>월 5만 원</td><td class="gold">월 10만 원</td><td>120만 원</td></tr>
-            <tr><td>3년 차</td><td>월 5만 원</td><td class="gold">월 15만 원</td><td>180만 원</td></tr>
-            <tr class="hi"><td>36개월 합계</td><td>180만 원</td><td>360만 원</td><td>3년 만기 540만 원 + 이자</td></tr>
+            <tr><td>1년 차</td><td data-label="본인 저축">월 5만&nbsp;원</td><td data-label="정부 매칭" class="gold">월 5만&nbsp;원</td><td data-label="정부 매칭 연간">60만&nbsp;원</td></tr>
+            <tr><td>2년 차</td><td data-label="본인 저축">월 5만&nbsp;원</td><td data-label="정부 매칭" class="gold">월 10만&nbsp;원</td><td data-label="정부 매칭 연간">120만&nbsp;원</td></tr>
+            <tr><td>3년 차</td><td data-label="본인 저축">월 5만&nbsp;원</td><td data-label="정부 매칭" class="gold">월 15만&nbsp;원</td><td data-label="정부 매칭 연간">180만&nbsp;원</td></tr>
+            <tr class="hi"><td>36개월 합계</td><td data-label="본인 저축">180만&nbsp;원</td><td data-label="정부 매칭">360만&nbsp;원</td><td data-label="정부 매칭 연간">3년 만기 540만&nbsp;원 + 이자</td></tr>
           </tbody>
         </table>
       </div>
 
       <div class="kpi">
-        <div class="num">540만 원<small>+ 이자</small></div>
-        <div class="cap">본인 <strong>180만 원</strong> + 정부 매칭 <strong>360만 원</strong> = 3년 만기 수령액 · <strong>이자</strong>까지 붙는 구조</div>
+        <div class="num">540만&nbsp;원<small>+ 이자</small></div>
+        <div class="cap">본인 <strong>180만&nbsp;원</strong> + 정부 매칭 <strong>360만&nbsp;원</strong> = 3년 만기 수령액 · <strong>이자</strong>까지 붙는 구조</div>
       </div>
 
       <ul class="bullets">
-        <li><strong>본인 저축은 3년 동안 똑같이 월 5만 원</strong>입니다. 36개월이면 180만 원입니다.</li>
-        <li><strong>정부가 보태 주는 돈은 해마다 두 배씩</strong> 커집니다. 1년 차 월 5만 원 → 2년 차 월 10만 원 → 3년 차 월 15만 원, 합계 360만 원입니다.</li>
-        <li><strong>만기 수령액은 540만 원 + 이자</strong>입니다. 금리와 이자 계산 방식은 아직 공개되지 않았습니다(미정).</li>
+        <li><strong>본인 저축은 3년 동안 똑같이 월 5만&nbsp;원</strong>입니다. 36개월이면 180만&nbsp;원입니다.</li>
+        <li><strong>정부가 보태 주는 돈은 해마다 두 배씩</strong> 커집니다. 1년 차 월 5만&nbsp;원 → 2년 차 월 10만&nbsp;원 → 3년 차 월 15만&nbsp;원, 합계 360만&nbsp;원입니다.</li>
+        <li><strong>만기 수령액은 540만&nbsp;원 + 이자</strong>입니다. 금리와 이자 계산 방식은 아직 공개되지 않았습니다(미정).</li>
       </ul>
     </div>
 
     <!-- 2 -->
     <div class="section" id="s2">
-      <div class="sec-title"><span class="badge">2</span> 왜 어떤 기사는 ‘315만 원’일까</div>
+      <div class="sec-title"><span class="badge">2</span> 왜 어떤 기사는 ‘315만&nbsp;원’일까</div>
       <p class="sec-sub">둘 다 같은 발표를 계산한 숫자이지만, <strong>기준 기간이 다릅니다</strong>. 공식 만기 구조는 <strong>3년(36개월)</strong>입니다.</p>
 
       <div class="warn-box">
-        <strong>315만 원(총 450만 원)은 2027년 10월~2029년 12월, 27개월 기준 계산입니다.</strong><br/>
-        12월 초 국회에서 2027년 예산(84억 원)이 확정된 직후 일부 언론이 <b>연도 기준</b>으로만 계산한 숫자입니다 —
-        2027년 3개월 15만 원 + 2028년 12개월 120만 원 + 2029년 12개월 180만 원 = 정부 315만 원, 본인 135만 원, 합계 450만 원.
+        <strong>315만&nbsp;원(총 450만&nbsp;원)은 2027년 10월~2029년 12월, 27개월 기준 계산입니다.</strong><br/>
+        12월 초 국회에서 2027년 예산(84억&nbsp;원)이 확정된 직후 일부 언론이 <b>연도 기준</b>으로만 계산한 숫자입니다 —
+        2027년 3개월 15만&nbsp;원 + 2028년 12개월 120만&nbsp;원 + 2029년 12개월 180만&nbsp;원 = 정부 315만&nbsp;원, 본인 135만&nbsp;원, 합계 450만&nbsp;원.
       </div>
 
       <div class="ok-box">
-        <strong>3년(36개월) 만기 기준 공식 구조는 540만 원 + 이자입니다.</strong><br/>
-        본인 180만 원(월 5만×36개월) + 정부 매칭 360만 원. 오늘 복지부가 발표한 구조가 이쪽입니다.
+        <strong>3년(36개월) 만기 기준 공식 구조는 540만&nbsp;원 + 이자입니다.</strong><br/>
+        본인 180만&nbsp;원(월 5만×36개월) + 정부 매칭 360만&nbsp;원. 오늘 복지부가 발표한 구조가 이쪽입니다.
       </div>
 
       <p class="tbl-note">
-        ※ 가입 후 3년을 채우면 540만 원 + 이자, 2029년 말까지의 연도 예산만 계산하면 315만 원입니다.
+        ※ 가입 후 3년을 채우면 540만&nbsp;원 + 이자, 2029년 말까지의 연도 예산만 계산하면 315만&nbsp;원입니다.
         기사 숫자가 다르게 보이면 <b>몇 개월 기준인지</b>를 먼저 확인하세요.
       </p>
     </div>
@@ -321,7 +352,7 @@
 
       <div class="kpi">
         <div class="num">2027년 10월<small>시행 계획</small></div>
-        <div class="cap">2027년 예산 <strong>84억 원</strong> 확정 · 구체적인 시행일과 절차는 <strong>2027년 하반기 확정 예정</strong></div>
+        <div class="cap">2027년 예산 <strong>84억&nbsp;원</strong> 확정 · 구체적인 시행일과 절차는 <strong>2027년 하반기 확정 예정</strong></div>
       </div>
 
       <div class="kpi">
@@ -342,7 +373,7 @@
     <!-- 4 -->
     <div class="section" id="s4">
       <div class="sec-title"><span class="badge">4</span> 아직 미정인 것 — 2027년 하반기 확정</div>
-      <p class="sec-sub">2026년 12월 16일 발표 시점에서 <strong>아래 내용은 확정되지 않았습니다</strong>. 확정 전까지는 추측과 다르게 정확히 ‘미정’으로 기억하세요.</p>
+      <p class="sec-sub">2026년 12월&nbsp;16일 발표 시점에서 <strong>아래 내용은 확정되지 않았습니다</strong>. 확정 전까지는 추측과 다르게 정확히 ‘미정’으로 기억하세요.</p>
       <ul class="bullets">
         <li><strong>지원 대상·자격 요건</strong> — 신규 돌봄인력 우선·한정 여부, 직종·경력자 포함 기준 등</li>
         <li><strong>가입·유지 조건</strong> — 근무시간, 이직·휴직·중도해지 시 처리 기준</li>
@@ -363,22 +394,22 @@
       <p class="sec-sub">돌봄이음통장은 2027년 10월부터지만, <strong>장기근속장려금</strong>은 2026년부터 개편되어 <strong>이미 시행 중</strong>입니다.</p>
 
       <div class="tbl-wrap">
-        <table class="tbl">
+        <table class="tbl cmp3">
           <thead>
             <tr><th>동일 장기요양기관 근속</th><th>방문형 (월)</th><th>입소형 (월)</th></tr>
           </thead>
           <tbody>
-            <tr class="hi"><td>1년 이상</td><td colspan="2">월 5만 원</td></tr>
-            <tr><td>3년 이상</td><td>월 11만 원</td><td>월 14만 원</td></tr>
-            <tr><td>5년 이상</td><td>월 13만 원</td><td>월 16만 원</td></tr>
-            <tr><td>7년 이상</td><td>월 15만 원</td><td>월 18만 원</td></tr>
+            <tr class="hi"><td>1년 이상</td><td colspan="2">월 5만&nbsp;원</td></tr>
+            <tr><td>3년 이상</td><td>월 11만&nbsp;원</td><td>월 14만&nbsp;원</td></tr>
+            <tr><td>5년 이상</td><td>월 13만&nbsp;원</td><td>월 16만&nbsp;원</td></tr>
+            <tr><td>7년 이상</td><td>월 15만&nbsp;원</td><td>월 18만&nbsp;원</td></tr>
           </tbody>
         </table>
       </div>
 
       <ul class="bullets">
-        <li><strong>2026년부터 근속 요건이 3년 이상 → 1년 이상으로 완화</strong>되면서, 1년 이상 3년 미만 근속 시 <strong>월 5만 원</strong>이 새로 생겼습니다.</li>
-        <li>3·5·7년 이상 근속 시 방문형 월 11·13·15만 원, 입소형 월 14·16·18만 원입니다.</li>
+        <li><strong>2026년부터 근속 요건이 3년 이상 → 1년 이상으로 완화</strong>되면서, 1년 이상 3년 미만 근속 시 <strong>월 5만&nbsp;원</strong>이 새로 생겼습니다.</li>
+        <li>3·5·7년 이상 근속 시 방문형 월 11·<wbr/>13·<wbr/>15만&nbsp;원, 입소형 월 14·<wbr/>16·<wbr/>18만&nbsp;원입니다.</li>
         <li>방문형 월 60시간 이상, 입소형 월 120시간 이상 등 요건을 충족해야 하며, <b>4대보험·퇴직적립금 포함 기준</b>입니다.</li>
         <li><strong>돌봄이음통장과의 중복 수혜 여부는 아직 미정</strong>입니다.</li>
       </ul>
@@ -391,11 +422,11 @@
     <div class="section" id="s6">
       <div class="sec-title"><span class="badge">6</span> 자주 헷갈리는 5가지</div>
       <ul class="bullets">
-        <li><strong>“315만 원”과 “540만 원”, 뭐가 맞나요?</strong><br/>3년(36개월) 만기 기준 공식 구조는 <b>540만 원 + 이자</b>입니다. 315만 원은 2027년 10월~2029년 12월(27개월) 연도 기준 계산입니다.</li>
+        <li><strong>“315만&nbsp;원”과 “540만&nbsp;원”, 뭐가 맞나요?</strong><br/>3년(36개월) 만기 기준 공식 구조는 <b>540만&nbsp;원 + 이자</b>입니다. 315만&nbsp;원은 2027년 10월~2029년 12월(27개월) 연도 기준 계산입니다.</li>
         <li><strong>지금 신청할 수 있나요?</strong><br/>아직 아닙니다. 시행은 <b>2027년 10월 계획</b>이고, 신청 방법도 2027년 하반기 확정 예정입니다.</li>
         <li><strong>요양보호사만 받나요?</strong><br/>장기요양기관뿐 아니라 <b>재가 방문 바우처, 사회복지시설</b> 등 돌봄 현장 종사자가 예정 대상입니다. 구체적 범위·우선순위는 2027년 하반기 확정(미정)입니다.</li>
         <li><strong>기존 장기근속장려금과 중복되나요?</strong><br/>아직 <b>미정</b>입니다. 장기근속장려금은 지금도 받을 수 있으니 따로 챙기세요.</li>
-        <li><strong>이자는 얼마인가요?</strong><br/>금리와 이자 계산 방식은 아직 공개되지 않았습니다. 발표는 <b>‘540만 원 + 이자’</b>까지입니다.</li>
+        <li><strong>이자는 얼마인가요?</strong><br/>금리와 이자 계산 방식은 아직 공개되지 않았습니다. 발표는 <b>‘540만&nbsp;원 + 이자’</b>까지입니다.</li>
       </ul>
     </div>
 
@@ -405,17 +436,17 @@
       <div class="check-item" onclick="toggleCheck(this)">
         <div class="check-box"></div>
         <div class="check-text"><strong>① 돌봄 종사자라면 저장해 두기</strong>
-          <span>돌봄이음통장 — 2027년 10월 시행 계획, 3년 만기 540만 원 + 이자</span></div>
+          <span>돌봄이음통장 — 2027년 10월 시행 계획, 3년 만기 540만&nbsp;원 + 이자</span></div>
       </div>
       <div class="check-item" onclick="toggleCheck(this)">
         <div class="check-box"></div>
         <div class="check-text"><strong>② 같은 장기요양기관 1년 이상 근속했는지 확인</strong>
-          <span>장기근속장려금 월 5만 원 — 2026년부터 시행 중, 급여명세서 확인</span></div>
+          <span>장기근속장려금 월 5만&nbsp;원 — 2026년부터 시행 중, 급여명세서 확인</span></div>
       </div>
       <div class="check-item" onclick="toggleCheck(this)">
         <div class="check-box"></div>
         <div class="check-text"><strong>③ 3·5·7년 차라면 인상된 금액 확인</strong>
-          <span>방문형 월 11·13·15만 원 / 입소형 월 14·16·18만 원</span></div>
+          <span>방문형 월 11·<wbr/>13·<wbr/>15만&nbsp;원 / 입소형 월 14·<wbr/>16·<wbr/>18만&nbsp;원</span></div>
       </div>
       <div class="check-item" onclick="toggleCheck(this)">
         <div class="check-box"></div>
@@ -442,9 +473,9 @@
         <a class="src-item" href="https://www.hani.co.kr/arti/society/rights/1292297.html" target="_blank" rel="noopener">📰 한겨레 보도(2026.12.16)
           <em>돌봄 종사자 돌봄이음통장 관련 보도</em></a>
         <a class="src-item" href="https://www.seoul.co.kr/news/society/2026/12/16/20261216500292" target="_blank" rel="noopener">📰 서울신문 보도(2026.12.16)
-          <em>돌봄이음통장·장기근속장려금 관련 보도</em></a>
+          <em>돌봄이음통장·<wbr/>장기근속장려금 관련 보도</em></a>
         <a class="src-item" href="https://m.blog.naver.com/nhicblog/224135225241" target="_blank" rel="noopener">🏥 국민건강보험공단 공식 블로그 — 장기근속장려금 개편 안내
-          <em>2026년부터 1년 이상 근속 월 5만 원 신설 · 방문형·입소형 지급액</em></a>
+          <em>2026년부터 1년 이상 근속 월 5만&nbsp;원 신설 · 방문형·입소형 지급액</em></a>
       </div>
     </div>
 

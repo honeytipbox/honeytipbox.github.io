@@ -35,15 +35,19 @@
       --gold: #facc15;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { -webkit-text-size-adjust: 100%; }
     body {
       font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", "Noto Sans KR", sans-serif;
       background: var(--bg);
       color: var(--text);
-      line-height: 1.6;
-      padding: 20px 16px 48px;
+      font-size: 21.5px;
+      line-height: 1.72;
+      padding: 26px 16px 60px;
       -webkit-font-smoothing: antialiased;
+      word-break: keep-all;
+      overflow-wrap: break-word;
     }
-    .wrap { max-width: 480px; margin: 0 auto; }
+    .wrap { max-width: 560px; margin: 0 auto; }
     .brand {
       display: inline-flex;
       align-items: center;
@@ -51,50 +55,52 @@
       background: rgba(56, 189, 248, 0.14);
       border: 1px solid rgba(56, 189, 248, 0.35);
       color: var(--accent);
-      font-size: 14px;
+      font-size: 17px;
       font-weight: 700;
-      padding: 6px 12px;
+      padding: 8px 15px;
       border-radius: 999px;
-      margin-bottom: 14px;
+      margin-bottom: 16px;
     }
     h1 {
-      font-size: 26px;
+      font-size: clamp(30px, 9.2vw, 36px);
       font-weight: 800;
-      line-height: 1.32;
+      line-height: 1.34;
       letter-spacing: -0.02em;
-      margin-bottom: 10px;
+      margin-bottom: 16px;
       word-break: keep-all;
+      text-wrap: balance;
     }
     h1 span { color: var(--accent); }
     .lead {
-      font-size: 18px;
+      font-size: 21px;
       color: var(--muted);
-      margin-bottom: 18px;
+      margin-bottom: 20px;
       word-break: keep-all;
     }
     .hero-stat {
       background: linear-gradient(135deg, #1e293b 0%, #0e3346 100%);
       border: 1px solid var(--accent);
-      border-radius: 16px;
-      padding: 18px;
-      margin-bottom: 20px;
+      border-radius: 18px;
+      padding: 22px 20px;
+      margin-bottom: 22px;
     }
     .hero-stat .label {
-      font-size: 15px;
+      font-size: 18px;
       color: var(--accent);
-      font-weight: 700;
-      margin-bottom: 4px;
+      font-weight: 800;
+      margin-bottom: 9px;
     }
     .hero-stat .big {
-      font-size: 32px;
+      font-size: clamp(31px, 9.4vw, 37px);
       font-weight: 900;
       color: #fff;
-      margin-bottom: 6px;
+      margin-bottom: 12px;
       word-break: keep-all;
       letter-spacing: -0.02em;
+      line-height: 1.26;
     }
     .hero-stat .sub {
-      font-size: 16px;
+      font-size: 20px;
       color: var(--muted);
       word-break: keep-all;
     }
@@ -102,43 +108,46 @@
     .section {
       background: var(--card);
       border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 18px;
-      margin-bottom: 16px;
+      border-radius: 18px;
+      padding: 22px 19px;
+      margin-bottom: 18px;
     }
     .sec-title {
-      font-size: 21px;
+      font-size: 27px;
       font-weight: 800;
-      margin-bottom: 12px;
+      margin-bottom: 15px;
       display: flex;
-      align-items: center;
-      gap: 8px;
+      align-items: flex-start;
+      gap: 10px;
       word-break: keep-all;
+      line-height: 1.38;
+      text-wrap: balance;
     }
     .sec-num {
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      width: 28px;
-      height: 28px;
-      border-radius: 8px;
+      width: 35px;
+      height: 35px;
+      border-radius: 9px;
       background: var(--accent);
       color: #0f172a;
-      font-size: 15px;
+      font-size: 19px;
       font-weight: 900;
       flex-shrink: 0;
+      margin-top: 3px;
     }
     ul.bullets {
       list-style: none;
       display: flex;
       flex-direction: column;
-      gap: 10px;
+      gap: 12px;
     }
     ul.bullets li {
-      font-size: 17.5px;
-      line-height: 1.65;
+      font-size: 21px;
+      line-height: 1.7;
       color: var(--text);
-      padding-left: 16px;
+      padding-left: 20px;
       position: relative;
       word-break: keep-all;
     }
@@ -152,48 +161,50 @@
     ul.bullets strong { color: #fff; }
 
     /* 표 */
+    .tbl-wrap { overflow-x: auto; margin: 0 -4px 4px; }
     table.tbl {
       width: 100%;
       border-collapse: collapse;
-      font-size: 16.5px;
+      font-size: 19px;
       margin-bottom: 6px;
     }
     table.tbl th, table.tbl td {
-      padding: 9px 6px;
+      padding: 14px 7px;
       text-align: center;
       border-bottom: 1px solid var(--border);
       word-break: keep-all;
+      line-height: 1.62;
     }
     table.tbl th {
-      font-size: 14.5px;
+      font-size: 18.5px;
       font-weight: 800;
       color: var(--muted);
       background: var(--card-soft);
     }
-    table.tbl td:first-child, table.tbl th:first-child { text-align: left; padding-left: 10px; }
+    table.tbl td:first-child, table.tbl th:first-child { text-align: left; padding-left: 9px; padding-right: 4px; min-width: 5.4em; }
     table.tbl td.amt { font-weight: 800; color: #fff; }
     table.tbl tr.hi td { color: var(--accent); font-weight: 800; }
     .tbl-note {
-      font-size: 14.5px;
-      color: #94a3b8;
+      font-size: 18px;
+      color: #b9c5d4;
       word-break: keep-all;
-      line-height: 1.5;
-      margin-top: 6px;
+      line-height: 1.65;
+      margin-top: 12px;
     }
 
-    .cal { display: flex; flex-direction: column; gap: 8px; }
+    .cal { display: flex; flex-direction: column; gap: 10px; }
     .cal-row {
       display: grid;
-      grid-template-columns: 96px 1fr;
+      grid-template-columns: 118px 1fr;
       gap: 10px;
       align-items: start;
-      padding: 12px;
-      border-radius: 10px;
+      padding: 14px 15px;
+      border-radius: 12px;
       background: var(--card-soft);
       border: 1px solid transparent;
     }
-    .cal-row .d { font-size: 15px; font-weight: 800; color: var(--accent); white-space: nowrap; }
-    .cal-row .t { font-size: 16.5px; color: var(--text); word-break: keep-all; }
+    .cal-row .d { font-size: 18px; font-weight: 800; color: var(--accent); white-space: nowrap; }
+    .cal-row .t { font-size: 20px; color: var(--text); word-break: keep-all; line-height: 1.6; }
     .cal-row.top { border-color: rgba(56, 189, 248, 0.5); }
 
     /* 좁은 화면: 라벨과 설명을 위아래로 쌓아 줄바꿈이 어색해지지 않게 */
@@ -203,26 +214,28 @@
     }
 
     .warn-box {
-      margin-top: 12px;
+      margin-top: 18px;
       background: rgba(251, 113, 133, 0.1);
       border: 1px solid rgba(251, 113, 133, 0.45);
-      border-radius: 12px;
-      padding: 12px 14px;
-      font-size: 16.5px;
+      border-radius: 14px;
+      padding: 18px 17px;
+      font-size: 20px;
       color: var(--text);
       word-break: keep-all;
+      line-height: 1.7;
     }
     .warn-box strong { color: #fecdd3; }
 
     .ok-box {
-      margin-top: 12px;
+      margin-top: 18px;
       background: rgba(56, 189, 248, 0.1);
       border: 1px solid rgba(56, 189, 248, 0.45);
-      border-radius: 12px;
-      padding: 12px 14px;
-      font-size: 16.5px;
+      border-radius: 14px;
+      padding: 18px 17px;
+      font-size: 20px;
       color: var(--text);
       word-break: keep-all;
+      line-height: 1.7;
     }
     .ok-box strong { color: #bae6fd; }
 
@@ -239,48 +252,48 @@
       letter-spacing: -0.02em;
       margin-bottom: 6px;
     }
-    .ratio .txt { display: block; font-size: 15.5px; color: var(--muted); font-weight: 700; word-break: keep-all; }
+    .ratio .txt { display: block; font-size: 19px; color: var(--muted); font-weight: 700; word-break: keep-all; }
 
-    .chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 4px; }
+    .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 4px; }
     .chips span {
-      font-size: 14.5px;
+      font-size: 18px;
       font-weight: 700;
       color: var(--text);
       background: var(--card-soft);
       border: 1px solid var(--border);
       border-radius: 999px;
-      padding: 4px 10px;
+      padding: 6px 13px;
     }
     .chips span.no { color: #fecdd3; border-color: rgba(251, 113, 133, 0.5); background: rgba(251, 113, 133, 0.1); }
     .chips span.yes { color: #bae6fd; border-color: rgba(56, 189, 248, 0.5); background: rgba(56, 189, 248, 0.1); }
-    .mini-label { font-size: 14.5px; font-weight: 800; color: var(--muted); margin: 14px 0 8px; }
+    .mini-label { font-size: 19px; font-weight: 800; color: var(--muted); margin: 18px 0 10px; }
 
     .src-list {
-      margin-top: 12px;
+      margin-top: 16px;
       display: flex;
       flex-direction: column;
-      gap: 8px;
+      gap: 10px;
     }
     .src-item {
       display: block;
       text-decoration: none;
       background: var(--card-soft);
       border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 11px 14px;
+      border-radius: 13px;
+      padding: 16px 17px;
       color: var(--text);
-      font-size: 16px;
-      font-weight: 700;
+      font-size: 20px;
+      font-weight: 800;
     }
     .src-item:active { background: #2e3d57; }
-    .src-item em { display: block; font-style: normal; font-size: 14px; color: var(--muted); font-weight: 500; margin-top: 2px; word-break: keep-all; }
+    .src-item em { display: block; font-style: normal; font-size: 18px; color: var(--muted); font-weight: 500; margin-top: 5px; word-break: keep-all; line-height: 1.6; }
 
     .check-item {
       display: flex;
       align-items: flex-start;
-      gap: 12px;
+      gap: 14px;
       padding: 16px;
-      border-radius: 12px;
+      border-radius: 13px;
       background: var(--card-soft);
       border: 1px solid var(--border);
       margin-bottom: 10px;
@@ -293,18 +306,18 @@
       background: rgba(34, 197, 94, 0.12);
     }
     .check-box {
-      width: 24px;
-      height: 24px;
-      border-radius: 7px;
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
       border: 2px solid var(--accent);
       display: inline-flex;
       align-items: center;
       justify-content: center;
       font-weight: 900;
-      font-size: 14px;
+      font-size: 18px;
       color: #0f172a;
       flex-shrink: 0;
-      margin-top: 2px;
+      margin-top: 3px;
     }
     .check-item.done .check-box {
       background: var(--green);
@@ -312,8 +325,9 @@
       color: #052e16;
     }
     .check-text { min-width: 0; }
-    .check-text strong { display: block; font-size: 18px; margin-bottom: 2px; word-break: keep-all; }
-    .check-text span { font-size: 15.5px; color: var(--muted); word-break: keep-all; }
+    .check-text { min-width: 0; }
+    .check-text strong { display: block; font-size: 21px; margin-bottom: 4px; word-break: keep-all; line-height: 1.5; }
+    .check-text span { font-size: 19px; color: var(--muted); word-break: keep-all; display: block; line-height: 1.6; }
 
     .cta-btn {
       display: block;
@@ -321,11 +335,11 @@
       text-align: center;
       background: var(--accent);
       color: #0f172a;
-      font-size: 18px;
-      font-weight: 800;
+      font-size: 22px;
+      font-weight: 900;
       text-decoration: none;
-      padding: 18px 18px;
-      border-radius: 14px;
+      padding: 20px 18px;
+      border-radius: 15px;
       margin-top: 16px;
       box-shadow: 0 8px 20px rgba(56, 189, 248, 0.22);
     }
@@ -335,11 +349,11 @@
       text-align: center;
       background: transparent;
       color: var(--text);
-      font-size: 15px;
-      font-weight: 700;
+      font-size: 20px;
+      font-weight: 800;
       text-decoration: none;
-      padding: 13px 18px;
-      border-radius: 14px;
+      padding: 16px 18px;
+      border-radius: 15px;
       margin-top: 8px;
       border: 1px solid var(--border);
     }
@@ -347,29 +361,71 @@
       display: grid;
       grid-template-columns: repeat(3, 1fr);
       gap: 8px;
-      margin-top: 12px;
+      margin-top: 14px;
     }
     .social-btn {
       display: block;
       text-align: center;
-      padding: 12px 6px;
-      border-radius: 12px;
+      padding: 13px 6px;
+      border-radius: 13px;
       background: var(--card);
       border: 1px solid var(--border);
       color: var(--text);
-      font-size: 13.5px;
-      font-weight: 700;
+      font-size: 17px;
+      font-weight: 800;
       text-decoration: none;
       line-height: 1.3;
+      min-width: 0;
     }
-    .social-btn em { display: block; font-style: normal; font-size: 11.5px; color: #94a3b8; font-weight: 500; margin-top: 2px; }
+    .social-btn em { display: block; font-style: normal; font-size: 15px; color: #b9c5d4; font-weight: 500; margin-top: 3px; overflow-wrap: anywhere; }
     .nw { white-space: nowrap; }
     .footnote {
-      margin-top: 20px;
-      font-size: 13.5px;
-      color: #94a3b8;
-      line-height: 1.55;
+      margin-top: 24px;
+      font-size: 17.5px;
+      color: #b9c5d4;
+      line-height: 1.7;
       word-break: keep-all;
+    }
+
+    /* ── 모바일(≤480px): 설명이 긴 2열 표는 제목 위·설명 아래 카드형 행으로 쌓는다 ── */
+    @media (max-width: 480px) {
+      table.tbl.stack, table.tbl.stack tbody, table.tbl.stack tr, table.tbl.stack td { display: block; width: 100%; }
+      table.tbl.stack thead { display: none; }
+      table.tbl.stack { border-collapse: separate; font-size: 20px; }
+      table.tbl.stack tr {
+        background: var(--card-soft); border: 1px solid var(--border); border-radius: 13px;
+        padding: 13px 15px 14px; margin-bottom: 10px;
+      }
+      table.tbl.stack tr:last-child { margin-bottom: 0; }
+      table.tbl.stack td { border: 0; padding: 0; min-width: 0; line-height: 1.58; }
+      table.tbl.stack td:first-child { font-size: 20px; font-weight: 800; line-height: 1.42; margin-bottom: 3px; }
+      table.tbl.stack td:first-child b { color: var(--accent); }
+      table.tbl.stack td:last-child { color: var(--muted); }
+      table.tbl.stack td b { color: #fff; }
+      table.tbl.stack td .gold { color: var(--accent); }
+      table.tbl.stack td .cy { color: var(--blue); }
+      table.tbl.stack td .live { color: #86efac; }
+      table.tbl.stack td[data-label]::before { content: attr(data-label) " "; color: var(--muted); font-weight: 700; }
+
+      /* 3~4열 숫자 비교표는 열을 유지하고 글자 크기만 맞춘다 */
+      table.tbl.cmp3 { font-size: 19.5px; }
+      table.tbl.cmp3 th { font-size: 18.5px; }
+      table.tbl.cmp4 { font-size: 19px; }
+      table.tbl.cmp4 th { font-size: 18.5px; }
+      table.tbl.cmp3 td, table.tbl.cmp3 th, table.tbl.cmp4 td, table.tbl.cmp4 th { padding-left: 4px; padding-right: 4px; }
+      table.tbl.cmp3 td:first-child, table.tbl.cmp3 th:first-child,
+      table.tbl.cmp4 td:first-child, table.tbl.cmp4 th:first-child { min-width: 0; padding-left: 4px; }
+
+      /* 카드형 비교(되는 일 / 안 되는 일) 모바일 본문 20px */
+      .cmp-body li { font-size: 20px; }
+    }
+
+    /* 좁은 화면에서도 글자 크기는 줄이지 않는다 (여백만 조정) */
+    @media (max-width: 400px) {
+      body { padding: 22px 13px 52px; }
+      .hero-stat { padding: 20px 16px; }
+      .kpi { padding: 17px 14px; }
+      .section { padding: 20px 15px; }
     }
   </style>
 </head>
@@ -392,11 +448,11 @@
         <li>나이가 만 65세를 넘었다는 것만으로는 안 됩니다. 국민연금(노령연금)만 받고 기초연금은 받지 않으면 이 감면 대상이 아닙니다.</li>
         <li><strong>본인 명의 휴대폰 1회선</strong>에만 적용됩니다. 배우자·자녀 명의로 개통한 휴대폰은 안 되니, 내가 쓰는 폰이라도 명의가 다르면 명의 이전이 먼저입니다.</li>
         <li>부부가 둘 다 기초연금 수급자이고 각자 본인 명의 폰을 쓴다면 <strong>한 사람당 1회선씩</strong>, 두 회선 모두 받을 수 있습니다.</li>
-        <li>적용되는 건 <strong>이동전화 요금</strong>뿐입니다. 집전화(유선)·초고속인터넷 요금은 이 감면 대상이 아닙니다.</li>
+        <li>적용되는 건 <strong>이동전화 요금</strong>뿐입니다. 집전화(유선)·<wbr/>초고속인터넷 요금은 이 감면 대상이 아닙니다.</li>
         <li><strong>알뜰폰</strong>은 사업자별로 전용 요금제를 통해 감면합니다. 되는 곳·안 되는 곳이 있으니 이용 중인 알뜰폰 사업자에 먼저 확인하세요.</li>
       </ul>
       <div class="warn-box">
-        <strong>다른 감면과 중복은 안 됩니다.</strong> 장애인·기초생활수급자·차상위계층 등 다른 요금감면을 이미 받고 있다면, 그중 <strong>하나만</strong> 적용됩니다. 어느 쪽이 유리한지는 114에서 계산해 달라고 하면 됩니다.
+        <strong>다른 감면과 중복은 안 됩니다.</strong> 장애인·<wbr/>기초생활수급자·<wbr/>차상위계층 등 다른 요금감면을 이미 받고 있다면, 그중 <strong>하나만</strong> 적용됩니다. 어느 쪽이 유리한지는 114에서 계산해 달라고 하면 됩니다.
       </div>
     </div>
 
@@ -404,9 +460,10 @@
       <div class="sec-title"><span class="sec-num">2</span> 얼마나 깎이나요?</div>
       <div class="ratio">
         <span class="num">50%</span>
-        <span class="txt">월정액·음성통화료·데이터통화료를 합친 금액의 절반 — 합산 22,000원까지</span>
+        <span class="txt">월정액·<wbr/>음성통화료·<wbr/>데이터통화료를 합친 금액의 절반 — 합산 22,000원까지</span>
       </div>
-      <table class="tbl">
+      <div class="tbl-wrap">
+      <table class="tbl cmp3">
         <thead>
           <tr><th>한 달 이용료<br/>(합산 요금)</th><th>감면액</th><th>실제 낼 금액</th></tr>
         </thead>
@@ -418,6 +475,7 @@
           <tr><td>50,000원</td><td class="amt">11,000원</td><td>39,000원</td></tr>
         </tbody>
       </table>
+      </div>
       <p class="tbl-note">※ 위 금액은 부가세를 빼고 계산한 값입니다. 청구서에서는 부가세가 붙어 최대 12,100원이 깎입니다. 22,000원을 넘는 요금은 넘는 부분이 감면되지 않고, 남은 한도를 현금으로 주거나 다음 달로 넘겨 주지도 않습니다.</p>
       <div class="mini-label">감면되는 것 / 안 되는 것</div>
       <div class="chips">
@@ -471,7 +529,7 @@
       <ul class="bullets">
         <li>적용 시작 시점은 <strong>통신사 규칙</strong>에 따라 다릅니다. KT는 월말 기준으로 그 달 사용분에 적용한다고 안내하고, SKT는 월말에 등록된 복지유형을 기준으로 그 달 전체에 적용한다고 안내합니다.</li>
         <li>그래서 “며칠부터”를 미리 단정하지 말고, 신청할 때 <strong>어느 달 청구서부터 적용되는지</strong> 상담원에게 확인해 두는 게 정확합니다.</li>
-        <li>적용됐는지는 <strong>다음 요금 청구서의 ‘복지할인’·‘요금감면’ 항목</strong>으로 확인하세요. 통신사 앱의 이용요금 내역에서도 볼 수 있습니다.</li>
+        <li>적용됐는지는 <strong>다음 요금 청구서의 ‘복지할인’·<wbr/>‘요금감면’ 항목</strong>으로 확인하세요. 통신사 앱의 이용요금 내역에서도 볼 수 있습니다.</li>
         <li>한 달 뒤에도 그 항목이 없으면 <strong>114</strong>에 전화해 신청일·등록 여부·청구월을 말하고 정정을 요청하세요.</li>
       </ul>
       <div class="ok-box">
@@ -522,7 +580,7 @@
           <em>대상·감면 내용(기초연금 50%, 월 최대 11,000원)·신청 방법 원문</em>
         </a>
         <a class="src-item" href="https://www.smartchoice.or.kr/smc/service/vulnerable.do" target="_blank" rel="noopener">📱 스마트초이스 「취약계층 요금감면」
-          <em>대상별 감면 한도 비교표·전화(1523·114)·온라인·방문 신청 안내</em>
+          <em>대상별 감면 한도 비교표·<wbr/>전화(1523·<wbr/>114)·<wbr/>온라인·<wbr/>방문 신청 안내</em>
         </a>
         <a class="src-item" href="https://www.bokjiro.go.kr" target="_blank" rel="noopener">🧾 복지로 요금감면서비스 온라인 신청
           <em>서비스 신청 → 복지서비스 신청 → 복지급여 신청 → 기타 → 요금감면서비스</em>
@@ -537,7 +595,7 @@
     </div>
 
     <p class="footnote">
-      출처: 과학기술정보통신부·정부24 보조금24 「취약계층 통신요금감면」(최종수정 2025.11.27) · 스마트초이스(한국통신사업자연합회) 「취약계층 요금감면」 · 복지로 요금감면서비스 · 「전기통신사업법 시행령」 제2조(감면 대상) · 과학기술정보통신부 고시 「보편적역무손실보전금 산정방법 등에 관한 기준」 제5조(기초연금 수급자: 기본료·음성통화료·데이터통화료 합산 22,000원 한도 50% 감면, 1인 1회선). 부가세 포함 12,100원은 통신사(SKT·KT) 복지할인 안내 기준입니다. 적용 시작월과 청구서 표기는 통신사별로 다르므로 이용 통신사에 확인하세요. 이 페이지는 정보 안내입니다.
+      출처: 과학기술정보통신부·<wbr/>정부24 보조금24 「취약계층 통신요금감면」(최종수정 2025.11.27) · 스마트초이스(한국통신사업자연합회) 「취약계층 요금감면」 · 복지로 요금감면서비스 · 「전기통신사업법 시행령」 제2조(감면 대상) · 과학기술정보통신부 고시 「보편적역무손실보전금 산정방법 등에 관한 기준」 제5조(기초연금 수급자: 기본료·<wbr/>음성통화료·<wbr/>데이터통화료 합산 22,000원 한도 50% 감면, 1인 1회선). 부가세 포함 12,100원은 통신사(SKT·KT) 복지할인 안내 기준입니다. 적용 시작월과 청구서 표기는 통신사별로 다르므로 이용 통신사에 확인하세요. 이 페이지는 정보 안내입니다.
     </p>
   </div>
 

@@ -34,9 +34,9 @@
       font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", "Noto Sans KR", sans-serif;
       background: var(--bg);
       color: var(--text);
-      font-size: 19px;
-      line-height: 1.75;
-      padding: 24px 16px 56px;
+      font-size: 21.5px;
+      line-height: 1.72;
+      padding: 26px 16px 60px;
       -webkit-font-smoothing: antialiased;
       word-break: keep-all;
       overflow-wrap: break-word;
@@ -47,12 +47,12 @@
       display: inline-flex; align-items: center; gap: 8px;
       background: rgba(255, 199, 69, 0.14);
       border: 1px solid rgba(255, 199, 69, 0.36);
-      color: var(--accent); font-size: 15px; font-weight: 700;
-      padding: 7px 14px; border-radius: 999px; margin-bottom: 16px;
+      color: var(--accent); font-size: 17px; font-weight: 700;
+      padding: 8px 15px; border-radius: 999px; margin-bottom: 16px;
     }
-    h1 { font-size: 31px; font-weight: 800; line-height: 1.36; letter-spacing: -0.02em; margin-bottom: 14px; }
+    h1 { font-size: clamp(30px, 9.2vw, 36px); font-weight: 800; line-height: 1.34; letter-spacing: -0.02em; margin-bottom: 16px; }
     h1 span { color: var(--accent); }
-    .lead { font-size: 19px; color: var(--muted); margin-bottom: 18px; }
+    .lead { font-size: 21px; color: var(--muted); margin-bottom: 20px; }
     .lead strong { color: #fff; }
 
     .hero-stat {
@@ -60,79 +60,80 @@
       border: 2px solid var(--accent); border-radius: 18px;
       padding: 22px 20px; margin-bottom: 22px;
     }
-    .hero-stat .label { font-size: 16px; color: var(--accent); font-weight: 800; margin-bottom: 8px; }
-    .hero-stat .big { font-size: 36px; font-weight: 900; color: #fff; margin-bottom: 10px; letter-spacing: -0.02em; line-height: 1.25; }
-    .hero-stat .sub { font-size: 18px; color: var(--muted); }
+    .hero-stat .label { font-size: 18px; color: var(--accent); font-weight: 800; margin-bottom: 9px; }
+    .hero-stat .big { font-size: clamp(31px, 9.4vw, 37px); font-weight: 900; color: #fff; margin-bottom: 12px; letter-spacing: -0.02em; line-height: 1.26; }
+    .hero-stat .sub { font-size: 20px; color: var(--muted); }
     .hero-stat .sub strong { color: #bae6fd; }
 
     .quicknav { display: flex; flex-wrap: wrap; gap: 9px; margin-bottom: 22px; }
     .quicknav a {
-      display: inline-block; text-decoration: none; font-size: 17px; font-weight: 800;
+      display: inline-block; text-decoration: none; font-size: 19px; font-weight: 800;
       color: var(--text); background: var(--card-soft); border: 1px solid var(--border);
-      border-radius: 999px; padding: 10px 16px;
+      border-radius: 999px; padding: 11px 17px;
     }
     .quicknav a:active { background: #2a3d5e; }
 
     .section { background: var(--card); border: 1px solid var(--border); border-radius: 18px; padding: 22px 19px; margin-bottom: 18px; }
-    .sec-title { font-size: 24px; font-weight: 800; margin-bottom: 14px; display: flex; align-items: flex-start; gap: 10px; line-height: 1.4; }
+    .sec-title { font-size: 27px; font-weight: 800; margin-bottom: 15px; display: flex; align-items: flex-start; gap: 10px; line-height: 1.38; text-wrap: balance; }
     .sec-title .badge {
-      display: inline-flex; align-items: center; justify-content: center; min-width: 32px; height: 32px;
-      border-radius: 9px; background: var(--accent); color: #0b1220; font-size: 17px; font-weight: 900; flex-shrink: 0; margin-top: 2px;
+      display: inline-flex; align-items: center; justify-content: center; min-width: 35px; height: 35px;
+      border-radius: 9px; background: var(--accent); color: #0b1220; font-size: 19px; font-weight: 900; flex-shrink: 0; margin-top: 3px;
     }
-    .sec-sub { font-size: 18px; color: var(--muted); margin: -4px 0 16px; }
+    .sec-sub { font-size: 20px; color: var(--muted); margin: -2px 0 16px; }
     .sec-sub strong { color: #fff; }
 
     ul.bullets { list-style: none; display: flex; flex-direction: column; gap: 12px; }
-    ul.bullets li { font-size: 19px; line-height: 1.7; padding-left: 18px; position: relative; }
+    ul.bullets li { font-size: 21px; line-height: 1.7; padding-left: 20px; position: relative; }
     ul.bullets li::before { content: "•"; color: var(--accent); font-weight: 900; position: absolute; left: 0; top: 0; }
     ul.bullets strong { color: #fff; }
 
     .kpi { background: var(--card-soft); border: 1px solid var(--border); border-radius: 14px; padding: 18px 16px; margin-bottom: 16px; }
-    .kpi .num { font-size: 38px; font-weight: 900; color: var(--accent); line-height: 1.15; letter-spacing: -0.02em; margin-bottom: 8px; }
-    .kpi .num small { font-size: 20px; font-weight: 800; color: var(--text); margin-left: 6px; letter-spacing: 0; }
-    .kpi .cap { font-size: 17px; color: var(--muted); font-weight: 700; }
+    .kpi .num { font-size: 38px; font-weight: 900; color: var(--accent); line-height: 1.15; letter-spacing: -0.02em; margin-bottom: 9px; }
+    .kpi .num small { font-size: 22px; font-weight: 800; color: var(--text); margin-left: 7px; letter-spacing: 0; }
+    .kpi .cap { font-size: 20px; color: var(--muted); font-weight: 700; line-height: 1.68; }
     .kpi .cap strong { color: #fff; }
 
     .sum-list { display: flex; flex-direction: column; gap: 10px; }
     .sum-item { background: var(--card-soft); border: 1px solid var(--border); border-radius: 14px; padding: 16px; }
-    .sum-top { display: flex; align-items: center; gap: 9px; margin-bottom: 5px; }
-    .sum-num { font-size: 17px; font-weight: 900; color: #0b1220; background: var(--accent); border-radius: 7px; padding: 2px 9px; flex-shrink: 0; }
-    .sum-name { font-size: 20px; font-weight: 800; color: #fff; line-height: 1.4; }
-    .sum-money { font-size: 22px; font-weight: 900; color: var(--accent); margin-bottom: 4px; line-height: 1.35; }
-    .sum-meta { font-size: 17px; color: var(--muted); line-height: 1.6; }
+    .sum-top { display: flex; align-items: flex-start; gap: 9px; margin-bottom: 6px; }
+    .sum-num { font-size: 19px; font-weight: 900; color: #0f172a; background: var(--accent); border-radius: 7px; padding: 2px 10px; flex-shrink: 0; margin-top: 2px; }
+    .sum-name { font-size: 22px; font-weight: 800; color: #fff; line-height: 1.4; }
+    .sum-money { font-size: 24px; font-weight: 900; color: var(--accent); margin-bottom: 5px; line-height: 1.35; }
+    .sum-meta { font-size: 19px; color: var(--muted); line-height: 1.65; }
     .sum-meta b { color: #fff; }
 
     .tbl-wrap { overflow-x: auto; margin: 0 -4px 4px; }
-    table.tbl { width: 100%; border-collapse: collapse; font-size: 17px; }
-    table.tbl th, table.tbl td { padding: 12px 8px; border-bottom: 1px solid var(--border); text-align: left; vertical-align: top; line-height: 1.55; }
-    table.tbl th { font-size: 16px; font-weight: 800; color: var(--muted); background: var(--card-soft); }
-    table.tbl td:first-child, table.tbl th:first-child { padding-left: 10px; }
+    table.tbl { width: 100%; border-collapse: collapse; font-size: 19px; }
+    table.tbl th, table.tbl td { padding: 14px 7px; border-bottom: 1px solid var(--border); text-align: left; vertical-align: top; line-height: 1.62; }
+    table.tbl th { font-size: 18.5px; font-weight: 800; color: var(--muted); background: var(--card-soft); }
+    table.tbl td:first-child, table.tbl th:first-child { padding-left: 9px; padding-right: 4px; min-width: 5.4em; }
     table.tbl td b { color: #fff; }
     table.tbl td .gold { color: var(--accent); font-weight: 800; white-space: nowrap; }
     table.tbl td .cy { color: var(--blue); font-weight: 800; white-space: nowrap; }
     table.tbl td .mt { color: var(--mint); font-weight: 800; }
     table.tbl tr.hi td { color: var(--accent); font-weight: 800; }
-    .tbl-note { font-size: 16px; color: #a9b8cc; line-height: 1.6; margin-top: 10px; }
+    .nw { white-space: nowrap; }
+    .tbl-note { font-size: 18px; color: #b9c5d4; line-height: 1.65; margin-top: 12px; }
 
     ol.steps { list-style: none; display: flex; flex-direction: column; gap: 12px; counter-reset: st; }
     ol.steps > li {
-      position: relative; padding: 16px 16px 16px 60px; border-radius: 14px;
-      background: var(--card-soft); border: 1px solid var(--border); font-size: 19px; line-height: 1.62;
+      position: relative; padding: 16px 16px 16px 62px; border-radius: 14px;
+      background: var(--card-soft); border: 1px solid var(--border); font-size: 20px; line-height: 1.65;
     }
     ol.steps > li::before {
       counter-increment: st; content: counter(st);
-      position: absolute; left: 14px; top: 15px;
-      width: 32px; height: 32px; border-radius: 50%;
-      background: var(--accent); color: #0b1220; font-weight: 900; font-size: 17px;
+      position: absolute; left: 14px; top: 16px;
+      width: 35px; height: 35px; border-radius: 50%;
+      background: var(--accent); color: #0b1220; font-weight: 900; font-size: 18px;
       display: flex; align-items: center; justify-content: center;
     }
     ol.steps > li b { color: #fff; }
     ol.steps > li em { font-style: normal; color: var(--blue); font-weight: 800; }
-    ol.steps > li .hint { display: block; font-size: 17px; color: var(--muted); margin-top: 5px; }
+    ol.steps > li .hint { display: block; font-size: 18px; color: var(--muted); margin-top: 5px; line-height: 1.6; }
 
-    .warn-box { margin-top: 16px; background: rgba(251, 113, 133, 0.12); border: 1px solid rgba(251, 113, 133, 0.5); border-radius: 14px; padding: 16px; font-size: 18px; line-height: 1.65; }
+    .warn-box { margin-top: 18px; background: rgba(251, 113, 133, 0.12); border: 1px solid rgba(251, 113, 133, 0.5); border-radius: 14px; padding: 18px 17px; font-size: 20px; line-height: 1.7; }
     .warn-box strong { color: #fecdd3; }
-    .ok-box { margin-top: 16px; background: rgba(100, 181, 246, 0.1); border: 1px solid rgba(100, 181, 246, 0.5); border-radius: 14px; padding: 16px; font-size: 18px; line-height: 1.65; }
+    .ok-box { margin-top: 18px; background: rgba(100, 181, 246, 0.1); border: 1px solid rgba(100, 181, 246, 0.5); border-radius: 14px; padding: 18px 17px; font-size: 20px; line-height: 1.7; }
     .ok-box strong { color: #bae6fd; }
 
     .check-item {
@@ -143,21 +144,21 @@
     .check-item:last-of-type { margin-bottom: 0; }
     .check-item.done { border-color: var(--green); background: rgba(34, 197, 94, 0.12); }
     .check-box {
-      width: 28px; height: 28px; border-radius: 8px; border: 2px solid var(--accent);
+      width: 30px; height: 30px; border-radius: 8px; border: 2px solid var(--accent);
       display: inline-flex; align-items: center; justify-content: center; font-weight: 900;
-      font-size: 16px; color: #0b1220; flex-shrink: 0; margin-top: 3px;
+      font-size: 18px; color: #0b1220; flex-shrink: 0; margin-top: 3px;
     }
     .check-item.done .check-box { background: var(--green); border-color: var(--green); color: #052e16; }
     .check-text { min-width: 0; }
-    .check-text strong { display: block; font-size: 19px; margin-bottom: 3px; line-height: 1.5; }
-    .check-text span { font-size: 17px; color: var(--muted); line-height: 1.55; display: block; }
+    .check-text strong { display: block; font-size: 21px; margin-bottom: 4px; line-height: 1.5; }
+    .check-text span { font-size: 19px; color: var(--muted); line-height: 1.6; display: block; }
 
     .cta-btn {
       display: block; width: 100%; text-align: center; background: var(--accent); color: #0b1220;
-      font-size: 20px; font-weight: 900; text-decoration: none; padding: 19px 18px; border-radius: 15px; margin-top: 16px;
+      font-size: 22px; font-weight: 900; text-decoration: none; padding: 20px 18px; border-radius: 15px; margin-top: 16px;
     }
     .cta-sub {
-      display: block; width: 100%; text-align: center; color: var(--text); font-size: 18px; font-weight: 800;
+      display: block; width: 100%; text-align: center; color: var(--text); font-size: 20px; font-weight: 800;
       text-decoration: none; padding: 16px 18px; border-radius: 15px; margin-top: 10px; border: 1px solid var(--border);
     }
     .cta-btn:active { filter: brightness(0.94); }
@@ -165,27 +166,59 @@
     .src-list { display: flex; flex-direction: column; gap: 10px; }
     .src-item {
       display: block; text-decoration: none; background: var(--card-soft); border: 1px solid var(--border);
-      border-radius: 13px; padding: 14px 16px; color: var(--text); font-size: 18px; font-weight: 800; line-height: 1.5;
+      border-radius: 13px; padding: 16px 17px; color: var(--text); font-size: 20px; font-weight: 800; line-height: 1.5;
     }
     .src-item:active { background: #2a3d5e; }
-    .src-item em { display: block; font-style: normal; font-size: 16px; color: var(--muted); font-weight: 500; margin-top: 4px; }
+    .src-item em { display: block; font-style: normal; font-size: 18px; color: var(--muted); font-weight: 500; margin-top: 5px; line-height: 1.6; }
 
     .social-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 14px; }
     .social-btn {
       display: block; text-align: center; padding: 13px 6px; border-radius: 13px; background: var(--card);
-      border: 1px solid var(--border); color: var(--text); font-size: 15px; font-weight: 800; text-decoration: none; line-height: 1.35;
+      border: 1px solid var(--border); color: var(--text); font-size: 17px; font-weight: 800; text-decoration: none; line-height: 1.35;
+      min-width: 0;
     }
-    .social-btn em { display: block; font-style: normal; font-size: 13px; color: #a9b8cc; font-weight: 500; margin-top: 2px; }
-    .footnote { margin-top: 22px; font-size: 15.5px; color: #a9b8cc; line-height: 1.65; }
+    .social-btn em { display: block; font-style: normal; font-size: 15px; color: #b9c5d4; font-weight: 500; margin-top: 3px; overflow-wrap: anywhere; }
+    .footnote { margin-top: 24px; font-size: 17.5px; color: #b9c5d4; line-height: 1.7; }
 
+    /* ── 모바일(≤480px): 설명이 긴 2열 표는 제목 위·설명 아래 카드형 행으로 쌓는다 ── */
+    @media (max-width: 480px) {
+      table.tbl.stack, table.tbl.stack tbody, table.tbl.stack tr, table.tbl.stack td { display: block; width: 100%; }
+      table.tbl.stack thead { display: none; }
+      table.tbl.stack { border-collapse: separate; font-size: 20px; }
+      table.tbl.stack tr {
+        background: var(--card-soft); border: 1px solid var(--border); border-radius: 13px;
+        padding: 13px 15px 14px; margin-bottom: 10px;
+      }
+      table.tbl.stack tr:last-child { margin-bottom: 0; }
+      table.tbl.stack td { border: 0; padding: 0; min-width: 0; line-height: 1.58; }
+      table.tbl.stack td:first-child { font-size: 20px; font-weight: 800; line-height: 1.42; margin-bottom: 3px; }
+      table.tbl.stack td:first-child b { color: var(--accent); }
+      table.tbl.stack td:last-child { color: var(--muted); }
+      table.tbl.stack td b { color: #fff; }
+      table.tbl.stack td .gold { color: var(--accent); }
+      table.tbl.stack td .cy { color: var(--blue); }
+      table.tbl.stack td .live { color: #86efac; }
+      table.tbl.stack td[data-label]::before { content: attr(data-label) " "; color: var(--muted); font-weight: 700; }
+
+      /* 3~4열 숫자 비교표는 열을 유지하고 글자 크기만 맞춘다 */
+      table.tbl.cmp3 { font-size: 19.5px; }
+      table.tbl.cmp3 th { font-size: 18.5px; }
+      table.tbl.cmp4 { font-size: 19px; }
+      table.tbl.cmp4 th { font-size: 18.5px; }
+      table.tbl.cmp3 td, table.tbl.cmp3 th, table.tbl.cmp4 td, table.tbl.cmp4 th { padding-left: 4px; padding-right: 4px; }
+      table.tbl.cmp3 td:first-child, table.tbl.cmp3 th:first-child,
+      table.tbl.cmp4 td:first-child, table.tbl.cmp4 th:first-child { min-width: 0; padding-left: 4px; }
+
+      /* 카드형 비교(되는 일 / 안 되는 일) 모바일 본문 20px */
+      .cmp-body li { font-size: 20px; }
+    }
+
+    /* 좁은 화면에서도 글자 크기는 줄이지 않는다 (여백만 조정) */
     @media (max-width: 400px) {
-      body { padding: 20px 13px 48px; font-size: 18.5px; }
-      h1 { font-size: 27px; }
-      .hero-stat .big { font-size: 31px; }
-      .kpi .num { font-size: 33px; }
-      table.tbl { font-size: 16px; }
-      ol.steps > li { padding: 15px 13px 15px 55px; font-size: 18.5px; }
-      .sec-title { font-size: 22px; }
+      body { padding: 22px 13px 52px; }
+      .hero-stat { padding: 20px 16px; }
+      .kpi { padding: 17px 14px; }
+      .section { padding: 20px 15px; }
     }
   </style>
 </head>
@@ -198,7 +231,7 @@
       자동차세를 미리 냈다가 차를 팔았거나, 국세가 조정됐거나, 실수로 두 번 냈다면
       <strong>돌려받을 돈</strong>이 남아 있을 수 있습니다.
       행정안전부는 <strong>2026년 12월 개통 목표</strong>로 민간 앱 9곳과 연계를 추진 중이지만,
-      <strong>앱별 개통 공지는 2026년 12월 17일 현재까지 확인되지 않았습니다.</strong>
+      <strong>앱별 개통 공지는 2026년 12월&nbsp;17일 현재까지 확인되지 않았습니다.</strong>
       지금은 <strong>위택스·스마트위택스</strong>에서 바로 조회·수령하세요.
     </p>
 
@@ -274,24 +307,24 @@
     <!-- 2 -->
     <div class="section" id="s2">
       <div class="sec-title"><span class="badge">2</span> 민간 앱 9곳 — 12월 개통 ‘추진’, 아직 공지는 없습니다</div>
-      <p class="sec-sub">행정안전부가 <strong>2026년 10월 22일 업무협약</strong>을 맺고 <strong>2026년 12월 서비스 개통 목표</strong>로 연계를 추진 중인 민간기업은 아래 9곳입니다.</p>
+      <p class="sec-sub">행정안전부가 <strong>2026년 10월&nbsp;22일 업무협약</strong>을 맺고 <strong>2026년 12월 서비스 개통 목표</strong>로 연계를 추진 중인 민간기업은 아래 9곳입니다.</p>
 
       <div class="tbl-wrap">
-        <table class="tbl">
+        <table class="tbl stack">
           <thead>
             <tr><th>구분</th><th>참여 기업 (9곳)</th></tr>
           </thead>
           <tbody>
-            <tr><td>카드·간편결제 4곳</td><td><b>비씨카드 · 삼성카드(모니모) · 카카오 · 카카오페이</b></td></tr>
-            <tr><td>은행 5곳</td><td><b>신한은행 · IBK기업은행 · 아이엠뱅크 · NH농협은행 · 카카오뱅크</b></td></tr>
+            <tr><td><b>카드·간편결제 4곳</b></td><td><b>비씨카드 · 삼성카드(모니모) · 카카오 · 카카오페이</b></td></tr>
+            <tr><td><b>은행 5곳</b></td><td><b>신한은행 · IBK기업은행 · 아이엠뱅크 · NH농협은행 · 카카오뱅크</b></td></tr>
           </tbody>
         </table>
       </div>
 
       <div class="warn-box">
-        <strong>2026년 12월 17일 기준, 앱별 정식 개통 완료 공지나 메뉴 경로·개통 일자는 확인되지 않았습니다.</strong><br/>
+        <strong>2026년 12월&nbsp;17일 기준, 앱별 정식 개통 완료 공지나 메뉴 경로·개통 일자는 확인되지 않았습니다.</strong><br/>
         행안부 발표는 ‘12월 <b>개통 계획·추진</b>’ 단계입니다. 앱에서 지방세 환급금 메뉴가 보이지 않는다면
-        <b>정상이며, 위택스·스마트위택스에서 바로 확인</b>하시면 됩니다.
+        <b>정상이며, 위택스·<wbr/>스마트위택스에서 바로 확인</b>하시면 됩니다.
       </div>
 
       <p class="tbl-note">
@@ -307,7 +340,7 @@
 
       <ol class="steps">
         <li><b>위택스 접속 → ‘지방세 환급금 조회’</b>
-          <span class="hint">공동인증서·간편인증으로 본인 확인 후 지자체별 환급 내역을 조회합니다.</span></li>
+          <span class="hint">공동인증서·<wbr/>간편인증으로 본인 확인 후 지자체별 환급 내역을 조회합니다.</span></li>
         <li><b>환급받을 계좌를 미리 등록</b>
           <span class="hint">계좌를 등록해 두면 청구 후 입금까지 빨라집니다.</span></li>
         <li><b>지급 청구 → 계좌이체 또는 페이머니</b>
@@ -349,7 +382,7 @@
     <div class="section" id="s5">
       <div class="sec-title"><span class="badge">5</span> 자주 헷갈리는 5가지</div>
       <ul class="bullets">
-        <li><strong>카카오페이·은행 앱에서 벌써 볼 수 있나요?</strong><br/>아직 <b>앱별 개통 공지가 확인되지 않았습니다</b>. 12월 개통 목표로 추진 중이며, 지금은 위택스·스마트위택스에서 조회하세요.</li>
+        <li><strong>카카오페이·은행 앱에서 벌써 볼 수 있나요?</strong><br/>아직 <b>앱별 개통 공지가 확인되지 않았습니다</b>. 12월 개통 목표로 추진 중이며, 지금은 위택스·<wbr/>스마트위택스에서 조회하세요.</li>
         <li><strong>가만히 있으면 알아서 들어오나요?</strong><br/>아닙니다. <b>지급 청구</b>를 해야 하며, 5년 안에 청구하지 않으면 소멸합니다.</li>
         <li><strong>체납이 있으면 못 받나요?</strong><br/>받을 수는 있지만 <b>체납액을 먼저 충당</b>하고 남은 금액만 지급됩니다.</li>
         <li><strong>페이머니로 받으면 손해인가요?</strong><br/>수령 방식의 차이입니다. 계좌이체와 페이머니 중 편한 쪽을 고르면 됩니다.</li>
@@ -411,7 +444,7 @@
 
     <p class="footnote">
       출처: 행정안전부 보도자료(2026.10.22) · 대한민국 정책브리핑(2026.10.22) · 국가법령정보센터 지방세기본법 제64조 — 2026.12.17 확인.
-      민간 앱 9곳 연계는 2026년 12월 개통 목표로 추진 중이며, 앱별 개통 완료 공지·메뉴 경로·개통 일자는 2026년 12월 17일 현재 확인되지 않았습니다.
+      민간 앱 9곳 연계는 2026년 12월 개통 목표로 추진 중이며, 앱별 개통 완료 공지·메뉴 경로·개통 일자는 2026년 12월&nbsp;17일 현재 확인되지 않았습니다.
       세부 절차는 지자체 안내에 따라 다를 수 있습니다. 이 페이지는 정보 안내입니다.
     </p>
   </div>

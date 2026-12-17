@@ -34,9 +34,9 @@
       font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", "Noto Sans KR", sans-serif;
       background: var(--bg);
       color: var(--text);
-      font-size: 19px;
-      line-height: 1.75;
-      padding: 24px 16px 56px;
+      font-size: 21.5px;
+      line-height: 1.72;
+      padding: 26px 16px 60px;
       -webkit-font-smoothing: antialiased;
       word-break: keep-all;
       overflow-wrap: break-word;
@@ -47,12 +47,12 @@
       display: inline-flex; align-items: center; gap: 8px;
       background: rgba(250, 204, 21, 0.14);
       border: 1px solid rgba(250, 204, 21, 0.35);
-      color: var(--accent); font-size: 15px; font-weight: 700;
-      padding: 7px 14px; border-radius: 999px; margin-bottom: 16px;
+      color: var(--accent); font-size: 17px; font-weight: 700;
+      padding: 8px 15px; border-radius: 999px; margin-bottom: 16px;
     }
-    h1 { font-size: 31px; font-weight: 800; line-height: 1.36; letter-spacing: -0.02em; margin-bottom: 14px; }
+    h1 { font-size: clamp(30px, 9.2vw, 36px); font-weight: 800; line-height: 1.34; letter-spacing: -0.02em; margin-bottom: 16px; }
     h1 span { color: var(--accent); }
-    .lead { font-size: 19px; color: var(--muted); margin-bottom: 18px; }
+    .lead { font-size: 21px; color: var(--muted); margin-bottom: 20px; }
     .lead strong { color: #fff; }
 
     .hero-stat {
@@ -60,62 +60,63 @@
       border: 2px solid var(--accent); border-radius: 18px;
       padding: 22px 20px; margin-bottom: 22px;
     }
-    .hero-stat .label { font-size: 16px; color: var(--accent); font-weight: 800; margin-bottom: 8px; }
-    .hero-stat .big { font-size: 36px; font-weight: 900; color: #fff; margin-bottom: 10px; letter-spacing: -0.02em; line-height: 1.25; }
-    .hero-stat .sub { font-size: 18px; color: var(--muted); }
+    .hero-stat .label { font-size: 18px; color: var(--accent); font-weight: 800; margin-bottom: 9px; }
+    .hero-stat .big { font-size: clamp(31px, 9.4vw, 37px); font-weight: 900; color: #fff; margin-bottom: 12px; letter-spacing: -0.02em; line-height: 1.26; }
+    .hero-stat .sub { font-size: 20px; color: var(--muted); }
     .hero-stat .sub strong { color: #fde68a; }
 
     .quicknav { display: flex; flex-wrap: wrap; gap: 9px; margin-bottom: 22px; }
     .quicknav a {
-      display: inline-block; text-decoration: none; font-size: 17px; font-weight: 800;
+      display: inline-block; text-decoration: none; font-size: 19px; font-weight: 800;
       color: var(--text); background: var(--card-soft); border: 1px solid var(--border);
-      border-radius: 999px; padding: 10px 16px;
+      border-radius: 999px; padding: 11px 17px;
     }
     .quicknav a:active { background: #33425c; }
 
     .section { background: var(--card); border: 1px solid var(--border); border-radius: 18px; padding: 22px 19px; margin-bottom: 18px; }
-    .sec-title { font-size: 24px; font-weight: 800; margin-bottom: 14px; display: flex; align-items: flex-start; gap: 10px; line-height: 1.4; }
+    .sec-title { font-size: 27px; font-weight: 800; margin-bottom: 15px; display: flex; align-items: flex-start; gap: 10px; line-height: 1.38; text-wrap: balance; }
     .sec-title .badge {
-      display: inline-flex; align-items: center; justify-content: center; min-width: 32px; height: 32px;
-      border-radius: 9px; background: var(--accent); color: #0f172a; font-size: 17px; font-weight: 900; flex-shrink: 0; margin-top: 2px;
+      display: inline-flex; align-items: center; justify-content: center; min-width: 35px; height: 35px;
+      border-radius: 9px; background: var(--accent); color: #0f172a; font-size: 19px; font-weight: 900; flex-shrink: 0; margin-top: 3px;
     }
-    .sec-sub { font-size: 18px; color: var(--muted); margin: -4px 0 16px; }
+    .sec-sub { font-size: 20px; color: var(--muted); margin: -2px 0 16px; }
     .sec-sub strong { color: #fff; }
 
     ul.bullets { list-style: none; display: flex; flex-direction: column; gap: 12px; }
-    ul.bullets li { font-size: 19px; line-height: 1.7; padding-left: 18px; position: relative; }
+    ul.bullets li { font-size: 21px; line-height: 1.7; padding-left: 20px; position: relative; }
     ul.bullets li::before { content: "•"; color: var(--accent); font-weight: 900; position: absolute; left: 0; top: 0; }
     ul.bullets strong { color: #fff; }
 
     .kpi { background: var(--card-soft); border: 1px solid var(--border); border-radius: 14px; padding: 18px 16px; margin-bottom: 16px; }
-    .kpi .num { font-size: 38px; font-weight: 900; color: var(--accent); line-height: 1.15; letter-spacing: -0.02em; margin-bottom: 8px; }
-    .kpi .num small { font-size: 20px; font-weight: 800; color: var(--text); margin-left: 6px; letter-spacing: 0; }
-    .kpi .cap { font-size: 17px; color: var(--muted); font-weight: 700; }
+    .kpi .num { font-size: 38px; font-weight: 900; color: var(--accent); line-height: 1.15; letter-spacing: -0.02em; margin-bottom: 9px; }
+    .kpi .num small { font-size: 22px; font-weight: 800; color: var(--text); margin-left: 7px; letter-spacing: 0; }
+    .kpi .cap { font-size: 20px; color: var(--muted); font-weight: 700; line-height: 1.68; }
     .kpi .cap strong { color: #fff; }
 
     .sum-list { display: flex; flex-direction: column; gap: 10px; }
     .sum-item { background: var(--card-soft); border: 1px solid var(--border); border-radius: 14px; padding: 16px; }
-    .sum-top { display: flex; align-items: center; gap: 9px; margin-bottom: 5px; }
-    .sum-num { font-size: 17px; font-weight: 900; color: #0f172a; background: var(--accent); border-radius: 7px; padding: 2px 9px; flex-shrink: 0; }
-    .sum-name { font-size: 20px; font-weight: 800; color: #fff; line-height: 1.4; }
-    .sum-money { font-size: 22px; font-weight: 900; color: var(--accent); margin-bottom: 4px; line-height: 1.35; }
-    .sum-meta { font-size: 17px; color: var(--muted); line-height: 1.6; }
+    .sum-top { display: flex; align-items: flex-start; gap: 9px; margin-bottom: 6px; }
+    .sum-num { font-size: 19px; font-weight: 900; color: #0f172a; background: var(--accent); border-radius: 7px; padding: 2px 10px; flex-shrink: 0; margin-top: 2px; }
+    .sum-name { font-size: 22px; font-weight: 800; color: #fff; line-height: 1.4; }
+    .sum-money { font-size: 24px; font-weight: 900; color: var(--accent); margin-bottom: 5px; line-height: 1.35; }
+    .sum-meta { font-size: 19px; color: var(--muted); line-height: 1.65; }
     .sum-meta b { color: #fff; }
 
     .tbl-wrap { overflow-x: auto; margin: 0 -4px 4px; }
-    table.tbl { width: 100%; border-collapse: collapse; font-size: 17px; }
-    table.tbl th, table.tbl td { padding: 12px 8px; border-bottom: 1px solid var(--border); text-align: left; vertical-align: top; line-height: 1.55; }
-    table.tbl th { font-size: 16px; font-weight: 800; color: var(--muted); background: var(--card-soft); }
-    table.tbl td:first-child, table.tbl th:first-child { padding-left: 10px; }
+    table.tbl { width: 100%; border-collapse: collapse; font-size: 19px; }
+    table.tbl th, table.tbl td { padding: 14px 7px; border-bottom: 1px solid var(--border); text-align: left; vertical-align: top; line-height: 1.62; }
+    table.tbl th { font-size: 18.5px; font-weight: 800; color: var(--muted); background: var(--card-soft); }
+    table.tbl td:first-child, table.tbl th:first-child { padding-left: 9px; padding-right: 4px; min-width: 5.4em; }
     table.tbl td b { color: #fff; }
     table.tbl td .gold { color: var(--accent); font-weight: 800; white-space: nowrap; }
     table.tbl td .cy { color: var(--blue); font-weight: 800; white-space: nowrap; }
     table.tbl tr.hi td { color: var(--accent); font-weight: 800; }
-    .tbl-note { font-size: 16px; color: #a7b4c6; line-height: 1.6; margin-top: 10px; }
+    .nw { white-space: nowrap; }
+    .tbl-note { font-size: 18px; color: #b9c5d4; line-height: 1.65; margin-top: 12px; }
 
-    .warn-box { margin-top: 16px; background: rgba(251, 113, 133, 0.12); border: 1px solid rgba(251, 113, 133, 0.5); border-radius: 14px; padding: 16px; font-size: 18px; line-height: 1.65; }
+    .warn-box { margin-top: 18px; background: rgba(251, 113, 133, 0.12); border: 1px solid rgba(251, 113, 133, 0.5); border-radius: 14px; padding: 18px 17px; font-size: 20px; line-height: 1.7; }
     .warn-box strong { color: #fecdd3; }
-    .ok-box { margin-top: 16px; background: rgba(56, 189, 248, 0.1); border: 1px solid rgba(56, 189, 248, 0.5); border-radius: 14px; padding: 16px; font-size: 18px; line-height: 1.65; }
+    .ok-box { margin-top: 18px; background: rgba(56, 189, 248, 0.1); border: 1px solid rgba(56, 189, 248, 0.5); border-radius: 14px; padding: 18px 17px; font-size: 20px; line-height: 1.7; }
     .ok-box strong { color: #bae6fd; }
 
     .check-item {
@@ -126,21 +127,21 @@
     .check-item:last-of-type { margin-bottom: 0; }
     .check-item.done { border-color: var(--green); background: rgba(34, 197, 94, 0.12); }
     .check-box {
-      width: 28px; height: 28px; border-radius: 8px; border: 2px solid var(--accent);
+      width: 30px; height: 30px; border-radius: 8px; border: 2px solid var(--accent);
       display: inline-flex; align-items: center; justify-content: center; font-weight: 900;
-      font-size: 16px; color: #0f172a; flex-shrink: 0; margin-top: 3px;
+      font-size: 18px; color: #0f172a; flex-shrink: 0; margin-top: 3px;
     }
     .check-item.done .check-box { background: var(--green); border-color: var(--green); color: #052e16; }
     .check-text { min-width: 0; }
-    .check-text strong { display: block; font-size: 19px; margin-bottom: 3px; line-height: 1.5; }
-    .check-text span { font-size: 17px; color: var(--muted); line-height: 1.55; display: block; }
+    .check-text strong { display: block; font-size: 21px; margin-bottom: 4px; line-height: 1.5; }
+    .check-text span { font-size: 19px; color: var(--muted); line-height: 1.6; display: block; }
 
     .cta-btn {
       display: block; width: 100%; text-align: center; background: var(--accent); color: #0f172a;
-      font-size: 20px; font-weight: 900; text-decoration: none; padding: 19px 18px; border-radius: 15px; margin-top: 16px;
+      font-size: 22px; font-weight: 900; text-decoration: none; padding: 20px 18px; border-radius: 15px; margin-top: 16px;
     }
     .cta-sub {
-      display: block; width: 100%; text-align: center; color: var(--text); font-size: 18px; font-weight: 800;
+      display: block; width: 100%; text-align: center; color: var(--text); font-size: 20px; font-weight: 800;
       text-decoration: none; padding: 16px 18px; border-radius: 15px; margin-top: 10px; border: 1px solid var(--border);
     }
     .cta-btn:active { filter: brightness(0.94); }
@@ -148,26 +149,59 @@
     .src-list { display: flex; flex-direction: column; gap: 10px; }
     .src-item {
       display: block; text-decoration: none; background: var(--card-soft); border: 1px solid var(--border);
-      border-radius: 13px; padding: 14px 16px; color: var(--text); font-size: 18px; font-weight: 800; line-height: 1.5;
+      border-radius: 13px; padding: 16px 17px; color: var(--text); font-size: 20px; font-weight: 800; line-height: 1.5;
     }
     .src-item:active { background: #33425c; }
-    .src-item em { display: block; font-style: normal; font-size: 16px; color: var(--muted); font-weight: 500; margin-top: 4px; }
+    .src-item em { display: block; font-style: normal; font-size: 18px; color: var(--muted); font-weight: 500; margin-top: 5px; line-height: 1.6; }
 
     .social-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 14px; }
     .social-btn {
       display: block; text-align: center; padding: 13px 6px; border-radius: 13px; background: var(--card);
-      border: 1px solid var(--border); color: var(--text); font-size: 15px; font-weight: 800; text-decoration: none; line-height: 1.35;
+      border: 1px solid var(--border); color: var(--text); font-size: 17px; font-weight: 800; text-decoration: none; line-height: 1.35;
+      min-width: 0;
     }
-    .social-btn em { display: block; font-style: normal; font-size: 13px; color: #a7b4c6; font-weight: 500; margin-top: 2px; }
-    .footnote { margin-top: 22px; font-size: 15.5px; color: #a7b4c6; line-height: 1.65; }
+    .social-btn em { display: block; font-style: normal; font-size: 15px; color: #b9c5d4; font-weight: 500; margin-top: 3px; overflow-wrap: anywhere; }
+    .footnote { margin-top: 24px; font-size: 17.5px; color: #b9c5d4; line-height: 1.7; }
 
+    /* ── 모바일(≤480px): 설명이 긴 2열 표는 제목 위·설명 아래 카드형 행으로 쌓는다 ── */
+    @media (max-width: 480px) {
+      table.tbl.stack, table.tbl.stack tbody, table.tbl.stack tr, table.tbl.stack td { display: block; width: 100%; }
+      table.tbl.stack thead { display: none; }
+      table.tbl.stack { border-collapse: separate; font-size: 20px; }
+      table.tbl.stack tr {
+        background: var(--card-soft); border: 1px solid var(--border); border-radius: 13px;
+        padding: 13px 15px 14px; margin-bottom: 10px;
+      }
+      table.tbl.stack tr:last-child { margin-bottom: 0; }
+      table.tbl.stack td { border: 0; padding: 0; min-width: 0; line-height: 1.58; }
+      table.tbl.stack td:first-child { font-size: 20px; font-weight: 800; line-height: 1.42; margin-bottom: 3px; }
+      table.tbl.stack td:first-child b { color: var(--accent); }
+      table.tbl.stack td:last-child { color: var(--muted); }
+      table.tbl.stack td b { color: #fff; }
+      table.tbl.stack td .gold { color: var(--accent); }
+      table.tbl.stack td .cy { color: var(--blue); }
+      table.tbl.stack td .live { color: #86efac; }
+      table.tbl.stack td[data-label]::before { content: attr(data-label) " "; color: var(--muted); font-weight: 700; }
+
+      /* 3~4열 숫자 비교표는 열을 유지하고 글자 크기만 맞춘다 */
+      table.tbl.cmp3 { font-size: 19.5px; }
+      table.tbl.cmp3 th { font-size: 18.5px; }
+      table.tbl.cmp4 { font-size: 19px; }
+      table.tbl.cmp4 th { font-size: 18.5px; }
+      table.tbl.cmp3 td, table.tbl.cmp3 th, table.tbl.cmp4 td, table.tbl.cmp4 th { padding-left: 4px; padding-right: 4px; }
+      table.tbl.cmp3 td:first-child, table.tbl.cmp3 th:first-child,
+      table.tbl.cmp4 td:first-child, table.tbl.cmp4 th:first-child { min-width: 0; padding-left: 4px; }
+
+      /* 카드형 비교(되는 일 / 안 되는 일) 모바일 본문 20px */
+      .cmp-body li { font-size: 20px; }
+    }
+
+    /* 좁은 화면에서도 글자 크기는 줄이지 않는다 (여백만 조정) */
     @media (max-width: 400px) {
-      body { padding: 20px 13px 48px; font-size: 18.5px; }
-      h1 { font-size: 27px; }
-      .hero-stat .big { font-size: 31px; }
-      .kpi .num { font-size: 33px; }
-      table.tbl { font-size: 16px; }
-      .sec-title { font-size: 22px; }
+      body { padding: 22px 13px 52px; }
+      .hero-stat { padding: 20px 16px; }
+      .kpi { padding: 17px 14px; }
+      .section { padding: 20px 15px; }
     }
   </style>
 </head>
@@ -175,19 +209,19 @@
 <body>
   <div class="wrap">
     <div class="brand">🍯 꿀팁저장소 · @honey.tipbox</div>
-    <h1>예금자보호 <span>1억 원</span><br/>그런데 1억 다 넣으면<br/>이자 일부는 보호 밖</h1>
+    <h1>예금자보호 <span>1억&nbsp;원</span><br/>그런데 1억 다 넣으면<br/>이자 일부는 보호 밖</h1>
     <p class="lead">
-      <strong>2025년 9월 1일</strong>부터 예금자보호 한도가 5천만 원에서 <strong>1억 원</strong>으로 올랐습니다.
-      다만 보호 한도는 <strong>원금과 이자를 합쳐 1억 원(세전 기준)</strong>입니다.
-      그래서 1년 만기 <strong>연 4.0%</strong> 기준으로 안전하게 지킬 수 있는 원금은 <strong>9,600만 원</strong>입니다.
+      <strong>2025년 9월&nbsp;1일</strong>부터 예금자보호 한도가 5천만&nbsp;원에서 <strong>1억&nbsp;원</strong>으로 올랐습니다.
+      다만 보호 한도는 <strong>원금과 이자를 합쳐 1억&nbsp;원(세전 기준)</strong>입니다.
+      그래서 1년 만기 <strong>연 4.0%</strong> 기준으로 안전하게 지킬 수 있는 원금은 <strong>9,600만&nbsp;원</strong>입니다.
       2026년부터는 <strong>비과세종합저축</strong> 가입 조건도 바뀌었습니다.
     </p>
 
     <div class="hero-stat">
       <div class="label">한 줄 요약</div>
-      <div class="big">원금 9,600만 원까지<br/>이자까지 1억 원 안</div>
+      <div class="big">원금 9,600만&nbsp;원까지<br/>이자까지 1억&nbsp;원 안</div>
       <div class="sub">
-        연 4.0% 1년이면 <strong>세전 9,984만 원</strong> — 세전 이자 <strong>384만 원</strong>(세후 324만 8,640원).
+        연 4.0% 1년이면 <strong>세전 9,984만&nbsp;원</strong> — 세전 이자 <strong>384만&nbsp;원</strong>(세후 324만 8,640원).
         이자소득세 <strong>15.4%</strong> 원천징수, 한도는 <strong>세전</strong> 기준입니다.
       </div>
     </div>
@@ -208,37 +242,37 @@
       <div class="sum-list">
         <div class="sum-item">
           <div class="sum-top"><span class="sum-num">①</span><span class="sum-name">원금+이자 합쳐 1억</span></div>
-          <div class="sum-money">세전 1억 원까지 보호</div>
-          <div class="sum-meta">연 4.0% 1년 만기면 <b>원금 9,600만 원</b>이 안전선 · 이자 384만 원(세전)이 붙어 9,984만 원</div>
+          <div class="sum-money">세전 1억&nbsp;원까지 보호</div>
+          <div class="sum-meta">연 4.0% 1년 만기면 <b>원금 9,600만&nbsp;원</b>이 안전선 · 이자 384만&nbsp;원(세전)이 붙어 9,984만&nbsp;원</div>
         </div>
         <div class="sum-item">
           <div class="sum-top"><span class="sum-num">②</span><span class="sum-name">상호금융까지 전부 1억</span></div>
-          <div class="sum-money">은행·저축은행·보험·증권 + 농협·수협·신협·산림조합·새마을금고</div>
-          <div class="sum-meta">각 조합·금고 <b>법인별 1억 원</b> · 퇴직연금(DC·IRP)·연금저축·사고보험금은 일반 예금과 <b>별도로 각각 1억</b></div>
+          <div class="sum-money">은행·<wbr/>저축은행·<wbr/>보험·<wbr/>증권 + 농협·<wbr/>수협·<wbr/>신협·<wbr/>산림조합·<wbr/>새마을금고</div>
+          <div class="sum-meta">각 조합·금고 <b>법인별 1억&nbsp;원</b> · 퇴직연금(DC·<wbr/>IRP)·<wbr/>연금저축·<wbr/>사고보험금은 일반 예금과 <b>별도로 각각 1억</b></div>
         </div>
         <div class="sum-item">
           <div class="sum-top"><span class="sum-num">③</span><span class="sum-name">2026년 비과세종합저축</span></div>
           <div class="sum-money">만 65세 이상 중 기초연금 수급자만</div>
-          <div class="sum-meta">2026년 1월 1일 신규 가입분부터 · 한도 5천만 원 · <b>2025년까지 가입한 계좌는 만기까지 유지</b>(연장·증액 불가)</div>
+          <div class="sum-meta">2026년 1월&nbsp;1일 신규 가입분부터 · 한도 5천만&nbsp;원 · <b>2025년까지 가입한 계좌는 만기까지 유지</b>(연장·증액 불가)</div>
         </div>
       </div>
     </div>
 
     <!-- 1 -->
     <div class="section" id="s1">
-      <div class="sec-title"><span class="badge">1</span> 한도 5천만 → 1억 — 2025년 9월 1일부터</div>
-      <p class="sec-sub">2001년 이후 24년 만의 상향입니다. <strong>이미 가입한 예·적금도 가입 시점과 상관없이 1억 원까지</strong> 보호됩니다.</p>
+      <div class="sec-title"><span class="badge">1</span> 한도 5천만 → 1억 — 2025년 9월&nbsp;1일부터</div>
+      <p class="sec-sub">2001년 이후 24년 만의 상향입니다. <strong>이미 가입한 예·적금도 가입 시점과 상관없이 1억&nbsp;원까지</strong> 보호됩니다.</p>
 
       <div class="kpi">
-        <div class="num">1억 원<small>원금 + 이자</small></div>
+        <div class="num">1억&nbsp;원<small>원금 + 이자</small></div>
         <div class="cap">1인당·금융회사별 한도 · <strong>별도 신청 없이 자동 적용</strong> · 세전 기준</div>
       </div>
 
       <ul class="bullets">
         <li><strong>자동 적용</strong> — 한도 상향을 위해 따로 신청할 필요가 없습니다. 기존 통장에도 그대로 적용됩니다.</li>
-        <li><strong>같은 금융회사 안에서는 합산</strong> — 계좌를 여러 개로 쪼개도 한 금융회사의 예·적금 원금과 이자를 모두 합쳐 1억 원까지입니다.</li>
-        <li><strong>금융회사가 다르면 각각</strong> — A은행 9천만 원, B은행 8천만 원이면 두 곳 모두 전액 보호됩니다.</li>
-        <li><strong>퇴직연금·연금저축·사고보험금은 별도</strong> — 같은 금융회사에서도 일반 예금과 따로 <strong>각각 1억 원</strong>까지 보호됩니다.</li>
+        <li><strong>같은 금융회사 안에서는 합산</strong> — 계좌를 여러 개로 쪼개도 한 금융회사의 예·적금 원금과 이자를 모두 합쳐 1억&nbsp;원까지입니다.</li>
+        <li><strong>금융회사가 다르면 각각</strong> — A은행 9천만&nbsp;원, B은행 8천만&nbsp;원이면 두 곳 모두 전액 보호됩니다.</li>
+        <li><strong>퇴직연금·<wbr/>연금저축·<wbr/>사고보험금은 별도</strong> — 같은 금융회사에서도 일반 예금과 따로 <strong>각각 1억&nbsp;원</strong>까지 보호됩니다.</li>
       </ul>
 
       <div class="warn-box">
@@ -250,28 +284,28 @@
 
     <!-- 2 -->
     <div class="section" id="s2">
-      <div class="sec-title"><span class="badge">2</span> 안전 원금 계산 — 왜 9,600만 원인가</div>
-      <p class="sec-sub">원금과 이자를 <strong>합쳐</strong> 1억 원이 한도이기 때문에, 이자가 붙는 만큼 원금은 1억보다 적어야 합니다.</p>
+      <div class="sec-title"><span class="badge">2</span> 안전 원금 계산 — 왜 9,600만&nbsp;원인가</div>
+      <p class="sec-sub">원금과 이자를 <strong>합쳐</strong> 1억&nbsp;원이 한도이기 때문에, 이자가 붙는 만큼 원금은 1억보다 적어야 합니다.</p>
 
       <div class="tbl-wrap">
-        <table class="tbl">
+        <table class="tbl cmp3">
           <thead>
             <tr><th>1년 만기 금리</th><th>안전 원금</th><th>만기 세전 원리금</th></tr>
           </thead>
           <tbody>
-            <tr class="hi"><td>연 4.0%</td><td>9,600만 원</td><td>9,984만 원</td></tr>
-            <tr><td>연 3.5%</td><td>약 9,650만 원</td><td>9,987만 원대</td></tr>
+            <tr class="hi"><td>연 4.0%</td><td>9,600만&nbsp;원</td><td>9,984만&nbsp;원</td></tr>
+            <tr><td>연 3.5%</td><td>약 9,650만&nbsp;원</td><td>9,987만&nbsp;원대</td></tr>
           </tbody>
         </table>
       </div>
 
       <div class="kpi">
-        <div class="num">384만 원<small>세전 이자</small></div>
-        <div class="cap">9,600만 원 × 4.0% = 384만 원 → 세전 9,984만 원 · 이자소득세 <strong>15.4%</strong>(591,360원) 떼면 <strong>세후 324만 8,640원</strong></div>
+        <div class="num">384만&nbsp;원<small>세전 이자</small></div>
+        <div class="cap">9,600만&nbsp;원 × 4.0% = 384만&nbsp;원 → 세전 9,984만&nbsp;원 · 이자소득세 <strong>15.4%</strong>(591,360원) 떼면 <strong>세후 324만 8,640원</strong></div>
       </div>
 
       <ul class="bullets">
-        <li><strong>계산식</strong> — 안전 원금 = 1억 원 ÷ (1 + 금리). 4.0%면 1억 ÷ 1.04 = <strong>9,615만 원</strong>이 수학적 한계이고, 여유를 둔 실무 기준이 <strong>9,600만 원</strong>입니다.</li>
+        <li><strong>계산식</strong> — 안전 원금 = 1억&nbsp;원 ÷ (1 + 금리). 4.0%면 1억 ÷ 1.04 = <strong>9,615만&nbsp;원</strong>이 수학적 한계이고, 여유를 둔 실무 기준이 <strong>9,600만&nbsp;원</strong>입니다.</li>
         <li><strong>이자소득세 15.4%</strong> — 소득세 14% + 지방소득세 1.4%를 원천징수합니다. 세후 이자는 324만 8,640원입니다.</li>
         <li><strong>금리가 높을수록 원금은 줄여야</strong> — 4%보다 높은 특판에 1억을 넣으면 이자 일부가 보호 한도를 넘습니다.</li>
         <li><strong>이자 계산은 약정이율과 공시이율 중 낮은 쪽</strong> — 실제 보험사고 시 예보가 정한 이율로 계산될 수 있습니다.</li>
@@ -286,56 +320,56 @@
       <div class="sec-title"><span class="badge">3</span> 어디까지 보호되나 — 상호금융도 똑같이 1억</div>
 
       <div class="tbl-wrap">
-        <table class="tbl">
+        <table class="tbl stack">
           <thead>
             <tr><th>구분</th><th>보호 기관</th><th>한도</th></tr>
           </thead>
           <tbody>
-            <tr><td><b>은행·저축은행</b></td><td>예금보험공사</td><td class="gold">1억 원</td></tr>
-            <tr><td><b>보험·증권</b></td><td>예금보험공사<br/><span style="font-size:15px;color:#a7b4c6">보험은 해약환급금, 증권은 투자자예탁금</span></td><td class="gold">1억 원</td></tr>
-            <tr><td><b>농협·수협·신협<br/>산림조합·새마을금고</b></td><td>각 중앙회 자체 기금<br/><span style="font-size:15px;color:#a7b4c6">조합·금고 법인별로 계산</span></td><td class="gold">법인별 1억 원</td></tr>
-            <tr><td><b>우체국 예금</b></td><td>국가가 직접 책임<br/><span style="font-size:15px;color:#a7b4c6">예금자보호법 적용 대상 아님</span></td><td class="cy">전액</td></tr>
-            <tr><td><b>퇴직연금·연금저축<br/>사고보험금</b></td><td>일반 예금과 별도 보호</td><td class="gold">각각 1억 원</td></tr>
+            <tr><td><b>은행·저축은행</b></td><td>예금보험공사</td><td class="gold">1억&nbsp;원</td></tr>
+            <tr><td><b>보험·증권</b></td><td>예금보험공사<br/><span style="font-size:18px;color:#b9c5d4">보험은 해약환급금, 증권은 투자자예탁금</span></td><td class="gold">1억&nbsp;원</td></tr>
+            <tr><td><b>농협·수협·신협<br/>산림조합·새마을금고</b></td><td>각 중앙회 자체 기금<br/><span style="font-size:18px;color:#b9c5d4">조합·금고 법인별로 계산</span></td><td class="gold">법인별 1억&nbsp;원</td></tr>
+            <tr><td><b>우체국 예금</b></td><td>국가가 직접 책임<br/><span style="font-size:18px;color:#b9c5d4">예금자보호법 적용 대상 아님</span></td><td class="cy">전액</td></tr>
+            <tr><td><b>퇴직연금·연금저축<br/>사고보험금</b></td><td>일반 예금과 별도 보호</td><td class="gold">각각 1억&nbsp;원</td></tr>
           </tbody>
         </table>
       </div>
 
       <ul class="bullets">
         <li><strong>NH농협은행과 지역 농·축협은 별개</strong> — 서로 다른 기관으로 따로 계산합니다. 같은 ‘농협’이라도 한도가 합쳐지지 않습니다.</li>
-        <li><strong>조합·금고 법인별</strong> — 신협 A조합과 B조합에 각각 예금했다면 조합마다 1억 원까지 보호됩니다.</li>
+        <li><strong>조합·금고 법인별</strong> — 신협 A조합과 B조합에 각각 예금했다면 조합마다 1억&nbsp;원까지 보호됩니다.</li>
         <li><strong>퇴직연금은 예금으로 운용된 부분만</strong> — DC·IRP 적립금이 펀드로 운용되면 그 부분은 보호되지 않습니다.</li>
         <li><strong>보호되지 않는 상품</strong> — 펀드, 실적배당형, 증권사 CMA, 후순위채, 변액보험의 최저보증 제외 부분 등.</li>
-        <li><strong>법인도 1억</strong> — 법인 예금도 법인별 1억 원까지 보호되지만, 정부·지자체·한국은행 등의 예금은 제외됩니다.</li>
+        <li><strong>법인도 1억</strong> — 법인 예금도 법인별 1억&nbsp;원까지 보호되지만, 정부·지자체·한국은행 등의 예금은 제외됩니다.</li>
       </ul>
 
       <div class="ok-box">
-        <strong>외화예금도 1억 원까지 보호됩니다.</strong>
-        지급공고일 기준 최초 전신환매입율로 원화 환산한 뒤 1억 원까지 적용됩니다.
+        <strong>외화예금도 1억&nbsp;원까지 보호됩니다.</strong>
+        지급공고일 기준 최초 전신환매입율로 원화 환산한 뒤 1억&nbsp;원까지 적용됩니다.
       </div>
     </div>
 
     <!-- 4 -->
     <div class="section" id="s4">
       <div class="sec-title"><span class="badge">4</span> 2026년 비과세종합저축 — 조건이 바뀌었습니다</div>
-      <p class="sec-sub">「조세특례제한법」 제88조의2 개정으로 <strong>2026년 1월 1일 신규 가입분부터</strong> 만 65세 이상 가입 요건이 강화됐습니다.</p>
+      <p class="sec-sub">「조세특례제한법」 제88조의2 개정으로 <strong>2026년 1월&nbsp;1일 신규 가입분부터</strong> 만 65세 이상 가입 요건이 강화됐습니다.</p>
 
       <div class="tbl-wrap">
-        <table class="tbl">
+        <table class="tbl cmp3">
           <thead>
             <tr><th>구분</th><th>2025년까지</th><th>2026년 신규 가입</th></tr>
           </thead>
           <tbody>
             <tr><td><b>만 65세 이상</b></td><td>모두 가입 가능</td><td class="gold">기초연금 수급자만</td></tr>
-            <tr><td><b>그 외 대상</b></td><td colspan="2">장애인·독립유공자·국가유공자 상이자·기초생활보장 수급자 등은 그대로</td></tr>
-            <tr><td><b>비과세 한도</b></td><td colspan="2">저축원금 5천만 원</td></tr>
-            <tr><td><b>가입 가능 기간</b></td><td colspan="2">2028년 12월 31일까지</td></tr>
+            <tr><td><b>그 외 대상</b></td><td colspan="2">장애인·<wbr/>독립유공자·<wbr/>국가유공자 상이자·기초생활보장 수급자 등은 그대로</td></tr>
+            <tr><td><b>비과세 한도</b></td><td colspan="2">저축원금 5천만&nbsp;원</td></tr>
+            <tr><td><b>가입 가능 기간</b></td><td colspan="2">2028년 12월&nbsp;31일까지</td></tr>
           </tbody>
         </table>
       </div>
 
       <ul class="bullets">
         <li><strong>기초연금 수급자 증빙 필요</strong> — 기초연금수급확인서(주민센터 방문 또는 정부24)를 준비해야 합니다.</li>
-        <li><strong>기존 계좌는 만기까지</strong> — 2025년 12월 31일까지 가입한 계좌는 만기까지 비과세 혜택이 유지됩니다.</li>
+        <li><strong>기존 계좌는 만기까지</strong> — 2025년 12월&nbsp;31일까지 가입한 계좌는 만기까지 비과세 혜택이 유지됩니다.</li>
         <li><strong>연장·증액은 안 됩니다</strong> — 자동 만기연장(재예치)이나 한도 증액 시 가입 요건을 다시 확인하고, 요건이 안 되면 일반과세로 전환됩니다.</li>
         <li><strong>만 65세 이상이면서 기초연금을 받지 않는다면</strong> — 신규 가입·한도 증액이 제한됩니다. 다른 비과세 상품(ISA 등)을 함께 검토하세요.</li>
       </ul>
@@ -350,10 +384,10 @@
     <div class="section" id="s5">
       <div class="sec-title"><span class="badge">5</span> 자주 헷갈리는 5가지</div>
       <ul class="bullets">
-        <li><strong>1억을 그대로 넣어도 되나요?</strong><br/>이자가 붙으면 원금+이자가 1억을 넘습니다. 연 4.0% 1년이면 원금 <b>9,600만 원</b>이 안전선입니다.</li>
+        <li><strong>1억을 그대로 넣어도 되나요?</strong><br/>이자가 붙으면 원금+이자가 1억을 넘습니다. 연 4.0% 1년이면 원금 <b>9,600만&nbsp;원</b>이 안전선입니다.</li>
         <li><strong>1억 한도가 세전인가요, 세후인가요?</strong><br/><b>세전</b>입니다. 지급된 이자에는 이자소득세 15.4%가 붙습니다.</li>
-        <li><strong>계좌를 여러 개로 나누면 더 보호되나요?</strong><br/>같은 금융회사면 <b>합산</b>입니다. 금융회사나 조합·금고 법인을 달리해야 각각 1억 원이 됩니다.</li>
-        <li><strong>퇴직연금까지 1억인가요?</strong><br/>일반 예금과 <b>별도로 각각 1억 원</b>입니다. DC·IRP·연금저축·사고보험금이 각각 적용되고, 예금으로 운용된 부분만 해당됩니다.</li>
+        <li><strong>계좌를 여러 개로 나누면 더 보호되나요?</strong><br/>같은 금융회사면 <b>합산</b>입니다. 금융회사나 조합·금고 법인을 달리해야 각각 1억&nbsp;원이 됩니다.</li>
+        <li><strong>퇴직연금까지 1억인가요?</strong><br/>일반 예금과 <b>별도로 각각 1억&nbsp;원</b>입니다. DC·<wbr/>IRP·<wbr/>연금저축·<wbr/>사고보험금이 각각 적용되고, 예금으로 운용된 부분만 해당됩니다.</li>
         <li><strong>비과세종합저축, 부모님 계좌는 어떻게 되나요?</strong><br/>2025년까지 가입한 계좌는 <b>만기까지 유지</b>됩니다. 다만 신규 가입·연장·증액은 기초연금 수급자만 가능합니다.</li>
       </ul>
     </div>
@@ -364,7 +398,7 @@
       <div class="check-item" onclick="toggleCheck(this)">
         <div class="check-box"></div>
         <div class="check-text"><strong>① 예치 금액이 원금+이자 1억을 넘지 않는지 확인</strong>
-          <span>연 4.0% 1년이면 원금 9,600만 원까지 · 세전 기준</span></div>
+          <span>연 4.0% 1년이면 원금 9,600만&nbsp;원까지 · 세전 기준</span></div>
       </div>
       <div class="check-item" onclick="toggleCheck(this)">
         <div class="check-box"></div>
@@ -399,13 +433,13 @@
         <a class="src-item" href="https://fsc.go.kr/no010101/84974" target="_blank" rel="noopener">🏛️ 금융위원회 보도자료 — ’25.9.1일부터 예금을 1억원까지 보호합니다
           <em>2025.7.22 · 예금자보호법 시행령 등 6개 대통령령 개정 · 상호금융 동시 상향</em></a>
         <a class="src-item" href="https://fsc.go.kr/po020201/84975" target="_blank" rel="noopener">❓ 금융위원회 — 예금보호한도 상향 관련 주요 Q&amp;A
-          <em>보호 대상 기관·상품, 원금+이자 합산, 별도보호한도(퇴직연금·연금저축·사고보험금)</em></a>
+          <em>보호 대상 기관·상품, 원금+이자 합산, 별도보호한도(퇴직연금·<wbr/>연금저축·<wbr/>사고보험금)</em></a>
         <a class="src-item" href="https://www.kdic.or.kr/sp/dpstrprot/ProtSystFaq/selectScrn.do" target="_blank" rel="noopener">🏦 예금보험공사 — 예금자보호제도 FAQ
           <em>세전 기준, 계좌 합산, 외화예금, 상호금융·우체국은 예보 보호 대상 아님</em></a>
         <a class="src-item" href="https://www.kdic.or.kr/sp/dpstrprot/ProtSystProtLmts/selectScrn.do" target="_blank" rel="noopener">📏 예금보험공사 — 보호한도 안내
-          <em>원금과 소정이자를 합쳐 1인당 1억 원 · 초과 금액은 파산절차로 배당</em></a>
+          <em>원금과 소정이자를 합쳐 1인당 1억&nbsp;원 · 초과 금액은 파산절차로 배당</em></a>
         <a class="src-item" href="https://www.law.go.kr/LSW/lsLinkProc.do?joNo=008802&amp;lsNm=%EC%A1%B0%EC%84%B8%ED%8A%B9%EB%A1%80%EC%A0%9C%ED%95%9C%EB%B2%95&amp;mode=11" target="_blank" rel="noopener">⚖️ 조세특례제한법 제88조의2 — 비과세종합저축
-          <em>65세 이상 중 「기초연금법」상 기초연금 수급자 · 한도 5천만 원 · 2028.12.31까지 가입</em></a>
+          <em>65세 이상 중 「기초연금법」상 기초연금 수급자 · 한도 5천만&nbsp;원 · 2028.12.31까지 가입</em></a>
         <a class="src-item" href="https://fsc.go.kr/no010101/85200" target="_blank" rel="noopener">📰 금융위원회 — 오늘부터 새로운 예금보호한도 1억원 시대
           <em>2025.9.1 시행 첫날 · 예금보험관계 표시·설명 제도</em></a>
       </div>
