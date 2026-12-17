@@ -134,17 +134,17 @@
     table.tbl td .kill { color: #fecdd3; font-weight: 800; }
     table.tbl td .live { color: #86efac; font-weight: 800; }
     table.tbl td .old { color: #a7b4c6; text-decoration: line-through; }
-    span.nw { white-space: nowrap; }
+    .nw { white-space: nowrap; }
     .tbl-note { font-size: 18px; color: #b9c5d4; line-height: 1.65; margin-top: 12px; }
 
-    table.cmp { width: 100%; border-collapse: collapse; font-size: 18.5px; }
-    table.cmp th { font-size: 19px; font-weight: 900; padding: 12px 8px; text-align: left; }
-    table.cmp th.yes { color: #86efac; background: rgba(34, 197, 94, 0.14); border-bottom: 2px solid rgba(34, 197, 94, 0.6); }
-    table.cmp th.no { color: #fecdd3; background: rgba(251, 113, 133, 0.14); border-bottom: 2px solid rgba(251, 113, 133, 0.6); }
-    table.cmp td { padding: 14px 8px; vertical-align: top; border-bottom: 1px solid var(--border); line-height: 1.62; }
-    table.cmp ul { list-style: none; display: flex; flex-direction: column; gap: 10px; }
-    table.cmp li { font-size: 18.5px; line-height: 1.6; }
-    table.cmp td b { color: #fff; }
+    .cmp-grid { display: grid; grid-template-columns: 1fr; gap: 10px; }
+    .cmp-card { display: flex; flex-direction: column; background: var(--card-soft); border: 1px solid var(--border); border-radius: 14px; overflow: hidden; }
+    .cmp-head { font-size: 20px; font-weight: 900; color: var(--text); padding: 12px 14px; background: rgba(148, 163, 184, 0.12); border-bottom: 2px solid var(--border); }
+    .cmp-card.yes { border-color: rgba(34, 197, 94, 0.5); }
+    .cmp-card.yes .cmp-head { color: #86efac; background: rgba(34, 197, 94, 0.14); border-bottom-color: rgba(34, 197, 94, 0.6); }
+    .cmp-body { padding: 14px 14px 15px; display: flex; flex-direction: column; gap: 13px; }
+    .cmp-body p { font-size: 19.5px; line-height: 1.6; color: var(--muted); }
+    .cmp-body p b { color: #fff; }
 
     .warn-box { margin-top: 18px; background: rgba(251, 113, 133, 0.12); border: 1px solid rgba(251, 113, 133, 0.5); border-radius: 14px; padding: 18px 17px; font-size: 20px; line-height: 1.7; }
     .warn-box strong { color: #fecdd3; }
@@ -203,15 +203,39 @@
       .kpi .num { font-size: 31px; }
       table.tbl { font-size: 18.5px; }
       table.tbl th { font-size: 18px; }
-      table.cmp { font-size: 18px; }
-      table.cmp th { font-size: 18.5px; }
-      table.cmp li { font-size: 18px; }
       .section { padding: 20px 15px; }
       .sec-title { font-size: 26px; }
       .sub-h { font-size: 22px; }
       .sum-name { font-size: 21px; }
       .sum-money { font-size: 23px; }
       .sum-meta { font-size: 18.5px; }
+    }
+
+    /* ── 모바일(≤480px): 설명이 긴 2열 표는 제목 위·설명 아래 카드형 행으로 쌓는다 ── */
+    @media (max-width: 480px) {
+      table.tbl.stack, table.tbl.stack tbody, table.tbl.stack tr, table.tbl.stack td { display: block; width: 100%; }
+      table.tbl.stack thead { display: none; }
+      table.tbl.stack { border-collapse: separate; font-size: 20px; }
+      table.tbl.stack tr {
+        background: var(--card-soft); border: 1px solid var(--border); border-radius: 13px;
+        padding: 13px 15px 14px; margin-bottom: 10px;
+      }
+      table.tbl.stack tr:last-child { margin-bottom: 0; }
+      table.tbl.stack td { border: 0; padding: 0; min-width: 0; line-height: 1.58; }
+      table.tbl.stack td:first-child { font-size: 20px; font-weight: 800; line-height: 1.42; margin-bottom: 3px; }
+      table.tbl.stack td:first-child b { color: var(--accent); }
+      table.tbl.stack td:last-child { color: var(--muted); }
+      table.tbl.stack td b { color: #fff; }
+      table.tbl.stack td .gold { color: var(--accent); }
+      table.tbl.stack td .cy { color: var(--blue); }
+      table.tbl.stack td .live { color: #86efac; }
+
+      /* 3열 숫자 비교표(8월 정부안 vs 지금)는 3열 그대로 두고 글자만 키움 */
+      table.tbl.cmp3 { font-size: 19.5px; }
+      table.tbl.cmp3 th { font-size: 18.5px; }
+
+      /* 일반형 vs 서민·농어민형 카드: 모바일 본문 20px */
+      .cmp-body p { font-size: 20px; }
     }
   </style>
 </head>
@@ -308,14 +332,14 @@
 
       <div class="sub-h">증권사마다 기준이 다릅니다 — 개설 전에 확인할 것</div>
       <div class="tbl-wrap">
-        <table class="tbl">
+        <table class="tbl stack">
           <thead>
             <tr><th>확인 항목</th><th>이렇게 확인하세요</th></tr>
           </thead>
           <tbody>
-            <tr><td><b>가입 완료 조건</b></td><td>‘최소 1원 입금 시 가입 완료’인지, 개설만으로 가입인지</td></tr>
-            <tr><td><b>계약일 기준</b></td><td class="gold">개설일인지, 첫 입금일인지 — 첫 입금일이면 연내 입금이 필수</td></tr>
-            <tr><td><b>1원 자동 입금</b></td><td>해 주는 곳은 잔액 확인만&nbsp;· 안 해 주는 곳은 직접 이체</td></tr>
+            <tr><td><b>가입 완료 조건</b></td><td>‘최소 1원 입금 시 가입&nbsp;완료’⁠인지, 개설만으로 가입인지</td></tr>
+            <tr><td><b>계약일 기준</b></td><td class="gold">개설일인지, 첫 입금일인지 — <span class="nw">첫 입금일이면</span> 연내&nbsp;입금이&nbsp;필수</td></tr>
+            <tr><td><b>1원 자동 입금</b></td><td>해 주는 곳은 잔액 확인만&nbsp;· <span class="nw">안 해 주는</span> 곳은 직접 이체</td></tr>
             <tr><td><b>서민형 개설</b></td><td class="cy">비대면은 일반형으로만 열리는 곳이 많음 (전환 별도 신청)</td></tr>
           </tbody>
         </table>
@@ -342,11 +366,11 @@
 
     <!-- 2 -->
     <div class="section" id="s2">
-      <div class="sec-title"><span class="badge">2</span> “이월 없어진다”는 사실이 아닙니다</div>
+      <div class="sec-title"><span class="badge">2</span> “이월 없어진다”⁠는 사실이 아닙니다</div>
       <p class="sec-sub">2026년 12월 기준 결론부터 — <strong>기존 ISA는 현행 그대로</strong>입니다.</p>
 
       <div class="tbl-wrap">
-        <table class="tbl">
+        <table class="tbl cmp3">
           <thead>
             <tr><th>항목</th><th>8월 정부안</th><th>지금</th></tr>
           </thead>
@@ -371,19 +395,19 @@
       </div>
       <p class="tbl-note">※ 8월&nbsp;3일 발표 → 투자자 반발 → 9월&nbsp;1일 국무회의 수정안에서 세 가지 모두 현행 유지로 확정. 12월&nbsp;2일 국회 본회의에서도 이대로 통과했습니다.</p>
 
-      <div class="sub-h">생산적금융 ISA — 좋지만 ‘지금’은 아닙니다</div>
+      <div class="sub-h">생산적금융 ISA — 좋지만 ‘지금’⁠은 아닙니다</div>
       <div class="tbl-wrap">
-        <table class="tbl">
+        <table class="tbl stack">
           <thead>
             <tr><th>항목</th><th>내용</th></tr>
           </thead>
           <tbody>
-            <tr><td><b>근거</b></td><td>조특법 제91조의29 신설&nbsp;· <b>2026.12.2 국회 본회의 통과</b></td></tr>
+            <tr><td><b>근거</b></td><td>조특법 제91조의29 신설&nbsp;· <b>2026.12.2&nbsp;국회&nbsp;본회의&nbsp;통과</b></td></tr>
             <tr><td><b>적용</b></td><td class="gold">2027년&nbsp;1월&nbsp;1일 이후 가입분 <span class="nw">(공포·시행령</span> 절차 진행 중)</td></tr>
             <tr><td><b>혜택</b></td><td>계좌 안 <span class="nw">이자·배당</span> <b>전액 비과세</b> (한도 없음)</td></tr>
-            <tr><td><b>납입</b></td><td>연 2,000만&nbsp;원&nbsp;· 총 <b>2억&nbsp;원</b>&nbsp;· 3년 이상</td></tr>
+            <tr><td><b>납입</b></td><td>연 2,000만&nbsp;원&nbsp;· 총 <b>2억&nbsp;원</b>&nbsp;· 3년&nbsp;이상</td></tr>
             <tr><td><b>투자 대상</b></td><td>국내주식&nbsp;· 국내주식형 펀드&nbsp;· 국민성장펀드 등 <b>국내자산</b></td></tr>
-            <tr><td><b>청년</b></td><td>납입금 10% 소득공제 (연 200만&nbsp;원 한도)</td></tr>
+            <tr><td><b>청년</b></td><td>납입금 10% 소득공제 <span class="nw">(연 200만&nbsp;원 한도)</span></td></tr>
             <tr><td><b>계좌</b></td><td class="cy">기존 ISA와 별개 — 기존 보유자도 추가 가입 가능</td></tr>
           </tbody>
         </table>
@@ -419,14 +443,14 @@
       </div>
 
       <div class="tbl-wrap">
-        <table class="tbl">
+        <table class="tbl stack">
           <thead>
             <tr><th>가입 시기</th><th>판정에 쓰는 소득</th></tr>
           </thead>
           <tbody>
             <tr><td><b class="nw">2026.7.1 ~ 12.31</b></td><td class="gold">2025년 소득 (전년도)</td></tr>
             <tr><td><b class="nw">2027.1.1 ~ 6.30</b></td><td>2025년 소득 (전전년도)</td></tr>
-            <tr><td><b>2027.7.1 이후</b></td><td class="cy">2026년 소득 ← 올해 오른 연봉이 반영</td></tr>
+            <tr><td><b>2027.7.1 이후</b></td><td class="cy">2026년 소득 ← <span class="nw">올해 오른 연봉이 반영</span></td></tr>
           </tbody>
         </table>
       </div>
@@ -504,40 +528,39 @@
       <div class="sec-title"><span class="badge">5</span> ISA 기본 수치 — 한눈에</div>
 
       <div class="tbl-wrap">
-        <table class="tbl">
+        <table class="tbl stack">
           <thead>
             <tr><th>항목</th><th>내용</th></tr>
           </thead>
           <tbody>
-            <tr><td><b>비과세 한도</b></td><td class="gold">일반형 200만&nbsp;원 / <span class="nw">서민·농어민형</span> 400만&nbsp;원</td></tr>
-            <tr><td><b>초과분 세율</b></td><td>9.9% 분리과세 (지방소득세 포함)&nbsp;· 종합소득에 합산 안 됨</td></tr>
-            <tr><td><b>연 납입한도</b></td><td class="gold">2,000만&nbsp;원 (미사용분 다음 해로 이월)</td></tr>
+            <tr><td><b>비과세 한도</b></td><td class="gold">일반형 200만&nbsp;원 / <span class="nw">서민·농어민형 400만&nbsp;원</span></td></tr>
+            <tr><td><b>초과분 세율</b></td><td>9.9% 분리과세 (지방소득세&nbsp;포함)&nbsp;· 종합소득에 합산 안 됨</td></tr>
+            <tr><td><b>연 납입한도</b></td><td class="gold">2,000만&nbsp;원 <span class="nw">(미사용분 다음 해로 이월)</span></td></tr>
             <tr><td><b>총 납입한도</b></td><td>1억&nbsp;원</td></tr>
             <tr><td><b>의무가입기간</b></td><td>3년&nbsp;· 최대 계약기간 제한 없음</td></tr>
             <tr><td><b>계좌 수</b></td><td class="cy">1인 1계좌 (전 금융회사 합산)</td></tr>
-            <tr><td><b>중도인출</b></td><td>원금 범위 내 가능&nbsp;· 한도 복원 없음&nbsp;· 수익금 인출 시 해지로 간주</td></tr>
-            <tr><td><b>연금전환</b></td><td>만기 후 60일 내&nbsp;· 전환금 10% (최대 300만&nbsp;원) 추가 세액공제</td></tr>
+            <tr><td><b>중도인출</b></td><td>원금 범위 내 가능&nbsp;· <span class="nw">한도 복원 없음</span>&nbsp;· <span class="nw">수익금 인출 시 해지로 간주</span></td></tr>
+            <tr><td><b>연금전환</b></td><td>만기 후 60일 내&nbsp;· 전환금 10% <span class="nw">(최대 300만&nbsp;원)</span> 추가 세액공제</td></tr>
           </tbody>
         </table>
       </div>
 
       <div class="sub-h">일반형 vs <span class="nw">서민·농어민형</span></div>
-      <div class="tbl-wrap">
-        <table class="cmp">
-          <thead>
-            <tr><th>일반형</th><th class="yes"><span class="nw">서민·농어민형</span></th></tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td><b>비과세 200만&nbsp;원</b><br/>소득 요건 없음&nbsp;· 누구나</td>
-              <td><b>비과세 400만&nbsp;원</b><br/>총급여 5,000만&nbsp;원 이하 또는 종합소득 3,800만&nbsp;원 이하<br/>(농어민형은 농어업 소득만 있는 경우)</td>
-            </tr>
-            <tr>
-              <td>개설하면 바로 이 유형<br/>(비대면은 대부분 일반형)</td>
-              <td>홈택스 <b>소득확인증명서</b>로 전환 신청<br/>무소득 성인도 가능</td>
-            </tr>
-          </tbody>
-        </table>
+      <div class="cmp-grid">
+        <div class="cmp-card">
+          <div class="cmp-head">일반형</div>
+          <div class="cmp-body">
+            <p><b>비과세 200만&nbsp;원</b><br/>소득 요건 없음&nbsp;· 누구나</p>
+            <p>개설하면 바로 이 유형<br/>(비대면은 대부분 일반형)</p>
+          </div>
+        </div>
+        <div class="cmp-card yes">
+          <div class="cmp-head"><span class="nw">서민·농어민형</span></div>
+          <div class="cmp-body">
+            <p><b>비과세 400만&nbsp;원</b><br/>총급여 5,000만&nbsp;원 이하 또는&nbsp;종합소득 3,800만&nbsp;원&nbsp;이하<br/>(농어업 소득만&nbsp;있는&nbsp;경우)</p>
+            <p>홈택스 <b>소득확인증명서</b>로 전환&nbsp;신청<br/>무소득 성인도 가능</p>
+          </div>
+        </div>
       </div>
 
       <div class="warn-box">
