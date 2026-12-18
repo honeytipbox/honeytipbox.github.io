@@ -1,0 +1,645 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>자동차 소모품 교환주기 총정리 — 카센터 가기 전 꼭 볼 공식 기준 (+겨울철 차량 관리) | 꿀팁저장소</title>
+  <meta name="description" content="현대·기아 취급설명서는 주행거리와 기간 중 먼저 오는 시점을 기준으로 봅니다. 엔진오일 통상 15,000km 또는 12개월·가혹 7,500km 또는 6개월(가솔린 자연흡기), 브레이크액 50,000km(교통안전공단 40,000km 또는 2년), 냉각수 최초 200,000km 또는 10년, 미션오일 가혹 조건 100,000km. 겨울철 블랙박스 저전압 차단 12.2~12.4V·타이어 공기압 냉간 +2~3psi·에탄올 워셔액 −25℃·와이퍼·예열까지, 과잉 정비를 피하는 확인법 4가지와 함께 정리했습니다." />
+  <link rel="canonical" href="https://honeytipbox.github.io/car-maintenance/" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="꿀팁저장소" />
+  <meta property="og:title" content="자동차 소모품 교환주기 총정리 — 카센터 가기 전 꼭 볼 공식 기준 | 꿀팁저장소" />
+  <meta property="og:description" content="주행거리와 기간 중 먼저 오는 시점이 기준. 통상과 가혹 조건은 주기가 절반까지 차이 납니다. 소모품 13종 공식 주기·과잉 정비 주의점·겨울철 차량 관리 5가지·과잉 정비 확인법 4가지." />
+  <meta property="og:url" content="https://honeytipbox.github.io/car-maintenance/" />
+  <meta property="og:image" content="https://honeytipbox.github.io/og/og-cover.png" />
+  <meta property="og:locale" content="ko_KR" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <style>
+    :root {
+      --bg: #0f172a;
+      --card: #1e293b;
+      --card-soft: #26334a;
+      --border: #3b4a63;
+      --text: #f8fafc;
+      --muted: #d5dde7;
+      --accent: #facc15;
+      --green: #22c55e;
+      --blue: #38bdf8;
+      --mint: #72f5b8;
+      --red: #fb7185;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { -webkit-text-size-adjust: 100%; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", "Noto Sans KR", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      font-size: 21.5px;
+      line-height: 1.72;
+      padding: 26px 16px 60px;
+      -webkit-font-smoothing: antialiased;
+      word-break: keep-all;
+      overflow-wrap: break-word;
+    }
+    .wrap { max-width: 560px; margin: 0 auto; }
+
+    .brand {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: rgba(250, 204, 21, 0.14);
+      border: 1px solid rgba(250, 204, 21, 0.35);
+      color: var(--accent); font-size: 17px; font-weight: 700;
+      padding: 8px 15px; border-radius: 999px; margin-bottom: 16px;
+    }
+    .hub-top {
+      display: flex; width: fit-content; align-items: center; gap: 6px;
+      background: var(--card-soft); border: 1px solid var(--border);
+      color: var(--muted); font-size: 18px; font-weight: 800; text-decoration: none;
+      padding: 10px 16px; border-radius: 999px; margin-bottom: 16px;
+    }
+    .hub-top:active { background: #33425c; }
+    h1 { font-size: clamp(30px, 9.2vw, 36px); font-weight: 800; line-height: 1.34; letter-spacing: -0.02em; margin-bottom: 16px; }
+    h1 span { color: var(--accent); }
+    .lead { font-size: 21px; color: var(--muted); margin-bottom: 20px; }
+    .lead strong { color: #fff; }
+
+    .hero-stat {
+      background: linear-gradient(135deg, #1e293b 0%, #3b2a0e 100%);
+      border: 2px solid var(--accent); border-radius: 18px;
+      padding: 22px 20px; margin-bottom: 22px;
+    }
+    .hero-stat .label { font-size: 18px; color: var(--accent); font-weight: 800; margin-bottom: 9px; }
+    .hero-stat .big { font-size: clamp(31px, 9.4vw, 37px); font-weight: 900; color: #fff; margin-bottom: 12px; letter-spacing: -0.02em; line-height: 1.26; }
+    .hero-stat .sub { font-size: 20px; color: var(--muted); }
+    .hero-stat .sub strong { color: #fde68a; }
+
+    .quicknav { display: flex; flex-wrap: wrap; gap: 9px; margin-bottom: 22px; }
+    .quicknav a {
+      display: inline-block; text-decoration: none; font-size: 19px; font-weight: 800;
+      color: var(--text); background: var(--card-soft); border: 1px solid var(--border);
+      border-radius: 999px; padding: 11px 17px;
+    }
+    .quicknav a:active { background: #33425c; }
+
+    .section { background: var(--card); border: 1px solid var(--border); border-radius: 18px; padding: 22px 19px; margin-bottom: 18px; }
+    .sec-title { font-size: 27px; font-weight: 800; margin-bottom: 15px; display: flex; align-items: flex-start; gap: 10px; line-height: 1.38; text-wrap: balance; }
+    .sec-title .badge {
+      display: inline-flex; align-items: center; justify-content: center; min-width: 35px; height: 35px;
+      border-radius: 9px; background: var(--accent); color: #0f172a; font-size: 19px; font-weight: 900; flex-shrink: 0; margin-top: 3px;
+    }
+    .sec-sub { font-size: 20px; color: var(--muted); margin: -2px 0 16px; }
+    .sec-sub strong { color: #fff; }
+
+    .sub-h { font-size: 23px; font-weight: 800; color: #fff; margin: 24px 0 12px; line-height: 1.45; display: flex; align-items: flex-start; gap: 9px; }
+    .sub-h::before { content: ""; width: 5px; height: 21px; border-radius: 2px; background: var(--accent); flex-shrink: 0; margin-top: 8px; }
+
+    ul.bullets { list-style: none; display: flex; flex-direction: column; gap: 12px; }
+    ul.bullets li { font-size: 21px; line-height: 1.7; padding-left: 20px; position: relative; }
+    ul.bullets li::before { content: "•"; color: var(--accent); font-weight: 900; position: absolute; left: 0; top: 0; }
+    ul.bullets strong { color: #fff; }
+
+    ol.steps { list-style: none; counter-reset: st; display: flex; flex-direction: column; gap: 11px; }
+    ol.steps li { counter-increment: st; position: relative; padding-left: 43px; font-size: 20px; line-height: 1.65; }
+    ol.steps li::before {
+      content: counter(st); position: absolute; left: 0; top: 2px;
+      width: 30px; height: 30px; border-radius: 8px;
+      background: rgba(250, 204, 21, 0.16); border: 1px solid rgba(250, 204, 21, 0.5);
+      color: var(--accent); font-size: 17px; font-weight: 900;
+      display: flex; align-items: center; justify-content: center;
+    }
+    ol.steps li strong { color: #fff; }
+
+    .kpi { background: var(--card-soft); border: 1px solid var(--border); border-radius: 14px; padding: 18px 16px; margin-bottom: 16px; }
+    .kpi .num { font-size: 34px; font-weight: 900; color: var(--accent); line-height: 1.3; letter-spacing: -0.02em; margin-bottom: 9px; }
+    .kpi .num small { font-size: 22px; font-weight: 800; color: var(--text); margin-left: 7px; letter-spacing: 0; }
+    .kpi .cap { font-size: 20px; color: var(--muted); font-weight: 700; line-height: 1.68; }
+    .kpi .cap strong { color: #fff; }
+
+    .sum-list { display: flex; flex-direction: column; gap: 10px; }
+    .sum-item { background: var(--card-soft); border: 1px solid var(--border); border-radius: 14px; padding: 16px; }
+    .sum-top { display: flex; align-items: flex-start; gap: 9px; margin-bottom: 6px; }
+    .sum-num { font-size: 19px; font-weight: 900; color: #0f172a; background: var(--accent); border-radius: 7px; padding: 2px 10px; flex-shrink: 0; margin-top: 2px; }
+    .sum-name { font-size: 22px; font-weight: 800; color: #fff; line-height: 1.4; }
+    .sum-money { font-size: 24px; font-weight: 900; color: var(--accent); margin-bottom: 5px; line-height: 1.35; }
+    .sum-meta { font-size: 19px; color: var(--muted); line-height: 1.65; }
+    .sum-meta b { color: #fff; }
+
+    .tbl-wrap { overflow-x: auto; margin: 0 -4px 4px; }
+    table.tbl { width: 100%; border-collapse: collapse; font-size: 19px; }
+    table.tbl th, table.tbl td { padding: 14px 7px; border-bottom: 1px solid var(--border); text-align: left; vertical-align: top; line-height: 1.62; }
+    table.tbl th { font-size: 18.5px; font-weight: 800; color: var(--muted); background: var(--card-soft); }
+    table.tbl td:first-child, table.tbl th:first-child { padding-left: 9px; padding-right: 4px; min-width: 5.4em; }
+    table.tbl td b { color: #fff; }
+    table.tbl td .gold { color: var(--accent); font-weight: 800; }
+    table.tbl td .cy { color: var(--blue); font-weight: 800; }
+    table.tbl td .kill { color: #fecdd3; font-weight: 800; }
+    table.tbl td .live { color: #86efac; font-weight: 800; }
+    table.tbl td .old { color: #a7b4c6; text-decoration: line-through; }
+    .nw { white-space: nowrap; }
+    .tbl-note { font-size: 18px; color: #b9c5d4; line-height: 1.65; margin-top: 12px; }
+
+    .cmp-grid { display: grid; grid-template-columns: 1fr; gap: 10px; }
+    .cmp-card { display: flex; flex-direction: column; background: var(--card-soft); border: 1px solid var(--border); border-radius: 14px; overflow: hidden; }
+    .cmp-head { font-size: 20px; font-weight: 900; color: var(--text); padding: 12px 14px; background: rgba(148, 163, 184, 0.12); border-bottom: 2px solid var(--border); }
+    .cmp-card.yes { border-color: rgba(34, 197, 94, 0.5); }
+    .cmp-card.yes .cmp-head { color: #86efac; background: rgba(34, 197, 94, 0.14); border-bottom-color: rgba(34, 197, 94, 0.6); }
+    .cmp-body { padding: 14px 14px 15px; display: flex; flex-direction: column; gap: 13px; }
+    .cmp-body p { font-size: 19.5px; line-height: 1.6; color: var(--muted); }
+    .cmp-body p b { color: #fff; }
+
+    .warn-box { margin-top: 18px; background: rgba(251, 113, 133, 0.12); border: 1px solid rgba(251, 113, 133, 0.5); border-radius: 14px; padding: 18px 17px; font-size: 20px; line-height: 1.7; }
+    .warn-box strong { color: #fecdd3; }
+    .ok-box { margin-top: 18px; background: rgba(56, 189, 248, 0.1); border: 1px solid rgba(56, 189, 248, 0.5); border-radius: 14px; padding: 18px 17px; font-size: 20px; line-height: 1.7; }
+    .ok-box strong { color: #bae6fd; }
+
+    .check-item {
+      display: flex; align-items: flex-start; gap: 14px; padding: 16px; border-radius: 13px;
+      background: var(--card-soft); border: 1px solid var(--border); margin-bottom: 10px; cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .check-item:last-of-type { margin-bottom: 0; }
+    .check-item.done { border-color: var(--green); background: rgba(34, 197, 94, 0.12); }
+    .check-box {
+      width: 30px; height: 30px; border-radius: 8px; border: 2px solid var(--accent);
+      display: inline-flex; align-items: center; justify-content: center; font-weight: 900;
+      font-size: 18px; color: #0f172a; flex-shrink: 0; margin-top: 3px;
+    }
+    .check-item.done .check-box { background: var(--green); border-color: var(--green); color: #052e16; }
+    .check-text { min-width: 0; }
+    .check-text strong { display: block; font-size: 21px; margin-bottom: 4px; line-height: 1.5; }
+    .check-text span { font-size: 19px; color: var(--muted); line-height: 1.6; display: block; }
+
+    .cta-btn {
+      display: block; width: 100%; text-align: center; background: var(--accent); color: #0f172a;
+      font-size: 22px; font-weight: 900; text-decoration: none; padding: 20px 18px; border-radius: 15px; margin-top: 16px;
+    }
+    .cta-sub {
+      display: block; width: 100%; text-align: center; color: var(--text); font-size: 20px; font-weight: 800;
+      text-decoration: none; padding: 16px 18px; border-radius: 15px; margin-top: 10px; border: 1px solid var(--border);
+    }
+    .cta-btn:active { filter: brightness(0.94); }
+    .cta-sub:active { background: #33425c; }
+
+    .src-list { display: flex; flex-direction: column; gap: 10px; }
+    .src-item {
+      display: block; text-decoration: none; background: var(--card-soft); border: 1px solid var(--border);
+      border-radius: 13px; padding: 16px 17px; color: var(--text); font-size: 20px; font-weight: 800; line-height: 1.5;
+    }
+    .src-item:active { background: #33425c; }
+    .src-item em { display: block; font-style: normal; font-size: 18px; color: var(--muted); font-weight: 500; margin-top: 5px; line-height: 1.6; }
+
+    .social-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 14px; }
+    .social-btn {
+      display: block; text-align: center; padding: 13px 6px; border-radius: 13px; background: var(--card);
+      border: 1px solid var(--border); color: var(--text); font-size: 17px; font-weight: 800; text-decoration: none; line-height: 1.35;
+    }
+    .social-btn em { display: block; font-style: normal; font-size: 15px; color: #b9c5d4; font-weight: 500; margin-top: 3px; }
+    .footnote { margin-top: 24px; font-size: 17.5px; color: #b9c5d4; line-height: 1.7; }
+
+    @media (max-width: 400px) {
+      body { padding: 22px 13px 52px; font-size: 21px; }
+      .lead { font-size: 20px; }
+      .hero-stat { padding: 20px 16px; }
+      .kpi { padding: 17px 14px; }
+      .kpi .num { font-size: 31px; }
+      table.tbl { font-size: 18.5px; }
+      table.tbl th { font-size: 18px; }
+      .section { padding: 20px 15px; }
+      .sec-title { font-size: 26px; }
+      .sub-h { font-size: 22px; }
+      .sum-name { font-size: 21px; }
+      .sum-money { font-size: 23px; }
+      .sum-meta { font-size: 18.5px; }
+    }
+
+    /* ── 모바일(≤480px): 설명이 긴 2열 표는 제목 위·설명 아래 카드형 행으로 쌓는다 ── */
+    @media (max-width: 480px) {
+      table.tbl.stack, table.tbl.stack tbody, table.tbl.stack tr, table.tbl.stack td { display: block; width: 100%; }
+      table.tbl.stack thead { display: none; }
+      table.tbl.stack { border-collapse: separate; font-size: 20px; }
+      table.tbl.stack tr {
+        background: var(--card-soft); border: 1px solid var(--border); border-radius: 13px;
+        padding: 13px 15px 14px; margin-bottom: 10px;
+      }
+      table.tbl.stack tr:last-child { margin-bottom: 0; }
+      table.tbl.stack td { border: 0; padding: 0; min-width: 0; line-height: 1.58; }
+      table.tbl.stack td:first-child { font-size: 20px; font-weight: 800; line-height: 1.42; margin-bottom: 3px; }
+      table.tbl.stack td:first-child b { color: var(--accent); }
+      table.tbl.stack td:last-child { color: var(--muted); }
+      table.tbl.stack td b { color: #fff; }
+      table.tbl.stack td .gold { color: var(--accent); }
+      table.tbl.stack td .cy { color: var(--blue); }
+      table.tbl.stack td .live { color: #86efac; }
+
+      /* 3열 숫자 비교표(8월 정부안 vs 지금)는 3열 그대로 두고 글자만 키움 */
+      table.tbl.cmp3 { font-size: 19.5px; }
+      table.tbl.cmp3 th { font-size: 18.5px; }
+
+      /* 일반형 vs 서민·농어민형 카드: 모바일 본문 20px */
+      .cmp-body p { font-size: 20px; }
+    }
+
+    /* 자동차 소모품 가이드 — 4항목 행 내부 라벨 */
+    table.tbl.stack td .lbl { color: var(--accent); font-weight: 800; }
+    table.tbl.stack td .sep { color: #64748b; padding: 0 4px; }
+    </style>
+</head>
+
+<body>
+  <div class="wrap">
+    <div class="brand">🍯 꿀팁저장소&nbsp;· @honey.tipbox</div>
+    <a class="hub-top" href="https://honeytipbox.github.io/">← 꿀팁저장소 가이드 모음</a>
+
+    <h1>자동차 소모품<br/>교환주기<br/><span>공식 기준</span> 총정리</h1>
+    <p class="lead">
+      <strong>현대·기아 취급설명서는 ‘주행거리’와 ‘기간’ 중 먼저 오는 시점</strong>을 기준으로 봅니다.
+      같은 엔진오일도 통상 조건과 가혹 조건에서 주기가 <strong>절반</strong>까지 차이 나고,
+      “3,000~5,000km마다 무조건 갈아야 한다”는 말과 공식 매뉴얼도 다릅니다.
+      소모품 13종의 공식 주기, 조기 교체 권유 주의점, 겨울철 차량 관리 5가지,
+      과잉 정비를 피하는 확인법 4가지를 공식 자료로 정리했습니다.
+    </p>
+
+    <div class="hero-stat">
+      <div class="label">한 줄 요약</div>
+      <div class="big">주행거리·기간 중<br/>먼저 오는 시점<br/>가혹 조건은 절반</div>
+      <div class="sub">
+        엔진오일 통상 <strong>15,000km 또는 12개월</strong>(가솔린 자연흡기)&nbsp;· 가혹
+        <strong>7,500km 또는 6개월</strong>&nbsp;· 엔진오일 첨가제는 매뉴얼상 <strong>사용 금지</strong>.
+        2026년 12월 기준 현대·기아 최신 취급설명서 안내이며, 차종·엔진별로 다를 수 있습니다.
+      </div>
+    </div>
+
+    <div class="quicknav">
+      <a href="#s0">30초 요약</a>
+      <a href="#s1">교환주기 표</a>
+      <a href="#s2">통상 vs 가혹</a>
+      <a href="#s3">조기 교체 주의</a>
+      <a href="#s4">겨울철 차량 관리</a>
+      <a href="#s5">과잉 정비 확인법</a>
+      <a href="#s6">자주 묻는 질문</a>
+      <a href="#s7">체크리스트</a>
+      <a href="#s8">공식 자료</a>
+    </div>
+
+    <!-- 0 -->
+    <div class="section" id="s0">
+      <div class="sec-title"><span class="badge">✓</span> 30초 요약 — 이것만 기억하세요</div>
+      <div class="sum-list">
+        <div class="sum-item">
+          <div class="sum-top"><span class="sum-num">①</span><span class="sum-name">주행거리와 기간 중 ‘먼저 오는 시점’</span></div>
+          <div class="sum-money">통상인지·가혹인지 먼저 확인</div>
+          <div class="sum-meta">출퇴근 정체·단거리 반복·겨울철 한랭지 주행·공회전 등은 매뉴얼의 <b>가혹 조건(12가지)</b> — 주기가 <b>절반 수준</b>으로 짧아집니다&nbsp;· 주행이 적어도 기간이 오면 교체 시점</div>
+        </div>
+        <div class="sum-item">
+          <div class="sum-top"><span class="sum-num">②</span><span class="sum-name">엔진오일 — 통상 15,000km·12개월</span></div>
+          <div class="sum-money">가혹이면 7,500km·6개월</div>
+          <div class="sum-meta">가솔린 자연흡기·LPI 기준&nbsp;· 터보(T-GDi) <b>10,000km → 가혹 5,000km</b>&nbsp;· 디젤 <b>20,000km → 가혹 10,000km</b>&nbsp;· <b>엔진플러싱·오일 첨가제는 매뉴얼상 사용 금지</b></div>
+        </div>
+        <div class="sum-item">
+          <div class="sum-top"><span class="sum-num">③</span><span class="sum-name">“미리 갈으라”는 말, 숫자로 대조</span></div>
+          <div class="sum-money">브레이크액 5만&nbsp;· 냉각수 20만</div>
+          <div class="sum-meta">브레이크액 최신 매뉴얼 <b>매 50,000km</b>(교통안전공단·구형 <b>40,000km 또는 2년</b>)&nbsp;· 냉각수 <b>최초 200,000km 또는 10년</b>&nbsp;· 미션오일 <b>통상 무점검·무교체, 가혹 조건만 100,000km</b></div>
+        </div>
+        <div class="sum-item">
+          <div class="sum-top"><span class="sum-num">④</span><span class="sum-name">겨울철 차량 관리 5가지</span></div>
+          <div class="sum-money">차단전압·공기압·워셔액·와이퍼·예열</div>
+          <div class="sum-meta">블랙박스 저전압 차단 <b>12.2~12.4V</b>&nbsp;· 타이어 공기압 <b>냉간에 +2~3psi</b>&nbsp;· 에탄올 워셔액 <b>−25℃ 이하</b>&nbsp;· 와이퍼는 <b>얼음 녹인 뒤</b>&nbsp;· 예열은 <b>30초~1분 뒤 저속 주행</b></div>
+        </div>
+      </div>
+      <div class="warn-box">
+        <strong>“3,000~5,000km마다 무조건 교체”는 매뉴얼과 다릅니다.</strong>
+        매뉴얼보다 30% 이상 짧은 주기를 권하면 이유를 묻고, 내 차 취급설명서와 대조해 보세요.
+        냉각수·브레이크액·미션오일처럼 <strong>조기 교체 영업이 잦은 항목</strong>이 따로 있습니다.
+      </div>
+    </div>
+
+    <!-- 1 -->
+    <div class="section" id="s1">
+      <div class="sec-title"><span class="badge">1</span> 소모품 13종 — 공식 매뉴얼 기준</div>
+      <p class="sec-sub">현대 그랜저(GN7)·쏘나타(DN8·HEV)·기아 쏘렌토(MQ4) 최신 취급설명서와 국토교통부 자동차365·한국교통안전공단 자료 기준입니다. <strong>내 차는 차종·엔진이 다르면 숫자가 달라집니다.</strong></p>
+
+      <div class="sub-h">엔진·필터류</div>
+      <div class="tbl-wrap">
+        <table class="tbl stack">
+          <thead><tr><th>소모품</th><th>공식 기준 · 주의 · 비용</th></tr></thead>
+          <tbody>
+            <tr>
+              <td><b>엔진오일·오일필터</b></td>
+              <td><span class="lbl">통상</span> 가솔린 자연흡기/LPI 15,000km 또는 12개월&nbsp;· 터보(T-GDi) 10,000km 또는 12개월&nbsp;· 하이브리드 10,000~15,000km 또는 12개월&nbsp;· 디젤 20,000km 또는 12개월<br/>
+              <span class="lbl">가혹</span> 자연흡기/LPI 7,500km 또는 6개월&nbsp;· 터보 5,000km 또는 6개월&nbsp;· 하이브리드 5,000~7,500km 또는 6개월&nbsp;· 디젤 10,000km 또는 6개월<br/>
+              <span class="lbl">주의</span> 3,000~5,000km 무조건 교체·<b>엔진플러싱·오일 첨가제</b> 권유 — 매뉴얼은 <b>엔진오일 첨가제 사용 금지</b><br/>
+              <span class="lbl">비용</span> 공업사 5~12만&nbsp;원&nbsp;/ 서비스센터 7~15만&nbsp;원</td>
+            </tr>
+            <tr>
+              <td><b>에어클리너</b><br/>(엔진 흡기필터)</td>
+              <td><span class="lbl">통상</span> 10,000km마다 점검, 40,000km마다 교체<br/>
+              <span class="lbl">가혹</span> 상태에 따라 수시 점검·교체<br/>
+              <span class="lbl">주의</span> 엔진오일 교환 때마다 무조건 동시 교체 권유<br/>
+              <span class="lbl">비용</span> 1~2만&nbsp;원 (셀프 가능)</td>
+            </tr>
+            <tr>
+              <td><b>에어컨(캐빈) 필터</b></td>
+              <td><span class="lbl">통상</span> 12개월 또는 15,000km 교체 (차종별 12개월 점검)<br/>
+              <span class="lbl">가혹</span> 먼지·정체 잦으면 수시 교체<br/>
+              <span class="lbl">주의</span> 공임 포함 고가 교체 권유 — 글로브박스 열면 5분 셀프<br/>
+              <span class="lbl">비용</span> 1~3만&nbsp;원 (부품 8천~2만&nbsp;원)</td>
+            </tr>
+            <tr>
+              <td><b>와이퍼 블레이드</b></td>
+              <td><span class="lbl">통상</span> 고정 수치 없음 — 닦임 상태·줄무늬·소음 기준<br/>
+              <span class="lbl">주의</span> 주기 도래라며 무조건 교체 권유<br/>
+              <span class="lbl">비용</span> 1~4만&nbsp;원 (셀프 가능)</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="sub-h">브레이크·냉각·타이어·배터리</div>
+      <div class="tbl-wrap">
+        <table class="tbl stack">
+          <thead><tr><th>소모품</th><th>공식 기준 · 주의 · 비용</th></tr></thead>
+          <tbody>
+            <tr>
+              <td><b>브레이크 패드</b></td>
+              <td><span class="lbl">통상</span> 고정 교체 거리 없음 — 매 10,000km마다 점검, 잔여 3mm 이하·금속 마찰음 시 교체 (하이브리드는 회생제동으로 마모 느림)<br/>
+              <span class="lbl">주의</span> 패드 갈 때 <b>디스크 무조건 동시 교체</b>·표면 녹만으로 교체 권유 (보통 패드 2~3회당 디스크 1회)<br/>
+              <span class="lbl">비용</span> 앞 축당 7~15만&nbsp;원&nbsp;/ 서비스센터 15~30만&nbsp;원</td>
+            </tr>
+            <tr>
+              <td><b>브레이크액(오일)</b></td>
+              <td><span class="lbl">통상</span> 최신 매뉴얼 <b>매 50,000km 교체</b>&nbsp;· 교통안전공단·구형 기준 <b>40,000km 또는 2년</b><br/>
+              <span class="lbl">가혹</span> 주행이 짧아도 <b>수분 3% 이상</b>이면 교체<br/>
+              <span class="lbl">주의</span> 수분 측정 없이 다른 정비와 묶어 조기 교체 권유&nbsp;/ 반대로 안 갈고 방치하는 대표 항목<br/>
+              <span class="lbl">비용</span> 5~10만&nbsp;원</td>
+            </tr>
+            <tr>
+              <td><b>냉각수(부동액)</b></td>
+              <td><span class="lbl">통상</span> <b>최초 200,000km 또는 10년</b>, 이후 <b>매 40,000km 또는 2년</b><br/>
+              <span class="lbl">주의</span> 출고 2~4년 차에 ‘2년·4만km 주기’라며 조기 교체 영업<br/>
+              <span class="lbl">비용</span> 공업사 3~6만&nbsp;원~ (평균 7~15만&nbsp;원)</td>
+            </tr>
+            <tr>
+              <td><b>타이어 &amp; 위치교환</b></td>
+              <td><span class="lbl">통상</span> 위치교환 <b>매 10,000km 또는 12개월</b>&nbsp;· 타이어는 <b>마모한계선 1.6mm</b>·제조 후 4~5년 경화 기준<br/>
+              <span class="lbl">주의</span> 4~5년 미만·트레드 충분한데 4짝 일괄 교체 권유<br/>
+              <span class="lbl">비용</span> 4개 40~80만&nbsp;원</td>
+            </tr>
+            <tr>
+              <td><b>배터리 (12V)</b></td>
+              <td><span class="lbl">통상</span> 고정 거리 없음 — 일일 점검&nbsp;· 업계·소비자원 기준 MF 3~4년 / AGM 5~6년&nbsp;· 시동 전 <b>12.4V 미만</b>이면 점검<br/>
+              <span class="lbl">주의</span> 전압·충전계통 확인 없이 2~3년 만에 무조건 교체 권유<br/>
+              <span class="lbl">비용</span> 일반 MF 8~15만&nbsp;원&nbsp;· ISG용 AGM 15~26만&nbsp;원</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="sub-h">점화·연료·변속기·벨트</div>
+      <div class="tbl-wrap">
+        <table class="tbl stack">
+          <thead><tr><th>소모품</th><th>공식 기준 · 주의 · 비용</th></tr></thead>
+          <tbody>
+            <tr>
+              <td><b>점화플러그</b><br/>(가솔린·LPI)</td>
+              <td><span class="lbl">통상</span> 자연흡기(G2.0·L2.0·G2.5) <b>150,000~165,000km</b>&nbsp;· 터보(G1.6·G2.5 T-GDi) <b>70,000~75,000km</b><br/>
+              <span class="lbl">주의</span> 4만km대 조기 교체·점화코일 무조건 세트 교체 권유<br/>
+              <span class="lbl">비용</span> 4기통 8~18만&nbsp;원 (공업사 3~10만&nbsp;원~)</td>
+            </tr>
+            <tr>
+              <td><b>연료필터</b></td>
+              <td><span class="lbl">통상</span> 가솔린 <b>무교체</b> (차량 수명과 동일, 증상 시만)&nbsp;· 디젤(D2.2 등) <b>30,000km 점검, 60,000km 교체</b><br/>
+              <span class="lbl">가혹</span> 디젤 수분 경고등 점등 시 즉시 물 배출<br/>
+              <span class="lbl">주의</span> 가솔린 차주에게 예방 차원 교체 권유<br/>
+              <span class="lbl">비용</span> 디젤 기준 5~10만&nbsp;원대 (차종·공임별 상이)</td>
+            </tr>
+            <tr>
+              <td><b>미션오일</b><br/>(자동·DCT·IVT)</td>
+              <td><span class="lbl">통상</span> <b>무점검·무교체</b> (일부 DCT 6만km/48개월 점검)<br/>
+              <span class="lbl">가혹</span> <b>매 100,000km 교체</b> (일부 DCT 12만km)<br/>
+              <span class="lbl">주의</span> 3~5만km 차주에게 “오일 색이 검다”며 조기 교체 권유<br/>
+              <span class="lbl">비용</span> 공업사 8~16만&nbsp;원&nbsp;/ 서비스센터 20~40만&nbsp;원</td>
+            </tr>
+            <tr>
+              <td><b>겉벨트</b><br/>(구동벨트)</td>
+              <td><span class="lbl">통상</span> 가솔린 <b>최초 90,000km 또는 72개월 점검</b>, 이후 <b>30,000km 또는 24개월 점검</b>&nbsp;· 하이브리드(HSG 벨트) 10,000~15,000km 점검, 100,000~105,000km 또는 48개월 교체<br/>
+              <span class="lbl">주의</span> 균열·소음 없는데 4~5만km에 조기 교체 권유<br/>
+              <span class="lbl">비용</span> 5~15만&nbsp;원</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="tbl-note">※ 예상 비용은 국산 승용차·공임 포함 기준의 범위로, 차종·지역·부품(순정/OEM)에 따라 달라집니다. 주기와 비용은 <b>‘현대·기아 최신 취급설명서’와 ‘카센터 관행’을 대조한 참고치</b>이며, 실제 정비 전 내 차 취급설명서 확인이 우선입니다.</p>
+    </div>
+
+    <!-- 2 -->
+    <div class="section" id="s2">
+      <div class="sec-title"><span class="badge">2</span> 통상 조건 vs 가혹 조건 — 내 차는 어디?</div>
+
+      <div class="kpi">
+        <div class="num">먼저 오는 시점<small>주행거리 vs 기간</small></div>
+        <div class="cap">
+          현대·기아 디지털 취급설명서는 <strong>‘주행거리’와 ‘기간’ 중 먼저 도래하는 시점</strong>을 기준으로 정비하라고 안내합니다.
+          그리고 <strong>출퇴근 정체·단거리 반복·겨울철 한랭지 주행·공회전·추천 외 오일 사용</strong> 등은
+          <strong>가혹 조건(12가지)</strong>에 해당해 주기가 <strong>절반 수준</strong>으로 짧아집니다.
+          “내 차는 통상”이라고 생각했는데 도심 출퇴근이면 매뉴얼 기준으로는 가혹 조건인 경우가 많습니다.
+        </div>
+      </div>
+
+      <div class="tbl-wrap">
+        <table class="tbl stack">
+          <thead><tr><th>엔진</th><th>통상 → 가혹 (엔진오일·오일필터)</th></tr></thead>
+          <tbody>
+            <tr><td><b>가솔린 자연흡기·LPI</b></td><td>15,000km 또는 12개월 <span class="sep">→</span> <b>7,500km 또는 6개월</b></td></tr>
+            <tr><td><b>가솔린 터보 (T-GDi)</b></td><td>10,000km 또는 12개월 <span class="sep">→</span> <b>5,000km 또는 6개월</b></td></tr>
+            <tr><td><b>하이브리드</b></td><td>10,000~15,000km 또는 12개월 <span class="sep">→</span> <b>5,000~7,500km 또는 6개월</b></td></tr>
+            <tr><td><b>디젤</b></td><td>20,000km 또는 12개월 <span class="sep">→</span> <b>10,000km 또는 6개월</b></td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="warn-box">
+        <strong>연 5,000km 미만이어도 안심은 금물입니다.</strong>
+        주행거리만 보고 안 바꾸면 <strong>‘또는 12개월·6개월’</strong> 기간이 먼저 도래합니다.
+        오일·브레이크액은 짧은 주행에서도 시간이 지나면 산화·흡습됩니다.
+      </div>
+    </div>
+
+    <!-- 3 -->
+    <div class="section" id="s3">
+      <div class="sec-title"><span class="badge">3</span> “미리 갈으라”는 말, 무엇을 주의할까</div>
+      <p class="sec-sub">카센터가 나쁘다는 뜻이 아닙니다. <strong>매뉴얼 숫자와 비교</strong>하면 판단이 쉬워지는 항목들입니다.</p>
+      <ul class="bullets">
+        <li><strong>브레이크액</strong> — 최신 매뉴얼은 <b>매 50,000km</b>, 한국교통안전공단·구형 기준은 <b>40,000km 또는 2년</b>입니다. 주행이 짧아도 <b>수분이 3% 이상</b>이면 교체할 때입니다. “다른 정비하니 같이 갈자”는 말에는 <b>수분 테스터기 수치(3% 이상 여부)</b>를 먼저 요청해 보세요.</li>
+        <li><strong>냉각수(부동액)</strong> — <b>최초 200,000km 또는 10년</b>, 이후 <b>매 40,000km 또는 2년</b>이 공식 주기입니다. 출고 2~4년 차에 “2년·4만km 주기”라며 조기 교체를 권하면 내 차 매뉴얼을 확인해 보세요.</li>
+        <li><strong>미션오일</strong> — 통상 조건은 <b>무점검·무교체</b>, 가혹 조건에서만 <b>매 100,000km 교체</b>입니다. 3~5만km에 “오일 색이 검다”며 권하는 말은 매뉴얼 기준과 비교해 보세요. (일부 DCT는 6만km·48개월 점검)</li>
+        <li><strong>점화플러그</strong> — 자연흡기 <b>150,000~165,000km</b>, 터보 <b>70,000~75,000km</b>가 기준이라 4만km대 조기 교체·점화코일 무조건 세트 교체는 확인이 필요합니다.</li>
+        <li><strong>연료필터</strong> — 가솔린은 <b>무교체</b>(증상 시만), 디젤은 <b>30,000km 점검·60,000km 교체</b>입니다. 수분 경고등이 켜지면 즉시 정비소에서 물을 빼야 합니다.</li>
+        <li><strong>겉벨트</strong> — 가솔린 <b>최초 90,000km 또는 72개월 점검</b>, 이후 <b>30,000km 또는 24개월 점검</b>. 균열·소음이 없는데 4~5만km에 교체를 권하면 매뉴얼을 확인해 보세요.</li>
+        <li><strong>배터리</strong> — 전압·충전계통 확인 없이 “2~3년 됐으니 무조건” 교체보다, <b>시동 전 12.4V 미만</b>인지 점검을 받는 것이 순서입니다.</li>
+      </ul>
+      <div class="ok-box">
+        <strong>정비명세서는 사진으로 남기세요.</strong>
+        부품명·부품비·공임을 분리해 적어 달라고 요청하고, 정비명세서를 사진으로 저장해 두면
+        <strong>다음 교체 시점의 근거</strong>가 됩니다.
+      </div>
+    </div>
+
+    <!-- 4 -->
+    <div class="section" id="s4">
+      <div class="sec-title"><span class="badge">4</span> 겨울철 차량 관리 5가지 — 한파 대비</div>
+
+      <div class="sum-list">
+        <div class="sum-item">
+          <div class="sum-top"><span class="sum-num">①</span><span class="sum-name">배터리·블랙박스 — 저전압 차단 12.2~12.4V</span></div>
+          <div class="sum-money">출고 기본값(11.6~12.0V)은 겨울엔 낮습니다</div>
+          <div class="sum-meta">영하 10℃ 이하에서 배터리 성능은 최대 <b>50~60%</b> 수준으로 떨어지고, 겨울 긴급출동의 약 <b>60.4%</b>가 배터리 충전 출동입니다. 2채널 블랙박스 주차 녹화는 시간당 <b>250~400mA</b>를 소모하므로, 겨울철(11~3월)에는 저전압 차단을 <b>12.2~12.4V</b>로 올리고 녹화 종료 타이머를 함께 거세요. 장기 주차 시 <b>주 1회 10~30분 이상</b> 주행·충전을 권장합니다.</div>
+        </div>
+        <div class="sum-item">
+          <div class="sum-top"><span class="sum-num">②</span><span class="sum-name">타이어 공기압 — 냉간에 권장보다 2~3psi 높게</span></div>
+          <div class="sum-money">기온 10℃ 내려가면 1~2psi씩 빠집니다</div>
+          <div class="sum-meta">TPMS 경고등은 권장 공기압보다 <b>20~25% 이상</b> 낮아졌을 때 점등됩니다. 적정 공기압은 타이어 옆면이 아니라 <b>운전석 문 안쪽(B필러) 라벨</b> 기준(승용차 대개 33~36psi). 겨울에는 수축을 고려해 권장값보다 약 <b>10%(2~3psi) 높게</b>, 주행 전 <b>3시간 이상 식힌 냉간 상태</b>에서 재세요. <b>한 바퀴만 유독 낮으면 실펑크</b>를 의심하고, 윈터 타이어는 4바퀴 모두 장착이 원칙입니다.</div>
+        </div>
+        <div class="sum-item">
+          <div class="sum-top"><span class="sum-num">③</span><span class="sum-name">워셔액·부동액 — 에탄올 −25℃ 이하 원액</span></div>
+          <div class="sum-money">여름용 남은 탱크에 섞지 마세요</div>
+          <div class="sum-meta">환경부 고시상 워셔액 메탄올 함량은 <b>0.6% 이하</b>. 주성분이 <b>에탄올</b>이고 <b>어는점 −25℃ 이하</b>·안전확인 신고번호가 표기된 제품을 <b>원액 그대로</b> 쓰세요. 여름용이 남은 탱크에 물·겨울용을 섞으면 어는점이 올라가 동결 위험이 커집니다. 냉각수·부동액은 기본 <b>5:5</b>, 혹한기에는 부동액 비중을 높여 <b>4:6</b>까지 맞추는 것이 동파 예방에 유리합니다.</div>
+        </div>
+        <div class="sum-item">
+          <div class="sum-top"><span class="sum-num">④</span><span class="sum-name">와이퍼 — 얼음을 녹인 뒤 작동</span></div>
+          <div class="sum-money">얼어붙은 채 작동하면 고무·모터 손상</div>
+          <div class="sum-meta">밤새 눈·서리로 와이퍼가 앞유리에 얼어붙은 상태에서 바로 작동하면 고무 찢김과 모터 손상이 생깁니다. 시동 후 <b>히터(앞유리 성에 제거 방향)</b>로 열기가 돌고 얼음을 제거한 뒤 작동하세요. 눈이 쌓여 와이퍼가 일시 정지하는 현상은 파손 방지 기능입니다. 혹한기 평지 노상 주차는 <b>P단 + 고임목</b>이 권장됩니다(주차 브레이크 동결 방지).</div>
+        </div>
+        <div class="sum-item">
+          <div class="sum-top"><span class="sum-num">⑤</span><span class="sum-name">디젤·예열 — 30초~1분 뒤 저속 주행</span></div>
+          <div class="sum-money">제자리 5~10분 공회전 대신</div>
+          <div class="sum-meta">겨울 경유는 유동점 영하 23℃ 이하 동절기용이 공급되지만, 가을 이전 주유분이 남았거나 연료탱크가 비면 결로로 수분이 고일 수 있습니다. <b>연료는 절반 이상 채워 두고</b>, 수분 경고등이 켜지면 즉시 정비소에서 물을 빼세요. (요소수는 영하 11℃ 이하 장기 방치 시 얼 수 있으나 시동 후 주행 30~60분 내 자동 해동됩니다.) <b>예열</b>은 디젤의 경우 시동 전 ON에서 <b>예열등(돼지꼬리) 소등(3~5초) 후 시동</b>, 영하 10℃ 이하 혹한기엔 2~3회 반복이 핵심이고, 시동 후에는 가솔린·디젤 모두 <b>30초~1분 대기 후 초반 5분간 저속 주행</b>이 엔진·변속기 보호와 DPF 카본 예방에 유리합니다.</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 5 -->
+    <div class="section" id="s5">
+      <div class="sec-title"><span class="badge">5</span> 과잉 정비를 피하는 확인법 4가지</div>
+      <ol class="steps">
+        <li><strong>‘전체 점검 후 견적’ 대신 내 차 디지털 취급설명서 대조</strong> — 현대·기아 웹 취급설명서에서 엔진별 주기를 확인하고, 정비소가 매뉴얼보다 <b>30% 이상 짧은 주기</b>를 권하면 보류하세요.</li>
+        <li><strong>‘예방 차원’에는 실제 수치·육안 확인 요청</strong> — 브레이크액은 <b>수분 테스터기(3% 이상 여부)</b>, 패드는 <b>잔여 두께(3mm 이하 여부)</b>, 타이어는 <b>DOT 제조일자·마모한계선(1.6mm)</b>을 직접 눈으로 확인하세요.</li>
+        <li><strong>‘묶음·클리닝’ 거르기</strong> — “이왕 보닛 연 김에”라며 권하는 <b>엔진플러싱·첨가제·약품식 흡기/연소실 클리닝·냉각수 조기 교체</b>는 당장 주행 이상이 없다면 거절하세요. 매뉴얼은 엔진오일 첨가제 사용을 금지하고 있습니다.</li>
+        <li><strong>부품비·공임 분리 견적 &amp; 교체품 확인</strong> — 순정/OEM 구분과 공임을 따로 확인하고, <b>정비명세서를 사진으로 저장</b>해 다음 교체 시점의 근거로 남기세요.</li>
+      </ol>
+      <div class="warn-box">
+        <strong>보증기간 안이라면 더 조심하세요.</strong>
+        보증기간 내 무상 점검·수리는 공식 서비스센터가 유리하지만, 보증 종료 후 단순 소모품은
+        공임 차이가 커 동네 공업사·공임 비교 플랫폼을 찾는 차주가 많습니다.
+        어느 쪽이든 <strong>매뉴얼 주기와 정비명세서</strong>를 기준으로 확인하세요.
+      </div>
+    </div>
+
+    <!-- 6 -->
+    <div class="section" id="s6">
+      <div class="sec-title"><span class="badge">6</span> 자주 묻는 질문</div>
+      <ul class="bullets">
+        <li><strong>제 차가 통상 조건인지 가혹 조건인지 어떻게 아나요?</strong><br/>매뉴얼의 가혹 조건(12가지)을 하나씩 대조해 보세요. 출퇴근 정체·단거리 반복·공회전·겨울철 한랭지 주행·추천 외 오일 사용 등이 해당되면 가혹 조건으로 봅니다.</li>
+        <li><strong>3,000~5,000km마다 엔진오일을 갈아야 하나요?</strong><br/>매뉴얼의 통상 주기는 가솔린 자연흡기 기준 <b>15,000km 또는 12개월</b>입니다. 가혹 조건이면 <b>7,500km 또는 6개월</b>. 3,000~5,000km 무조건 교체는 매뉴얼보다 짧습니다.</li>
+        <li><strong>미션오일은 정말 평생 안 갈아도 되나요?</strong><br/>매뉴얼상 통상 조건은 <b>무점검·무교체</b>, 가혹 조건에서 <b>매 100,000km 교체</b>입니다. 3~5만km에 “오일 색이 검다”며 권하면 매뉴얼을 확인하세요.</li>
+        <li><strong>냉각수는 2년마다 갈아야 하나요?</strong><br/>공식 주기는 <b>최초 200,000km 또는 10년</b>, 이후 <b>매 40,000km 또는 2년</b>입니다. 출고 2~4년 차에 2년 주기라며 조기 교체를 권하면 내 차 매뉴얼을 대조해 보세요.</li>
+        <li><strong>브레이크액은 언제 갈아야 하나요?</strong><br/>최신 매뉴얼은 <b>매 50,000km</b>, 교통안전공단·구형 기준은 <b>40,000km 또는 2년</b>입니다. 주행이 짧아도 <b>수분 3% 이상</b>이면 교체합니다.</li>
+        <li><strong>연 5,000km 미만인데 오일을 갈아야 하나요?</strong><br/>네. <b>주행거리와 기간 중 먼저 오는 시점</b>이 기준이라 12개월(가혹 6개월)이 먼저 오면 교체 시점입니다.</li>
+        <li><strong>겨울철 타이어 공기압은 얼마로?</strong><br/>운전석 문 안쪽 라벨의 권장값보다 약 <b>10%(2~3psi) 높게</b>, 주행 전 <b>냉간 상태</b>에서 맞춥니다. 한 바퀴만 낮으면 실펑크를 의심하세요.</li>
+        <li><strong>와이퍼가 얼어붙었을 때는?</strong><br/>바로 작동하지 말고 히터로 성에를 녹이고 얼음을 제거한 뒤 작동하세요. 디젤은 예열등 소등 후 시동, 시동 후에는 30초~1분 뒤 저속 주행입니다.</li>
+      </ul>
+      <p class="tbl-note">※ 위 내용은 공식 매뉴얼·공공기관 자료와 정비 관행을 대조한 안내입니다. 개별 차량 상태·정비소 판단이 우선이며, 안전과 직결된 이상(브레이크 마찰음·수분 경고등 등)은 즉시 정비소에서 점검받으세요.</p>
+    </div>
+
+    <!-- 7 -->
+    <div class="section" id="s7">
+      <div class="sec-title"><span class="badge">✓</span> 카센터 가기 전 체크리스트</div>
+      <div class="check-item" onclick="toggleCheck(this)">
+        <div class="check-box"></div>
+        <div class="check-text"><strong>① 내 차 디지털 취급설명서에서 엔진별 주기 확인</strong>
+          <span>현대·기아 웹 취급설명서&nbsp;· 주행거리와 기간 중 먼저 오는 시점</span></div>
+      </div>
+      <div class="check-item" onclick="toggleCheck(this)">
+        <div class="check-box"></div>
+        <div class="check-text"><strong>② 내 주행이 통상인지 가혹 조건인지 대조</strong>
+          <span>출퇴근 정체·단거리·한랭지 주행·공회전 → 가혹 조건이면 주기 절반</span></div>
+      </div>
+      <div class="check-item" onclick="toggleCheck(this)">
+        <div class="check-box"></div>
+        <div class="check-text"><strong>③ 엔진오일 통상 15,000km·12개월 (자연흡기 기준) 기억</strong>
+          <span>가혹 7,500km·6개월&nbsp;· 엔진플러싱·오일 첨가제는 매뉴얼상 사용 금지</span></div>
+      </div>
+      <div class="check-item" onclick="toggleCheck(this)">
+        <div class="check-box"></div>
+        <div class="check-text"><strong>④ 견적에 조기 교체 항목이 있으면 수치·육안 확인 요청</strong>
+          <span>브레이크액 수분 3%&nbsp;· 패드 잔여 3mm&nbsp;· 타이어 마모한계선 1.6mm·DOT 제조일자</span></div>
+      </div>
+      <div class="check-item" onclick="toggleCheck(this)">
+        <div class="check-box"></div>
+        <div class="check-text"><strong>⑤ 겨울 전 블랙박스 저전압 차단 12.2~12.4V로 올리기</strong>
+          <span>녹화 종료 타이머 병행&nbsp;· 장기 주차 시 주 1회 10~30분 주행</span></div>
+      </div>
+      <div class="check-item" onclick="toggleCheck(this)">
+        <div class="check-box"></div>
+        <div class="check-text"><strong>⑥ 타이어 공기압은 냉간에 권장 +2~3psi</strong>
+          <span>운전석 문 안쪽 라벨 기준&nbsp;· 한 바퀴만 낮으면 실펑크 의심</span></div>
+      </div>
+      <div class="check-item" onclick="toggleCheck(this)">
+        <div class="check-box"></div>
+        <div class="check-text"><strong>⑦ 에탄올 워셔액(−25℃ 이하) 원액·와이퍼·예열 습관 챙기기</strong>
+          <span>와이퍼는 얼음 녹인 뒤&nbsp;· 예열은 30초~1분 뒤 초반 5분 저속 주행</span></div>
+      </div>
+
+      <a class="cta-btn" href="https://www.car365.go.kr/ccpt/carlife/operate/carImprmnView.do?_menuId=M620302000" target="_blank" rel="noopener">🚗 국토교통부 자동차365에서 정비주기 확인하기</a>
+      <a class="cta-sub" href="https://ownersmanual.hyundai.com/full_webhelp/GN7/2026/ko_KR/id6b219dd157c.html" target="_blank" rel="noopener">📖 현대 디지털 취급설명서(예시: 그랜저 GN7 정기점검) 열기 →</a>
+    </div>
+
+    <!-- 8 -->
+    <div class="section" id="s8">
+      <div class="sec-title"><span class="badge">8</span> 공식 자료 바로가기</div>
+      <p class="sec-sub">주기·조건은 차종과 연식에 따라 달라집니다. <strong>내 차 취급설명서와 정비소 안내가 마지막 기준</strong>입니다.</p>
+      <div class="src-list">
+        <a class="src-item" href="https://ownersmanual.hyundai.com/full_webhelp/GN7/2026/ko_KR/id6b219dd157c.html" target="_blank" rel="noopener">📘 현대 그랜저(GN7) 2026 취급설명서 — 정기점검(통상)
+          <em>엔진오일 15,000km·12개월(자연흡기), 브레이크액 50,000km, 냉각수 최초 200,000km·10년 등 통상 주기표</em></a>
+        <a class="src-item" href="https://ownersmanual.hyundai.com/full_webhelp/GN7/2026/ko_KR/id7b77f1c5ffe.html" target="_blank" rel="noopener">📘 현대 그랜저(GN7) 2026 취급설명서 — 가혹 조건 정기점검
+          <em>가혹 조건 12가지와 주기 절반(엔진오일 7,500km·6개월 등) 안내</em></a>
+        <a class="src-item" href="https://ownersmanual.hyundai.com/full_webhelp/DN8/2027/ko_KR/id6b219dd157c.html" target="_blank" rel="noopener">📘 현대 쏘나타(DN8) 2027 · 쏘나타 HEV 2026 취급설명서 — 정기점검</a>
+        <a class="src-item" href="https://ownersmanual.kia.com/full_webhelp/MQ4/2027/ko_KR/topics/t00798.html" target="_blank" rel="noopener">📙 기아 쏘렌토(MQ4) 2027 취급설명서 — 정기점검(가솔린·디젤)</a>
+        <a class="src-item" href="https://www.car365.go.kr/ccpt/carlife/operate/carImprmnView.do?_menuId=M620302000" target="_blank" rel="noopener">🚗 국토교통부 자동차365 — 정비주기 안내
+          <em>소모품별 점검·교환 주기와 차량 관리 정보</em></a>
+        <a class="src-item" href="https://main.kotsa.or.kr/portal/bbs/report_view.do?bbscCode=report&amp;bbscSeqn=15917&amp;menuCode=05010200" target="_blank" rel="noopener">🛡️ 한국교통안전공단 — 브레이크액·점검 보도자료
+          <em>브레이크액 40,000km 또는 2년 기준·수분 관리 관련 안내</em></a>
+        <a class="src-item" href="https://ownersmanual.hyundai.com/full_webhelp/NX4/2025/ko_KR/driving_your_vehicle_winter_driving.html" target="_blank" rel="noopener">❄️ 현대 취급설명서 — 겨울철 주행</a>
+        <a class="src-item" href="https://ownersmanual.kia.com/full_webhelp/SG2/2027/ko_KR/topics/t00600.html" target="_blank" rel="noopener">❄️ 기아 취급설명서 — 겨울철 주행(시동·예열·와이퍼)</a>
+        <a class="src-item" href="https://m.blog.naver.com/koroadblog/224072016179" target="_blank" rel="noopener">🚦 한국도로교통공단 공식 블로그 — 겨울철 차량 관리
+          <em>배터리·타이어 공기압·워셔액·와이퍼 등 한파 대비 점검</em></a>
+        <a class="src-item" href="https://www.ehtis.or.kr/cmn/sym/mnu/mpm/111021416/htmlCnView.do" target="_blank" rel="noopener">🧪 환경보건포털 — 워셔액·부동액 안전기준
+          <em>워셔액 메탄올 0.6% 이하·에탄올·어는점 −25℃ 이하·안전확인 신고번호</em></a>
+        <a class="src-item" href="https://www.imaeil.com/page/view/2026101310083126275" target="_blank" rel="noopener">📰 매일신문 — 배터리·TPMS 통계(공단·보험개발원 인용)
+          <em>겨울 긴급출동 60.4% 배터리·기온 10℃마다 1~2psi 감소·TPMS 20~25% 기준</em></a>
+      </div>
+    </div>
+
+    <div class="social-row">
+      <a class="social-btn" href="https://www.instagram.com/honey.tipbox/" target="_blank" rel="noopener">📸 인스타<em>@honey.tipbox</em></a>
+      <a class="social-btn" href="https://www.threads.com/@honey.tipbox" target="_blank" rel="noopener">🧵 스레드<em>@honey.tipbox</em></a>
+      <a class="social-btn" href="https://www.youtube.com/@honey.tipbox" target="_blank" rel="noopener">▶️ 유튜브<em>꿀팁왔숑</em></a>
+    </div>
+
+    <a class="cta-sub" href="https://honeytipbox.github.io/">🏠 꿀팁저장소 가이드 모음으로 돌아가기</a>
+
+    <p class="footnote">
+      출처: 현대·기아 디지털 취급설명서(그랜저 GN7 2026·쏘나타 DN8 2027·쏘나타 HEV 2026·쏘렌토 MQ4 2027)·국토교통부 자동차365·
+      한국교통안전공단 보도자료·한국도로교통공단 공식 블로그·환경보건포털·매일신문(공단·보험개발원 인용)&nbsp;— 2026.12.19 확인.
+      차종·엔진·연식에 따라 주기와 조건이 다르며, 예상 비용은 정비소·지역·부품에 따라 달라집니다.
+      이 페이지는 정보 안내이며 특정 정비소·상품을 권유하는 글이 아닙니다.
+    </p>
+  </div>
+
+  <script>
+    function toggleCheck(el) {
+      el.classList.toggle('done');
+      el.querySelector('.check-box').textContent = el.classList.contains('done') ? '✓' : '';
+    }
+  </script>
+  <script src="/font-ctrl.js"></script>
+</body>
+</html>
