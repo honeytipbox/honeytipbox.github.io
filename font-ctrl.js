@@ -3,9 +3,9 @@
  * 허브(index.html)와 모든 웹 가이드 페이지에서 이 1줄로 불러옵니다.
  *   <script src="/font-ctrl.js"></script>
  * 선택한 크기는 localStorage 'htb_font_size' 에 저장되어 페이지를 옮겨도 유지됩니다.
- *  - 작게 : 본문 약 16px   (.wrap zoom 0.75)
- *  - 보통 : 본문 약 18.5px (.wrap zoom 0.86, 기본값)
- *  - 크게 : 기존 v2 크기 그대로 (본문 21.5px/.wrap zoom 1)
+ *  - 작게 : 기존 v2 크기 그대로 (본문 21.5px/.wrap zoom 1.0)
+ *  - 보통 : 작게보다 15% 큰 기본값 (본문 약 24.7px/.wrap zoom 1.15, 기본값)
+ *  - 크게 : 작게보다 30% 큰 시니어 확대 모드 (본문 약 28.0px/.wrap zoom 1.30)
  * 페이지 안의 px 고정값(표·카드·여백)은 .wrap 의 zoom 으로 함께 비례 조정하고,
  * 컨트롤 바 자체는 .wrap 바깥에 두어 크기가 변하지 않게 합니다.
  */
@@ -20,15 +20,15 @@
   var WRAP_MAX = 560; /* .wrap 의 max-width(px) — 컨트롤 바 오른쪽 끝을 본문과 맞춘다 */
 
   var LEVELS = [
-    { id: 'sm', label: '작게', zoom: 0.75 },
-    { id: 'md', label: '보통', zoom: 0.86 },
-    { id: 'lg', label: '크게', zoom: 1 }
+    { id: 'sm', label: '작게', zoom: 1 },
+    { id: 'md', label: '보통', zoom: 1.15 },
+    { id: 'lg', label: '크게', zoom: 1.3 }
   ];
 
   var CSS = [
-    'html[data-htb-font="sm"] .wrap { zoom: 0.75; }',
-    'html[data-htb-font="md"] .wrap { zoom: 0.86; }',
-    'html[data-htb-font="lg"] .wrap { zoom: 1; }',
+    'html[data-htb-font="sm"] .wrap { zoom: 1; }',
+    'html[data-htb-font="md"] .wrap { zoom: 1.15; }',
+    'html[data-htb-font="lg"] .wrap { zoom: 1.3; }',
     '',
     '.' + BAR_ID + ' {',
     '  display: flex;',
@@ -81,7 +81,39 @@
     '  font-weight: 800;',
     '}',
     'html.htb-fs-light .htb-fs-btn[aria-pressed="true"] { color: #fff; }',
-    '.htb-fs-btn:focus-visible { outline: 2px solid var(--accent, var(--blue, #2254bc)); outline-offset: 2px; }'
+    '.htb-fs-btn:focus-visible { outline: 2px solid var(--accent, var(--blue, #2254bc)); outline-offset: 2px; }',
+    '',
+    '/* 확대(md·lg) 시 가로 넘침 방지 — 고정폭 그리드·flex 행 보정 (sm=기존 v2 원본 유지) */',
+    'html:not([data-htb-font="sm"]) .wrap .social-btn { min-width: 0; }',
+    'html:not([data-htb-font="sm"]) .wrap .hero-cell { min-width: 0; }',
+    'html:not([data-htb-font="sm"]) .wrap .use-item { min-width: 0; }',
+    'html:not([data-htb-font="sm"]) .wrap .link-row .lt { min-width: 0; overflow-wrap: break-word; }',
+    'html:not([data-htb-font="sm"]) .wrap .call { flex-wrap: wrap; }',
+    'html:not([data-htb-font="sm"]) .wrap .call .who { min-width: 0; }',
+    'html:not([data-htb-font="sm"]) .wrap table.tbl.cmp3 td .cy,',
+    'html:not([data-htb-font="sm"]) .wrap table.tbl.cmp3 td .gold,',
+    'html:not([data-htb-font="sm"]) .wrap table.tbl.cmp4 td .cy,',
+    'html:not([data-htb-font="sm"]) .wrap table.tbl.cmp4 td .gold { white-space: normal; }',
+    '@media (max-width: 480px) {',
+    '  html:not([data-htb-font="sm"]) .wrap .social-row:has(> .social-btn:nth-child(3)) { grid-template-columns: 1fr; }',
+    '  html:not([data-htb-font="sm"]) .wrap .hero-grid { grid-template-columns: 1fr; }',
+    '  html:not([data-htb-font="sm"]) .wrap .use-grid { grid-template-columns: 1fr; }',
+    '}',
+    '',
+    '/* 크게(lg=1.30)에서만: nowrap 해제 + 좁은 화면에서 표·금액 글자만 완만하게 축소해 넘침 방지 */',
+    'html[data-htb-font="lg"] .wrap .nw { white-space: normal; }',
+    'html[data-htb-font="lg"] .wrap table.tbl.cmp3 { font-size: clamp(17px, calc(19.5px - (390px - 100vw) * 0.0833), 19.5px); }',
+    'html[data-htb-font="lg"] .wrap table.tbl.cmp3 th { font-size: clamp(16px, calc(18.5px - (390px - 100vw) * 0.0833), 18.5px); }',
+    'html[data-htb-font="lg"] .wrap table.tbl.cmp4 { font-size: clamp(17px, calc(19px - (390px - 100vw) * 0.0666), 19px); }',
+    'html[data-htb-font="lg"] .wrap table.tbl.cmp4 th { font-size: clamp(16px, calc(18.5px - (390px - 100vw) * 0.0833), 18.5px); }',
+    'html[data-htb-font="lg"] .wrap table.tbl.cmp3 td,',
+    'html[data-htb-font="lg"] .wrap table.tbl.cmp3 th,',
+    'html[data-htb-font="lg"] .wrap table.tbl.cmp4 td,',
+    'html[data-htb-font="lg"] .wrap table.tbl.cmp4 th { padding-left: 3px; padding-right: 3px; }',
+    'html[data-htb-font="lg"] .wrap .money-table { font-size: clamp(17px, calc(19.5px - (390px - 100vw) * 0.0833), 19.5px); }',
+    'html[data-htb-font="lg"] .wrap .money-table td { font-size: clamp(17px, calc(19.5px - (390px - 100vw) * 0.0833), 19.5px); padding-left: 3px; padding-right: 3px; }',
+    'html[data-htb-font="lg"] .wrap .money-table th { font-size: clamp(16px, calc(18.5px - (390px - 100vw) * 0.0833), 18.5px); padding-left: 3px; padding-right: 3px; }',
+    'html[data-htb-font="lg"] .wrap .money-table .num { font-size: clamp(17px, calc(19.5px - (390px - 100vw) * 0.0833), 19.5px); white-space: normal; }'
   ].join('\n');
 
   function findLevel(id) {
