@@ -1,0 +1,728 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>내 돈 3종 찾기 — 12월 21일부터 회원가입·로그인 없이 카드포인트·휴면예금·숨은 보험금 | 꿀팁저장소</title>
+  <meta name="description" content="2026년 12월 21일 저녁 6시부터 카드포인트 통합조회가 회원제를 끝내고 비회원 본인인증으로 전환됐습니다. 카드포인트 입금 시간표(비씨·신한·우리·국민·농협 실시간, 현대 08~23시, 하나 06~22시, 삼성·씨티·우체국·롯데 익영업일), 현대 M포인트 H-Coin 1.5:1 전환 함정, 휴면예금 서민금융진흥원 2,000만 원 vs 어카운트인포 1,000만 원, 2026.12.07~2027.01.14 평일 09:00~19:00만 접속, 내보험찾아줌 간편청구·공제 제외·서금원 출연분 분리 신청, 보이스피싱 주의와 공식 문의처까지 한 장에 정리." />
+  <link rel="canonical" href="https://honeytipbox.github.io/hidden-money/" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="꿀팁저장소" />
+  <meta property="og:title" content="내 돈 3종 찾기 — 12월 21일부터 회원가입·로그인 없이 카드포인트·휴면예금·숨은 보험금 | 꿀팁저장소" />
+  <meta property="og:description" content="2026.12.21 18:00 카드포인트 회원제 종료 → 비회원 본인인증. 1포인트=1원·수수료 0원, 현대 M포인트는 H-Coin 1.5:1 전환 후 출금. 휴면예금은 서금원 2,000만 원 vs 어카운트인포 1,000만 원, 12.07~01.14 평일 09:00~19:00만 접속. 내보험찾아줌은 간편청구까지 눌러야 입금. 수수료·비밀번호·CVC·신분증 요구는 100% 사기." />
+  <meta property="og:url" content="https://honeytipbox.github.io/hidden-money/" />
+  <meta property="og:image" content="https://honeytipbox.github.io/og/og-cover.png" />
+  <meta property="og:locale" content="ko_KR" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <style>
+    :root {
+      --bg: #0f172a;
+      --card: #1e293b;
+      --card-soft: #26334a;
+      --border: #3b4a63;
+      --text: #f8fafc;
+      --muted: #d5dde7;
+      --accent: #facc15;
+      --green: #22c55e;
+      --blue: #38bdf8;
+      --mint: #72f5b8;
+      --red: #fb7185;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { -webkit-text-size-adjust: 100%; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", "Noto Sans KR", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      font-size: 21px;
+      line-height: 1.72;
+      padding: 26px 16px 60px;
+      -webkit-font-smoothing: antialiased;
+      word-break: keep-all;
+      overflow-wrap: break-word;
+    }
+    .wrap { max-width: 560px; margin: 0 auto; }
+
+    .brand {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: rgba(250, 204, 21, 0.14);
+      border: 1px solid rgba(250, 204, 21, 0.35);
+      color: var(--accent); font-size: 17px; font-weight: 700;
+      padding: 8px 15px; border-radius: 999px; margin-bottom: 16px;
+    }
+    .hub-top {
+      display: flex; width: fit-content; align-items: center; gap: 6px;
+      background: var(--card-soft); border: 1px solid var(--border);
+      color: var(--muted); font-size: 18px; font-weight: 800; text-decoration: none;
+      padding: 10px 16px; border-radius: 999px; margin-bottom: 16px;
+    }
+    .hub-top:active { background: #33425c; }
+    h1 { font-size: clamp(32px, 8.8vw, 40px); font-weight: 800; line-height: 1.34; letter-spacing: -0.02em; margin-bottom: 16px; text-wrap: balance; }
+    h1 span { color: var(--accent); }
+    .lead { font-size: 21px; color: var(--muted); margin-bottom: 20px; }
+    .lead strong { color: #fff; }
+
+    .dday-pill {
+      display: inline-flex; align-items: center; gap: 9px;
+      background: rgba(250, 204, 21, 0.13); border: 1px solid rgba(250, 204, 21, 0.5);
+      color: #fef9c3; font-size: 19px; font-weight: 800; line-height: 1.4;
+      padding: 10px 17px; border-radius: 999px; margin-bottom: 20px;
+    }
+    .dday-pill .dot {
+      width: 9px; height: 9px; border-radius: 50%;
+      background: var(--accent); box-shadow: 0 0 0 4px rgba(250, 204, 21, 0.2); flex-shrink: 0;
+    }
+
+    .hero-stat {
+      background: linear-gradient(135deg, #1e293b 0%, #3b2a0e 100%);
+      border: 2px solid var(--accent); border-radius: 18px;
+      padding: 22px 20px; margin-bottom: 22px;
+    }
+    .hero-stat .label { font-size: 18px; color: var(--accent); font-weight: 800; margin-bottom: 9px; }
+    .hero-stat .big { font-size: clamp(30px, 9.2vw, 36px); font-weight: 900; color: #fff; margin-bottom: 12px; letter-spacing: -0.02em; line-height: 1.28; text-wrap: balance; }
+    .hero-stat .big em { font-style: normal; color: var(--accent); }
+    .hero-stat .sub { font-size: 20px; color: var(--muted); }
+    .hero-stat .sub strong { color: #fde68a; }
+
+    .quicknav { display: flex; flex-wrap: wrap; gap: 9px; margin-bottom: 22px; }
+    .quicknav a {
+      display: inline-block; text-decoration: none; font-size: 19px; font-weight: 800;
+      color: var(--text); background: var(--card-soft); border: 1px solid var(--border);
+      border-radius: 999px; padding: 11px 17px;
+    }
+    .quicknav a:active { background: #33425c; }
+
+    .section { background: var(--card); border: 1px solid var(--border); border-radius: 18px; padding: 22px 19px; margin-bottom: 18px; }
+    h2.sec-title { font-size: 25px; font-weight: 800; margin-bottom: 15px; display: flex; align-items: flex-start; gap: 10px; line-height: 1.38; text-wrap: balance; }
+    .sec-title .badge {
+      display: inline-flex; align-items: center; justify-content: center; min-width: 35px; height: 35px;
+      border-radius: 9px; background: var(--accent); color: #0f172a; font-size: 19px; font-weight: 900; flex-shrink: 0; margin-top: 3px;
+    }
+    .sec-sub { font-size: 20px; color: var(--muted); margin: -2px 0 16px; }
+    .sec-sub strong { color: #fff; }
+
+    h3.sub-h { font-size: 22px; font-weight: 800; color: #fff; margin: 24px 0 12px; line-height: 1.45; display: flex; align-items: flex-start; gap: 9px; text-wrap: balance; }
+    .sub-h::before { content: ""; width: 5px; height: 21px; border-radius: 2px; background: var(--accent); flex-shrink: 0; margin-top: 8px; }
+
+    ul.bullets { list-style: none; display: flex; flex-direction: column; gap: 12px; }
+    ul.bullets li { font-size: 21px; line-height: 1.7; padding-left: 20px; position: relative; }
+    ul.bullets li::before { content: "•"; color: var(--accent); font-weight: 900; position: absolute; left: 0; top: 0; }
+    ul.bullets strong { color: #fff; }
+
+    ol.steps { list-style: none; counter-reset: st; display: flex; flex-direction: column; gap: 11px; }
+    ol.steps li { counter-increment: st; position: relative; padding-left: 43px; font-size: 20px; line-height: 1.65; }
+    ol.steps li::before {
+      content: counter(st); position: absolute; left: 0; top: 2px;
+      width: 30px; height: 30px; border-radius: 8px;
+      background: rgba(250, 204, 21, 0.16); border: 1px solid rgba(250, 204, 21, 0.5);
+      color: var(--accent); font-size: 17px; font-weight: 900;
+      display: flex; align-items: center; justify-content: center;
+    }
+    ol.steps li strong { color: #fff; }
+
+    .kpi { background: var(--card-soft); border: 1px solid var(--border); border-radius: 14px; padding: 18px 16px; margin-bottom: 16px; }
+    .kpi .num { font-size: 34px; font-weight: 900; color: var(--accent); line-height: 1.3; letter-spacing: -0.02em; margin-bottom: 9px; }
+    .kpi .num small { display: block; font-size: 22px; font-weight: 800; color: var(--text); margin: 5px 0 0 0; letter-spacing: 0; line-height: 1.4; }
+    .kpi .cap { font-size: 20px; color: var(--muted); font-weight: 700; line-height: 1.68; }
+    .kpi .cap strong { color: #fff; }
+
+    .sum-list { display: flex; flex-direction: column; gap: 10px; }
+    .sum-item { background: var(--card-soft); border: 1px solid var(--border); border-radius: 14px; padding: 16px; }
+    .sum-top { display: flex; align-items: flex-start; gap: 9px; margin-bottom: 6px; }
+    .sum-num { font-size: 19px; font-weight: 900; color: #0f172a; background: var(--accent); border-radius: 7px; padding: 2px 10px; flex-shrink: 0; margin-top: 2px; }
+    .sum-name { font-size: 22px; font-weight: 800; color: #fff; line-height: 1.4; }
+    .sum-money { font-size: 24px; font-weight: 900; color: var(--accent); margin-bottom: 5px; line-height: 1.35; }
+    .sum-meta { font-size: 19px; color: var(--muted); line-height: 1.65; }
+    .sum-meta b { color: #fff; }
+
+    .tbl-wrap { overflow-x: auto; margin: 0 -4px 4px; }
+    table.tbl { width: 100%; border-collapse: collapse; font-size: 19px; }
+    table.tbl th, table.tbl td { padding: 14px 7px; border-bottom: 1px solid var(--border); text-align: left; vertical-align: top; line-height: 1.62; }
+    table.tbl th { font-size: 18.5px; font-weight: 800; color: var(--muted); background: var(--card-soft); }
+    table.tbl td:first-child, table.tbl th:first-child { padding-left: 9px; padding-right: 4px; }
+    table.tbl td b { color: #fff; }
+    table.tbl td .gold { color: var(--accent); font-weight: 800; }
+    table.tbl td .cy { color: var(--blue); font-weight: 800; }
+    table.tbl td .kill { color: #fecdd3; font-weight: 800; }
+    table.tbl td .live { color: #86efac; font-weight: 800; }
+    table.tbl small { font-size: 17px; color: var(--muted); font-weight: 600; line-height: 1.5; display: inline-block; }
+    table.tbl tr:last-child td { border-bottom: none; }
+    .nw { white-space: nowrap; }
+    .tbl-note { font-size: 18px; color: #b9c5d4; line-height: 1.65; margin-top: 12px; }
+
+    .warn-box { margin-top: 18px; background: rgba(251, 113, 133, 0.12); border: 1px solid rgba(251, 113, 133, 0.5); border-radius: 14px; padding: 18px 17px; font-size: 20px; line-height: 1.7; }
+    .warn-box strong { color: #fecdd3; }
+    .amber-box { margin-top: 18px; background: rgba(250, 204, 21, 0.1); border: 1px solid rgba(250, 204, 21, 0.55); border-radius: 14px; padding: 18px 17px; font-size: 20px; line-height: 1.7; }
+    .amber-box strong { color: #fef08a; }
+    .ok-box { margin-top: 18px; background: rgba(56, 189, 248, 0.1); border: 1px solid rgba(56, 189, 248, 0.5); border-radius: 14px; padding: 18px 17px; font-size: 20px; line-height: 1.7; }
+    .ok-box strong { color: #bae6fd; }
+
+    .tag-unknown {
+      display: inline-block; font-size: 17px; font-weight: 800; line-height: 1.4;
+      color: #fde68a; background: rgba(250, 204, 21, 0.14);
+      border: 1px dashed rgba(250, 204, 21, 0.7); border-radius: 7px;
+      padding: 0 8px; white-space: nowrap; vertical-align: baseline;
+      margin-right: 4px;
+    }
+    .tag-confirmed {
+      display: inline-block; font-size: 17px; font-weight: 800; line-height: 1.4;
+      color: #bbf7d0; background: rgba(34, 197, 94, 0.14);
+      border: 1px solid rgba(34, 197, 94, 0.55); border-radius: 7px;
+      padding: 0 8px; white-space: nowrap; vertical-align: baseline;
+      margin-right: 4px;
+    }
+
+    .check-item {
+      display: flex; align-items: flex-start; gap: 14px; padding: 16px; border-radius: 13px;
+      background: var(--card-soft); border: 1px solid var(--border); margin-bottom: 10px; cursor: pointer;
+      transition: all 0.15s ease; -webkit-tap-highlight-color: transparent;
+    }
+    .check-item:last-of-type { margin-bottom: 0; }
+    .check-item.done { border-color: var(--green); background: rgba(34, 197, 94, 0.12); }
+    .check-box {
+      width: 30px; height: 30px; border-radius: 8px; border: 2px solid var(--accent);
+      display: inline-flex; align-items: center; justify-content: center; font-weight: 900;
+      font-size: 18px; color: #0f172a; flex-shrink: 0; margin-top: 3px;
+    }
+    .check-item.done .check-box { background: var(--green); border-color: var(--green); color: #052e16; }
+    .check-text { min-width: 0; }
+    .check-text strong { display: block; font-size: 21px; margin-bottom: 4px; line-height: 1.5; }
+    .check-text span { font-size: 19px; color: var(--muted); line-height: 1.6; display: block; }
+    .check-text span b { color: var(--text); }
+
+    .cta-btn {
+      display: block; width: 100%; text-align: center; background: var(--accent); color: #0f172a;
+      font-size: 22px; font-weight: 900; text-decoration: none; padding: 20px 18px; border-radius: 15px; margin-top: 16px;
+    }
+    .cta-sub {
+      display: block; width: 100%; text-align: center; color: var(--text); font-size: 20px; font-weight: 800;
+      text-decoration: none; padding: 16px 18px; border-radius: 15px; margin-top: 10px; border: 1px solid var(--border);
+    }
+    .cta-btn:active { filter: brightness(0.94); }
+    .cta-sub:active { background: #33425c; }
+
+    .src-list { display: flex; flex-direction: column; gap: 10px; }
+    .src-item {
+      display: block; text-decoration: none; background: var(--card-soft); border: 1px solid var(--border);
+      border-radius: 13px; padding: 16px 17px; color: var(--text); font-size: 20px; font-weight: 800; line-height: 1.5;
+    }
+    .src-item:active { background: #33425c; }
+    .src-item em { display: block; font-style: normal; font-size: 18px; color: var(--muted); font-weight: 500; margin-top: 5px; line-height: 1.6; }
+
+    .social-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 14px; }
+    .social-btn {
+      display: block; text-align: center; padding: 13px 4px; border-radius: 13px; background: var(--card);
+      border: 1px solid var(--border); color: var(--text); font-size: 17px; font-weight: 800; text-decoration: none; line-height: 1.35;
+      min-width: 0;
+    }
+    .social-btn em { display: block; font-style: normal; font-size: 17px; letter-spacing: -0.01em; color: #b9c5d4; font-weight: 500; margin-top: 3px; overflow-wrap: normal; }
+    .footnote { margin-top: 24px; font-size: 17.5px; color: #b9c5d4; line-height: 1.7; }
+
+    @media (max-width: 400px) {
+      body { padding: 22px 13px 52px; font-size: 20px; }
+      .lead { font-size: 20px; }
+      .hero-stat { padding: 20px 16px; }
+      .kpi { padding: 17px 14px; }
+      .kpi .num { font-size: 31px; }
+      .section { padding: 20px 15px; }
+      h2.sec-title { font-size: 24px; }
+      h3.sub-h { font-size: 21px; }
+      .sum-name { font-size: 21px; }
+      .sum-money { font-size: 23px; }
+      .sum-meta { font-size: 18.5px; }
+      table.tbl { font-size: 18.5px; }
+      table.tbl th { font-size: 18px; }
+    }
+
+    /* ── 모바일(≤480px): 설명이 긴 표는 제목 위·내용 아래 카드형 행으로 쌓는다 ── */
+    @media (max-width: 480px) {
+      table.tbl.stack, table.tbl.stack tbody, table.tbl.stack tr, table.tbl.stack td { display: block; width: 100%; }
+      table.tbl.stack thead { display: none; }
+      table.tbl.stack { border-collapse: separate; font-size: 20px; }
+      table.tbl.stack tr {
+        background: var(--card-soft); border: 1px solid var(--border); border-radius: 13px;
+        padding: 13px 15px 14px; margin-bottom: 10px;
+      }
+      table.tbl.stack tr:last-child { margin-bottom: 0; }
+      table.tbl.stack td { border: 0; padding: 0; min-width: 0; line-height: 1.58; font-size: 20px; }
+      table.tbl.stack td:first-child { font-size: 20px; font-weight: 800; line-height: 1.42; margin-bottom: 3px; padding-left: 0; }
+      table.tbl.stack td:first-child b { color: var(--accent); }
+      table.tbl.stack td:last-child { color: var(--muted); }
+      table.tbl.stack td b { color: #fff; }
+      table.tbl.stack td .gold { color: var(--accent); }
+      table.tbl.stack td .cy { color: var(--blue); }
+      table.tbl.stack td .live { color: #86efac; }
+      table.tbl.stack td .kill { color: #fecdd3; }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="wrap">
+    <div class="brand">🍯 꿀팁저장소&nbsp;· @honey.tipbox</div>
+    <a class="hub-top" href="https://honeytipbox.github.io/">← 꿀팁저장소 가이드 모음</a>
+
+    <h1>내 돈 3종 찾기<br/><span>12월 21일부터</span><br/>회원가입·로그인 없이</h1>
+    <p class="lead">
+      <strong>카드포인트 통합조회</strong>가 <strong>2026년 12월 21일 저녁 6시</strong>부터
+      회원제를 끝내고 <strong>비회원 본인인증</strong>으로 바뀌었습니다.
+      여기에 <strong>휴면예금</strong>과 <strong>숨은 보험금</strong>까지, 잠자고 있는 내 돈 세 가지를
+      한 장에 정리했습니다. 사이트부터 무작정 들어가면 중간에 막히는 <strong>함정</strong>과
+      <strong>접속 제한 시간</strong>까지 함께 알려 드립니다.
+    </p>
+
+    <div class="dday-pill"><span class="dot"></span>2026.12.21 18:00 카드포인트 회원제 종료 · 2026.12.22 기준</div>
+
+    <div class="hero-stat">
+      <div class="label">한 줄 요약</div>
+      <div class="big">
+        카드포인트는 <em>비회원 인증</em><br/>
+        휴면예금은 <em>평일 09~19시</em><br/>
+        보험금은 <em>간편청구까지</em>
+      </div>
+      <div class="sub">
+        <strong>①</strong> 카드포인트 통합조회 — 회원가입·로그인 없이 <strong>비회원 본인인증</strong>(휴대폰·카드·아이핀), 1포인트=1원·수수료 0원&nbsp;·&nbsp;
+        <strong>②</strong> 현대카드 M포인트는 <strong>H-Coin으로 먼저 전환(1.5 : 1)</strong>&nbsp;·&nbsp;
+        <strong>③</strong> 휴면예금 — 서민금융진흥원 <strong>2,000만 원</strong> vs 어카운트인포 <strong>1,000만 원</strong>, <strong>12.07~01.14 평일 09:00~19:00만 접속</strong>&nbsp;·&nbsp;
+        <strong>④</strong> 내보험찾아줌 — 조회만 하면 0원, <strong>‘간편청구’까지 눌러야 입금</strong>&nbsp;·&nbsp;
+        <strong>⑤</strong> 수수료·비밀번호·CVC·신분증 요구는 <strong>100% 사기</strong>.<br/>
+        2026.12.21 확인 기준입니다.
+      </div>
+    </div>
+
+    <div class="quicknav">
+      <a href="#s0">30초 요약</a>
+      <a href="#s1">① 카드포인트 조회</a>
+      <a href="#s2">② 입금 시간표·함정</a>
+      <a href="#s3">③ 휴면예금</a>
+      <a href="#s4">④ 한도·접속 제한</a>
+      <a href="#s5">⑤ 내보험찾아줌</a>
+      <a href="#s6">⑥ 보이스피싱 주의</a>
+      <a href="#s7">자주 묻는 질문</a>
+      <a href="#s8">체크리스트</a>
+      <a href="#official-contact">공식 사이트·문의처</a>
+    </div>
+
+    <!-- 0 -->
+    <div class="section" id="s0">
+      <h2 class="sec-title"><span class="badge">✓</span> 30초 요약 — 꼭 알아야 할 다섯 가지</h2>
+      <div class="sum-list">
+        <div class="sum-item">
+          <div class="sum-top"><span class="sum-num">①</span><span class="sum-name">카드포인트는 이제 회원가입·로그인 없이</span></div>
+          <div class="sum-money">12.21(월) 18:00 회원제 종료 → 비회원 본인인증</div>
+          <div class="sum-meta">여신금융협회 카드포인트 통합조회가 <b>2026.12.21(월) 18:00</b>부터 회원제 서비스를 끝내고 <b>비회원 본인인증(휴대폰·카드·아이핀)</b> 단일 방식으로 전환&nbsp;· <b>12.23(수)</b> 회원관리 개인정보 8항목(성명·생년월일·성별·CI·아이디·비밀번호·이메일·휴대폰번호 뒤 4자리) 파기, <b>보유 포인트는 그대로</b>&nbsp;· 수수료 <b>0원</b>, <b>1포인트 = 1원</b>, 1포인트부터 입금&nbsp;· 계좌입금 <b>00:30~23:30</b>(점검 23:30~00:30)&nbsp;· 카드사별 1일 1회, 완료 후 취소·정정 불가</div>
+        </div>
+        <div class="sum-item">
+          <div class="sum-top"><span class="sum-num">②</span><span class="sum-name">입금 시간은 카드사마다 다르고, 현대는 함정이 있습니다</span></div>
+          <div class="sum-money">현대 M포인트 → H-Coin 1.5 : 1 전환 후 출금</div>
+          <div class="sum-meta">비씨·신한·우리·KB국민·NH농협은 <b>실시간 입금</b>&nbsp;· 현대카드는 <b>08:00~23:00</b>, 하나카드는 <b>06:00~22:00</b>에 실시간 입금(그 외 시간은 순차 입금)&nbsp;· 삼성·씨티·우체국·롯데는 <b>다음 영업일</b> 입금(포인트 차감은 신청 즉시)&nbsp;· <b>현대카드 M포인트는 통합조회에서 바로 출금 불가</b> — 현대카드 홈페이지·앱·상담센터에서 <b>H-Coin으로 먼저 전환(1.5 : 1, M 300원 → H-Coin 200원)</b></div>
+        </div>
+        <div class="sum-item">
+          <div class="sum-top"><span class="sum-num">③</span><span class="sum-name">휴면예금은 어디서 찾느냐에 따라 한도가 다릅니다</span></div>
+          <div class="sum-money">서금원 2,000만 원 vs 어카운트인포 1,000만 원</div>
+          <div class="sum-meta">서민금융진흥원 ‘휴면예금 찾아줌’·‘서민금융 잇다’ 앱: <b>건당 2,000만 원 이하</b> 온라인 신청, <b>당일 입금</b>&nbsp;· 금융결제원 ‘어카운트인포’: <b>1,000만 원 이하</b>(만 19세 이상 본인 명의)&nbsp;· 어카운트인포 잔고이전·해지는 <b>잔고 100만 원 이하 &amp; 1년 이상 무거래</b> 소액계좌 등</div>
+        </div>
+        <div class="sum-item">
+          <div class="sum-top"><span class="sum-num">④</span><span class="sum-name">서민금융진흥원 사이트는 지금 평일 낮에만 열립니다</span></div>
+          <div class="sum-money">12.07~01.14 · 평일 09:00~19:00만 접속 가능</div>
+          <div class="sum-meta">서민금융진흥원 <b>서비스 안정화 기간(2026.12.07~2027.01.14)</b> 동안 <b>평일 19:00~익일 09:00</b>, <b>주말 00:00~24:00</b> 접속 제한(공식 공지)&nbsp;· 퇴근 후·주말에 먹통이어도 오류가 아니라 <b>공지된 제한 시간</b>입니다&nbsp;· 1397 콜센터는 평일 20:00까지 상담 가능</div>
+        </div>
+        <div class="sum-item">
+          <div class="sum-top"><span class="sum-num">⑤</span><span class="sum-name">내보험찾아줌은 조회만 하면 0원 — ‘간편청구’까지 눌러야 합니다</span></div>
+          <div class="sum-money">간편청구 클릭 필수 · 1,000만 원 이하 3영업일</div>
+          <div class="sum-meta">생명·손해보험협회 ‘내보험찾아줌’에서 조회 후 <b>화면 아래 ‘간편청구’</b>를 눌러야 실제 지급 신청&nbsp;· <b>1,000만 원 이하</b>는 추가 확인이 없으면 <b>3영업일 이내 자동 입금</b>&nbsp;· <b>우체국·새마을금고·신협·수협 공제보험은 조회 제외</b>&nbsp;· 서민금융진흥원으로 넘어간 휴면보험금은 <b>금액 확인만</b> 되고 지급 신청은 서금원(1397)에서 따로&nbsp;· 휴면보험금 이자 <b>0%</b></div>
+        </div>
+      </div>
+      <div class="warn-box">
+        <strong>⚠ 가장 많이 오해하는 것 두 가지</strong><br/>
+        첫째, “회원제가 끝나면 포인트를 못 받는다”? 아닙니다. 바뀐 것은 <strong>사이트 접속 방식</strong>뿐입니다. 회원이었던 분도 이제는 <strong>비회원 본인인증</strong>으로 조회·입금받고, 쌓여 있던 포인트는 그대로 남습니다.
+        <a href="#s1" style="color:#fecdd3;font-weight:800">자세히 →</a><br/>
+        둘째, “조회 화면에 금액이 떴으니 끝이다”? 내보험찾아줌은 화면 아래 <strong>‘간편청구’를 눌러야</strong> 실제 지급 신청이 됩니다.
+        <a href="#s5" style="color:#fecdd3;font-weight:800">자세히 →</a>
+      </div>
+    </div>
+
+    <!-- 1 -->
+    <div class="section" id="s1">
+      <h2 class="sec-title"><span class="badge">1</span> ① 카드포인트 통합조회 — 12/21 18시 회원제 종료</h2>
+      <p class="sec-sub">여신금융협회 <strong>카드포인트 통합조회(cardpoint.or.kr)</strong>가 2026년 12월 21일 저녁 6시부터 <strong>회원가입·로그인을 없애고 비회원 본인인증</strong> 방식으로 바뀌었습니다.</p>
+
+      <div class="kpi">
+        <div class="num">12.21(월) 18:00 회원제 종료<small>이제는 비회원 본인인증 하나로</small></div>
+        <div class="cap">
+          기존 아이디·비밀번호 로그인 창은 닫혔습니다. 이제는 사이트에 들어가 <strong>‘비회원 조회’</strong>를 누르고
+          <strong>휴대폰·카드·아이핀</strong> 중 하나로 본인인증만 하면 바로 내 포인트가 조회됩니다.
+          <strong>12월 23일(수)</strong>에는 기존 회원관리 개인정보 8항목이 파기되지만,
+          쌓여 있던 <strong>포인트는 소멸하지 않고 그대로 남습니다</strong>.
+        </div>
+      </div>
+
+      <h3 class="sub-h">따라 하기 — 5단계면 끝</h3>
+      <ol class="steps">
+        <li><strong>cardpoint.or.kr 접속</strong> → ‘통합조회·계좌입금’ 누르기</li>
+        <li><strong>이용약관·개인정보 수집 및 이용 동의</strong> 진행</li>
+        <li><strong>비회원 본인인증</strong>(휴대폰·카드·아이핀 중 하나) + 위임 동의</li>
+        <li><strong>보유 포인트 확인</strong> 후 ‘계좌입금 신청’ 누르기</li>
+        <li><strong>본인 명의 정상 계좌 입력</strong> → 카드사별 입금 시간에 맞춰 입금</li>
+      </ol>
+
+      <div class="tbl-wrap">
+        <table class="tbl stack">
+          <thead>
+            <tr><th>항목</th><th>내용</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><b>로그인</b></td><td>회원가입·로그인 없이 <b class="gold">비회원 본인인증</b>(휴대폰·카드·아이핀)</td></tr>
+            <tr><td><b>수수료·단위</b></td><td>수수료 <b class="gold">0원</b> · <b class="gold">1포인트 = 1원</b> · 1포인트부터 신청</td></tr>
+            <tr><td><b>입금 계좌</b></td><td><b>본인 명의 정상 계좌</b>만 입금 가능 (지급정지·압류 계좌 불가)</td></tr>
+            <tr><td><b>이용 시간</b></td><td>통합조회 <b>00:00~24:00</b> / 계좌입금 <b class="gold">00:30~23:30</b><br/><small>시스템 점검시간 23:30~00:30에는 계좌입금 불가</small></td></tr>
+            <tr><td><b>신청 제한</b></td><td><b>카드사별 1일 1회</b> · 신청 완료 후 <b class="kill">취소·정정 불가</b></td></tr>
+            <tr><td><b>포인트 유효기간</b></td><td>카드사별 보통 <b>5년(60개월)</b>, 제휴사별 <b>1~3년 또는 무제한</b>인 경우도 있음</td></tr>
+            <tr><td><b>회원정보 파기</b></td><td>2026.12.23(수) 회원관리 개인정보 8항목 파기<br/><small>성명·생년월일·성별·CI·아이디·비밀번호·이메일·휴대폰번호 뒤 4자리 — 보유 포인트 소멸·이용 권리 변경 없음</small></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="tbl-note">※ 대상은 외국인을 포함한 <b>개인회원</b>만입니다. 법인회원은 이용할 수 없습니다. 휴대폰 번호를 바꿨다면 기존 금융인증서가 막힐 수 있으니 미리 재발급받아 두세요.</p>
+
+      <div class="ok-box">
+        <strong>회원 로그인 창이 안 보여도 당황하지 마세요</strong><br/>
+        기존 회원이었던 분도 12월 21일 18시 이후에는 같은 <strong>비회원 방식</strong>으로 조회·입금합니다.
+        로그인 창을 찾지 말고 <strong>‘비회원 조회’</strong>를 누르면 됩니다.
+      </div>
+    </div>
+
+    <!-- 2 -->
+    <div class="section" id="s2">
+      <h2 class="sec-title"><span class="badge">2</span> ② 카드포인트 입금 시간표 &amp; 현대 M포인트 함정</h2>
+      <p class="sec-sub">카드사마다 <strong>계좌로 들어오는 시간</strong>이 다릅니다. 신청 전에 내 카드사가 어디에 속하는지 확인하세요.</p>
+
+      <div class="tbl-wrap">
+        <table class="tbl stack">
+          <thead>
+            <tr><th>입금 유형</th><th>카드사</th><th>입금 시간</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><b>실시간 입금 (5개사)</b></td><td>비씨 · 신한 · 우리 · KB국민 · NH농협</td><td><b class="live">신청 즉시</b><br/><small>계좌입금 신청 시간(00:30~23:30) 내</small></td></tr>
+            <tr><td><b>시간대별 실시간 (2개사)</b></td><td>현대카드</td><td><b class="gold">08:00~23:00</b> 신청 시 실시간 입금</td></tr>
+            <tr><td><b>시간대별 실시간</b></td><td>하나카드</td><td><b class="gold">06:00~22:00</b> 신청 시 실시간 입금<br/><small>시간 외 신청 건은 다음 실시간 입금 가능 시간에 순차 입금</small></td></tr>
+            <tr><td><b>익영업일 입금 (4개사)</b></td><td>삼성 · 씨티 · 우체국 · 롯데</td><td><b class="cy">다음 영업일 입금</b><br/><small>포인트 차감은 신청 즉시 반영</small></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="tbl-note">※ 포인트 차감은 입금 신청 완료 시점에 즉시 반영됩니다. 카드사별로 <b>하루 1회</b>만 신청할 수 있습니다.</p>
+
+      <div class="amber-box">
+        <strong>함정 ① 현대카드 M포인트는 통합조회에서 바로 출금되지 않습니다</strong><br/>
+        · 현대카드 <strong>홈페이지·앱·상담센터</strong>에서 <strong>H-Coin으로 먼저 전환</strong>한 뒤 출금해야 합니다.<br/>
+        · 전환 비율은 <strong>1.5 : 1</strong> — <strong>M포인트 300원 → H-Coin 200원</strong> (1M포인트 = 2/3 H-Coin).<br/>
+        · 전환 손실을 먼저 따져보고 신청하세요.
+      </div>
+
+      <h3 class="sub-h">제외 대상 &amp; 헷갈리는 점</h3>
+      <div class="tbl-wrap">
+        <table class="tbl stack">
+          <thead>
+            <tr><th>구분</th><th>내용</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><b>조회·입금 제외</b></td><td><b class="kill">법인카드</b>(외국인 포함 개인회원 전용) · <b class="kill">항공 마일리지</b> · <b class="kill">유통·주유 등 제휴 포인트</b></td></tr>
+            <tr><td><b>가족카드</b></td><td>원칙적으로 <b>주카드 본인회원 계정</b>으로 합산 조회</td></tr>
+            <tr><td><b>해지한 카드</b></td><td>포인트 <b>유효기간 안</b>이면 카드사 고객센터로 별도 청구 가능</td></tr>
+            <tr><td><b>현금화 가능한 대표 포인트</b></td><td>마이신한포인트 · 포인트리 · 보너스포인트 · L.POINT · TOP포인트 · 위비WON꿀머니/모아포인트 · 하나머니 · H-Coin · NH포인트 · 씨티포인트 · 우체국포인트 (11개 카드사·기관)</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="tbl-note">※ 일부 제휴 포인트는 조회되지 않을 수 있습니다. KB국민·NH농협·신한·우리·하나카드의 BC카드는 BC카드가 아니라 해당 카드사로 조회됩니다.</p>
+    </div>
+
+    <!-- 3 -->
+    <div class="section" id="s3">
+      <h2 class="sec-title"><span class="badge">3</span> ③ 휴면예금 — 소멸시효와 서민금융진흥원 출연</h2>
+      <p class="sec-sub">오래된 통장이나 수표에 잠자고 있는 돈이 <strong>휴면예금</strong>입니다. 소멸시효가 끝나면 금융회사가 돈을 <strong>서민금융진흥원</strong>에 넘기고, 우리는 출연된 돈을 조회해 돌려받습니다.</p>
+
+      <div class="tbl-wrap">
+        <table class="tbl stack">
+          <thead>
+            <tr><th>종류</th><th>소멸시효</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><b>은행·저축은행 예금·적금</b></td><td><b class="gold">5년</b></td></tr>
+            <tr><td><b>자기앞수표</b></td><td><b class="gold">5년</b></td></tr>
+            <tr><td><b>우체국예금·실기주과실</b></td><td><b class="gold">10년</b></td></tr>
+            <tr><td><b>보험금</b></td><td><b class="gold">3년</b><br/><small>2015.3.12 이전 청구사유 발생분은 2년</small></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="tbl-note">※ 아직 시효가 끝나지 않았거나 출연 전인 장기 미거래 예금은 <b>어카운트인포</b> 또는 해당 금융회사에서 확인하세요.</p>
+
+      <h3 class="sub-h">휴면예금이 돌아오는 순서</h3>
+      <ol class="steps">
+        <li><strong>소멸시효 완성</strong> — 예·적금 5년, 우체국예금 10년, 보험금 3년</li>
+        <li><strong>서민금융진흥원에 출연</strong> — 금융회사가 지급하지 않은 돈을 서민금융진흥원으로 넘김</li>
+        <li><strong>조회·지급 신청</strong> — 서민금융진흥원 ‘휴면예금 찾아줌’(또는 ‘서민금융 잇다’ 앱), 금융결제원 ‘어카운트인포’에서 조회해 신청</li>
+      </ol>
+    </div>
+
+    <!-- 4 -->
+    <div class="section" id="s4">
+      <h2 class="sec-title"><span class="badge">4</span> ④ 채널별 한도 차이 &amp; 서금원 접속 제한</h2>
+      <p class="sec-sub">같은 휴면예금이라도 <strong>어디서 찾느냐</strong>에 따라 한도와 이용 시간이 다릅니다. 지금은 서민금융진흥원 사이트의 <strong>접속 가능 시간</strong>부터 확인하세요.</p>
+
+      <div class="sum-list">
+        <div class="sum-item">
+          <div class="sum-top"><span class="sum-num">1</span><span class="sum-name">서민금융진흥원 — 휴면예금 찾아줌 · 서민금융 잇다 앱</span></div>
+          <div class="sum-money">건당 2,000만 원 이하 · 당일 입금</div>
+          <div class="sum-meta">온라인 신청 후 <b>당일 입금</b>&nbsp;· <b>2,000만 원 초과</b>·<b>상속인</b>·<b>대리인</b>은 출연 금융회사 영업점 또는 <b>서민금융통합지원센터</b>(1397 사전 예약) 방문&nbsp;· 사이트는 안정화 기간 중 <b>평일 09:00~19:00만 접속 가능</b></div>
+        </div>
+        <div class="sum-item">
+          <div class="sum-top"><span class="sum-num">2</span><span class="sum-name">금융결제원 — 어카운트인포</span></div>
+          <div class="sum-money">1,000만 원 이하</div>
+          <div class="sum-meta">만 19세 이상 <b>본인 명의</b> 지급 신청&nbsp;· 조회 <b>01:00~23:00</b> / 지급 <b>영업일 09:00~22:00</b>&nbsp;· <b>잔고이전·해지</b>는 잔고 <b>100만 원 이하</b> &amp; <b>1년 이상 입출금 무거래</b> 소액계좌 등</div>
+        </div>
+      </div>
+
+      <h3 class="sub-h">한눈에 비교</h3>
+      <div class="tbl-wrap">
+        <table class="tbl stack">
+          <thead>
+            <tr><th>구분</th><th>휴면예금 찾아줌·서민금융 잇다</th><th>어카운트인포</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><b>운영 주체</b></td><td>서민금융진흥원</td><td>금융결제원</td></tr>
+            <tr><td><b>온라인 한도</b></td><td><b class="gold">건당 2,000만 원 이하</b> (당일 입금)</td><td><b class="gold">1,000만 원 이하</b> (만 19세 이상 본인 명의)</td></tr>
+            <tr><td><b>한도 초과·예외</b></td><td>2,000만 원 초과·상속인·대리인 → 출연 금융회사 영업점 또는 서민금융통합지원센터(1397 사전 예약) 방문</td><td>—</td></tr>
+            <tr><td><b>이용 시간</b></td><td>안정화 기간 중 <b class="gold">평일 09:00~19:00만</b> 가능</td><td>조회 01:00~23:00 / 지급 <b>영업일 09:00~22:00</b></td></tr>
+            <tr><td><b>잔고이전·해지</b></td><td>—</td><td>잔고 <b>100만 원 이하</b> &amp; <b>1년 이상 무거래</b> 소액계좌 등</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="warn-box">
+        <strong>⚠ 긴급 주의 — 서민금융진흥원 서비스 안정화 (2026.12.07 ~ 2027.01.14)</strong><br/>
+        · 제한 시간: <strong>평일 19:00 ~ 익일 09:00</strong> / <strong>주말 00:00 ~ 24:00</strong><br/>
+        · → <strong>평일 09:00~19:00에만</strong> 서민금융진흥원 사이트(휴면예금 찾아줌) 이용 가능!<br/>
+        · 퇴근 후·주말에 접속이 먹통이어도 <strong>오류가 아니라 공지된 제한 시간</strong>입니다. 포기하지 말고 평일 낮에 다시 접속하세요.<br/>
+        · 1397 콜센터는 <strong>평일 20:00까지</strong> 상담할 수 있습니다.
+      </div>
+      <p class="tbl-note">※ 2026.12.07~2027.01.14은 서민금융진흥원 공식 공지 기준입니다. 안정화 기간은 바뀔 수 있으니 접속 전 공지를 다시 확인하세요.</p>
+    </div>
+
+    <!-- 5 -->
+    <div class="section" id="s5">
+      <h2 class="sec-title"><span class="badge">5</span> ⑤ 내보험찾아줌 — 간편청구·공제 제외·서금원 출연분</h2>
+      <p class="sec-sub">생명보험협회·손해보험협회 <strong>내보험찾아줌(cont.<wbr/>insure.<wbr/>or.kr)</strong>에서 숨은 보험금(중도·만기보험금·휴면보험금)을 한 번에 조회합니다. <strong>조회만 하면 입금되지 않습니다.</strong></p>
+
+      <div class="kpi">
+        <div class="num">조회만 하면 0원<small>화면 아래 ‘간편청구’까지 눌러야 입금</small></div>
+        <div class="cap">
+          조회 결과가 나오면 반드시 <strong>화면 아래 ‘간편청구’ 버튼</strong>을 눌러 신청까지 마치셔야 합니다.
+          <strong>1,000만 원 이하</strong> 소액 건은 추가 확인이 필요 없으면 <strong>3영업일 이내 자동 입금</strong>됩니다.
+        </div>
+      </div>
+
+      <div class="tbl-wrap">
+        <table class="tbl stack">
+          <thead>
+            <tr><th>구분</th><th>내용</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><b>중도·만기보험금</b></td><td>계약 기간 중 지급 사유 발생·만기 도래 후 <b>소멸시효(3년) 전</b> 미청구 → 약관상 <b>지연이자</b>가 붙음<br/><small>예: 만기 후 1년 이내 평균공시이율의 50%, 1~3년 40%</small></td></tr>
+            <tr><td><b>휴면보험금</b></td><td>해지(실효)·만기 후 <b>소멸시효 3년 경과</b> → 보험회사 또는 서민금융진흥원 보관 → <b class="kill">이자 0%</b></td></tr>
+            <tr><td><b>조회 시간</b></td><td><b class="live">365일 24시간</b> (실시간 조회)</td></tr>
+            <tr><td><b>본인인증</b></td><td>휴대폰 · 공동인증서 · 아이핀</td></tr>
+            <tr><td><b>조회 내용</b></td><td>보험가입 내역(생명보험·손해보험 함께) · 미청구보험금 내역</td></tr>
+            <tr><td><b>조회 제외</b></td><td><b class="kill">우체국·새마을금고·신협·수협</b> 등에서 가입한 <b>공제(보험) 상품</b> → 해당 기관에 별도 확인</td></tr>
+            <tr><td><b>방문 조회</b></td><td>협회 지역본부·지부 방문 가능<br/><small>생명보험협회 본부는 조회 업무 없음 · 서울은 생명보험협회 수도권본부, 손해보험협회 통합민원지원센터 방문</small></td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="amber-box">
+        <strong>주의 3가지 — 꼭 기억하세요</strong><br/>
+        <b>1. ‘간편청구’ 클릭 필수</b> — 1,000만 원 이하 3영업일 이내 자동 지급. 1,000만 원 초과이거나 수익자가 다르면 보험사 확인 후 지급되며, <b>계약대출 원리금·세금은 공제</b>될 수 있습니다.<br/>
+        <b>2. 공제보험은 조회 제외</b> — 우체국·새마을금고·신협·수협 공제보험은 내보험찾아줌에서 조회되지 않으니 해당 기관에 따로 확인하세요.<br/>
+        <b>3. 서금원 출연분은 분리 신청</b> — 이미 서민금융진흥원으로 넘어간 휴면보험금은 내보험찾아줌에서 <b>금액만 보이고</b>, 실제 지급 신청은 서민금융진흥원(<b>sleepmoney.<wbr/>kinfa.<wbr/>or.kr</b> / <b>1397</b>) 또는 어카운트인포에서 따로 하셔야 합니다.
+      </div>
+    </div>
+
+    <!-- 6 -->
+    <div class="section" id="s6">
+      <h2 class="sec-title"><span class="badge">6</span> ⑥ 보이스피싱·스미싱 주의 — 이것을 요구하면 100% 사기</h2>
+      <p class="sec-sub">숨은 돈을 찾아 준다며 <strong>수수료·비밀번호·신분증</strong>을 요구하는 전화와 문자는 <strong>100% 사기</strong>입니다. 공식 주소는 주소창에 직접 입력하세요.</p>
+
+      <div class="warn-box">
+        <strong>절대 보내지 마세요 — 카드포인트·숨은 돈 환급을 빌미로 요구하면 100% 보이스피싱·스미싱</strong><br/>
+        · 수수료 요구<br/>
+        · 카드 비밀번호 · CVC 번호<br/>
+        · 신분증 사진<br/>
+        · 문자 속 링크 클릭
+      </div>
+
+      <div class="tbl-wrap">
+        <table class="tbl stack">
+          <thead>
+            <tr><th>상황</th><th>대처</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><b>검색 광고·문자 링크</b></td><td>주소창에 <b class="gold">공식 주소를 직접 입력</b><br/><small>cardpoint.or.kr / sleepmoney.<wbr/>kinfa.<wbr/>or.kr / cont.<wbr/>insure.<wbr/>or.kr / payinfo.or.kr</small></td></tr>
+            <tr><td><b>휴대폰 번호 변경</b></td><td>기존 클라우드 금융인증서가 막힐 수 있음 → 미리 재발급</td></tr>
+            <tr><td><b>입금 계좌</b></td><td>지급정지·압류 계좌는 신청 거절 → 계좌 상태 확인</td></tr>
+            <tr><td><b>전화·문자로 “환급금·포인트” 안내</b></td><td>정부·금융기관은 수수료·비밀번호·CVC·신분증 사진을 <b class="kill">절대 요구하지 않음</b> → 끊고 공식 번호로 직접 확인</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="tbl-note">※ 여신금융협회 안내: “정부, 금융기관은 카드포인트 입금 등의 이유로 수수료나 카드 비밀번호·CVC 정보 등을 요구하는 일이 절대 없습니다.”</p>
+    </div>
+
+    <!-- 7 -->
+    <div class="section" id="s7">
+      <h2 class="sec-title"><span class="badge">?</span> 자주 묻는 질문</h2>
+      <ul class="bullets">
+        <li><strong>12월 21일 전에 가입해 둔 회원인데 로그인이 안 돼요.</strong><br/>회원제가 종료됐습니다. 로그인 창 대신 <b>‘비회원 조회’</b>를 누르고 휴대폰·카드·아이핀으로 본인인증하세요. 12월 23일 기존 회원정보는 파기되지만 <b>포인트는 그대로</b> 남습니다.</li>
+        <li><strong>회원가입을 새로 해야 하나요?</strong><br/>아니요. 12월 21일 18시부터는 <b>회원가입·로그인 없이</b> 비회원 본인인증만으로 조회·입금합니다.</li>
+        <li><strong>1포인트도 출금되나요?</strong><br/>네. 수수료 0원, <b>1포인트 = 1원</b>이고 <b>1포인트부터</b> 신청할 수 있습니다. 단 <b>본인 명의 정상 계좌</b>만 가능하고 지급정지·압류 계좌는 안 됩니다.</li>
+        <li><strong>입금은 언제 되나요?</strong><br/>계좌입금 신청은 <b>00:30~23:30</b>(23:30~00:30 점검). 비씨·신한·우리·KB국민·NH농협은 실시간, 현대카드는 <b>08:00~23:00</b>, 하나카드는 <b>06:00~22:00</b>에 실시간 입금되고 그 외 시간은 순차 입금됩니다. 삼성·씨티·우체국·롯데는 <b>다음 영업일</b> 입금이며, 포인트 차감은 신청 즉시입니다.</li>
+        <li><strong>현대카드 M포인트가 안 보이거나 출금이 안 돼요.</strong><br/>현대카드 M포인트는 통합조회에서 바로 출금할 수 없습니다. 현대카드 홈페이지·앱·상담센터에서 <b>H-Coin으로 먼저 전환</b>(1.5 : 1, M 300원 → H-Coin 200원)한 뒤 출금하세요.</li>
+        <li><strong>법인카드·항공 마일리지도 되나요?</strong><br/>안 됩니다. 법인카드, 항공 마일리지, 유통·주유 등 제휴 포인트는 제외됩니다. 가족카드는 원칙적으로 <b>주카드 본인회원 계정</b>으로 합산 조회합니다.</li>
+        <li><strong>휴면예금 찾아줌에 밤이나 주말에 들어가면 안 열려요.</strong><br/>2026.12.07~2027.01.14 서비스 안정화 기간에는 <b>평일 19:00~익일 09:00</b>, <b>주말 00:00~24:00</b> 접속이 제한됩니다. <b>평일 09:00~19:00</b>에 이용하세요. 1397 콜센터는 평일 20:00까지 상담이 가능합니다.</li>
+        <li><strong>서민금융진흥원은 2,000만 원, 어카운트인포는 1,000만 원이라고요?</strong><br/>맞습니다. 서민금융진흥원 ‘휴면예금 찾아줌’·‘서민금융 잇다’ 앱은 <b>건당 2,000만 원 이하</b>(당일 입금), 금융결제원 어카운트인포는 <b>1,000만 원 이하</b>까지 온라인 지급 신청이 됩니다. 2,000만 원을 넘거나 상속인·대리인이면 출연 금융회사 영업점이나 서민금융통합지원센터(1397 사전 예약)에 방문하세요.</li>
+        <li><strong>어카운트인포 잔고이전·해지도 되나요?</strong><br/><b>잔고 100만 원 이하</b>이면서 <b>1년 이상 입출금 거래가 없는</b> 소액계좌 등만 가능합니다. 어카운트인포 조회는 01:00~23:00, 지급은 영업일 09:00~22:00입니다.</li>
+        <li><strong>내보험찾아줌에서 조회했는데 돈이 안 들어와요.</strong><br/>조회만 하고 끝내면 입금되지 않습니다. 반드시 화면 아래 <b>‘간편청구’</b>를 눌러 신청하세요. <b>1,000만 원 이하</b>는 추가 확인이 필요 없으면 <b>3영업일 이내 자동 입금</b>됩니다. 1,000만 원이 넘거나 수익자가 다르면 보험사 확인을 거치고, 계약대출 원리금·세금이 공제될 수 있습니다.</li>
+        <li><strong>우체국·새마을금고·신협·수협 보험은요?</strong><br/>공제(보험) 상품은 내보험찾아줌에서 <b>조회되지 않습니다</b>. 해당 기관에 따로 확인하세요.</li>
+        <li><strong>서금원으로 넘어간 휴면보험금은요?</strong><br/>내보험찾아줌에서는 <b>금액만 확인</b>되고, 실제 지급 신청은 서민금융진흥원(<b>sleepmoney.<wbr/>kinfa.<wbr/>or.kr</b> / <b>1397</b>) 또는 어카운트인포에서 따로 하셔야 합니다.</li>
+        <li><strong>휴면보험금에 이자가 붙나요?</strong><br/>시효가 끝나 휴면보험금이 되면 <b>이자 0%</b>입니다. 중도·만기보험금은 소멸시효 3년 전까지 약관에 따른 지연이자가 붙으니 묵히지 말고 빨리 찾으세요.</li>
+        <li><strong>수수료를 내면 대신 찾아 준다는데요?</strong><br/><b>100% 사기</b>입니다. 정부·금융기관은 수수료, 카드 비밀번호, CVC 번호, 신분증 사진을 요구하지 않습니다. 검색 광고의 가짜 사이트도 조심하고 공식 주소를 직접 입력하세요.</li>
+      </ul>
+    </div>
+
+    <!-- 8 -->
+    <div class="section" id="s8">
+      <h2 class="sec-title"><span class="badge">✓</span> 내 돈 3종 찾기 — 체크리스트</h2>
+      <div class="check-item" onclick="toggleCheck(this)" data-key="hidden-money-chk-1">
+        <div class="check-box"></div>
+        <div class="check-text"><strong>① 카드포인트 — 12.21 18:00부터 회원가입·로그인 없이 비회원 본인인증</strong>
+          <span>cardpoint.or.kr → ‘비회원 조회’ → 휴대폰·카드·아이핀 인증&nbsp;· 기존 회원도 같은 방식</span></div>
+      </div>
+      <div class="check-item" onclick="toggleCheck(this)" data-key="hidden-money-chk-2">
+        <div class="check-box"></div>
+        <div class="check-text"><strong>② 카드포인트 수수료 0원 · 1포인트 = 1원 · 1포인트부터 입금</strong>
+          <span>본인 명의 정상 계좌만(지급정지·압류 불가)&nbsp;· 계좌입금 00:30~23:30&nbsp;· 카드사별 1일 1회, 완료 후 취소·정정 불가</span></div>
+      </div>
+      <div class="check-item" onclick="toggleCheck(this)" data-key="hidden-money-chk-3">
+        <div class="check-box"></div>
+        <div class="check-text"><strong>③ 내 카드사 입금 시간 확인 — 현대 M포인트는 H-Coin 전환(1.5 : 1) 후 출금</strong>
+          <span>비씨·신한·우리·KB국민·NH농협 실시간 / 현대 08:00~23:00 / 하나 06:00~22:00 / 삼성·씨티·우체국·롯데 다음 영업일</span></div>
+      </div>
+      <div class="check-item" onclick="toggleCheck(this)" data-key="hidden-money-chk-4">
+        <div class="check-box"></div>
+        <div class="check-text"><strong>④ 카드포인트 제외 대상 확인 — 법인카드·항공 마일리지·제휴 포인트</strong>
+          <span>가족카드는 주카드 명의자 계정으로 조회&nbsp;· 해지 카드는 유효기간 안이면 카드사에 별도 청구</span></div>
+      </div>
+      <div class="check-item" onclick="toggleCheck(this)" data-key="hidden-money-chk-5">
+        <div class="check-box"></div>
+        <div class="check-text"><strong>⑤ 휴면예금 한도 확인 — 서금원 2,000만 원 이하 vs 어카운트인포 1,000만 원 이하</strong>
+          <span>서금원은 건당 2,000만 원 이하 당일 입금&nbsp;· 2,000만 원 초과·상속인·대리인은 영업점·통합지원센터(1397 예약) 방문</span></div>
+      </div>
+      <div class="check-item" onclick="toggleCheck(this)" data-key="hidden-money-chk-6">
+        <div class="check-box"></div>
+        <div class="check-text"><strong>⑥ 서민금융진흥원 사이트는 평일 09:00~19:00에만 접속 가능</strong>
+          <span>2026.12.07~2027.01.14 안정화 기간&nbsp;· 평일 19:00~익일 09:00 / 주말 24시간 제한&nbsp;· 1397 콜센터는 평일 20:00까지</span></div>
+      </div>
+      <div class="check-item" onclick="toggleCheck(this)" data-key="hidden-money-chk-7">
+        <div class="check-box"></div>
+        <div class="check-text"><strong>⑦ 내보험찾아줌 — 조회 후 ‘간편청구’ 클릭 필수</strong>
+          <span>1,000만 원 이하 3영업일 이내 자동 입금&nbsp;· 우체국·새마을금고·신협·수협 공제보험은 제외&nbsp;· 서금원 출연분은 서금원(1397)에서 따로 신청</span></div>
+      </div>
+      <div class="check-item" onclick="toggleCheck(this)" data-key="hidden-money-chk-8">
+        <div class="check-box"></div>
+        <div class="check-text"><strong>⑧ 수수료·카드 비밀번호·CVC·신분증 사진 요구 = 100% 사기</strong>
+          <span>문자 속 링크는 누르지 말고 주소창에 공식 주소를 직접 입력&nbsp;· 휴대폰 번호 변경 시 금융인증서 재발급</span></div>
+      </div>
+
+      <a class="cta-btn" href="https://www.cardpoint.or.kr/" target="_blank" rel="noopener">💳 카드포인트 통합조회 — cardpoint.or.kr</a>
+      <a class="cta-sub" href="https://sleepmoney.kinfa.or.kr/" target="_blank" rel="noopener">🏦 휴면예금 찾아줌 — sleepmoney.<wbr/>kinfa.<wbr/>or.kr →</a>
+      <a class="cta-sub" href="https://www.payinfo.or.kr/" target="_blank" rel="noopener">🏦 어카운트인포(금융결제원) — payinfo.or.kr →</a>
+      <a class="cta-sub" href="https://cont.insure.or.kr/" target="_blank" rel="noopener">🛡️ 내보험찾아줌 — cont.insure.or.kr →</a>
+    </div>
+
+    <!-- 공식 사이트·문의처 -->
+    <div class="section" id="official-contact">
+      <h2 class="sec-title"><span class="badge">☎</span> 공식 사이트·문의처</h2>
+      <p class="sec-sub">신청·조회는 <strong>공식 사이트</strong>에서, 궁금한 점은 아래 <strong>공식 문의처</strong>로 확인하세요. 주소창에 직접 입력하시면 가짜 사이트를 피할 수 있습니다.</p>
+      <div class="src-list">
+        <a class="src-item" href="https://www.cardpoint.or.kr/" target="_blank" rel="noopener">💳 여신금융협회 카드포인트 통합조회 — cardpoint.or.kr
+          <em>비회원 본인인증 조회·계좌입금 · 모바일 m.cardpoint.or.kr · 문의 <span class="nw">02-2011-0700</span></em></a>
+        <a class="src-item" href="https://sleepmoney.kinfa.or.kr/" target="_blank" rel="noopener">🏦 서민금융진흥원 휴면예금 찾아줌 — sleepmoney.<wbr/>kinfa.<wbr/>or.kr
+          <em>휴면예금 조회·지급 신청(2,000만 원 이하) · 모바일 앱 ‘서민금융 잇다’ · 문의 <span class="nw">1397</span></em></a>
+        <a class="src-item" href="https://www.payinfo.or.kr/" target="_blank" rel="noopener">🏦 금융결제원 어카운트인포 — payinfo.or.kr
+          <em>계좌정보통합관리 · 휴면예금 지급 신청(1,000만 원 이하) · 문의 <span class="nw">1577-5500</span></em></a>
+        <a class="src-item" href="https://cont.insure.or.kr/" target="_blank" rel="noopener">🛡️ 생명보험협회·손해보험협회 내보험찾아줌 — cont.insure.or.kr
+          <em>숨은 보험금 조회·간편청구 · 생명보험협회 <span class="nw">02-2262-6600</span> / 손해보험협회 <span class="nw">02-3702-8500</span></em></a>
+        <a class="src-item" href="https://www.fss.or.kr/" target="_blank" rel="noopener">🏛️ 금융감독원 — fss.or.kr
+          <em>금융민원 · 상속인 금융거래조회 · 국번 없이 <span class="nw">1332</span></em></a>
+        <a class="src-item" href="https://www.crefia.or.kr/" target="_blank" rel="noopener">📋 여신금융협회 — crefia.or.kr
+          <em>카드포인트 통합조회 운영기관 · 대표전화 <span class="nw">02-2011-0700</span></em></a>
+        <a class="src-item" href="https://www.klia.or.kr/" target="_blank" rel="noopener">☎️ 생명보험협회 — klia.or.kr
+          <em>내보험찾아줌 운영기관 · 대표전화 <span class="nw">02-2262-6600</span></em></a>
+        <a class="src-item" href="https://www.knia.or.kr/" target="_blank" rel="noopener">☎️ 손해보험협회 — knia.or.kr
+          <em>내보험찾아줌 운영기관 · 대표전화 <span class="nw">02-3702-8500</span></em></a>
+      </div>
+
+      <h3 class="sub-h">전화 문의처 · 운영시간</h3>
+      <div class="tbl-wrap">
+        <table class="tbl stack">
+          <thead>
+            <tr><th>서비스</th><th>문의처</th><th>운영시간</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><b>카드포인트 통합조회</b><br/>여신금융협회</td><td><b class="gold nw">02-2011-0700</b></td><td>상담원 운영시간 공식 페이지 표기 없음 <span class="tag-unknown">[미확인]</span><br/><small>비공식 안내: 평일 09:00~18:00, 점심 12:00~13:00&nbsp;· 서비스 이용: 통합조회 24시간 / 계좌입금 00:30~23:30</small></td></tr>
+            <tr><td><b>휴면예금 찾아줌</b><br/>서민금융진흥원</td><td><b class="gold nw">1397</b><br/><small>국번 없이 무료</small></td><td><b>평일 09:00~20:00</b> · 주말·공휴일 휴무<br/><small>사이트는 2026.12.07~2027.01.14 평일 09:00~19:00만 접속 가능</small></td></tr>
+            <tr><td><b>어카운트인포</b><br/>금융결제원</td><td><b class="gold nw">1577-5500</b></td><td><b>평일 09:00~17:45</b> · 금요일 09:00~16:45</td></tr>
+            <tr><td><b>내보험찾아줌</b><br/>생명보험협회</td><td><b class="gold nw">02-2262-6600</b></td><td><b>평일 09:00~12:00, 13:00~18:00</b><br/><small>점심 12:00~13:00</small></td></tr>
+            <tr><td><b>내보험찾아줌</b><br/>손해보험협회</td><td><b class="gold nw">02-3702-8500</b></td><td><b>평일 09:00~18:00</b><br/><small>점심시간 공식 표기 <span class="tag-unknown">[미확인]</span></small></td></tr>
+            <tr><td><b>금융민원·상속인 조회</b><br/>금융감독원</td><td><b class="gold nw">1332</b></td><td>운영시간 공식 표기 <span class="tag-unknown">[미확인]</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="tbl-note">※ <span class="tag-unknown">[미확인]</span>은 공식 페이지에 운영시간 표기가 없어 확인되지 않은 항목입니다(여신금융협회 상담원 운영시간, 손해보험협회 점심시간, 금융감독원 1332 운영시간). 전화 전에 확인이 필요하며, 비공식 안내는 [미확인]과 함께만 적었습니다.</p>
+    </div>
+
+    <div class="social-row">
+      <a class="social-btn" href="https://www.instagram.com/honey.tipbox/" target="_blank" rel="noopener">📸 인스타<em>@honey.<wbr/>tipbox</em></a>
+      <a class="social-btn" href="https://www.threads.com/@honey.tipbox" target="_blank" rel="noopener">🧵 스레드<em>@honey.<wbr/>tipbox</em></a>
+      <a class="social-btn" href="https://www.youtube.com/@honey.tipbox" target="_blank" rel="noopener">▶️ 유튜브<em>꿀팁왔숑</em></a>
+    </div>
+
+    <a class="cta-sub" href="https://honeytipbox.github.io/">🏠 꿀팁저장소 가이드 모음으로 돌아가기</a>
+
+    <p class="footnote">
+      출처: 여신금융협회 카드포인트 통합조회 공식 안내·FAQ(cardpoint.or.kr)&nbsp;· 서민금융진흥원 서비스 제한 공지(2026.12.07~2027.01.14)&nbsp;· 생명보험협회·손해보험협회 내보험찾아줌 안내(cont.insure.or.kr)&nbsp;· 금융결제원 어카운트인포 및 각 기관 공식 누리집 —
+      2026.12.21~22 확인 기준입니다. 안정화 기간·운영시간 등 세부 기준은 바뀔 수 있으니 신청 전 공식 사이트 공지와 상담원 안내를 마지막 기준으로 확인하세요.
+      이 페이지는 정보 안내이며 개별 금융 자문이 아닙니다.
+    </p>
+  </div>
+
+  <script>
+    (function () {
+      // 체크리스트: 이 기기 브라우저에만 저장
+      var items = document.querySelectorAll('.check-item');
+      items.forEach(function (el) {
+        var key = el.getAttribute('data-key');
+        var saved = null;
+        try { saved = localStorage.getItem(key); } catch (e) {}
+        if (saved === '1') {
+          el.classList.add('done');
+          el.querySelector('.check-box').textContent = '✓';
+        }
+      });
+      window.toggleCheck = function (el) {
+        el.classList.toggle('done');
+        var done = el.classList.contains('done');
+        el.querySelector('.check-box').textContent = done ? '✓' : '';
+        try { localStorage.setItem(el.getAttribute('data-key'), done ? '1' : '0'); } catch (e) {}
+      };
+    })();
+  </script>
+  <script src="/font-ctrl.js"></script>
+</body>
+</html>
