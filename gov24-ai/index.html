@@ -1,0 +1,1017 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>정부24 AI국민비서 — '등본 떼줘' 말로 민원서류 발급·정보 조회 (12.23 시범 운영) | 꿀팁저장소</title>
+  <meta name="description" content="행정안전부 2026.12.22 보도자료 기준. 2026년 12월 23일(수)부터 정부24(www.gov.kr)에서 AI국민비서 대화형 서비스가 민원서류 발급 10종·정보 조회 5종·혜택알리미 가족 혜택까지 시범 운영됩니다. 로그인 후 발급에 동의하면 바로 발급, 일부 서류는 기본 발급 조건만, 문자 6개 언어·음성 2개 언어 지원. 미확인 항목 구분 정리." />
+  <link rel="canonical" href="https://honeytipbox.github.io/gov24-ai/" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="꿀팁저장소" />
+  <meta property="og:title" content="정부24 AI국민비서 — '등본 떼줘' 말로 발급·조회 (12.23 시범 운영)" />
+  <meta property="og:description" content="민원서류 발급 10종·정보 조회 5종·혜택알리미 가족 혜택까지. 로그인 후 발급 동의, 기본 발급 조건, 다국어 문자 6·음성 2개 언어. 행안부 2026.12.22 보도자료 기준." />
+  <meta property="og:url" content="https://honeytipbox.github.io/gov24-ai/" />
+  <meta property="og:image" content="https://honeytipbox.github.io/og/og-gov24-ai.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="정부24 AI국민비서 말로 발급·조회 가이드 카드" />
+  <meta property="og:locale" content="ko_KR" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="정부24 AI국민비서 — '등본 떼줘' 말로 발급·조회 (12.23 시범 운영)" />
+  <meta name="twitter:description" content="민원서류 발급 10종·정보 조회 5종·혜택알리미 가족 혜택까지. 로그인 후 발급 동의, 기본 발급 조건, 다국어 문자 6·음성 2개 언어. 행안부 2026.12.22 보도자료 기준." />
+  <meta name="twitter:image" content="https://honeytipbox.github.io/og/og-gov24-ai.png" />
+  
+  <style>
+    /* ════════════════════════════════════════════════════════════════
+       꿀팁저장소 웹가이드 v3 "다이어트" 공통 모듈
+       — hidden-money 시범 적용. 24개 가이드 일괄 적용용으로 모듈화.
+       ▶ 가이드별 교체 항목: :root 색상 토큰(강조색 등)과 본문 콘텐츠뿐.
+       ▶ 목차
+         1) 디자인 토큰 (색 · 타입 · 간격)
+         2) 공통 줄맞춤 (왼쪽 정렬 · word-break:keep-all · 1.65 · pretty/balance)
+         3) 간격 규칙 (섹션 18px · 제목-본문 · 박스)
+         4) 표 규칙 (숫자·금액 열 오른쪽 정렬 = .num)
+         5) 버튼 모듈 (공식 사이트 2×2 그리드 · 전화 카드 2열)
+         6) 본문 컴포넌트 (섹션·박스·스텝·KPI·요약·체크리스트)
+         7) 반응형 (≤400px / ≤480px 표 스택) · font-ctrl 확대 보정
+         8) 표 돋보기(확대) 모달 — 모바일(≤767px) 전용 · 24개 가이드 공통
+       ════════════════════════════════════════════════════════════════ */
+    :root {
+      /* ── 1) 색상 토큰 ── */
+      --bg: #0f172a;
+      --card: #1e293b;
+      --card-soft: #26334a;
+      --border: #3b4a63;
+      --text: #f8fafc;
+      --muted: #d5dde7;
+      --accent: #facc15;
+      --green: #22c55e;
+      --blue: #38bdf8;
+      --mint: #72f5b8;
+      --red: #fb7185;
+
+      /* ── 1) [v3 공통] 타입 토큰 ── */
+      --fs-body: 21px;        /* 본문 기본 (≤400px: 20px) */
+      --lh-body: 1.65;        /* 본문 행간 — 전 가이드 공통 */
+      --lh-title: 1.38;       /* 제목 행간 */
+      --lh-tight: 1.45;       /* 카드·목록 행간 */
+
+      /* ── 1) [v3 공통] 간격 토큰 ── */
+      --gap-section: 18px;    /* 섹션 사이 간격 (고정) */
+      --gap-title: 12px;      /* 섹션 제목 → 바로 아래 본문 */
+      --gap-sub-top: 22px;    /* 소제목(h3) 위 간격 */
+      --gap-sub-bottom: 10px; /* 소제목(h3) 아래 간격 */
+      --gap-box: 14px;        /* 문단·표·박스 사이 간격 */
+      --gap-item: 10px;       /* 카드·행 목록 사이 간격 */
+      --pad-section: 22px 19px;
+      --radius: 18px;
+      --radius-sm: 13px;
+      --radius-xs: 9px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { -webkit-text-size-adjust: 100%; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", "Noto Sans KR", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      font-size: var(--fs-body);
+      line-height: var(--lh-body);
+      padding: 26px 16px 60px;
+      -webkit-font-smoothing: antialiased;
+      word-break: keep-all;
+      overflow-wrap: break-word;
+    }
+    .wrap { max-width: 560px; margin: 0 auto; text-align: left; }
+
+    /* ── 2) [v3 공통] 줄맞춤 규칙 ────────────────────────────────────
+       모든 본문 왼쪽 정렬 · 어절 단위 줄바꿈(keep-all) · 행간 1.65
+       문단은 text-wrap:pretty, 제목은 text-wrap:balance */
+    .wrap p, .wrap li, .wrap td, .wrap th, .wrap .sum-meta, .wrap .cap,
+    .wrap .check-text strong, .wrap .check-text span, .wrap .tel-org,
+    .wrap .site-name, .wrap .site-host {
+      word-break: keep-all;
+      line-height: var(--lh-body);
+      text-wrap: pretty;
+    }
+    .wrap h1, .wrap h2, .wrap h3, .wrap .sec-title, .wrap .sub-h {
+      text-wrap: balance;
+    }
+
+    /* 상단 링크 */
+    .hub-top {
+      display: flex; width: fit-content; align-items: center; gap: 6px;
+      background: var(--card-soft); border: 1px solid var(--border);
+      color: var(--muted); font-size: 18px; font-weight: 800; text-decoration: none;
+      padding: 10px 16px; border-radius: 999px; margin-bottom: 16px;
+    }
+    .hub-top:active { background: #33425c; }
+    h1 { font-size: clamp(32px, 8.8vw, 40px); font-weight: 800; line-height: 1.34; letter-spacing: -0.02em; margin-bottom: 14px; }
+    h1 span { color: var(--accent); }
+    .lead { font-size: 21px; color: var(--muted); margin-bottom: 18px; }
+    .lead strong { color: #fff; }
+
+    .dday-pill {
+      display: inline-flex; align-items: center; gap: 9px;
+      background: rgba(250, 204, 21, 0.13); border: 1px solid rgba(250, 204, 21, 0.5);
+      color: #fef9c3; font-size: 19px; font-weight: 800; line-height: 1.4;
+      padding: 10px 17px; border-radius: 999px; margin-bottom: 18px;
+    }
+    .dday-pill .dot {
+      width: 9px; height: 9px; border-radius: 50%;
+      background: var(--accent); box-shadow: 0 0 0 4px rgba(250, 204, 21, 0.2); flex-shrink: 0;
+    }
+
+    /* 30초 요약 (hero-stat) */
+    .hero-stat {
+      background: linear-gradient(135deg, #1e293b 0%, #3b2a0e 100%);
+      border: 2px solid var(--accent); border-radius: var(--radius);
+      padding: 20px 18px; margin-bottom: var(--gap-section);
+    }
+    .hero-stat .label { font-size: 19px; color: var(--accent); font-weight: 900; margin-bottom: 10px; letter-spacing: 0.01em; }
+    .sum-list { display: flex; flex-direction: column; gap: var(--gap-item); }
+
+    /* ── 3) [v3 공통] 간격 규칙 ──────────────────────────────────── */
+    .section {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: var(--pad-section);
+      margin-bottom: var(--gap-section);
+    }
+    h2.sec-title {
+      font-size: 25px; font-weight: 800; line-height: var(--lh-title);
+      margin: 0 0 var(--gap-title); display: flex; align-items: flex-start; gap: 10px;
+    }
+    h2.sec-title + p.sec-sub { margin-top: 0; }
+    .sec-title .badge {
+      display: inline-flex; align-items: center; justify-content: center; min-width: 35px; height: 35px;
+      border-radius: var(--radius-xs); background: var(--accent); color: #0f172a; font-size: 19px; font-weight: 900; flex-shrink: 0; margin-top: 3px;
+    }
+    .sec-sub { font-size: 20px; color: var(--muted); margin: 0 0 var(--gap-box); }
+    .sec-sub strong { color: #fff; }
+    p { font-size: inherit; }
+
+    h3.sub-h {
+      font-size: 22px; font-weight: 800; color: #fff;
+      margin: var(--gap-sub-top) 0 var(--gap-sub-bottom);
+      line-height: var(--lh-title); display: flex; align-items: flex-start; gap: 9px;
+    }
+    .sub-h::before { content: ""; width: 5px; height: 21px; border-radius: 2px; background: var(--accent); flex-shrink: 0; margin-top: 8px; }
+
+    /* ── 6) 본문 컴포넌트 ── */
+    .sum-item {
+      background: var(--card-soft); border: 1px solid var(--border);
+      border-radius: var(--radius-sm); padding: 14px 14px;
+      display: flex; align-items: flex-start; gap: 10px;
+    }
+    .sum-num {
+      font-size: 19px; font-weight: 900; color: #0f172a; background: var(--accent);
+      border-radius: 7px; padding: 2px 9px; flex-shrink: 0; margin-top: 2px; line-height: 1.4;
+    }
+    .sum-body { min-width: 0; }
+    .sum-name { font-size: 21px; font-weight: 800; color: #fff; line-height: var(--lh-tight); margin-bottom: 3px; }
+    .sum-money { font-size: 24px; font-weight: 900; color: var(--accent); line-height: 1.35; }
+    .sum-meta { font-size: 19px; color: var(--muted); }
+    .sum-meta b { color: #fff; }
+
+    ul.bullets { list-style: none; display: flex; flex-direction: column; gap: 9px; }
+    ul.bullets li { font-size: 20px; padding-left: 20px; position: relative; }
+    ul.bullets li::before { content: "•"; color: var(--accent); font-weight: 900; position: absolute; left: 0; top: 0; }
+    ul.bullets strong { color: #fff; }
+
+    ol.steps { list-style: none; counter-reset: st; display: flex; flex-direction: column; gap: 9px; margin-bottom: var(--gap-box); }
+    ol.steps li { counter-increment: st; position: relative; padding-left: 43px; font-size: 20px; }
+    ol.steps li::before {
+      content: counter(st); position: absolute; left: 0; top: 2px;
+      width: 30px; height: 30px; border-radius: 8px;
+      background: rgba(250, 204, 21, 0.16); border: 1px solid rgba(250, 204, 21, 0.5);
+      color: var(--accent); font-size: 17px; font-weight: 900;
+      display: flex; align-items: center; justify-content: center;
+      line-height: 1;
+    }
+    ol.steps li strong { color: #fff; }
+
+    .kpi { background: var(--card-soft); border: 1px solid var(--border); border-radius: 14px; padding: 16px 15px; margin-bottom: var(--gap-box); }
+    .kpi .num { font-size: 31px; font-weight: 900; color: var(--accent); line-height: 1.3; letter-spacing: -0.02em; margin-bottom: 8px; text-wrap: balance; }
+    .kpi .num small { display: block; font-size: 21px; font-weight: 800; color: var(--text); margin: 4px 0 0 0; letter-spacing: 0; line-height: 1.4; }
+    .kpi .cap { font-size: 20px; color: var(--muted); font-weight: 600; }
+    .kpi .cap strong { color: #fff; }
+
+    /* ── 4) [v3 공통] 표 규칙 ───────────────────────────────────────
+       · 표 숫자·금액·시간 열은 th.num / td.num 으로 오른쪽 정렬(모바일 스택 시 왼쪽)
+       · 모바일(≤480px)에서는 .stack 표가 제목 위·내용 아래 카드형 행으로 쌓임 */
+    .tbl-wrap { overflow-x: auto; margin: 0 -4px var(--gap-box); }
+    table.tbl { width: 100%; border-collapse: collapse; font-size: 19px; }
+    table.tbl th, table.tbl td { padding: 12px 7px; border-bottom: 1px solid var(--border); text-align: left; vertical-align: top; }
+    table.tbl th { font-size: 18.5px; font-weight: 800; color: var(--muted); background: var(--card-soft); }
+    table.tbl td:first-child, table.tbl th:first-child { padding-left: 9px; padding-right: 4px; }
+    table.tbl th.num, table.tbl td.num { text-align: right; font-variant-numeric: tabular-nums; }
+    table.tbl td b { color: #fff; }
+    table.tbl td .gold { color: var(--accent); font-weight: 800; }
+    table.tbl td .cy { color: var(--blue); font-weight: 800; }
+    table.tbl td .kill { color: #fecdd3; font-weight: 800; }
+    table.tbl td .live { color: #86efac; font-weight: 800; }
+    table.tbl small { font-size: 17px; color: var(--muted); font-weight: 600; line-height: 1.5; display: inline-block; }
+    table.tbl tr:last-child td { border-bottom: none; }
+    .nw { white-space: nowrap; }
+    .tbl-note { font-size: 18px; color: #b9c5d4; margin-top: 10px; }
+
+    .warn-box { margin-top: var(--gap-box); background: rgba(251, 113, 133, 0.12); border: 1px solid rgba(251, 113, 133, 0.5); border-radius: 14px; padding: 16px 16px; font-size: 20px; }
+    .warn-box strong { color: #fecdd3; }
+    .amber-box { margin-top: var(--gap-box); background: rgba(250, 204, 21, 0.1); border: 1px solid rgba(250, 204, 21, 0.55); border-radius: 14px; padding: 16px 16px; font-size: 20px; }
+    .amber-box strong { color: #fef08a; }
+    .ok-box { margin-top: var(--gap-box); background: rgba(56, 189, 248, 0.1); border: 1px solid rgba(56, 189, 248, 0.5); border-radius: 14px; padding: 16px 16px; font-size: 20px; }
+    .ok-box strong { color: #bae6fd; }
+
+    .tag-unknown {
+      display: inline-block; font-size: 17px; font-weight: 800; line-height: 1.4;
+      color: #fde68a; background: rgba(250, 204, 21, 0.14);
+      border: 1px dashed rgba(250, 204, 21, 0.7); border-radius: 7px;
+      padding: 0 8px; white-space: nowrap; vertical-align: baseline;
+      margin-right: 4px;
+    }
+    .tag-confirmed {
+      display: inline-block; font-size: 17px; font-weight: 800; line-height: 1.4;
+      color: #bbf7d0; background: rgba(34, 197, 94, 0.14);
+      border: 1px solid rgba(34, 197, 94, 0.55); border-radius: 7px;
+      padding: 0 8px; white-space: nowrap; vertical-align: baseline;
+      margin-right: 4px;
+    }
+
+    .check-item {
+      display: flex; align-items: flex-start; gap: 14px; padding: 15px; border-radius: var(--radius-sm);
+      background: var(--card-soft); border: 1px solid var(--border); margin-bottom: var(--gap-item); cursor: pointer;
+      transition: all 0.15s ease; -webkit-tap-highlight-color: transparent;
+    }
+    .check-item:last-of-type { margin-bottom: 0; }
+    .check-item.done { border-color: var(--green); background: rgba(34, 197, 94, 0.12); }
+    .check-box {
+      width: 30px; height: 30px; border-radius: 8px; border: 2px solid var(--accent);
+      display: inline-flex; align-items: center; justify-content: center; font-weight: 900;
+      font-size: 18px; color: #0f172a; flex-shrink: 0; margin-top: 3px;
+    }
+    .check-item.done .check-box { background: var(--green); border-color: var(--green); color: #052e16; }
+    .check-text { min-width: 0; }
+    .check-text strong { display: block; font-size: 20px; margin-bottom: 3px; }
+    .check-text span { font-size: 18.5px; color: var(--muted); display: block; }
+    .check-text span b { color: var(--text); }
+
+    .cta-btn {
+      display: block; width: 100%; text-align: center; background: var(--accent); color: #0f172a;
+      font-size: 19px; font-weight: 900; text-decoration: none; padding: 13px 15px; border-radius: 12px; margin-top: 10px;
+    }
+    .cta-sub {
+      display: block; width: 100%; text-align: center; color: var(--text); font-size: 20px; font-weight: 800;
+      text-decoration: none; padding: 16px 18px; border-radius: 15px; margin-top: 10px; border: 1px solid var(--border);
+    }
+    .cta-btn:active { filter: brightness(0.94); }
+    .cta-sub:active { background: #33425c; }
+
+    /* ── 5) [v3 공통] 버튼 모듈 ─────────────────────────────────────
+       5-a) 공식 사이트 버튼 : 2열 그리드(2×2) · 진한 노란(#facc15) 버튼
+       5-b) 전화 문의처      : 2열 카드 (기관명 작게 위 · 번호 크게 아래) · 연노랑 재질(rgba(250,204,21,.12) 배경) 전화 카드
+       → 24개 가이드 공통. 가이드마다 항목만 교체해 그대로 재사용한다. */
+    .site-grid {
+      display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px; margin-bottom: var(--gap-box);
+    }
+    .site-btn {
+      box-sizing: border-box; word-break: keep-all; min-width: 0;
+      display: flex; flex-direction: column; align-items: flex-start; gap: 2px;
+      text-decoration: none; text-align: left;
+      background: var(--accent); color: #0f172a;
+      border: 1px solid var(--accent); border-radius: var(--radius-sm);
+      padding: 12px 13px;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .site-btn .site-ico { font-size: 20px; line-height: 1.25; }
+    .site-btn .site-name { font-size: var(--site-name-size, 19px); font-weight: 900; line-height: var(--lh-tight); }
+    .site-btn .site-host { font-size: var(--site-host-size, 15px); font-weight: 700; line-height: 1.35; color: #3f3206; overflow-wrap: anywhere; }
+    .site-btn:active { filter: brightness(0.94); }
+
+    .tel-grid {
+      display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px; margin-bottom: var(--gap-box);
+    }
+    .tel-card {
+      box-sizing: border-box; word-break: keep-all; min-width: 0;
+      display: flex; flex-direction: column; justify-content: center; gap: 3px;
+      text-decoration: none; text-align: left;
+      background: rgba(250, 204, 21, 0.12); border: 1px solid rgba(250, 204, 21, 0.4);
+      border-radius: var(--radius-sm); padding: 12px 13px;
+      -webkit-tap-highlight-color: transparent;
+      transition: background-color 0.15s ease, border-color 0.15s ease, filter 0.1s ease;
+    }
+    @media (hover: hover) {
+      .tel-card:hover { background: rgba(250,204,21,.18); border-color: rgba(250,204,21,.55); }
+    }
+    .tel-card:active { background: rgba(250,204,21,.24); border-color: var(--accent); }
+    .tel-card:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+    .tel-org { font-size: var(--tel-org-size, 16px); font-weight: 700; color: var(--muted); line-height: 1.35; }
+    .tel-num {
+      font-size: var(--tel-num-size, 22px); font-weight: 900; color: var(--accent);
+      line-height: 1.25; letter-spacing: -0.01em; white-space: nowrap; font-variant-numeric: tabular-nums;
+    }
+
+    /* 버튼 모듈 크기 변수: 기본(390~400px) → font-ctrl 모드별 보정 */
+    .wrap {
+      --site-name-size: 18.5px;
+      --site-host-size: 14.5px;
+      --tel-org-size: 15.5px;
+      --tel-num-size: 21px;
+    }
+    html[data-htb-font="md"] .wrap {
+      --site-name-size: 17.5px;
+      --site-host-size: 14px;
+      --tel-org-size: 15px;
+      --tel-num-size: 19px;
+    }
+    html[data-htb-font="lg"] .wrap {
+      --site-name-size: 15.5px;
+      --site-host-size: 13px;
+      --tel-org-size: 14px;
+      --tel-num-size: 16.5px;
+    }
+    html[data-htb-font="md"] .wrap .site-btn,
+    html[data-htb-font="lg"] .wrap .site-btn,
+    html[data-htb-font="md"] .wrap .tel-card,
+    html[data-htb-font="lg"] .wrap .tel-card { padding: 11px 10px; }
+
+    .social-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 14px; }
+    .social-btn {
+      display: block; text-align: center; padding: 13px 4px; border-radius: 13px; background: var(--card);
+      border: 1px solid var(--border); color: var(--text); font-size: 17px; font-weight: 800; text-decoration: none; line-height: 1.35;
+      min-width: 0;
+    }
+    .social-btn em { display: block; font-style: normal; font-size: 17px; letter-spacing: -0.01em; color: #b9c5d4; font-weight: 500; margin-top: 3px; overflow-wrap: normal; }
+    .footnote { margin-top: 24px; font-size: 17.5px; color: #b9c5d4; }
+
+    /* ── 7) 반응형 ── */
+    @media (max-width: 400px) {
+      body { padding: 22px 13px 52px; font-size: 20px; }
+      .lead { font-size: 20px; }
+      .hero-stat { padding: 18px 15px; }
+      .kpi { padding: 15px 14px; }
+      .kpi .num { font-size: 29px; }
+      .section { padding: 20px 15px; }
+      h2.sec-title { font-size: 24px; }
+      h3.sub-h { font-size: 21px; }
+      .sum-name { font-size: 20px; }
+      .sum-meta { font-size: 18.5px; }
+      table.tbl { font-size: 18.5px; }
+      table.tbl th { font-size: 18px; }
+      .wrap {
+        --site-name-size: 18px;
+        --site-host-size: 14px;
+        --tel-org-size: 15px;
+        --tel-num-size: 20px;
+      }
+      html[data-htb-font="md"] .wrap {
+        --site-name-size: 17px;
+        --site-host-size: 13.5px;
+        --tel-org-size: 14.5px;
+        --tel-num-size: 18.5px;
+      }
+      html[data-htb-font="lg"] .wrap {
+        --site-name-size: 15.5px;
+        --site-host-size: 13px;
+        --tel-org-size: 13.5px;
+        --tel-num-size: 16.5px;
+      }
+    }
+
+    /* ── 모바일(≤480px): 설명이 긴 표는 제목 위·내용 아래 카드형 행으로 쌓는다 ── */
+    @media (max-width: 480px) {
+      table.tbl.stack, table.tbl.stack tbody, table.tbl.stack tr, table.tbl.stack td { display: block; width: 100%; }
+      table.tbl.stack thead { display: none; }
+      table.tbl.stack { border-collapse: separate; font-size: 20px; }
+      table.tbl.stack tr {
+        background: var(--card-soft); border: 1px solid var(--border); border-radius: 13px;
+        padding: 13px 15px 14px; margin-bottom: 10px;
+      }
+      table.tbl.stack tr:last-child { margin-bottom: 0; }
+      table.tbl.stack td { border: 0; padding: 0; min-width: 0; font-size: 20px; text-align: left; }
+      table.tbl.stack td.num { text-align: left; }
+      table.tbl.stack td:first-child { font-size: 20px; font-weight: 800; line-height: 1.42; margin-bottom: 3px; padding-left: 0; }
+      table.tbl.stack td:first-child b { color: var(--accent); }
+      table.tbl.stack td:last-child { color: var(--muted); }
+      table.tbl.stack td b { color: #fff; }
+      table.tbl.stack td .gold { color: var(--accent); }
+      table.tbl.stack td .cy { color: var(--blue); }
+      table.tbl.stack td .live { color: #86efac; }
+      table.tbl.stack td .kill { color: #fecdd3; }
+
+      /* 짧은 2열 표(.stack.oneline): 카드 안에서 '항목 — 값'을 한 줄에 이어 붙인다.
+         긴 설명·복수 열 비교표·전화 문의처 6행 표는 기존 stack 카드형 그대로 둔다. */
+      table.tbl.stack.oneline tr { display: block; }
+      table.tbl.stack.oneline td { display: inline; width: auto; margin-bottom: 0; }
+      table.tbl.stack.oneline td:first-child { margin-bottom: 0; }
+      table.tbl.stack.oneline td:last-child::before {
+        content: " —\00a0"; color: #94a3b8; font-weight: 500;
+        /* 앞 공백에서만 줄바꿈 — 줄 끝에 '—'가 홀로 남지 않고 값과 붙어 다음 줄로 간다 */
+      }
+      table.tbl.stack.oneline td br { display: none; }
+      table.tbl.stack.oneline td:last-child b { white-space: nowrap; } /* 값("다음 영업일 입금" 등)은 중간에서 쪼개지지 않게 */
+      table.tbl.stack.oneline td small { display: block; margin-top: 2px; }
+      /* 크게(lg=1.30)에서도 '항목 — 값'이 한 줄에 들어오도록 좁은 폭만큼 글자를 완만하게 줄이고 좌우 여백을 줄인다 */
+      html[data-htb-font="lg"] .wrap table.tbl.stack.oneline tr { padding-left: 11px; padding-right: 11px; }
+      html[data-htb-font="lg"] .wrap table.tbl.stack.oneline td { font-size: 17px; }
+      html[data-htb-font="lg"] .wrap table.tbl.stack.oneline td small { font-size: 15.5px; }
+    }
+
+    /* font-ctrl 확대(lg)에서 nowrap 해제 · 리드 2줄 유지 보정 */
+    html[data-htb-font="lg"] .wrap .nw { white-space: normal; }
+    html[data-htb-font="lg"] .wrap .lead { font-size: 19px; }
+
+    /* ── 8) [v3 공통] 표 돋보기(확대) 모달 ─────────────────────────────
+       · 모바일(≤767px): 표 위에 힌트가 보이고, 표를 누르면 원본 표를 모달로 크게 본다.
+       · 클래스: .tip-table-hint / .tip-table-modal / .tip-table-modal-card /
+         -head / -title / -tools / -zoom / -close / -body
+       · 배율: A− / A+ 로 1 → 1.25 → 1.5 → 1.8배 (body 의 --tip-zoom 변수)
+       · 24개 가이드 공통 블록 — 그대로 복사해 쓰고, 색은 :root 토큰을 따른다. */
+    .tip-table-hint { display: none; }
+    @media screen and (max-width: 767px) {
+      .tip-table-hint {
+        display: block; margin: 0 0 8px; padding-left: 2px;
+        color: #cbd5e1; font-size: 16px; font-weight: 700; line-height: 1.4; letter-spacing: -0.01em;
+      }
+      .wrap table.tbl { cursor: zoom-in; }
+      .wrap table.tbl:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+    }
+
+    .tip-table-modal {
+      position: fixed; inset: 0; z-index: 100000;
+      display: flex; align-items: center; justify-content: center;
+      box-sizing: border-box; padding: 12px;
+      background: rgba(2, 6, 23, 0.86);
+      -webkit-backdrop-filter: blur(3px); backdrop-filter: blur(3px);
+      font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", "Noto Sans KR", sans-serif;
+    }
+    .tip-table-modal[hidden] { display: none; }
+    .tip-table-modal *, .tip-table-modal *::before, .tip-table-modal *::after { box-sizing: border-box; }
+    .tip-table-modal-card {
+      display: flex; flex-direction: column; width: 100%; max-width: 920px;
+      max-height: calc(100vh - 24px); max-height: calc(100dvh - 24px);
+      overflow: hidden; background: var(--card);
+      border: 1px solid var(--border); border-radius: 16px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+    }
+    .tip-table-modal-head {
+      display: flex; align-items: center; justify-content: space-between; flex: 0 0 auto; gap: 8px;
+      padding: 10px 12px 10px 14px; background: #0f172a; color: #fff; border-bottom: 1px solid var(--border);
+    }
+    .tip-table-modal-title { font-size: 17px; font-weight: 800; line-height: 1.3; letter-spacing: -0.01em; white-space: nowrap; }
+    .tip-table-modal-tools { display: flex; align-items: center; gap: 6px; }
+    .tip-table-modal-tools button { font-family: inherit; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+    .tip-table-modal-zoom {
+      min-width: 44px; height: 38px; padding: 0 10px;
+      border: 1px solid rgba(255, 255, 255, 0.35); border-radius: 999px;
+      background: rgba(255, 255, 255, 0.08); color: #fff; font-size: 16px; font-weight: 800; line-height: 1;
+    }
+    .tip-table-modal-zoom[disabled] { opacity: 0.35; }
+    .tip-table-modal-close {
+      height: 38px; padding: 0 14px; border: 0; border-radius: 999px;
+      background: var(--accent); color: #111827; font-size: 15px; font-weight: 800; line-height: 1; white-space: nowrap;
+    }
+    .tip-table-modal-body {
+      flex: 1 1 auto; overflow: auto; -webkit-overflow-scrolling: touch; overscroll-behavior: contain;
+      padding: 14px 12px 20px; background: var(--bg);
+    }
+    .tip-table-modal-body table {
+      width: 100%; min-width: 100%; margin: 0 auto; border-collapse: collapse !important; table-layout: auto;
+      background: var(--card);
+    }
+    .tip-table-modal-body table col { width: auto !important; }
+    .tip-table-modal-body table th,
+    .tip-table-modal-body table td {
+      padding: calc(9px * var(--tip-zoom, 1)) 7px !important;
+      border: 1px solid var(--border) !important;
+      font-size: calc(16px * var(--tip-zoom, 1)) !important;
+      line-height: 1.5 !important; letter-spacing: -0.01em;
+      white-space: normal !important; word-break: keep-all; overflow-wrap: break-word;
+      vertical-align: top; text-align: left; background: transparent;
+    }
+    .tip-table-modal-body table th { background: var(--card-soft) !important; color: var(--muted) !important; font-weight: 800 !important; }
+    .tip-table-modal-body table td { color: var(--text) !important; }
+    .tip-table-modal-body table th.num,
+    .tip-table-modal-body table td.num { text-align: right; }
+    .tip-table-modal-body table small { font-size: calc(13px * var(--tip-zoom, 1)); color: var(--muted); font-weight: 600; line-height: 1.45; display: inline-block; }
+    body.tip-table-modal-open { overflow: hidden; }
+
+    @media screen and (max-width: 767px) {
+      .tip-table-modal { padding: 8px; }
+      .tip-table-modal-card { max-height: calc(100vh - 16px); max-height: calc(100dvh - 16px); border-radius: 14px; }
+      .tip-table-modal-head { padding: 9px 10px 9px 12px; }
+      .tip-table-modal-title { font-size: 16px; }
+      .tip-table-modal-body { padding: 12px 8px 18px; }
+    }
+  
+  </style>
+</head>
+
+<body>
+  <div class="wrap">
+    <a class="hub-top" href="https://honeytipbox.github.io/">← 꿀팁저장소 가이드 모음</a>
+
+    <h1>정부24 AI국민비서<br/><span>말로 발급·조회</span> 시작</h1>
+    <p class="lead">12월 23일(수)부터 <strong>민원서류 10종 발급·정보 조회 5종</strong> 시범 운영</p>
+    <div class="dday-pill"><span class="dot"></span>2026.12.23(수)부터 시범 운영 · 2026.12.22 행안부 보도자료 기준</div>
+
+    <div class="hero-stat" id="s0">
+      <div class="label">30초 요약</div>
+      <div class="sum-list">
+        <div class="sum-item">
+          <span class="sum-num">①</span>
+          <div class="sum-body">
+            <div class="sum-name">민원서류 10종 — “등본 떼줘” 한마디로 발급</div>
+            <div class="sum-meta">주민등록 등본·초본 · 소득금액증명 · 납세증명서 · 사업자등록증명 · 보건복지부 3종 · 운전경력증명서 · 국가기술자격 취득상황 확인서<br/>정부24 <b>로그인 + AI 안내에 따라 발급 동의</b> → 별도 신청 화면 없이 바로 발급</div>
+          </div>
+        </div>
+        <div class="sum-item">
+          <span class="sum-num">②</span>
+          <div class="sum-body">
+            <div class="sum-name">정보 조회 5종 — “내 통관번호 알려줘”</div>
+            <div class="sum-meta">국세고지내역 조회 · 운전면허 정보 · 운전면허 벌점 · 여권 발급 이력 조회 · 개인통관고유부호</div>
+          </div>
+        </div>
+        <div class="sum-item">
+          <span class="sum-num">③</span>
+          <div class="sum-body">
+            <div class="sum-name">부모님 혜택 — 혜택알리미에 <b>가족 등록</b> 후 질문</div>
+            <div class="sum-meta">가족이 정보 제공에 동의해야 가족 혜택까지 안내 · 동의는 언제든 철회 가능 · 정부24와 국민비서 모두 가입</div>
+          </div>
+        </div>
+        <div class="sum-item">
+          <span class="sum-num">④</span>
+          <div class="sum-body">
+            <div class="sum-name">일부 서류는 <b>기본 발급 조건만</b></div>
+            <div class="sum-meta">주민등록등본 등 세부 조건을 바꾸려면 기존 신청 방식 · 10종·5종 밖은 안내 링크로 신청</div>
+          </div>
+        </div>
+        <div class="sum-item">
+          <span class="sum-num">⑤</span>
+          <div class="sum-body">
+            <div class="sum-name">문자 6개 언어 · 음성 2개 언어</div>
+            <div class="sum-meta">문자: 한국어·영어·중국어·일본어·러시아어·베트남어 / 음성: 한국어·영어 · 음성으로 질문하면 답변도 음성으로</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 1 · 무엇이 달라졌나 — 검색하던 정부24에서 말로 묻는 정부24로 -->
+    <div class="section" id="s1">
+      <h2 class="sec-title"><span class="badge">1</span> 무엇이 달라졌나 — 검색하던 정부24에서 말로 묻는 정부24로</h2>
+      <p class="sec-sub">2026년 12월 23일(수)부터 정부24(www.gov.kr)에서 시범 운영합니다. 평소 쓰는 말로 질문·요청하면 AI의 안내에 따라 서비스를 이용합니다.</p>
+      <div class="tbl-wrap">
+        <table class="tbl stack">
+          <thead>
+            <tr><th>구분</th><th>이용 방식</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><b>기존</b></td><td>혜택알리미 메뉴에서 받을 수 있는 혜택을 직접 확인 · 민원서류는 이름을 검색한 뒤 신청 화면에 필요한 내용을 하나하나 입력</td></tr>
+            <tr><td><b>이제</b></td><td>“내가 받을 수 있는 혜택이 뭐야?”, “등본 떼줘”, “내 통관번호 알려줘”처럼 평소 쓰는 말로 질문·요청 → AI의 안내에 따라 해당 서비스 이용</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <ul class="bullets">
+        <li><strong>음성 대화</strong> — 음성으로 질문하거나 요청할 수 있고, AI의 답변도 음성으로 제공됩니다. 음성 대화는 한국어·영어 2개 언어를 지원합니다.</li>
+        <li><strong>넓어진 범위</strong> — AI 기반 검색·추천이 개인 맞춤형 혜택 안내와 음성 대화를 통한 민원 처리까지 넓어졌습니다.</li>
+        <li><strong>준비 과정</strong> — 국무총리 산하 공공누리집 UI/UX 위원회 전문가 10명의 자문과 국민 169명이 참여한 두 차례 사용성 테스트를 거쳐 안내 문구·절차·화면 구성을 개선했습니다.</li>
+        <li><strong>앞으로</strong> — 시범 운영 과정에서 서비스 이용 현황과 국민 의견을 살펴 대화형 서비스 대상을 단계적으로 확대하고, AI 답변 품질과 이용 편의성도 지속해서 개선할 계획입니다.</li>
+      </ul>
+      <div class="ok-box">
+        <strong>정부24에서 이렇게 말해 보세요</strong> — “등본 떼줘” · “내가 받을 수 있는 혜택이 뭐야?” · “내 통관번호 알려줘” · “우리 부모님이 받을 수 있는 혜택이 뭐야?” (모두 행정안전부 보도자료에 실린 예시입니다.)
+      </div>
+    </div>
+
+    <!-- 2 · 민원서류 발급 10종 — 말로 신청하고, 동의하면 바로 발급 -->
+    <div class="section" id="s2">
+      <h2 class="sec-title"><span class="badge">2</span> 민원서류 발급 10종 — 말로 신청하고, 동의하면 바로 발급</h2>
+      <p class="sec-sub">정부24에 <strong>로그인한 상태</strong>에서 AI에게 요청 → <strong>AI 안내에 따라 발급에 동의</strong> → 별도 신청 화면 없이 바로 발급됩니다.</p>
+      <div class="tbl-wrap">
+        <table class="tbl stack">
+          <thead>
+            <tr><th>기관</th><th>서비스 (공식 명칭)</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><b>1 · 행정안전부</b></td><td>주민등록표 등본 발급(국문)</td></tr>
+            <tr><td><b>2 · 행정안전부</b></td><td>주민등록표 초본 발급(국문)</td></tr>
+            <tr><td><b>3 · 국세청</b></td><td>소득금액증명</td></tr>
+            <tr><td><b>4 · 국세청</b></td><td>납세증명서(국세)</td></tr>
+            <tr><td><b>5 · 국세청</b></td><td>사업자등록증명</td></tr>
+            <tr><td><b>6 · 보건복지부</b></td><td>건강보험 자격득실 확인서</td></tr>
+            <tr><td><b>7 · 보건복지부</b></td><td>4대사회보험료완납증명서</td></tr>
+            <tr><td><b>8 · 보건복지부</b></td><td>건강보험 자격확인서</td></tr>
+            <tr><td><b>9 · 경찰청</b></td><td>운전경력증명서 발급(국문)</td></tr>
+            <tr><td><b>10 · 고용노동부</b></td><td>국가기술자격 취득상황 확인서</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="tbl-note">※ 주민등록표 등본·초본을 각각 별도 항목으로 세어 총 10종입니다(행안부 2 + 국세청 3 + 보건복지부 3 + 경찰청 1 + 고용노동부 1). 일부 언론은 등·초본을 한 줄로 묶어 이름만 9개로 표기합니다.</p>
+      <div class="warn-box">
+        <strong>주민등록등본 등 일부 민원서류는 기본 발급 조건으로만 제공됩니다.</strong> 주소·세대원 구성 등 세부 발급 조건을 바꾸려면 지금처럼 기존 신청 방식을 이용하세요.
+      </div>
+      <div class="amber-box">
+        <strong>10종 밖의 서류</strong> — 시범 대상 10종에 없는 민원서류는 기존처럼 안내 링크로 접속해 신청합니다.
+      </div>
+    </div>
+
+    <!-- 3 · 정보 조회 5종 — “내 통관번호 알려줘” 말로 바로 조회 -->
+    <div class="section" id="s3">
+      <h2 class="sec-title"><span class="badge">3</span> 정보 조회 5종 — “내 통관번호 알려줘” 말로 바로 조회</h2>
+      <p class="sec-sub">발급 10종과 함께 정보 조회 5종이 대화형으로 열립니다. 모두 시범 운영 대상입니다.</p>
+      <div class="tbl-wrap">
+        <table class="tbl stack">
+          <thead>
+            <tr><th>기관</th><th>서비스 (공식 명칭)</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><b>1 · 국세청</b></td><td>국세고지내역 조회</td></tr>
+            <tr><td><b>2 · 경찰청</b></td><td>운전면허 정보</td></tr>
+            <tr><td><b>3 · 경찰청</b></td><td>운전면허 벌점</td></tr>
+            <tr><td><b>4 · 외교부</b></td><td>여권 발급 이력 조회</td></tr>
+            <tr><td><b>5 · 관세청</b></td><td>개인통관고유부호</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <ul class="bullets">
+        <li><strong>“내 통관번호 알려줘”</strong> → 관세청 개인통관고유부호를 바로 조회합니다. 해외 직구에 자주 쓰는 번호입니다.</li>
+        <li>운전면허 정보·운전면허 벌점도 말로 물어볼 수 있고, 국세고지내역과 여권 발급 이력도 이 대화에서 확인합니다.</li>
+        <li><strong>5종 밖의 정보</strong>는 기존 신청 화면에서 확인합니다.</li>
+      </ul>
+      <p class="tbl-note">※ 조회 5종의 공식 명칭은 행정안전부 보도자료 첨부 PDF 「참고1」 표 기준입니다. 보도자료 본문에는 개인통관고유부호와 여권 발급 이력이 예시로 직접 언급됩니다.</p>
+    </div>
+
+    <!-- 4 · 부모님 혜택은 가족 등록부터 — 혜택알리미 연계 -->
+    <div class="section" id="s4">
+      <h2 class="sec-title"><span class="badge">4</span> 부모님 혜택은 가족 등록부터 — 혜택알리미 연계</h2>
+      <p class="sec-sub">혜택알리미와 AI국민비서를 연계해 <strong>본인과 가족이 받을 수 있는 혜택</strong>을 대화로 안내합니다. 가족 혜택은 미리 등록해 둔 가족 구성원에 한해 안내됩니다.</p>
+      <h3 class="sub-h">처음 한 번, 3단계 (혜택알리미 공식 이용방법)</h3>
+      <ol class="steps">
+        <li><strong>정부24 로그인 → 혜택알리미 서비스 이용 동의</strong> — 정부24와 국민비서에 모두 가입되어 있어야 합니다.</li>
+        <li><strong>맞춤 조건 설정</strong> — 나이·거주지·소득 등은 행정정보에서 자동으로 불러오고, 추가로 필요한 조건만 직접 선택합니다.</li>
+        <li><strong>가족 등록</strong> — 혜택을 함께 챙기고 싶은 가족을 추가합니다. 가족이 정보 제공에 동의하면 가족 혜택도 알려줍니다.</li>
+      </ol>
+      <h3 class="sub-h">동의를 요청받은 가족(부모님) 쪽 절차</h3>
+      <ol class="steps">
+        <li><strong>동의 요청 메시지 확인</strong> — 국민비서에 등록한 카카오톡, 문자 등으로 메시지가 옵니다. 안내에 따라 혜택알리미 화면으로 이동합니다.</li>
+        <li><strong>정부24 로그인</strong> — 간편인증이나 모바일신분증으로 로그인합니다. 정부24 회원이 아니면 먼저 가입합니다.</li>
+        <li><strong>정보 제공 동의</strong> — 혜택알리미에서 [내 정보주기] 메뉴를 선택 → 내용 확인 후 [동의하기]를 누릅니다.</li>
+      </ol>
+      <div class="ok-box">
+        <strong>“우리 부모님이 받을 수 있는 혜택이 뭐야?”</strong> — 혜택알리미에 부모님을 가족 구성원으로 등록해 두면, 혜택알리미의 조회 결과를 바탕으로 건강·돌봄 관련 지원 제도를 안내받습니다. 예전에는 “70대가 받을 수 있는 혜택이 뭐야”라고 물으면 제도만 안내하고 부모님이 실제 대상인지는 따로 확인해야 했습니다.
+      </div>
+      <ul class="bullets">
+        <li><strong>동의는 언제든 철회</strong>할 수 있습니다.</li>
+        <li>자동으로 확인하기 어려운 정보는 직접 선택합니다. 일부 혜택은 자격 확인 후 혜택알리미가 신청서를 자동 접수(<strong>시범 운영</strong>)하며, 접수 전에 알려주고 원하지 않으면 거부할 수 있습니다.</li>
+      </ul>
+      <div class="amber-box">
+        <span class="tag-unknown">[미확인]</span> <strong>현행 가족 등록의 세부 자격 범위·연령 기준</strong> — 2026-12-22 현재 혜택알리미 공식 이용방법에는 세부 명시가 없습니다. 2023~2026년 초 보조금24·혜택알리미 안내에는 “주민등록등본상 동일 세대원 또는 가족관계등록부상 배우자·직계존비속, 14세 이상 가족의 사전 동의, 14세 미만 자녀는 보호자 동의” 같은 설명이 있으나 지금 화면의 기준과 같다고 단정할 수 없으니 혜택알리미 안내를 따르세요.
+      </div>
+    </div>
+
+    <!-- 5 · 꼭 알아야 할 주의사항과 다국어 지원 -->
+    <div class="section" id="s5">
+      <h2 class="sec-title"><span class="badge">5</span> 꼭 알아야 할 주의사항과 다국어 지원</h2>
+      <p class="sec-sub">시범 운영 기준이라 범위가 정해져 있습니다. 무엇이 확인됐고 무엇이 아직 안 됐는지 나눠 정리했습니다.</p>
+      <h3 class="sub-h">다국어 지원 — 문자 6개 언어 · 음성 2개 언어</h3>
+      <div class="tbl-wrap">
+        <table class="tbl stack">
+          <thead>
+            <tr><th>구분</th><th>지원 언어</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><b>문자 대화 6개 언어</b></td><td>한국어 · 영어 · 중국어 · 일본어 · 러시아어 · 베트남어</td></tr>
+            <tr><td><b>음성 대화 2개 언어</b></td><td>한국어 · 영어</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <ul class="bullets">
+        <li>음성으로 질문하면 AI의 답변도 음성으로 들을 수 있습니다. 한국어 사용이 익숙하지 않은 이주민 등도 이용할 수 있도록 지원합니다.</li>
+        <li><strong>음성 6개 언어가 아닙니다</strong> — 음성 대화는 한국어·영어 2개 언어만 지원합니다.</li>
+      </ul>
+
+      <h3 class="sub-h">확인된 주의사항</h3>
+      <ul class="bullets">
+        <li><strong>지금은 시범 운영</strong> — 대화형 대상은 민원서류 발급 10종과 정보 조회 5종입니다. 행정안전부는 대상을 단계적으로 확대할 계획입니다.</li>
+        <li><strong>일부 서류는 기본 발급 조건만</strong> — 주민등록등본 등 일부 민원서류는 기본 발급 조건으로 제공됩니다. 세부 발급 조건 변경 시 기존 신청 방식을 이용하세요.</li>
+        <li><strong>10종·5종 밖은 기존 방식</strong> — 안내 링크로 접속해 신청합니다.</li>
+        <li><strong>로그인·발급 동의</strong> — 서류 발급은 정부24에 로그인한 상태에서 AI 안내에 따라 발급에 동의해야 진행됩니다.</li>
+        <li><strong>가족 혜택은 사전 준비</strong> — 혜택알리미에 가족 구성원을 미리 등록하고 가족의 정보 제공 동의를 받아야 하며, 정부24와 국민비서에 모두 가입되어 있어야 합니다.</li>
+        <li><strong>기존 정부24 메뉴는 그대로</strong> — 기존 신청 방식도 계속 이용할 수 있습니다.</li>
+      </ul>
+
+      <h3 class="sub-h">공식 원문에 없어 단정하지 않은 것 — [미확인]</h3>
+      <ul class="bullets">
+        <li><span class="tag-unknown">[미확인]</span> <strong>시범 운영 기간(종료일)·정식 전환 시점</strong> — 보도자료에 명시되지 않았습니다.</li>
+        <li><span class="tag-unknown">[미확인]</span> <strong>모바일 정부24 앱 지원 여부</strong> — 보도자료는 정부24(www.gov.kr)만 명시합니다.</li>
+        <li><span class="tag-unknown">[미확인]</span> <strong>발급 수수료</strong> — 무료·유료 언급이 없습니다.</li>
+        <li><span class="tag-unknown">[미확인]</span> <strong>로그인 없이 이용 가능한 범위</strong> — 발급은 로그인이 필요하고, 혜택 안내의 비로그인 범위는 확인되지 않았습니다.</li>
+        <li><span class="tag-unknown">[미확인]</span> <strong>AI 답변 오류 시 책임·정정 절차</strong> — 공식 원문에 없습니다.</li>
+        <li><span class="tag-unknown">[미확인]</span> <strong>개인정보 처리·조회 범위·보관 방식</strong> — 공식 원문에 없습니다.</li>
+        <li><span class="tag-unknown">[미확인]</span> <strong>현행 가족 등록 자격 범위·연령 기준</strong> — 혜택알리미 공식 이용방법에 세부 명시가 없습니다.</li>
+        <li><span class="tag-unknown">[미확인]</span> <strong>정확한 화면 경로·버튼 명칭</strong> — 보도자료 첨부 참고2의 이용 화면 캡처에는 건강보험 자격확인서 발급·개인통관고유부호 조회·음성 서비스·다국어 서비스 예시만 있습니다.</li>
+        <li><span class="tag-unknown">[미확인]</span> <strong>동시 사용 가능 인원·운영 시간(24시간 여부)</strong> — 확인되지 않았습니다.</li>
+        <li><span class="tag-unknown">[미확인]</span> <strong>정부민원안내콜센터 110 운영 시간</strong> — 출처에 따라 “평일 9시~18시”(행안부 페이지)와 “휴일 포함 365일 24시간”(혜택알리미 이용방법)으로 다르게 적혀 있어 시간을 단정하지 않습니다.</li>
+      </ul>
+      <div class="amber-box">
+        <strong>중요 서류는 한 번 더 확인하세요.</strong> AI 답변 오류 대응·개인정보 처리 설명이 아직 공식 원문에 없다는 지적(AIBIZ뉴스 2026-12-22)이 있습니다. 발급받은 서류는 정부24 화면에서 내용을 확인하고, 자세한 내용은 행정안전부 보도자료와 정부24 안내를 확인하세요.
+      </div>
+    </div>
+
+    <!-- 체크리스트 -->
+    <div class="section" id="checklist">
+      <h2 class="sec-title"><span class="badge">✓</span> 이용 전 체크리스트</h2>
+      <div class="check-item" onclick="toggleCheck(this)" data-key="gov24-ai-chk-v3-1">
+        <div class="check-box"></div>
+        <div class="check-text"><strong>① 정부24 로그인 준비</strong>
+          <span>서류 발급은 정부24에 로그인한 상태에서 AI 안내에 따라 발급에 동의하면 바로 진행됩니다.</span></div>
+      </div>
+      <div class="check-item" onclick="toggleCheck(this)" data-key="gov24-ai-chk-v3-2">
+        <div class="check-box"></div>
+        <div class="check-text"><strong>② 혜택알리미 서비스 이용 동의</strong>
+          <span>정부24와 국민비서에 모두 가입되어 있어야 합니다. 가족을 추가하기 전에 먼저 해 두세요.</span></div>
+      </div>
+      <div class="check-item" onclick="toggleCheck(this)" data-key="gov24-ai-chk-v3-3">
+        <div class="check-box"></div>
+        <div class="check-text"><strong>③ 가족에게 동의 요청 보내기</strong>
+          <span>부모님은 국민비서 카카오톡·문자로 온 메시지에서 간편인증·모바일신분증으로 로그인 → 혜택알리미 [내 정보주기] → [동의하기]. 동의는 언제든 철회할 수 있습니다.</span></div>
+      </div>
+      <div class="check-item" onclick="toggleCheck(this)" data-key="gov24-ai-chk-v3-4">
+        <div class="check-box"></div>
+        <div class="check-text"><strong>④ 10종·5종 밖 서류는 기존 신청으로</strong>
+          <span>세부 발급 조건을 바꾸는 경우도 기존 신청 방식을 이용합니다.</span></div>
+      </div>
+      <div class="check-item" onclick="toggleCheck(this)" data-key="gov24-ai-chk-v3-5">
+        <div class="check-box"></div>
+        <div class="check-text"><strong>⑤ [미확인] 항목은 공식 안내로 확인</strong>
+          <span>시범 기간 종료일, 모바일 앱 지원 여부, 수수료, 로그인 없이 이용 가능 범위 등은 공식 발표가 아직 없습니다.</span></div>
+      </div>
+    </div>
+
+    <!-- 공식 사이트·문의처 -->
+    <div class="section" id="official-contact">
+      <h2 class="sec-title"><span class="badge">☎</span> 공식 사이트·문의처</h2>
+      <p class="sec-sub">이용·안내는 정부24에서, 문의는 공식 문의처로 확인하세요.</p>
+      <h3 class="sub-h">공식 사이트</h3>
+      <div class="site-grid">
+        <a class="site-btn" href="https://www.gov.kr" target="_blank" rel="noopener">
+          <span class="site-ico">🏛️</span>
+          <span class="site-name">정부24</span>
+          <span class="site-host">www.<wbr/>gov.<wbr/>kr</span>
+        </a>
+        <a class="site-btn" href="https://plus.gov.kr/portal/benefitV2/benefitSrvcHelp/usageGuide/" target="_blank" rel="noopener">
+          <span class="site-ico">🤖</span>
+          <span class="site-name">혜택알리미 이용방법</span>
+          <span class="site-host">plus.<wbr/>gov.<wbr/>kr</span>
+        </a>
+        <a class="site-btn" href="https://mois.go.kr/frt/bbs/type010/commonSelectBoardArticle.do?bbsId=BBSMSTR_000000000008&nttId=131998" target="_blank" rel="noopener">
+          <span class="site-ico">🗂️</span>
+          <span class="site-name">행정안전부 보도자료</span>
+          <span class="site-host">mois.<wbr/>go.<wbr/>kr</span>
+        </a>
+        <a class="site-btn" href="https://www.korea.kr/briefing/pressReleaseView.do?newsId=156794999" target="_blank" rel="noopener">
+          <span class="site-ico">📰</span>
+          <span class="site-name">대한민국 정책브리핑</span>
+          <span class="site-host">korea.<wbr/>kr</span>
+        </a>
+      </div>
+      <h3 class="sub-h">전화 문의처</h3>
+      <div class="tel-grid">
+        <a class="tel-card" href="tel:044-205-6441">
+          <span class="tel-org">행정안전부 통합포털정책과</span>
+          <span class="tel-num">044-205-6441</span>
+        </a>
+        <a class="tel-card" href="tel:044-205-6450">
+          <span class="tel-org">행정안전부 인공지능정부실</span>
+          <span class="tel-num">044-205-6450</span>
+        </a>
+        <a class="tel-card" href="tel:110">
+          <span class="tel-org" style="font-size:calc(var(--tel-org-size) - 2px)">정부민원안내콜센터<br>(국번 없이, 무료)</span>
+          <span class="tel-num">110</span>
+        </a>
+        <a class="tel-card" href="tel:1588-2188">
+          <span class="tel-org">혜택알리미 콜센터</span>
+          <span class="tel-num">1588-2188</span>
+        </a>
+        <a class="tel-card" href="tel:02-721-0600">
+          <span class="tel-org">혜택알리미 콜센터 (평일 09~18시)</span>
+          <span class="tel-num">02-721-0600</span>
+        </a>
+      </div>
+      <ul class="bullets">
+        <li><strong>행정안전부 담당</strong> — 통합포털정책과 유경민 서기관 044-205-6441 · 인공지능정부실 책임자 정현관 과장 044-205-6450</li>
+        <li><strong>정부민원안내콜센터</strong> — 국번 없이 110 (무료) · ARS 2번. 110 내선 안내: 1번 주민등록표 등본·초본 / 2번 민원신청·발급문의 / 3번 혜택알리미·디지털지갑 / 4번 회원가입·로그인</li>
+        <li><strong>혜택알리미 콜센터</strong> — 1588-2188 · 02-721-0600 (평일 09:00~18:00)</li>
+      </ul>
+      <p class="tbl-note">☎ 행정안전부 통합포털정책과 044-205-6441 · 인공지능정부실 044-205-6450 ☎ 정부민원안내콜센터 국번 없이 110 (무료) ☎ 혜택알리미 콜센터 1588-2188 · 02-721-0600 (평일 09:00~18:00)</p>
+    </div>
+
+    <div class="social-row">
+      <a class="social-btn" href="https://www.instagram.com/honey.tipbox/" target="_blank" rel="noopener">📸 인스타<em>@honey.<wbr/>tipbox</em></a>
+      <a class="social-btn" href="https://www.threads.com/@honey.tipbox" target="_blank" rel="noopener">🧵 스레드<em>@honey.<wbr/>tipbox</em></a>
+      <a class="social-btn" href="https://www.youtube.com/@honey.tipbox" target="_blank" rel="noopener">▶️ 유튜브<em>꿀팁왔숑</em></a>
+    </div>
+
+    <a class="cta-sub" href="https://honeytipbox.github.io/">🏠 꿀팁저장소 가이드 모음으로 돌아가기</a>
+
+    <p class="footnote">
+      2026년 12월 22일 행정안전부 보도자료 기준(시행 2026년 12월 23일) · 정부24 AI국민비서 대화형 서비스 시범 운영 내용을 공식 자료로 정리했습니다. [미확인]으로 표시한 항목(시범 운영 종료일, 모바일 앱 지원 여부, 수수료, 로그인 없이 이용 가능한 범위, AI 답변 오류 대응, 개인정보 처리, 현행 가족 등록 자격·연령 기준, 110 운영시간 등)은 공식 원문에 없어 단정하지 않았습니다. 출처: 행정안전부 보도자료(2026.12.22, nttId=131998)와 첨부 PDF 「참고1」 · 정부24+ 혜택알리미 이용방법(plus.gov.kr) · 대한민국 정책브리핑 전재(156794999) · 언론 보도(파이낸셜뉴스·아시아경제·이데일리·ZDNet Korea·AIBIZ뉴스, 2026.12.22). 이 페이지는 정보 안내이며 특정 서비스 이용을 권유하는 글이 아닙니다.
+    </p>
+  </div>
+
+  <script>
+    (function () {
+      // 체크리스트: 이 기기 브라우저에만 저장
+      var items = document.querySelectorAll('.check-item');
+      items.forEach(function (el) {
+        var key = el.getAttribute('data-key');
+        var saved = null;
+        try { saved = localStorage.getItem(key); } catch (e) {}
+        if (saved === '1') {
+          el.classList.add('done');
+          el.querySelector('.check-box').textContent = '✓';
+        }
+      });
+      window.toggleCheck = function (el) {
+        el.classList.toggle('done');
+        var done = el.classList.contains('done');
+        el.querySelector('.check-box').textContent = done ? '✓' : '';
+        try { localStorage.setItem(el.getAttribute('data-key'), done ? '1' : '0'); } catch (e) {}
+      };
+    })();
+  
+  </script>
+  <!-- [v3 공통] 표 돋보기(확대) 모달 — 모바일(≤767px) 전용. 24개 가이드 공통 블록 -->
+  <script>
+    (function () {
+      function initTipTableZoom() {
+        var view = document.querySelector('.wrap');
+        if (!view) return;
+        var tables = view.querySelectorAll('table');
+        if (!tables.length) return;
+
+        var mq = window.matchMedia ? window.matchMedia('(max-width: 767px)') : null;
+        function isMobile() {
+          return mq ? mq.matches : window.innerWidth <= 767;
+        }
+
+        function decorateTables() {
+          var mobile = isMobile();
+          for (var i = 0; i < tables.length; i++) {
+            var tb = tables[i];
+            var prev = tb.previousElementSibling;
+            var hasHint = !!(prev && prev.className === 'tip-table-hint');
+            if (mobile) {
+              if (!tb.hasAttribute('tabindex')) tb.setAttribute('tabindex', '0');
+              tb.setAttribute('role', 'button');
+              tb.setAttribute('aria-label', '표 확대해서 보기');
+              if (!tb.getAttribute('title')) tb.setAttribute('title', '표를 누르면 크게 볼 수 있어요');
+              if (!hasHint) {
+                var hint = document.createElement('div');
+                hint.className = 'tip-table-hint';
+                hint.textContent = '🔍 표를 누르면 크게 볼 수 있어요';
+                tb.parentNode.insertBefore(hint, tb);
+              }
+            } else {
+              tb.removeAttribute('tabindex');
+              tb.removeAttribute('role');
+              tb.removeAttribute('aria-label');
+              if (tb.getAttribute('title') === '표를 누르면 크게 볼 수 있어요') tb.removeAttribute('title');
+              if (hasHint) prev.parentNode.removeChild(prev);
+            }
+          }
+        }
+
+        decorateTables();
+
+        var modal = document.getElementById('tipTableModal');
+        if (!modal) {
+          modal = document.createElement('div');
+          modal.id = 'tipTableModal';
+          modal.className = 'tip-table-modal';
+          modal.setAttribute('role', 'dialog');
+          modal.setAttribute('aria-modal', 'true');
+          modal.setAttribute('aria-labelledby', 'tipTableModalTitle');
+          modal.hidden = true;
+          modal.innerHTML =
+            '<div class="tip-table-modal-card" role="document">' +
+              '<div class="tip-table-modal-head">' +
+                '<strong class="tip-table-modal-title" id="tipTableModalTitle">🔍 표 확대 보기</strong>' +
+                '<div class="tip-table-modal-tools">' +
+                  '<button type="button" class="tip-table-modal-zoom" data-tip-zoom="-1" aria-label="글자 작게">A−</button>' +
+                  '<button type="button" class="tip-table-modal-zoom" data-tip-zoom="1" aria-label="글자 크게">A+</button>' +
+                  '<button type="button" class="tip-table-modal-close" aria-label="확대 보기 닫기">✕ 닫기</button>' +
+                '</div>' +
+              '</div>' +
+              '<div class="tip-table-modal-body" tabindex="0"></div>' +
+            '</div>';
+          document.body.appendChild(modal);
+        }
+
+        var body = modal.querySelector('.tip-table-modal-body');
+        var closeBtn = modal.querySelector('.tip-table-modal-close');
+        var zoomSteps = [1, 1.25, 1.5, 1.8];
+        var zoomIndex = 0;
+        var lastFocus = null;
+
+        function applyZoom() {
+          body.style.setProperty('--tip-zoom', String(zoomSteps[zoomIndex]));
+          var btns = modal.querySelectorAll('.tip-table-modal-zoom');
+          for (var i = 0; i < btns.length; i++) {
+            var dir = parseInt(btns[i].getAttribute('data-tip-zoom'), 10);
+            btns[i].disabled = (dir < 0 && zoomIndex === 0) || (dir > 0 && zoomIndex === zoomSteps.length - 1);
+          }
+        }
+
+        function openModal(srcTable) {
+          if (!isMobile()) return;
+          body.innerHTML = '';
+          body.scrollTop = 0;
+          body.scrollLeft = 0;
+          var clone = srcTable.cloneNode(true);
+          clone.removeAttribute('id');
+          clone.removeAttribute('title');
+          clone.removeAttribute('tabindex');
+          clone.removeAttribute('role');
+          clone.removeAttribute('aria-label');
+          if (clone.classList) clone.classList.remove('stack', 'oneline'); /* 모달 안에서는 카드형이 아닌 원본 표 그대로 */
+          body.appendChild(clone);
+          zoomIndex = 0;
+          applyZoom();
+          lastFocus = document.activeElement;
+          modal.hidden = false;
+          document.body.classList.add('tip-table-modal-open');
+          closeBtn.focus();
+        }
+
+        function closeModal() {
+          if (modal.hidden) return;
+          modal.hidden = true;
+          document.body.classList.remove('tip-table-modal-open');
+          body.innerHTML = '';
+          if (lastFocus && lastFocus.focus) lastFocus.focus();
+        }
+
+        view.addEventListener('click', function (e) {
+          if (!isMobile()) return;
+          var t = e.target;
+          if (e.target && e.target.closest && e.target.closest('a, button, input, select, textarea')) return;
+          while (t && t !== view && t.tagName !== 'TABLE') t = t.parentNode;
+          if (!t || t.tagName !== 'TABLE') return;
+          if (window.getSelection && String(window.getSelection()).length > 0) return;
+          e.preventDefault();
+          openModal(t);
+        });
+
+        view.addEventListener('keydown', function (e) {
+          if (!isMobile()) return;
+          if (e.key !== 'Enter' && e.key !== ' ') return;
+          if (e.target && e.target.tagName === 'TABLE') {
+            e.preventDefault();
+            openModal(e.target);
+          }
+        });
+
+        modal.addEventListener('click', function (e) {
+          if (e.target === modal) { closeModal(); return; }
+          var zb = e.target.closest ? e.target.closest('[data-tip-zoom]') : null;
+          if (zb) {
+            var dir = parseInt(zb.getAttribute('data-tip-zoom'), 10);
+            zoomIndex = Math.max(0, Math.min(zoomSteps.length - 1, zoomIndex + dir));
+            applyZoom();
+            return;
+          }
+          if (e.target.closest && e.target.closest('.tip-table-modal-close')) closeModal();
+        });
+
+        document.addEventListener('keydown', function (e) {
+          if (e.key === 'Escape' && !modal.hidden) {
+            e.preventDefault();
+            closeModal();
+          }
+        });
+
+        function onViewportChange() {
+          if (!isMobile()) closeModal();
+          decorateTables();
+        }
+
+        if (mq) {
+          if (mq.addEventListener) mq.addEventListener('change', onViewportChange);
+          else if (mq.addListener) mq.addListener(onViewportChange);
+        } else {
+          window.addEventListener('resize', onViewportChange);
+        }
+      }
+
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', initTipTableZoom);
+      } else {
+        initTipTableZoom();
+      }
+    })();
+  
+  </script>
+  <script src="/font-ctrl.js"></script>
+</body>
+</html>
