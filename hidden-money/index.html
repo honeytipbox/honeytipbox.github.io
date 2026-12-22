@@ -85,7 +85,6 @@
     .hero-stat .sub strong { color: #fde68a; }
 
     .quicknav { display: flex; flex-wrap: wrap; gap: 9px; margin-bottom: 22px; }
-    html.from-dm .quicknav { display: none; }
     .quicknav a {
       display: inline-block; text-decoration: none; font-size: 19px; font-weight: 800;
       color: var(--text); background: var(--card-soft); border: 1px solid var(--border);
@@ -256,9 +255,6 @@
       table.tbl.stack td .kill { color: #fecdd3; }
     }
   </style>
-  <script>
-    if (/[?&]ref=dm(?:&|$)/.test(location.search)) document.documentElement.classList.add('from-dm');
-  </script>
 </head>
 
 <body>
@@ -292,19 +288,6 @@
         <strong>⑤</strong> 수수료·비밀번호·CVC·신분증 요구는 <strong>100% 사기</strong>.<br/>
         2026.12.21 확인 기준입니다.
       </div>
-    </div>
-
-    <div class="quicknav">
-      <a href="#s0">30초 요약</a>
-      <a href="#s1">① 카드포인트 조회</a>
-      <a href="#s2">② 입금 시간표·함정</a>
-      <a href="#s3">③ 휴면예금</a>
-      <a href="#s4">④ 한도·접속 제한</a>
-      <a href="#s5">⑤ 내보험찾아줌</a>
-      <a href="#s6">⑥ 보이스피싱 주의</a>
-      <a href="#s7">자주 묻는 질문</a>
-      <a href="#s8">체크리스트</a>
-      <a href="#official-contact">공식 사이트·문의처</a>
     </div>
 
     <!-- 0 -->
