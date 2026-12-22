@@ -85,6 +85,7 @@
     .hero-stat .sub strong { color: #fde68a; }
 
     .quicknav { display: flex; flex-wrap: wrap; gap: 9px; margin-bottom: 22px; }
+    html.from-dm .quicknav { display: none; }
     .quicknav a {
       display: inline-block; text-decoration: none; font-size: 19px; font-weight: 800;
       color: var(--text); background: var(--card-soft); border: 1px solid var(--border);
@@ -255,6 +256,9 @@
       table.tbl.stack td .kill { color: #fecdd3; }
     }
   </style>
+  <script>
+    if (/[?&]ref=dm(?:&|$)/.test(location.search)) document.documentElement.classList.add('from-dm');
+  </script>
 </head>
 
 <body>
