@@ -21,373 +21,366 @@
   <meta name="twitter:title" content="휴대폰 요금 50% 감면 — 월 최대 12,100원 (기초연금)" />
   <meta name="twitter:description" content="기초연금 수급자 본인 명의 1회선, 요금 50% 감면(월 최대 11,000원·부가세 포함 12,100원). 신청해야 적용되고 소급은 없습니다." />
   <meta name="twitter:image" content="https://honeytipbox.github.io/og/og-telecom-discount.png" />
+  
   <style>
+    /* ════════════════════════════════════════════════════════════════
+       꿀팁저장소 웹가이드 v3 "다이어트" 공통 모듈
+       — hidden-money 시범 적용. 24개 가이드 일괄 적용용으로 모듈화.
+       ▶ 가이드별 교체 항목: :root 색상 토큰(강조색 등)과 본문 콘텐츠뿐.
+       ▶ 목차
+         1) 디자인 토큰 (색 · 타입 · 간격)
+         2) 공통 줄맞춤 (왼쪽 정렬 · word-break:keep-all · 1.65 · pretty/balance)
+         3) 간격 규칙 (섹션 18px · 제목-본문 · 박스)
+         4) 표 규칙 (숫자·금액 열 오른쪽 정렬 = .num)
+         5) 버튼 모듈 (공식 사이트 2×2 그리드 · 전화 카드 2열)
+         6) 본문 컴포넌트 (섹션·박스·스텝·KPI·요약·체크리스트)
+         7) 반응형 (≤400px / ≤480px 표 스택) · font-ctrl 확대 보정
+         8) 표 돋보기(확대) 모달 — 모바일(≤767px) 전용 · 24개 가이드 공통
+       ════════════════════════════════════════════════════════════════ */
     :root {
+      /* ── 1) 색상 토큰 ── */
       --bg: #0f172a;
       --card: #1e293b;
       --card-soft: #26334a;
-      --border: #334155;
+      --border: #3b4a63;
       --text: #f8fafc;
-      --muted: #cbd5e1;
-      --accent: #38bdf8;
+      --muted: #d5dde7;
+      --accent: #facc15;
       --green: #22c55e;
+      --blue: #38bdf8;
+      --mint: #72f5b8;
       --red: #fb7185;
-      --gold: #facc15;
+
+      /* ── 1) [v3 공통] 타입 토큰 ── */
+      --fs-body: 21px;        /* 본문 기본 (≤400px: 20px) */
+      --lh-body: 1.65;        /* 본문 행간 — 전 가이드 공통 */
+      --lh-title: 1.38;       /* 제목 행간 */
+      --lh-tight: 1.45;       /* 카드·목록 행간 */
+
+      /* ── 1) [v3 공통] 간격 토큰 ── */
+      --gap-section: 18px;    /* 섹션 사이 간격 (고정) */
+      --gap-title: 12px;      /* 섹션 제목 → 바로 아래 본문 */
+      --gap-sub-top: 22px;    /* 소제목(h3) 위 간격 */
+      --gap-sub-bottom: 10px; /* 소제목(h3) 아래 간격 */
+      --gap-box: 14px;        /* 문단·표·박스 사이 간격 */
+      --gap-item: 10px;       /* 카드·행 목록 사이 간격 */
+      --pad-section: 22px 19px;
+      --radius: 18px;
+      --radius-sm: 13px;
+      --radius-xs: 9px;
     }
+
     * { box-sizing: border-box; margin: 0; padding: 0; }
     html { -webkit-text-size-adjust: 100%; }
     body {
       font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", "Noto Sans KR", sans-serif;
       background: var(--bg);
       color: var(--text);
-      font-size: 21.5px;
-      line-height: 1.72;
+      font-size: var(--fs-body);
+      line-height: var(--lh-body);
       padding: 26px 16px 60px;
       -webkit-font-smoothing: antialiased;
       word-break: keep-all;
       overflow-wrap: break-word;
     }
-    .wrap { max-width: 560px; margin: 0 auto; }
-    .brand {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      background: rgba(56, 189, 248, 0.14);
-      border: 1px solid rgba(56, 189, 248, 0.35);
-      color: var(--accent);
-      font-size: 17px;
-      font-weight: 700;
-      padding: 8px 15px;
-      border-radius: 999px;
-      margin-bottom: 16px;
-    }
-    h1 {
-      font-size: clamp(30px, 9.2vw, 36px);
-      font-weight: 800;
-      line-height: 1.34;
-      letter-spacing: -0.02em;
-      margin-bottom: 16px;
+    .wrap { max-width: 560px; margin: 0 auto; text-align: left; }
+
+    /* ── 2) [v3 공통] 줄맞춤 규칙 ────────────────────────────────────
+       모든 본문 왼쪽 정렬 · 어절 단위 줄바꿈(keep-all) · 행간 1.65
+       문단은 text-wrap:pretty, 제목은 text-wrap:balance */
+    .wrap p, .wrap li, .wrap td, .wrap th, .wrap .sum-meta, .wrap .cap,
+    .wrap .check-text strong, .wrap .check-text span, .wrap .tel-org,
+    .wrap .site-name, .wrap .site-host {
       word-break: keep-all;
+      line-height: var(--lh-body);
+      text-wrap: pretty;
+    }
+    .wrap h1, .wrap h2, .wrap h3, .wrap .sec-title, .wrap .sub-h {
       text-wrap: balance;
     }
+
+    /* 상단 링크 */
+    .hub-top {
+      display: flex; width: fit-content; align-items: center; gap: 6px;
+      background: var(--card-soft); border: 1px solid var(--border);
+      color: var(--muted); font-size: 18px; font-weight: 800; text-decoration: none;
+      padding: 10px 16px; border-radius: 999px; margin-bottom: 16px;
+    }
+    .hub-top:active { background: #33425c; }
+    h1 { font-size: clamp(32px, 8.8vw, 40px); font-weight: 800; line-height: 1.34; letter-spacing: -0.02em; margin-bottom: 14px; }
     h1 span { color: var(--accent); }
-    .lead {
-      font-size: 21px;
-      color: var(--muted);
-      margin-bottom: 20px;
-      word-break: keep-all;
+    .lead { font-size: 21px; color: var(--muted); margin-bottom: 18px; }
+    .lead strong { color: #fff; }
+
+    .dday-pill {
+      display: inline-flex; align-items: center; gap: 9px;
+      background: rgba(250, 204, 21, 0.13); border: 1px solid rgba(250, 204, 21, 0.5);
+      color: #fef9c3; font-size: 19px; font-weight: 800; line-height: 1.4;
+      padding: 10px 17px; border-radius: 999px; margin-bottom: 18px;
     }
+    .dday-pill .dot {
+      width: 9px; height: 9px; border-radius: 50%;
+      background: var(--accent); box-shadow: 0 0 0 4px rgba(250, 204, 21, 0.2); flex-shrink: 0;
+    }
+
+    /* 30초 요약 (hero-stat) */
     .hero-stat {
-      background: linear-gradient(135deg, #1e293b 0%, #0e3346 100%);
-      border: 1px solid var(--accent);
-      border-radius: 18px;
-      padding: 22px 20px;
-      margin-bottom: 22px;
+      background: linear-gradient(135deg, #1e293b 0%, #3b2a0e 100%);
+      border: 2px solid var(--accent); border-radius: var(--radius);
+      padding: 20px 18px; margin-bottom: var(--gap-section);
     }
-    .hero-stat .label {
-      font-size: 18px;
-      color: var(--accent);
-      font-weight: 800;
-      margin-bottom: 9px;
-    }
-    .hero-stat .big {
-      font-size: clamp(31px, 9.4vw, 37px);
-      font-weight: 900;
-      color: #fff;
-      margin-bottom: 12px;
-      word-break: keep-all;
-      letter-spacing: -0.02em;
-      line-height: 1.26;
-    }
-    .hero-stat .sub {
-      font-size: 20px;
-      color: var(--muted);
-      word-break: keep-all;
-    }
-    .hero-stat .sub strong { color: #bae6fd; }
+    .hero-stat .label { font-size: 19px; color: var(--accent); font-weight: 900; margin-bottom: 10px; letter-spacing: 0.01em; }
+    .sum-list { display: flex; flex-direction: column; gap: var(--gap-item); }
+
+    /* ── 3) [v3 공통] 간격 규칙 ──────────────────────────────────── */
     .section {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 18px;
-      padding: 22px 19px;
-      margin-bottom: 18px;
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: var(--pad-section);
+      margin-bottom: var(--gap-section);
     }
-    .sec-title {
-      font-size: 27px;
-      font-weight: 800;
-      margin-bottom: 15px;
-      display: flex;
-      align-items: flex-start;
-      gap: 10px;
-      word-break: keep-all;
-      line-height: 1.38;
-      text-wrap: balance;
+    h2.sec-title {
+      font-size: 25px; font-weight: 800; line-height: var(--lh-title);
+      margin: 0 0 var(--gap-title); display: flex; align-items: flex-start; gap: 10px;
     }
-    .sec-num {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      width: 35px;
-      height: 35px;
-      border-radius: 9px;
-      background: var(--accent);
-      color: #0f172a;
-      font-size: 19px;
-      font-weight: 900;
-      flex-shrink: 0;
-      margin-top: 3px;
+    h2.sec-title + p.sec-sub { margin-top: 0; }
+    .sec-title .badge {
+      display: inline-flex; align-items: center; justify-content: center; min-width: 35px; height: 35px;
+      border-radius: var(--radius-xs); background: var(--accent); color: #0f172a; font-size: 19px; font-weight: 900; flex-shrink: 0; margin-top: 3px;
     }
-    ul.bullets {
-      list-style: none;
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
+    .sec-sub { font-size: 20px; color: var(--muted); margin: 0 0 var(--gap-box); }
+    .sec-sub strong { color: #fff; }
+    p { font-size: inherit; }
+
+    h3.sub-h {
+      font-size: 22px; font-weight: 800; color: #fff;
+      margin: var(--gap-sub-top) 0 var(--gap-sub-bottom);
+      line-height: var(--lh-title); display: flex; align-items: flex-start; gap: 9px;
     }
-    ul.bullets li {
-      font-size: 21px;
-      line-height: 1.7;
-      color: var(--text);
-      padding-left: 20px;
-      position: relative;
-      word-break: keep-all;
+    .sub-h::before { content: ""; width: 5px; height: 21px; border-radius: 2px; background: var(--accent); flex-shrink: 0; margin-top: 8px; }
+
+    /* ── 6) 본문 컴포넌트 ── */
+    .sum-item {
+      background: var(--card-soft); border: 1px solid var(--border);
+      border-radius: var(--radius-sm); padding: 14px 14px;
+      display: flex; align-items: flex-start; gap: 10px;
     }
-    ul.bullets li::before {
-      content: "•";
-      color: var(--accent);
-      font-weight: 900;
-      position: absolute;
-      left: 0;
+    .sum-num {
+      font-size: 19px; font-weight: 900; color: #0f172a; background: var(--accent);
+      border-radius: 7px; padding: 2px 9px; flex-shrink: 0; margin-top: 2px; line-height: 1.4;
     }
+    .sum-body { min-width: 0; }
+    .sum-name { font-size: 21px; font-weight: 800; color: #fff; line-height: var(--lh-tight); margin-bottom: 3px; }
+    .sum-money { font-size: 24px; font-weight: 900; color: var(--accent); line-height: 1.35; }
+    .sum-meta { font-size: 19px; color: var(--muted); }
+    .sum-meta b { color: #fff; }
+
+    ul.bullets { list-style: none; display: flex; flex-direction: column; gap: 9px; }
+    ul.bullets li { font-size: 20px; padding-left: 20px; position: relative; }
+    ul.bullets li::before { content: "•"; color: var(--accent); font-weight: 900; position: absolute; left: 0; top: 0; }
     ul.bullets strong { color: #fff; }
 
-    /* 표 */
-    .tbl-wrap { overflow-x: auto; margin: 0 -4px 4px; }
-    table.tbl {
-      width: 100%;
-      border-collapse: collapse;
-      font-size: 19px;
-      margin-bottom: 6px;
+    ol.steps { list-style: none; counter-reset: st; display: flex; flex-direction: column; gap: 9px; margin-bottom: var(--gap-box); }
+    ol.steps li { counter-increment: st; position: relative; padding-left: 43px; font-size: 20px; }
+    ol.steps li::before {
+      content: counter(st); position: absolute; left: 0; top: 2px;
+      width: 30px; height: 30px; border-radius: 8px;
+      background: rgba(250, 204, 21, 0.16); border: 1px solid rgba(250, 204, 21, 0.5);
+      color: var(--accent); font-size: 17px; font-weight: 900;
+      display: flex; align-items: center; justify-content: center;
+      line-height: 1;
     }
-    table.tbl th, table.tbl td {
-      padding: 14px 7px;
-      text-align: center;
-      border-bottom: 1px solid var(--border);
-      word-break: keep-all;
-      line-height: 1.62;
-    }
-    table.tbl th {
-      font-size: 18.5px;
-      font-weight: 800;
-      color: var(--muted);
-      background: var(--card-soft);
-    }
-    table.tbl td:first-child, table.tbl th:first-child { text-align: left; padding-left: 9px; padding-right: 4px; min-width: 5.4em; }
-    table.tbl td.amt { font-weight: 800; color: #fff; }
-    table.tbl tr.hi td { color: var(--accent); font-weight: 800; }
-    .tbl-note {
-      font-size: 18px;
-      color: #b9c5d4;
-      word-break: keep-all;
-      line-height: 1.65;
-      margin-top: 12px;
-    }
+    ol.steps li strong { color: #fff; }
 
-    .cal { display: flex; flex-direction: column; gap: 10px; }
-    .cal-row {
-      display: grid;
-      grid-template-columns: 118px 1fr;
-      gap: 10px;
-      align-items: start;
-      padding: 14px 15px;
-      border-radius: 12px;
-      background: var(--card-soft);
-      border: 1px solid transparent;
-    }
-    .cal-row .d { font-size: 18px; font-weight: 800; color: var(--accent); white-space: nowrap; }
-    .cal-row .t { font-size: 20px; color: var(--text); word-break: keep-all; line-height: 1.6; }
-    .cal-row.top { border-color: rgba(56, 189, 248, 0.5); }
+    .kpi { background: var(--card-soft); border: 1px solid var(--border); border-radius: 14px; padding: 16px 15px; margin-bottom: var(--gap-box); }
+    .kpi .num { font-size: 31px; font-weight: 900; color: var(--accent); line-height: 1.3; letter-spacing: -0.02em; margin-bottom: 8px; text-wrap: balance; }
+    .kpi .num small { display: block; font-size: 21px; font-weight: 800; color: var(--text); margin: 4px 0 0 0; letter-spacing: 0; line-height: 1.4; }
+    .kpi .cap { font-size: 20px; color: var(--muted); font-weight: 600; }
+    .kpi .cap strong { color: #fff; }
 
-    /* 좁은 화면: 라벨과 설명을 위아래로 쌓아 줄바꿈이 어색해지지 않게 */
-    @media (max-width: 430px) {
-      .cal-row { grid-template-columns: 1fr; gap: 4px; }
-      .cal-row .d { white-space: normal; }
-    }
+    /* ── 4) [v3 공통] 표 규칙 ───────────────────────────────────────
+       · 표 숫자·금액·시간 열은 th.num / td.num 으로 오른쪽 정렬(모바일 스택 시 왼쪽)
+       · 모바일(≤480px)에서는 .stack 표가 제목 위·내용 아래 카드형 행으로 쌓임 */
+    .tbl-wrap { overflow-x: auto; margin: 0 -4px var(--gap-box); }
+    table.tbl { width: 100%; border-collapse: collapse; font-size: 19px; }
+    table.tbl th, table.tbl td { padding: 12px 7px; border-bottom: 1px solid var(--border); text-align: left; vertical-align: top; }
+    table.tbl th { font-size: 18.5px; font-weight: 800; color: var(--muted); background: var(--card-soft); }
+    table.tbl td:first-child, table.tbl th:first-child { padding-left: 9px; padding-right: 4px; }
+    table.tbl th.num, table.tbl td.num { text-align: right; font-variant-numeric: tabular-nums; }
+    table.tbl td b { color: #fff; }
+    table.tbl td .gold { color: var(--accent); font-weight: 800; }
+    table.tbl td .cy { color: var(--blue); font-weight: 800; }
+    table.tbl td .kill { color: #fecdd3; font-weight: 800; }
+    table.tbl td .live { color: #86efac; font-weight: 800; }
+    table.tbl small { font-size: 17px; color: var(--muted); font-weight: 600; line-height: 1.5; display: inline-block; }
+    table.tbl tr:last-child td { border-bottom: none; }
+    .nw { white-space: nowrap; }
+    .tbl-note { font-size: 18px; color: #b9c5d4; margin-top: 10px; }
 
-    .warn-box {
-      margin-top: 18px;
-      background: rgba(251, 113, 133, 0.1);
-      border: 1px solid rgba(251, 113, 133, 0.45);
-      border-radius: 14px;
-      padding: 18px 17px;
-      font-size: 20px;
-      color: var(--text);
-      word-break: keep-all;
-      line-height: 1.7;
-    }
+    .warn-box { margin-top: var(--gap-box); background: rgba(251, 113, 133, 0.12); border: 1px solid rgba(251, 113, 133, 0.5); border-radius: 14px; padding: 16px 16px; font-size: 20px; }
     .warn-box strong { color: #fecdd3; }
-
-    .ok-box {
-      margin-top: 18px;
-      background: rgba(56, 189, 248, 0.1);
-      border: 1px solid rgba(56, 189, 248, 0.45);
-      border-radius: 14px;
-      padding: 18px 17px;
-      font-size: 20px;
-      color: var(--text);
-      word-break: keep-all;
-      line-height: 1.7;
-    }
+    .amber-box { margin-top: var(--gap-box); background: rgba(250, 204, 21, 0.1); border: 1px solid rgba(250, 204, 21, 0.55); border-radius: 14px; padding: 16px 16px; font-size: 20px; }
+    .amber-box strong { color: #fef08a; }
+    .ok-box { margin-top: var(--gap-box); background: rgba(56, 189, 248, 0.1); border: 1px solid rgba(56, 189, 248, 0.5); border-radius: 14px; padding: 16px 16px; font-size: 20px; }
     .ok-box strong { color: #bae6fd; }
 
-    .ratio {
-      display: block;
-      margin: 2px 0 12px;
+    .tag-unknown {
+      display: inline-block; font-size: 17px; font-weight: 800; line-height: 1.4;
+      color: #fde68a; background: rgba(250, 204, 21, 0.14);
+      border: 1px dashed rgba(250, 204, 21, 0.7); border-radius: 7px;
+      padding: 0 8px; white-space: nowrap; vertical-align: baseline;
+      margin-right: 4px;
     }
-    .ratio .num {
-      display: block;
-      font-size: 40px;
-      font-weight: 900;
-      color: var(--accent);
-      line-height: 1.1;
-      letter-spacing: -0.02em;
-      margin-bottom: 6px;
+    .tag-confirmed {
+      display: inline-block; font-size: 17px; font-weight: 800; line-height: 1.4;
+      color: #bbf7d0; background: rgba(34, 197, 94, 0.14);
+      border: 1px solid rgba(34, 197, 94, 0.55); border-radius: 7px;
+      padding: 0 8px; white-space: nowrap; vertical-align: baseline;
+      margin-right: 4px;
     }
-    .ratio .txt { display: block; font-size: 19px; color: var(--muted); font-weight: 700; word-break: keep-all; }
-
-    .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 4px; }
-    .chips span {
-      font-size: 18px;
-      font-weight: 700;
-      color: var(--text);
-      background: var(--card-soft);
-      border: 1px solid var(--border);
-      border-radius: 999px;
-      padding: 6px 13px;
-    }
-    .chips span.no { color: #fecdd3; border-color: rgba(251, 113, 133, 0.5); background: rgba(251, 113, 133, 0.1); }
-    .chips span.yes { color: #bae6fd; border-color: rgba(56, 189, 248, 0.5); background: rgba(56, 189, 248, 0.1); }
-    .mini-label { font-size: 19px; font-weight: 800; color: var(--muted); margin: 18px 0 10px; }
-
-    .src-list {
-      margin-top: 16px;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-    .src-item {
-      display: block;
-      text-decoration: none;
-      background: var(--card-soft);
-      border: 1px solid var(--border);
-      border-radius: 13px;
-      padding: 16px 17px;
-      color: var(--text);
-      font-size: 20px;
-      font-weight: 800;
-    }
-    .src-item:active { background: #2e3d57; }
-    .src-item em { display: block; font-style: normal; font-size: 18px; color: var(--muted); font-weight: 500; margin-top: 5px; word-break: keep-all; line-height: 1.6; }
 
     .check-item {
-      display: flex;
-      align-items: flex-start;
-      gap: 14px;
-      padding: 16px;
-      border-radius: 13px;
-      background: var(--card-soft);
-      border: 1px solid var(--border);
-      margin-bottom: 10px;
-      cursor: pointer;
-      transition: all 0.15s ease;
+      display: flex; align-items: flex-start; gap: 14px; padding: 15px; border-radius: var(--radius-sm);
+      background: var(--card-soft); border: 1px solid var(--border); margin-bottom: var(--gap-item); cursor: pointer;
+      transition: all 0.15s ease; -webkit-tap-highlight-color: transparent;
     }
     .check-item:last-of-type { margin-bottom: 0; }
-    .check-item.done {
-      border-color: var(--green);
-      background: rgba(34, 197, 94, 0.12);
-    }
+    .check-item.done { border-color: var(--green); background: rgba(34, 197, 94, 0.12); }
     .check-box {
-      width: 30px;
-      height: 30px;
-      border-radius: 8px;
-      border: 2px solid var(--accent);
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      font-weight: 900;
-      font-size: 18px;
-      color: #0f172a;
-      flex-shrink: 0;
-      margin-top: 3px;
+      width: 30px; height: 30px; border-radius: 8px; border: 2px solid var(--accent);
+      display: inline-flex; align-items: center; justify-content: center; font-weight: 900;
+      font-size: 18px; color: #0f172a; flex-shrink: 0; margin-top: 3px;
     }
-    .check-item.done .check-box {
-      background: var(--green);
-      border-color: var(--green);
-      color: #052e16;
-    }
+    .check-item.done .check-box { background: var(--green); border-color: var(--green); color: #052e16; }
     .check-text { min-width: 0; }
-    .check-text { min-width: 0; }
-    .check-text strong { display: block; font-size: 21px; margin-bottom: 4px; word-break: keep-all; line-height: 1.5; }
-    .check-text span { font-size: 19px; color: var(--muted); word-break: keep-all; display: block; line-height: 1.6; }
+    .check-text strong { display: block; font-size: 20px; margin-bottom: 3px; }
+    .check-text span { font-size: 18.5px; color: var(--muted); display: block; }
+    .check-text span b { color: var(--text); }
 
     .cta-btn {
-      display: block;
-      width: 100%;
-      text-align: center;
-      background: var(--accent);
-      color: #0f172a;
-      font-size: 19px;
-      font-weight: 900;
-      text-decoration: none;
-      padding: 13px 15px;
-      border-radius: 12px;
-      margin-top: 10px;
-      box-shadow: 0 8px 20px rgba(56, 189, 248, 0.22);
+      display: block; width: 100%; text-align: center; background: var(--accent); color: #0f172a;
+      font-size: 19px; font-weight: 900; text-decoration: none; padding: 13px 15px; border-radius: 12px; margin-top: 10px;
     }
     .cta-sub {
-      display: block;
-      width: 100%;
-      text-align: center;
-      background: transparent;
-      color: var(--text);
-      font-size: 20px;
-      font-weight: 800;
-      text-decoration: none;
-      padding: 16px 18px;
-      border-radius: 15px;
-      margin-top: 8px;
-      border: 1px solid var(--border);
+      display: block; width: 100%; text-align: center; color: var(--text); font-size: 20px; font-weight: 800;
+      text-decoration: none; padding: 16px 18px; border-radius: 15px; margin-top: 10px; border: 1px solid var(--border);
     }
-    .social-row {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 8px;
-      margin-top: 14px;
+    .cta-btn:active { filter: brightness(0.94); }
+    .cta-sub:active { background: #33425c; }
+
+    /* ── 5) [v3 공통] 버튼 모듈 ─────────────────────────────────────
+       5-a) 공식 사이트 버튼 : 2열 그리드(2×2) · 진한 노란(#facc15) 버튼
+       5-b) 전화 문의처      : 2열 카드 (기관명 작게 위 · 번호 크게 아래) · 연노랑 재질(rgba(250,204,21,.12) 배경) 전화 카드
+       → 24개 가이드 공통. 가이드마다 항목만 교체해 그대로 재사용한다. */
+    .site-grid {
+      display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px; margin-bottom: var(--gap-box);
     }
-    .social-btn {
-      display: block;
-      text-align: center;
-      padding: 13px 6px;
-      border-radius: 13px;
-      background: var(--card);
-      border: 1px solid var(--border);
-      color: var(--text);
-      font-size: 17px;
-      font-weight: 800;
-      text-decoration: none;
-      line-height: 1.3;
-      min-width: 0;
+    .site-btn {
+      box-sizing: border-box; word-break: keep-all; min-width: 0;
+      display: flex; flex-direction: column; align-items: flex-start; gap: 2px;
+      text-decoration: none; text-align: left;
+      background: var(--accent); color: #0f172a;
+      border: 1px solid var(--accent); border-radius: var(--radius-sm);
+      padding: 12px 13px;
+      -webkit-tap-highlight-color: transparent;
     }
-    .social-btn em { display: block; font-style: normal; font-size: 15px; color: #b9c5d4; font-weight: 500; margin-top: 3px; overflow-wrap: anywhere; }
-    .nw { white-space: nowrap; }
-    .footnote {
-      margin-top: 24px;
-      font-size: 17.5px;
-      color: #b9c5d4;
-      line-height: 1.7;
-      word-break: keep-all;
+    .site-btn .site-ico { font-size: 20px; line-height: 1.25; }
+    .site-btn .site-name { font-size: var(--site-name-size, 19px); font-weight: 900; line-height: var(--lh-tight); }
+    .site-btn .site-host { font-size: var(--site-host-size, 15px); font-weight: 700; line-height: 1.35; color: #3f3206; overflow-wrap: anywhere; }
+    .site-btn:active { filter: brightness(0.94); }
+
+    .tel-grid {
+      display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px; margin-bottom: var(--gap-box);
+    }
+    .tel-card {
+      box-sizing: border-box; word-break: keep-all; min-width: 0;
+      display: flex; flex-direction: column; justify-content: center; gap: 3px;
+      text-decoration: none; text-align: left;
+      background: rgba(250, 204, 21, 0.12); border: 1px solid rgba(250, 204, 21, 0.4);
+      border-radius: var(--radius-sm); padding: 12px 13px;
+      -webkit-tap-highlight-color: transparent;
+      transition: background-color 0.15s ease, border-color 0.15s ease, filter 0.1s ease;
+    }
+    @media (hover: hover) {
+      .tel-card:hover { background: rgba(250,204,21,.18); border-color: rgba(250,204,21,.55); }
+    }
+    .tel-card:active { background: rgba(250,204,21,.24); border-color: var(--accent); }
+    .tel-card:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+    .tel-org { font-size: var(--tel-org-size, 16px); font-weight: 700; color: var(--muted); line-height: 1.35; }
+    .tel-num {
+      font-size: var(--tel-num-size, 22px); font-weight: 900; color: var(--accent);
+      line-height: 1.25; letter-spacing: -0.01em; white-space: nowrap; font-variant-numeric: tabular-nums;
     }
 
-    /* ── 모바일(≤480px): 설명이 긴 2열 표는 제목 위·설명 아래 카드형 행으로 쌓는다 ── */
+    /* 버튼 모듈 크기 변수: 기본(390~400px) → font-ctrl 모드별 보정 */
+    .wrap {
+      --site-name-size: 18.5px;
+      --site-host-size: 14.5px;
+      --tel-org-size: 15.5px;
+      --tel-num-size: 21px;
+    }
+    html[data-htb-font="md"] .wrap {
+      --site-name-size: 17.5px;
+      --site-host-size: 14px;
+      --tel-org-size: 15px;
+      --tel-num-size: 19px;
+    }
+    html[data-htb-font="lg"] .wrap {
+      --site-name-size: 15.5px;
+      --site-host-size: 13px;
+      --tel-org-size: 14px;
+      --tel-num-size: 16.5px;
+    }
+    html[data-htb-font="md"] .wrap .site-btn,
+    html[data-htb-font="lg"] .wrap .site-btn,
+    html[data-htb-font="md"] .wrap .tel-card,
+    html[data-htb-font="lg"] .wrap .tel-card { padding: 11px 10px; }
+
+    .social-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 14px; }
+    .social-btn {
+      display: block; text-align: center; padding: 13px 4px; border-radius: 13px; background: var(--card);
+      border: 1px solid var(--border); color: var(--text); font-size: 17px; font-weight: 800; text-decoration: none; line-height: 1.35;
+      min-width: 0;
+    }
+    .social-btn em { display: block; font-style: normal; font-size: 17px; letter-spacing: -0.01em; color: #b9c5d4; font-weight: 500; margin-top: 3px; overflow-wrap: normal; }
+    .footnote { margin-top: 24px; font-size: 17.5px; color: #b9c5d4; }
+
+    /* ── 7) 반응형 ── */
+    @media (max-width: 400px) {
+      body { padding: 22px 13px 52px; font-size: 20px; }
+      .lead { font-size: 20px; }
+      .hero-stat { padding: 18px 15px; }
+      .kpi { padding: 15px 14px; }
+      .kpi .num { font-size: 29px; }
+      .section { padding: 20px 15px; }
+      h2.sec-title { font-size: 24px; }
+      h3.sub-h { font-size: 21px; }
+      .sum-name { font-size: 20px; }
+      .sum-meta { font-size: 18.5px; }
+      table.tbl { font-size: 18.5px; }
+      table.tbl th { font-size: 18px; }
+      .wrap {
+        --site-name-size: 18px;
+        --site-host-size: 14px;
+        --tel-org-size: 15px;
+        --tel-num-size: 20px;
+      }
+      html[data-htb-font="md"] .wrap {
+        --site-name-size: 17px;
+        --site-host-size: 13.5px;
+        --tel-org-size: 14.5px;
+        --tel-num-size: 18.5px;
+      }
+      html[data-htb-font="lg"] .wrap {
+        --site-name-size: 15.5px;
+        --site-host-size: 13px;
+        --tel-org-size: 13.5px;
+        --tel-num-size: 16.5px;
+      }
+    }
+
+    /* ── 모바일(≤480px): 설명이 긴 표는 제목 위·내용 아래 카드형 행으로 쌓는다 ── */
     @media (max-width: 480px) {
       table.tbl.stack, table.tbl.stack tbody, table.tbl.stack tr, table.tbl.stack td { display: block; width: 100%; }
       table.tbl.stack thead { display: none; }
@@ -397,105 +390,231 @@
         padding: 13px 15px 14px; margin-bottom: 10px;
       }
       table.tbl.stack tr:last-child { margin-bottom: 0; }
-      table.tbl.stack td { border: 0; padding: 0; min-width: 0; line-height: 1.58; }
-      table.tbl.stack td:first-child { font-size: 20px; font-weight: 800; line-height: 1.42; margin-bottom: 3px; }
+      table.tbl.stack td { border: 0; padding: 0; min-width: 0; font-size: 20px; text-align: left; }
+      table.tbl.stack td.num { text-align: left; }
+      table.tbl.stack td:first-child { font-size: 20px; font-weight: 800; line-height: 1.42; margin-bottom: 3px; padding-left: 0; }
       table.tbl.stack td:first-child b { color: var(--accent); }
       table.tbl.stack td:last-child { color: var(--muted); }
       table.tbl.stack td b { color: #fff; }
       table.tbl.stack td .gold { color: var(--accent); }
       table.tbl.stack td .cy { color: var(--blue); }
       table.tbl.stack td .live { color: #86efac; }
-      table.tbl.stack td[data-label]::before { content: attr(data-label) " "; color: var(--muted); font-weight: 700; }
+      table.tbl.stack td .kill { color: #fecdd3; }
 
-      /* 3~4열 숫자 비교표는 열을 유지하고 글자 크기만 맞춘다 */
-      table.tbl.cmp3 { font-size: 19.5px; }
-      table.tbl.cmp3 th { font-size: 18.5px; }
-      table.tbl.cmp4 { font-size: 19px; }
-      table.tbl.cmp4 th { font-size: 18.5px; }
-      table.tbl.cmp3 td, table.tbl.cmp3 th, table.tbl.cmp4 td, table.tbl.cmp4 th { padding-left: 4px; padding-right: 4px; }
-      table.tbl.cmp3 td:first-child, table.tbl.cmp3 th:first-child,
-      table.tbl.cmp4 td:first-child, table.tbl.cmp4 th:first-child { min-width: 0; padding-left: 4px; }
-
-      /* 카드형 비교(되는 일 / 안 되는 일) 모바일 본문 20px */
-      .cmp-body li { font-size: 20px; }
+      /* 짧은 2열 표(.stack.oneline): 카드 안에서 '항목 — 값'을 한 줄에 이어 붙인다.
+         긴 설명·복수 열 비교표·전화 문의처 6행 표는 기존 stack 카드형 그대로 둔다. */
+      table.tbl.stack.oneline tr { display: block; }
+      table.tbl.stack.oneline td { display: inline; width: auto; margin-bottom: 0; }
+      table.tbl.stack.oneline td:first-child { margin-bottom: 0; }
+      table.tbl.stack.oneline td:last-child::before {
+        content: " —\00a0"; color: #94a3b8; font-weight: 500;
+        /* 앞 공백에서만 줄바꿈 — 줄 끝에 '—'가 홀로 남지 않고 값과 붙어 다음 줄로 간다 */
+      }
+      table.tbl.stack.oneline td br { display: none; }
+      table.tbl.stack.oneline td:last-child b { white-space: nowrap; } /* 값("다음 영업일 입금" 등)은 중간에서 쪼개지지 않게 */
+      table.tbl.stack.oneline td small { display: block; margin-top: 2px; }
+      /* 크게(lg=1.30)에서도 '항목 — 값'이 한 줄에 들어오도록 좁은 폭만큼 글자를 완만하게 줄이고 좌우 여백을 줄인다 */
+      html[data-htb-font="lg"] .wrap table.tbl.stack.oneline tr { padding-left: 11px; padding-right: 11px; }
+      html[data-htb-font="lg"] .wrap table.tbl.stack.oneline td { font-size: 17px; }
+      html[data-htb-font="lg"] .wrap table.tbl.stack.oneline td small { font-size: 15.5px; }
     }
 
-    /* 좁은 화면에서도 글자 크기는 줄이지 않는다 (여백만 조정) */
-    @media (max-width: 400px) {
-      body { padding: 22px 13px 52px; }
-      .hero-stat { padding: 20px 16px; }
-      .kpi { padding: 17px 14px; }
-      .section { padding: 20px 15px; }
+    /* font-ctrl 확대(lg)에서 nowrap 해제 · 리드 2줄 유지 보정 */
+    html[data-htb-font="lg"] .wrap .nw { white-space: normal; }
+    html[data-htb-font="lg"] .wrap .lead { font-size: 19px; }
+
+    /* ── 8) [v3 공통] 표 돋보기(확대) 모달 ─────────────────────────────
+       · 모바일(≤767px): 표 위에 힌트가 보이고, 표를 누르면 원본 표를 모달로 크게 본다.
+       · 클래스: .tip-table-hint / .tip-table-modal / .tip-table-modal-card /
+         -head / -title / -tools / -zoom / -close / -body
+       · 배율: A− / A+ 로 1 → 1.25 → 1.5 → 1.8배 (body 의 --tip-zoom 변수)
+       · 24개 가이드 공통 블록 — 그대로 복사해 쓰고, 색은 :root 토큰을 따른다. */
+    .tip-table-hint { display: none; }
+    @media screen and (max-width: 767px) {
+      .tip-table-hint {
+        display: block; margin: 0 0 8px; padding-left: 2px;
+        color: #cbd5e1; font-size: 16px; font-weight: 700; line-height: 1.4; letter-spacing: -0.01em;
+      }
+      .wrap table.tbl { cursor: zoom-in; }
+      .wrap table.tbl:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
     }
+
+    .tip-table-modal {
+      position: fixed; inset: 0; z-index: 100000;
+      display: flex; align-items: center; justify-content: center;
+      box-sizing: border-box; padding: 12px;
+      background: rgba(2, 6, 23, 0.86);
+      -webkit-backdrop-filter: blur(3px); backdrop-filter: blur(3px);
+      font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", "Noto Sans KR", sans-serif;
+    }
+    .tip-table-modal[hidden] { display: none; }
+    .tip-table-modal *, .tip-table-modal *::before, .tip-table-modal *::after { box-sizing: border-box; }
+    .tip-table-modal-card {
+      display: flex; flex-direction: column; width: 100%; max-width: 920px;
+      max-height: calc(100vh - 24px); max-height: calc(100dvh - 24px);
+      overflow: hidden; background: var(--card);
+      border: 1px solid var(--border); border-radius: 16px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+    }
+    .tip-table-modal-head {
+      display: flex; align-items: center; justify-content: space-between; flex: 0 0 auto; gap: 8px;
+      padding: 10px 12px 10px 14px; background: #0f172a; color: #fff; border-bottom: 1px solid var(--border);
+    }
+    .tip-table-modal-title { font-size: 17px; font-weight: 800; line-height: 1.3; letter-spacing: -0.01em; white-space: nowrap; }
+    .tip-table-modal-tools { display: flex; align-items: center; gap: 6px; }
+    .tip-table-modal-tools button { font-family: inherit; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+    .tip-table-modal-zoom {
+      min-width: 44px; height: 38px; padding: 0 10px;
+      border: 1px solid rgba(255, 255, 255, 0.35); border-radius: 999px;
+      background: rgba(255, 255, 255, 0.08); color: #fff; font-size: 16px; font-weight: 800; line-height: 1;
+    }
+    .tip-table-modal-zoom[disabled] { opacity: 0.35; }
+    .tip-table-modal-close {
+      height: 38px; padding: 0 14px; border: 0; border-radius: 999px;
+      background: var(--accent); color: #111827; font-size: 15px; font-weight: 800; line-height: 1; white-space: nowrap;
+    }
+    .tip-table-modal-body {
+      flex: 1 1 auto; overflow: auto; -webkit-overflow-scrolling: touch; overscroll-behavior: contain;
+      padding: 14px 12px 20px; background: var(--bg);
+    }
+    .tip-table-modal-body table {
+      width: 100%; min-width: 100%; margin: 0 auto; border-collapse: collapse !important; table-layout: auto;
+      background: var(--card);
+    }
+    .tip-table-modal-body table col { width: auto !important; }
+    .tip-table-modal-body table th,
+    .tip-table-modal-body table td {
+      padding: calc(9px * var(--tip-zoom, 1)) 7px !important;
+      border: 1px solid var(--border) !important;
+      font-size: calc(16px * var(--tip-zoom, 1)) !important;
+      line-height: 1.5 !important; letter-spacing: -0.01em;
+      white-space: normal !important; word-break: keep-all; overflow-wrap: break-word;
+      vertical-align: top; text-align: left; background: transparent;
+    }
+    .tip-table-modal-body table th { background: var(--card-soft) !important; color: var(--muted) !important; font-weight: 800 !important; }
+    .tip-table-modal-body table td { color: var(--text) !important; }
+    .tip-table-modal-body table th.num,
+    .tip-table-modal-body table td.num { text-align: right; }
+    .tip-table-modal-body table small { font-size: calc(13px * var(--tip-zoom, 1)); color: var(--muted); font-weight: 600; line-height: 1.45; display: inline-block; }
+    body.tip-table-modal-open { overflow: hidden; }
+
+    @media screen and (max-width: 767px) {
+      .tip-table-modal { padding: 8px; }
+      .tip-table-modal-card { max-height: calc(100vh - 16px); max-height: calc(100dvh - 16px); border-radius: 14px; }
+      .tip-table-modal-head { padding: 9px 10px 9px 12px; }
+      .tip-table-modal-title { font-size: 16px; }
+      .tip-table-modal-body { padding: 12px 8px 18px; }
+    }
+  
   </style>
 </head>
+
 <body>
   <div class="wrap">
-    <div class="brand">🍯 꿀팁저장소 · @honey.tipbox</div>
-    <h1>기초연금 받으면<br/><span>휴대폰 요금 절반</span>이 깎입니다</h1>
-    <p class="lead">기초연금 수급자 이동통신요금 감면 — 본인 명의 휴대폰 1회선 요금을 50% 깎아 줍니다. 단, <strong>신청해야</strong> 적용됩니다.</p>
+    <a class="hub-top" href="https://honeytipbox.github.io/">← 꿀팁저장소 가이드 모음</a>
 
-    <div class="hero-stat">
-      <div class="label">매달 청구서에서 깎이는 금액</div>
-      <div class="big">월 최대 12,100원</div>
-      <div class="sub">부가세를 포함한 실제 청구서 기준입니다. 정부 안내의 <strong>월 최대 11,000원</strong>은 부가세를 빼고 센 같은 금액이에요. 1년이면 <strong>최대 145,200원</strong>.</div>
+    <h1>기초연금 받으면<br/><span>휴대폰 요금 절반</span>이 깎입니다</h1>
+    <p class="lead">기초연금 수급자, 휴대폰 요금 <strong>50% 감면</strong></p>
+    <div class="dday-pill"><span class="dot"></span>월 최대 12,100원 · 1년 최대 145,200원 (부가세 포함)</div>
+
+    <div class="hero-stat" id="s0">
+      <div class="label">30초 요약</div>
+      <div class="sum-list">
+        <div class="sum-item">
+          <span class="sum-num">①</span>
+          <div class="sum-body">
+            <div class="sum-name">대상 — 만 65세 이상 <b>기초연금 수급자</b>, 본인 명의 휴대폰 1회선</div>
+            <div class="sum-meta">국민연금(노령연금)만 받고 기초연금을 받지 않으면 해당 없음</div>
+          </div>
+        </div>
+        <div class="sum-item">
+          <span class="sum-num">②</span>
+          <div class="sum-body">
+            <div class="sum-name">50% 감면 — 월정액·음성통화료·데이터통화료 합산 <b>22,000원</b>까지</div>
+            <div class="sum-meta">부가세 포함 실제 청구서 기준 <b>월 최대 12,100원</b> · 정부 안내 11,000원(부가세 제외)</div>
+          </div>
+        </div>
+        <div class="sum-item">
+          <span class="sum-num">③</span>
+          <div class="sum-body">
+            <div class="sum-name">신청 — <b>1523</b> 또는 <b>114</b> · 복지로 · 정부24 · 주민센터</div>
+            <div class="sum-meta">자동 적용 아님 · 신청 전 요금은 소급되지 않음</div>
+          </div>
+        </div>
+      </div>
     </div>
 
-    <div class="section">
-      <div class="sec-title"><span class="sec-num">1</span> 나도 받을 수 있나요?</div>
+    <!-- 1 · 나도 받을 수 있나요? -->
+    <div class="section" id="s1">
+      <h2 class="sec-title"><span class="badge">1</span> 나도 받을 수 있나요?</h2>
       <ul class="bullets">
-        <li><strong>만 65세 이상이면서 기초연금을 실제로 받는 분</strong>이 대상입니다. 「기초연금법」 제2조제3호에 따른 기초연금 수급자가 기준이에요.</li>
+        <li><strong>만 65세 이상</strong>이면서 <strong>기초연금을 실제로 받는 분</strong>이 대상입니다. 「기초연금법」 제2조제3호에 따른 기초연금 수급자가 기준이에요.</li>
         <li>나이가 만 65세를 넘었다는 것만으로는 안 됩니다. 국민연금(노령연금)만 받고 기초연금은 받지 않으면 이 감면 대상이 아닙니다.</li>
         <li><strong>본인 명의 휴대폰 1회선</strong>에만 적용됩니다. 배우자·자녀 명의로 개통한 휴대폰은 안 되니, 내가 쓰는 폰이라도 명의가 다르면 명의 이전이 먼저입니다.</li>
-        <li>부부가 둘 다 기초연금 수급자이고 각자 본인 명의 폰을 쓴다면 <strong>한 사람당 1회선씩</strong>, 두 회선 모두 받을 수 있습니다.</li>
-        <li>적용되는 건 <strong>이동전화 요금</strong>뿐입니다. 집전화(유선)·<wbr/>초고속인터넷 요금은 이 감면 대상이 아닙니다.</li>
-        <li><strong>알뜰폰</strong>은 사업자별로 전용 요금제를 통해 감면합니다. 되는 곳·안 되는 곳이 있으니 이용 중인 알뜰폰 사업자에 먼저 확인하세요.</li>
+        <li>부부가 둘 다 기초연금 수급자이고 각자 본인 명의 폰을 쓴다면 한 사람당 1회선씩, 두 회선 모두 받을 수 있습니다.</li>
+        <li>적용되는 건 <strong>이동전화 요금</strong>뿐입니다. 집전화(유선)·초고속인터넷 요금은 이 감면 대상이 아닙니다.</li>
+        <li>알뜰폰은 사업자별로 전용 요금제를 통해 감면합니다. 되는 곳·안 되는 곳이 있으니 이용 중인 알뜰폰 사업자에 먼저 확인하세요.</li>
       </ul>
       <div class="warn-box">
-        <strong>다른 감면과 중복은 안 됩니다.</strong> 장애인·<wbr/>기초생활수급자·<wbr/>차상위계층 등 다른 요금감면을 이미 받고 있다면, 그중 <strong>하나만</strong> 적용됩니다. 어느 쪽이 유리한지는 114에서 계산해 달라고 하면 됩니다.
+        <strong>다른 감면과 중복은 안 됩니다.</strong> 장애인·기초생활수급자·차상위계층 등 다른 요금감면을 이미 받고 있다면, 그중 하나만 적용됩니다. 어느 쪽이 유리한지는 114에서 계산해 달라고 하면 됩니다.
       </div>
     </div>
 
-    <div class="section">
-      <div class="sec-title"><span class="sec-num">2</span> 얼마나 깎이나요?</div>
-      <div class="ratio">
-        <span class="num">50%</span>
-        <span class="txt">월정액·<wbr/>음성통화료·<wbr/>데이터통화료를 합친 금액의 절반 — 합산 22,000원까지</span>
-      </div>
+    <!-- 2 · 얼마나 깎이나요? -->
+    <div class="section" id="s2">
+      <h2 class="sec-title"><span class="badge">2</span> 얼마나 깎이나요?</h2>
+      <p class="sec-sub"><strong>50%</strong> — 월정액·음성통화료·데이터통화료를 합친 금액의 절반, 합산 22,000원까지</p>
       <div class="tbl-wrap">
-      <table class="tbl cmp3">
-        <thead>
-          <tr><th>한 달 이용료<br/>(합산 요금)</th><th>감면액</th><th>실제 낼 금액</th></tr>
-        </thead>
-        <tbody>
-          <tr><td>10,000원</td><td class="amt">5,000원</td><td>5,000원</td></tr>
-          <tr><td>16,000원</td><td class="amt">8,000원</td><td>8,000원</td></tr>
-          <tr class="hi"><td>22,000원</td><td>11,000원</td><td>11,000원</td></tr>
-          <tr><td>33,000원</td><td class="amt">11,000원</td><td>22,000원</td></tr>
-          <tr><td>50,000원</td><td class="amt">11,000원</td><td>39,000원</td></tr>
-        </tbody>
-      </table>
+        <table class="tbl stack oneline">
+          <thead>
+            <tr><th>한 달 이용료(합산 요금)</th><th class="num">감면액</th><th class="num">실제 낼 금액</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><b>10,000원</b></td><td class="num">5,000원</td><td class="num">5,000원</td></tr>
+            <tr><td><b>16,000원</b></td><td class="num">8,000원</td><td class="num">8,000원</td></tr>
+            <tr><td><b>22,000원</b></td><td class="num">11,000원</td><td class="num">11,000원</td></tr>
+            <tr><td><b>33,000원</b></td><td class="num">11,000원</td><td class="num">22,000원</td></tr>
+            <tr><td><b>50,000원</b></td><td class="num">11,000원</td><td class="num">39,000원</td></tr>
+          </tbody>
+        </table>
       </div>
-      <p class="tbl-note">※ 위 금액은 부가세를 빼고 계산한 값입니다. 청구서에서는 부가세가 붙어 최대 12,100원이 깎입니다. 22,000원을 넘는 요금은 넘는 부분이 감면되지 않고, 남은 한도를 현금으로 주거나 다음 달로 넘겨 주지도 않습니다.</p>
-      <div class="mini-label">감면되는 것 / 안 되는 것</div>
-      <div class="chips">
-        <span class="yes">월정액(기본료)</span>
-        <span class="yes">국내 음성통화료</span>
-        <span class="yes">데이터통화료</span>
-      </div>
-      <div class="chips" style="margin-top:6px">
-        <span class="no">단말기 할부금</span>
-        <span class="no">소액결제·콘텐츠 이용료</span>
-        <span class="no">부가서비스</span>
-        <span class="no">유선전화·인터넷</span>
-      </div>
+      <p class="tbl-note">※ 위 금액은 부가세를 빼고 계산한 값입니다. 청구서에서는 부가세가 붙어 최대 <b>12,100원</b>이 깎입니다. 22,000원을 넘는 요금은 넘는 부분이 감면되지 않고, 남은 한도를 현금으로 주거나 다음 달로 넘겨 주지도 않습니다.</p>
+      <ul class="bullets">
+        <li><strong>감면되는 것</strong> — 월정액(기본료) · 국내 음성통화료 · 데이터통화료</li>
+        <li><strong>안 되는 것</strong> — 단말기 할부금 · 소액결제·콘텐츠 이용료 · 부가서비스 · 유선전화·인터넷</li>
+      </ul>
       <div class="ok-box">
-        <strong>요금제가 22,000원 이하라면</strong> — 내는 요금의 딱 절반이 깎입니다. 11,000원짜리 요금제라면 5,500원만 내면 됩니다.
+        요금제가 <strong>22,000원 이하</strong>라면 — 내는 요금의 딱 절반이 깎입니다. 11,000원짜리 요금제라면 <strong>5,500원</strong>만 내면 됩니다.
       </div>
     </div>
 
-    <div class="section">
-      <div class="sec-title"><span class="sec-num">3</span> 꼭 알아야 할 3가지</div>
+    <!-- 3 · 신청 방법 4가지 · 언제부터 깎이나요 -->
+    <div class="section" id="s3">
+      <h2 class="sec-title"><span class="badge">3</span> 신청 방법 4가지 · 언제부터 깎이나요</h2>
+      <ol class="steps">
+        <li><strong>전화 1523</strong> — 가장 간편합니다. 감면받을 휴대폰에서 국번 없이 1523을 누르고, 안내에 따라 자격 확인 후 신청하세요.</li>
+        <li><strong>통신사 114</strong> — 휴대폰에서 114를 눌러 상담원에게 “기초연금 휴대폰 요금 감면 신청”이라고 말하면 됩니다. 지금 등록돼 있는지도 같이 확인하세요.</li>
+        <li><strong>온라인</strong> — 복지로(bokjiro.go.kr) 로그인 → 서비스 신청 → 복지서비스 신청 → 복지급여 신청 → 기타 → 요금감면서비스. 정부24(gov.kr)에서도 신청할 수 있습니다. 본인인증이 필요합니다.</li>
+        <li><strong>방문</strong> — 신분증을 챙겨 가까운 주민센터나 이용 중인 통신사 대리점에 가면 됩니다. 주민센터에서 기초연금을 새로 신청할 때 함께 신청할 수도 있습니다.</li>
+      </ol>
+      <div class="ok-box">
+        <strong>가족이 대신 신청할 때</strong> — 본인과 대신 가는 사람의 신분증을 챙기고, 본인과 전화 연결이 어려우면 위임장이 더 필요할 수 있습니다. 준비물은 통신사마다 조금 다르니 114에 먼저 물어보세요.
+      </div>
+      <h3 class="sub-h">신청하면 언제부터 깎이나요?</h3>
+      <ul class="bullets">
+        <li>적용 시작 시점은 통신사 규칙에 따라 다릅니다. KT는 월말 기준으로 그 달 사용분에 적용한다고 안내하고, SKT는 월말에 등록된 복지유형을 기준으로 그 달 전체에 적용한다고 안내합니다.</li>
+        <li>그래서 “며칠부터”를 미리 단정하지 말고, 신청할 때 어느 달 청구서부터 적용되는지 상담원에게 확인해 두는 게 정확합니다.</li>
+        <li>적용됐는지는 다음 요금 청구서의 ‘복지할인’·‘요금감면’ 항목으로 확인하세요. 통신사 앱의 이용요금 내역에서도 볼 수 있습니다.</li>
+        <li>한 달 뒤에도 그 항목이 없으면 114에 전화해 신청일·등록 여부·청구월을 말하고 정정을 요청하세요.</li>
+      </ul>
+      <div class="ok-box">
+        <strong>이미 다른 할인을 받고 있다면</strong> — 감면 대상 요금은 다른 할인이 먼저 적용된 뒤의 금액을 기준으로 계산됩니다. 청구서 맨 아래 총액에 50%를 곱한 금액과는 다를 수 있습니다.
+      </div>
+    </div>
+
+    <!-- 4 · 꼭 알아야 할 3가지 -->
+    <div class="section" id="s4">
+      <h2 class="sec-title"><span class="badge">4</span> 꼭 알아야 할 3가지</h2>
       <ul class="bullets">
         <li><strong>자동으로 되지 않습니다.</strong> 기초연금을 받고 있다고 통신요금까지 자동으로 깎이지 않습니다. 감면은 따로 신청해야 등록됩니다.</li>
         <li><strong>신청 전 요금은 소급되지 않습니다.</strong> 지난달·지난해 청구서를 돌려받는 것이 아니라, 신청한 뒤부터 깎입니다. 그래서 하루라도 빨리 신청하는 게 이득입니다.</li>
@@ -504,134 +623,296 @@
       <div class="warn-box">
         <strong>부모님 폰이 자녀 명의라면</strong> — 감면을 받을 수 없습니다. 통신사에서 어르신 명의로 명의 이전을 한 뒤 감면을 신청해야 합니다.
       </div>
+      <p class="tbl-note">문의처 — 이동통신 감면 제도: 과학기술정보통신부 민원상담센터 1335, 한국정보통신진흥협회 02-580-0570 · 기초연금 자격: 보건복지상담센터 129, 국민연금공단 1355</p>
     </div>
 
-    <div class="section">
-      <div class="sec-title"><span class="sec-num">4</span> 신청 방법 4가지</div>
-      <div class="cal">
-        <div class="cal-row top"><span class="d">전화 1523</span><span class="t"><strong>가장 간편합니다.</strong> 감면받을 휴대폰에서 국번 없이 <strong>1523</strong>을 누르고, 안내에 따라 자격 확인 후 신청하세요.</span></div>
-        <div class="cal-row"><span class="d">통신사 114</span><span class="t">휴대폰에서 <strong>114</strong>를 눌러 상담원에게 “기초연금 휴대폰 요금 감면 신청”이라고 말하면 됩니다. 지금 등록돼 있는지도 같이 확인하세요.</span></div>
-        <div class="cal-row"><span class="d">온라인</span><span class="t"><strong>복지로</strong>(bokjiro.go.kr) 로그인 → 서비스 신청 → 복지서비스 신청 → 복지급여 신청 → 기타 → <strong>요금감면서비스</strong>. <strong>정부24</strong>(gov.kr)에서도 신청할 수 있습니다. 본인인증이 필요합니다.</span></div>
-        <div class="cal-row"><span class="d">방문</span><span class="t">신분증을 챙겨 <strong>가까운 주민센터</strong>나 <strong>이용 중인 통신사 대리점</strong>에 가면 됩니다. 주민센터에서 기초연금을 새로 신청할 때 <strong>함께 신청</strong>할 수도 있습니다.</span></div>
-      </div>
-      <div class="ok-box">
-        <strong>가족이 대신 신청할 때</strong> — 본인과 대신 가는 사람의 신분증을 챙기고, 본인과 전화 연결이 어려우면 위임장이 더 필요할 수 있습니다. 준비물은 통신사마다 조금 다르니 114에 먼저 물어보세요.
-      </div>
-      <div class="mini-label">문의처</div>
-      <ul class="bullets">
-        <li>이동통신 감면 제도 문의 — 과학기술정보통신부 민원상담센터 <strong>1335</strong>, 한국정보통신진흥협회 <strong class="nw">02-580-0570</strong></li>
-        <li>기초연금 자격 문의 — 보건복지상담센터 <strong>129</strong>, 국민연금공단 <strong>1355</strong></li>
-      </ul>
-    </div>
-
-    <div class="section">
-      <div class="sec-title"><span class="sec-num">5</span> 신청하면 언제부터 깎이나요?</div>
-      <ul class="bullets">
-        <li>적용 시작 시점은 <strong>통신사 규칙</strong>에 따라 다릅니다. KT는 월말 기준으로 그 달 사용분에 적용한다고 안내하고, SKT는 월말에 등록된 복지유형을 기준으로 그 달 전체에 적용한다고 안내합니다.</li>
-        <li>그래서 “며칠부터”를 미리 단정하지 말고, 신청할 때 <strong>어느 달 청구서부터 적용되는지</strong> 상담원에게 확인해 두는 게 정확합니다.</li>
-        <li>적용됐는지는 <strong>다음 요금 청구서의 ‘복지할인’·<wbr/>‘요금감면’ 항목</strong>으로 확인하세요. 통신사 앱의 이용요금 내역에서도 볼 수 있습니다.</li>
-        <li>한 달 뒤에도 그 항목이 없으면 <strong>114</strong>에 전화해 신청일·등록 여부·청구월을 말하고 정정을 요청하세요.</li>
-      </ul>
-      <div class="ok-box">
-        <strong>이미 다른 할인을 받고 있다면</strong> — 감면 대상 요금은 다른 할인이 먼저 적용된 뒤의 금액을 기준으로 계산됩니다. 청구서 맨 아래 총액에 50%를 곱한 금액과는 다를 수 있습니다.
-      </div>
-    </div>
-
-    <div class="section">
-      <div class="sec-title"><span class="sec-num">6</span> 오늘 확인할 것</div>
-      <p class="tbl-note" style="margin:-6px 0 12px">눌러서 체크해 보세요 👇</p>
-      <div class="check-item" onclick="toggleCheck(this)">
+    <!-- 체크리스트 -->
+    <div class="section" id="checklist">
+      <h2 class="sec-title"><span class="badge">✓</span> 오늘 확인할 것</h2>
+      <div class="check-item" onclick="toggleCheck(this)" data-key="telecom-discount-chk-v3-1">
         <div class="check-box"></div>
-        <div class="check-text">
-          <strong>① 내 휴대폰 명의가 본인인지 확인</strong>
-          <span>가족 명의 폰이면 감면 대상이 아닙니다. 통신사 앱이나 114에서 명의 확인</span>
-        </div>
+        <div class="check-text"><strong>① 내 휴대폰 명의가 본인인지 확인</strong>
+          <span>가족 명의 폰이면 감면 대상이 아닙니다. 통신사 앱이나 114에서 명의 확인</span></div>
       </div>
-      <div class="check-item" onclick="toggleCheck(this)">
+      <div class="check-item" onclick="toggleCheck(this)" data-key="telecom-discount-chk-v3-2">
         <div class="check-box"></div>
-        <div class="check-text">
-          <strong>② 이번 달 청구서에 ‘복지할인’ 항목이 있는지 보기</strong>
-          <span>이미 깎이고 있다면 신청할 필요가 없습니다. 없으면 아래 ③번</span>
-        </div>
+        <div class="check-text"><strong>② 이번 달 청구서에 ‘복지할인’ 항목이 있는지 보기</strong>
+          <span>이미 깎이고 있다면 신청할 필요가 없습니다. 없으면 아래 ③번</span></div>
       </div>
-      <div class="check-item" onclick="toggleCheck(this)">
+      <div class="check-item" onclick="toggleCheck(this)" data-key="telecom-discount-chk-v3-3">
         <div class="check-box"></div>
-        <div class="check-text">
-          <strong>③ 감면받을 휴대폰으로 1523 전화하기</strong>
-          <span>자격 확인부터 신청까지 한 통으로 끝나는 경우가 많습니다</span>
-        </div>
+        <div class="check-text"><strong>③ 감면받을 휴대폰으로 1523 전화하기</strong>
+          <span>자격 확인부터 신청까지 한 통으로 끝나는 경우가 많습니다</span></div>
       </div>
-      <div class="check-item" onclick="toggleCheck(this)">
+      <div class="check-item" onclick="toggleCheck(this)" data-key="telecom-discount-chk-v3-4">
         <div class="check-box"></div>
-        <div class="check-text">
-          <strong>④ 부모님·배우자도 각각 신청했는지 확인</strong>
-          <span>부부가 모두 수급자면 1회선씩, 두 사람 몫을 따로 신청해야 합니다</span>
-        </div>
-      </div>
-
-    </div>
-
-    <div class="section">
-      <div class="sec-title"><span class="sec-num">7</span> 공식 안내 바로가기</div>
-      <div class="src-list">
-        <a class="src-item" href="https://www.gov.kr/portal/rcvfvrSvc/dtlEx/172100000012" target="_blank" rel="noopener">🏛️ 정부24 보조금24 「취약계층 통신요금감면」
-          <em>대상·감면 내용(기초연금 50%, 월 최대 11,000원)·신청 방법 원문</em>
-        </a>
-        <a class="src-item" href="https://www.smartchoice.or.kr/smc/service/vulnerable.do" target="_blank" rel="noopener">📱 스마트초이스 「취약계층 요금감면」
-          <em>대상별 감면 한도 비교표·<wbr/>전화(1523·<wbr/>114)·<wbr/>온라인·<wbr/>방문 신청 안내</em>
-        </a>
-        <a class="src-item" href="https://www.bokjiro.go.kr" target="_blank" rel="noopener">🧾 복지로 요금감면서비스 온라인 신청
-          <em>서비스 신청 → 복지서비스 신청 → 복지급여 신청 → 기타 → 요금감면서비스</em>
-        </a>
+        <div class="check-text"><strong>④ 부모님·배우자도 각각 신청했는지 확인</strong>
+          <span>부부가 모두 수급자면 1회선씩, 두 사람 몫을 따로 신청해야 합니다</span></div>
       </div>
     </div>
 
     <!-- 공식 사이트·문의처 -->
     <div class="section" id="official-contact">
-      <div class="sec-title"><span class="sec-num">☎</span> 공식 사이트·문의처</div>
-      <div class="src-list">
-        <a class="src-item" href="https://www.smartchoice.or.kr/smc/service/vulnerable.do" target="_blank" rel="noopener">📱 스마트초이스 — 취약계층 요금감면
-          <em>제도·신청 안내 (한국통신사업자연합회)</em></a>
-        <a class="src-item" href="https://www.bokjiro.go.kr" target="_blank" rel="noopener">🧾 복지로 — bokjiro.go.kr
-          <em>요금감면서비스 온라인 신청</em></a>
-        <a class="src-item" href="https://www.gov.kr/portal/rcvfvrSvc/dtlEx/172100000012" target="_blank" rel="noopener">🏛️ 정부24 보조금24 — 취약계층 통신요금감면
-          <em>서비스 상세·신청 방법 안내</em></a>
+      <h2 class="sec-title"><span class="badge">☎</span> 공식 사이트·문의처</h2>
+      <p class="sec-sub">제도·신청 안내는 공식 사이트에서, 문의는 공식 문의처로 확인하세요.</p>
+      <h3 class="sub-h">공식 사이트</h3>
+      <div class="site-grid">
+        <a class="site-btn" href="https://www.smartchoice.or.kr/smc/service/vulnerable.do" target="_blank" rel="noopener">
+          <span class="site-ico">📱</span>
+          <span class="site-name">스마트초이스 — 취약계층 요금감면</span>
+          <span class="site-host">smartchoice.<wbr/>or.kr</span>
+        </a>
+        <a class="site-btn" href="https://www.bokjiro.go.kr" target="_blank" rel="noopener">
+          <span class="site-ico">🧾</span>
+          <span class="site-name">복지로 — 요금감면서비스</span>
+          <span class="site-host">bokjiro.<wbr/>go.kr</span>
+        </a>
+        <a class="site-btn" href="https://www.gov.kr/portal/rcvfvrSvc/dtlEx/172100000012" target="_blank" rel="noopener">
+          <span class="site-ico">🏛️</span>
+          <span class="site-name">정부24 보조금24 — 통신요금감면</span>
+          <span class="site-host">gov.kr</span>
+        </a>
       </div>
-      <a class="cta-btn" href="https://www.smartchoice.or.kr/smc/service/vulnerable.do" target="_blank" rel="noopener">📱 스마트초이스 바로가기</a>
-      <a class="cta-btn" href="https://www.bokjiro.go.kr" target="_blank" rel="noopener">🧾 복지로 바로가기</a>
-      <a class="cta-btn" href="https://www.gov.kr/portal/rcvfvrSvc/dtlEx/172100000012" target="_blank" rel="noopener">🏛️ 정부24 보조금24 바로가기</a>
-      <a class="cta-btn" href="tel:114">📞 내 통신사 고객센터 <span class="nw">114</span> 바로 걸기</a>
-      <a class="cta-btn" href="tel:129">📞 보건복지상담센터 <span class="nw">129</span> 바로 걸기</a>
-      <a class="cta-btn" href="tel:1355">📞 국민연금공단 <span class="nw">1355</span> 바로 걸기</a>
-      <a class="cta-btn" href="tel:1335">📞 과학기술정보통신부 민원상담센터 <span class="nw">1335</span> 바로 걸기</a>
-      <a class="cta-btn" href="tel:110">📞 국민콜 <span class="nw">110</span> 바로 걸기</a>
-      <a class="cta-btn" href="tel:1523">📞 1523으로 전화해 신청하기</a>
-
-      <div class="tbl-note" style="margin-top:12px">
-        ☎ 통신요금 감면 전용 ARS <b class="nw">1523</b> (평일 09:00~18:00 · 주말·공휴일 전화 신청 불가)<br/>
-        ☎ 내 통신사 고객센터 <b class="nw">114</b> (평일 09:00~18:00)<br/>
-        ☎ 보건복지상담센터 국번없이 <b class="nw">129</b> · 국민연금공단 국번없이 <b class="nw">1355</b> (각 평일 09:00~18:00)<br/>
-        ☎ 과학기술정보통신부 민원상담센터 국번없이 <b class="nw">1335</b> (정부민원 <b class="nw">110</b> 연결 · 국민콜 110은 365일 24시간 무료)
+      <h3 class="sub-h">전화 문의처</h3>
+      <div class="tel-grid">
+        <a class="tel-card" href="tel:1523">
+          <span class="tel-org">1523 통신요금 감면 신청</span>
+          <span class="tel-num">1523</span>
+        </a>
+        <a class="tel-card" href="tel:114">
+          <span class="tel-org">내 통신사 고객센터</span>
+          <span class="tel-num">114</span>
+        </a>
+        <a class="tel-card" href="tel:129">
+          <span class="tel-org">보건복지상담센터</span>
+          <span class="tel-num">129</span>
+        </a>
+        <a class="tel-card" href="tel:1355">
+          <span class="tel-org">국민연금공단</span>
+          <span class="tel-num">1355</span>
+        </a>
+        <a class="tel-card" href="tel:1335">
+          <span class="tel-org">과학기술정보통신부 민원상담센터</span>
+          <span class="tel-num">1335</span>
+        </a>
+        <a class="tel-card" href="tel:110">
+          <span class="tel-org">국민콜 (365일 24시간 무료)</span>
+          <span class="tel-num">110</span>
+        </a>
       </div>
+      <ul class="bullets">
+        <li><strong>📱 스마트초이스</strong> — 취약계층 요금감면 제도·신청 안내 (한국통신사업자연합회)</li>
+        <li><strong>🧾 복지로</strong> — bokjiro.go.kr 요금감면서비스 온라인 신청</li>
+        <li><strong>🏛️ 정부24 보조금24</strong> — 취약계층 통신요금감면 서비스 상세·신청 방법 안내</li>
+      </ul>
+      <p class="tbl-note">☎ 통신요금 감면 전용 ARS 1523 (평일 09:00~18:00 · 주말·공휴일 전화 신청 불가) ☎ 내 통신사 고객센터 114 (평일 09:00~18:00) ☎ 보건복지상담센터 국번없이 129 · 국민연금공단 국번없이 1355 (각 평일 09:00~18:00) ☎ 과학기술정보통신부 민원상담센터 국번없이 1335 (정부민원 110 연결 · 국민콜 110은 365일 24시간 무료)</p>
     </div>
 
     <div class="social-row">
-      <a class="social-btn" href="https://www.instagram.com/honey.tipbox/" target="_blank" rel="noopener">📸 인스타<em>@honey.tipbox</em></a>
-      <a class="social-btn" href="https://www.threads.com/@honey.tipbox" target="_blank" rel="noopener">🧵 스레드<em>@honey.tipbox</em></a>
+      <a class="social-btn" href="https://www.instagram.com/honey.tipbox/" target="_blank" rel="noopener">📸 인스타<em>@honey.<wbr/>tipbox</em></a>
+      <a class="social-btn" href="https://www.threads.com/@honey.tipbox" target="_blank" rel="noopener">🧵 스레드<em>@honey.<wbr/>tipbox</em></a>
       <a class="social-btn" href="https://www.youtube.com/@honey.tipbox" target="_blank" rel="noopener">▶️ 유튜브<em>꿀팁왔숑</em></a>
     </div>
 
+    <a class="cta-sub" href="https://honeytipbox.github.io/">🏠 꿀팁저장소 가이드 모음으로 돌아가기</a>
+
     <p class="footnote">
-      출처: 과학기술정보통신부·<wbr/>정부24 보조금24 「취약계층 통신요금감면」(최종수정 2025.11.27) · 스마트초이스(한국통신사업자연합회) 「취약계층 요금감면」 · 복지로 요금감면서비스 · 「전기통신사업법 시행령」 제2조(감면 대상) · 과학기술정보통신부 고시 「보편적역무손실보전금 산정방법 등에 관한 기준」 제5조(기초연금 수급자: 기본료·<wbr/>음성통화료·<wbr/>데이터통화료 합산 22,000원 한도 50% 감면, 1인 1회선). 부가세 포함 12,100원은 통신사(SKT·KT) 복지할인 안내 기준입니다. 적용 시작월과 청구서 표기는 통신사별로 다르므로 이용 통신사에 확인하세요. 이 페이지는 정보 안내입니다.
+      출처: 과학기술정보통신부·정부24 보조금24 「취약계층 통신요금감면」(최종수정 2025.11.27) · 스마트초이스(한국통신사업자연합회) 「취약계층 요금감면」 · 복지로 요금감면서비스 · 「전기통신사업법 시행령」 제2조(감면 대상) · 과학기술정보통신부 고시 「보편적역무손실보전금 산정방법 등에 관한 기준」 제5조(기초연금 수급자: 기본료·음성통화료·데이터통화료 합산 22,000원 한도 50% 감면, 1인 1회선). 부가세 포함 12,100원은 통신사(SKT·KT) 복지할인 안내 기준입니다. 적용 시작월과 청구서 표기는 통신사별로 다르므로 이용 통신사에 확인하세요. 이 페이지는 정보 안내입니다.
     </p>
   </div>
 
   <script>
-    function toggleCheck(el) {
-      el.classList.toggle('done');
-      const box = el.querySelector('.check-box');
-      box.textContent = el.classList.contains('done') ? '✓' : '';
-    }
+    (function () {
+      // 체크리스트: 이 기기 브라우저에만 저장
+      var items = document.querySelectorAll('.check-item');
+      items.forEach(function (el) {
+        var key = el.getAttribute('data-key');
+        var saved = null;
+        try { saved = localStorage.getItem(key); } catch (e) {}
+        if (saved === '1') {
+          el.classList.add('done');
+          el.querySelector('.check-box').textContent = '✓';
+        }
+      });
+      window.toggleCheck = function (el) {
+        el.classList.toggle('done');
+        var done = el.classList.contains('done');
+        el.querySelector('.check-box').textContent = done ? '✓' : '';
+        try { localStorage.setItem(el.getAttribute('data-key'), done ? '1' : '0'); } catch (e) {}
+      };
+    })();
+  
+  </script>
+  <!-- [v3 공통] 표 돋보기(확대) 모달 — 모바일(≤767px) 전용. 24개 가이드 공통 블록 -->
+  <script>
+    (function () {
+      function initTipTableZoom() {
+        var view = document.querySelector('.wrap');
+        if (!view) return;
+        var tables = view.querySelectorAll('table');
+        if (!tables.length) return;
+
+        var mq = window.matchMedia ? window.matchMedia('(max-width: 767px)') : null;
+        function isMobile() {
+          return mq ? mq.matches : window.innerWidth <= 767;
+        }
+
+        function decorateTables() {
+          var mobile = isMobile();
+          for (var i = 0; i < tables.length; i++) {
+            var tb = tables[i];
+            var prev = tb.previousElementSibling;
+            var hasHint = !!(prev && prev.className === 'tip-table-hint');
+            if (mobile) {
+              if (!tb.hasAttribute('tabindex')) tb.setAttribute('tabindex', '0');
+              tb.setAttribute('role', 'button');
+              tb.setAttribute('aria-label', '표 확대해서 보기');
+              if (!tb.getAttribute('title')) tb.setAttribute('title', '표를 누르면 크게 볼 수 있어요');
+              if (!hasHint) {
+                var hint = document.createElement('div');
+                hint.className = 'tip-table-hint';
+                hint.textContent = '🔍 표를 누르면 크게 볼 수 있어요';
+                tb.parentNode.insertBefore(hint, tb);
+              }
+            } else {
+              tb.removeAttribute('tabindex');
+              tb.removeAttribute('role');
+              tb.removeAttribute('aria-label');
+              if (tb.getAttribute('title') === '표를 누르면 크게 볼 수 있어요') tb.removeAttribute('title');
+              if (hasHint) prev.parentNode.removeChild(prev);
+            }
+          }
+        }
+
+        decorateTables();
+
+        var modal = document.getElementById('tipTableModal');
+        if (!modal) {
+          modal = document.createElement('div');
+          modal.id = 'tipTableModal';
+          modal.className = 'tip-table-modal';
+          modal.setAttribute('role', 'dialog');
+          modal.setAttribute('aria-modal', 'true');
+          modal.setAttribute('aria-labelledby', 'tipTableModalTitle');
+          modal.hidden = true;
+          modal.innerHTML =
+            '<div class="tip-table-modal-card" role="document">' +
+              '<div class="tip-table-modal-head">' +
+                '<strong class="tip-table-modal-title" id="tipTableModalTitle">🔍 표 확대 보기</strong>' +
+                '<div class="tip-table-modal-tools">' +
+                  '<button type="button" class="tip-table-modal-zoom" data-tip-zoom="-1" aria-label="글자 작게">A−</button>' +
+                  '<button type="button" class="tip-table-modal-zoom" data-tip-zoom="1" aria-label="글자 크게">A+</button>' +
+                  '<button type="button" class="tip-table-modal-close" aria-label="확대 보기 닫기">✕ 닫기</button>' +
+                '</div>' +
+              '</div>' +
+              '<div class="tip-table-modal-body" tabindex="0"></div>' +
+            '</div>';
+          document.body.appendChild(modal);
+        }
+
+        var body = modal.querySelector('.tip-table-modal-body');
+        var closeBtn = modal.querySelector('.tip-table-modal-close');
+        var zoomSteps = [1, 1.25, 1.5, 1.8];
+        var zoomIndex = 0;
+        var lastFocus = null;
+
+        function applyZoom() {
+          body.style.setProperty('--tip-zoom', String(zoomSteps[zoomIndex]));
+          var btns = modal.querySelectorAll('.tip-table-modal-zoom');
+          for (var i = 0; i < btns.length; i++) {
+            var dir = parseInt(btns[i].getAttribute('data-tip-zoom'), 10);
+            btns[i].disabled = (dir < 0 && zoomIndex === 0) || (dir > 0 && zoomIndex === zoomSteps.length - 1);
+          }
+        }
+
+        function openModal(srcTable) {
+          if (!isMobile()) return;
+          body.innerHTML = '';
+          body.scrollTop = 0;
+          body.scrollLeft = 0;
+          var clone = srcTable.cloneNode(true);
+          clone.removeAttribute('id');
+          clone.removeAttribute('title');
+          clone.removeAttribute('tabindex');
+          clone.removeAttribute('role');
+          clone.removeAttribute('aria-label');
+          if (clone.classList) clone.classList.remove('stack', 'oneline'); /* 모달 안에서는 카드형이 아닌 원본 표 그대로 */
+          body.appendChild(clone);
+          zoomIndex = 0;
+          applyZoom();
+          lastFocus = document.activeElement;
+          modal.hidden = false;
+          document.body.classList.add('tip-table-modal-open');
+          closeBtn.focus();
+        }
+
+        function closeModal() {
+          if (modal.hidden) return;
+          modal.hidden = true;
+          document.body.classList.remove('tip-table-modal-open');
+          body.innerHTML = '';
+          if (lastFocus && lastFocus.focus) lastFocus.focus();
+        }
+
+        view.addEventListener('click', function (e) {
+          if (!isMobile()) return;
+          var t = e.target;
+          if (e.target && e.target.closest && e.target.closest('a, button, input, select, textarea')) return;
+          while (t && t !== view && t.tagName !== 'TABLE') t = t.parentNode;
+          if (!t || t.tagName !== 'TABLE') return;
+          if (window.getSelection && String(window.getSelection()).length > 0) return;
+          e.preventDefault();
+          openModal(t);
+        });
+
+        view.addEventListener('keydown', function (e) {
+          if (!isMobile()) return;
+          if (e.key !== 'Enter' && e.key !== ' ') return;
+          if (e.target && e.target.tagName === 'TABLE') {
+            e.preventDefault();
+            openModal(e.target);
+          }
+        });
+
+        modal.addEventListener('click', function (e) {
+          if (e.target === modal) { closeModal(); return; }
+          var zb = e.target.closest ? e.target.closest('[data-tip-zoom]') : null;
+          if (zb) {
+            var dir = parseInt(zb.getAttribute('data-tip-zoom'), 10);
+            zoomIndex = Math.max(0, Math.min(zoomSteps.length - 1, zoomIndex + dir));
+            applyZoom();
+            return;
+          }
+          if (e.target.closest && e.target.closest('.tip-table-modal-close')) closeModal();
+        });
+
+        document.addEventListener('keydown', function (e) {
+          if (e.key === 'Escape' && !modal.hidden) {
+            e.preventDefault();
+            closeModal();
+          }
+        });
+
+        function onViewportChange() {
+          if (!isMobile()) closeModal();
+          decorateTables();
+        }
+
+        if (mq) {
+          if (mq.addEventListener) mq.addEventListener('change', onViewportChange);
+          else if (mq.addListener) mq.addListener(onViewportChange);
+        } else {
+          window.addEventListener('resize', onViewportChange);
+        }
+      }
+
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', initTipTableZoom);
+      } else {
+        initTipTableZoom();
+      }
+    })();
+  
   </script>
   <script src="/font-ctrl.js"></script>
 </body>

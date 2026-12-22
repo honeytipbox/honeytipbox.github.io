@@ -14,8 +14,24 @@
   <meta property="og:image" content="https://honeytipbox.github.io/og/og-cover.png" />
   <meta property="og:locale" content="ko_KR" />
   <meta name="twitter:card" content="summary_large_image" />
+  
   <style>
+    /* ════════════════════════════════════════════════════════════════
+       꿀팁저장소 웹가이드 v3 "다이어트" 공통 모듈
+       — hidden-money 시범 적용. 24개 가이드 일괄 적용용으로 모듈화.
+       ▶ 가이드별 교체 항목: :root 색상 토큰(강조색 등)과 본문 콘텐츠뿐.
+       ▶ 목차
+         1) 디자인 토큰 (색 · 타입 · 간격)
+         2) 공통 줄맞춤 (왼쪽 정렬 · word-break:keep-all · 1.65 · pretty/balance)
+         3) 간격 규칙 (섹션 18px · 제목-본문 · 박스)
+         4) 표 규칙 (숫자·금액 열 오른쪽 정렬 = .num)
+         5) 버튼 모듈 (공식 사이트 2×2 그리드 · 전화 카드 2열)
+         6) 본문 컴포넌트 (섹션·박스·스텝·KPI·요약·체크리스트)
+         7) 반응형 (≤400px / ≤480px 표 스택) · font-ctrl 확대 보정
+         8) 표 돋보기(확대) 모달 — 모바일(≤767px) 전용 · 24개 가이드 공통
+       ════════════════════════════════════════════════════════════════ */
     :root {
+      /* ── 1) 색상 토큰 ── */
       --bg: #0f172a;
       --card: #1e293b;
       --card-soft: #26334a;
@@ -27,29 +43,56 @@
       --blue: #38bdf8;
       --mint: #72f5b8;
       --red: #fb7185;
+
+      /* ── 1) [v3 공통] 타입 토큰 ── */
+      --fs-body: 21px;        /* 본문 기본 (≤400px: 20px) */
+      --lh-body: 1.65;        /* 본문 행간 — 전 가이드 공통 */
+      --lh-title: 1.38;       /* 제목 행간 */
+      --lh-tight: 1.45;       /* 카드·목록 행간 */
+
+      /* ── 1) [v3 공통] 간격 토큰 ── */
+      --gap-section: 18px;    /* 섹션 사이 간격 (고정) */
+      --gap-title: 12px;      /* 섹션 제목 → 바로 아래 본문 */
+      --gap-sub-top: 22px;    /* 소제목(h3) 위 간격 */
+      --gap-sub-bottom: 10px; /* 소제목(h3) 아래 간격 */
+      --gap-box: 14px;        /* 문단·표·박스 사이 간격 */
+      --gap-item: 10px;       /* 카드·행 목록 사이 간격 */
+      --pad-section: 22px 19px;
+      --radius: 18px;
+      --radius-sm: 13px;
+      --radius-xs: 9px;
     }
+
     * { box-sizing: border-box; margin: 0; padding: 0; }
     html { -webkit-text-size-adjust: 100%; }
     body {
       font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", "Noto Sans KR", sans-serif;
       background: var(--bg);
       color: var(--text);
-      font-size: 21px;
-      line-height: 1.72;
+      font-size: var(--fs-body);
+      line-height: var(--lh-body);
       padding: 26px 16px 60px;
       -webkit-font-smoothing: antialiased;
       word-break: keep-all;
       overflow-wrap: break-word;
     }
-    .wrap { max-width: 560px; margin: 0 auto; }
+    .wrap { max-width: 560px; margin: 0 auto; text-align: left; }
 
-    .brand {
-      display: inline-flex; align-items: center; gap: 8px;
-      background: rgba(250, 204, 21, 0.14);
-      border: 1px solid rgba(250, 204, 21, 0.35);
-      color: var(--accent); font-size: 17px; font-weight: 700;
-      padding: 8px 15px; border-radius: 999px; margin-bottom: 16px;
+    /* ── 2) [v3 공통] 줄맞춤 규칙 ────────────────────────────────────
+       모든 본문 왼쪽 정렬 · 어절 단위 줄바꿈(keep-all) · 행간 1.65
+       문단은 text-wrap:pretty, 제목은 text-wrap:balance */
+    .wrap p, .wrap li, .wrap td, .wrap th, .wrap .sum-meta, .wrap .cap,
+    .wrap .check-text strong, .wrap .check-text span, .wrap .tel-org,
+    .wrap .site-name, .wrap .site-host {
+      word-break: keep-all;
+      line-height: var(--lh-body);
+      text-wrap: pretty;
     }
+    .wrap h1, .wrap h2, .wrap h3, .wrap .sec-title, .wrap .sub-h {
+      text-wrap: balance;
+    }
+
+    /* 상단 링크 */
     .hub-top {
       display: flex; width: fit-content; align-items: center; gap: 6px;
       background: var(--card-soft); border: 1px solid var(--border);
@@ -57,120 +100,120 @@
       padding: 10px 16px; border-radius: 999px; margin-bottom: 16px;
     }
     .hub-top:active { background: #33425c; }
-    h1 { font-size: clamp(32px, 8.8vw, 40px); font-weight: 800; line-height: 1.34; letter-spacing: -0.02em; margin-bottom: 16px; text-wrap: balance; }
+    h1 { font-size: clamp(32px, 8.8vw, 40px); font-weight: 800; line-height: 1.34; letter-spacing: -0.02em; margin-bottom: 14px; }
     h1 span { color: var(--accent); }
-    .lead { font-size: 21px; color: var(--muted); margin-bottom: 20px; }
+    .lead { font-size: 21px; color: var(--muted); margin-bottom: 18px; }
     .lead strong { color: #fff; }
 
     .dday-pill {
       display: inline-flex; align-items: center; gap: 9px;
       background: rgba(250, 204, 21, 0.13); border: 1px solid rgba(250, 204, 21, 0.5);
       color: #fef9c3; font-size: 19px; font-weight: 800; line-height: 1.4;
-      padding: 10px 17px; border-radius: 999px; margin-bottom: 20px;
+      padding: 10px 17px; border-radius: 999px; margin-bottom: 18px;
     }
     .dday-pill .dot {
       width: 9px; height: 9px; border-radius: 50%;
       background: var(--accent); box-shadow: 0 0 0 4px rgba(250, 204, 21, 0.2); flex-shrink: 0;
     }
 
+    /* 30초 요약 (hero-stat) */
     .hero-stat {
       background: linear-gradient(135deg, #1e293b 0%, #3b2a0e 100%);
-      border: 2px solid var(--accent); border-radius: 18px;
-      padding: 22px 20px; margin-bottom: 22px;
+      border: 2px solid var(--accent); border-radius: var(--radius);
+      padding: 20px 18px; margin-bottom: var(--gap-section);
     }
-    .hero-stat .label { font-size: 18px; color: var(--accent); font-weight: 800; margin-bottom: 9px; }
-    .hero-stat .big { font-size: clamp(30px, 9.2vw, 36px); font-weight: 900; color: #fff; margin-bottom: 12px; letter-spacing: -0.02em; line-height: 1.28; text-wrap: balance; }
-    .hero-stat .big em { font-style: normal; color: var(--accent); }
-    .hero-stat .sub { font-size: 20px; color: var(--muted); }
-    .hero-stat .sub strong { color: #fde68a; }
+    .hero-stat .label { font-size: 19px; color: var(--accent); font-weight: 900; margin-bottom: 10px; letter-spacing: 0.01em; }
+    .sum-list { display: flex; flex-direction: column; gap: var(--gap-item); }
 
-    .quicknav { display: flex; flex-wrap: wrap; gap: 9px; margin-bottom: 22px; }
-    .quicknav a {
-      display: inline-block; text-decoration: none; font-size: 19px; font-weight: 800;
-      color: var(--text); background: var(--card-soft); border: 1px solid var(--border);
-      border-radius: 999px; padding: 11px 17px;
+    /* ── 3) [v3 공통] 간격 규칙 ──────────────────────────────────── */
+    .section {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: var(--pad-section);
+      margin-bottom: var(--gap-section);
     }
-    .quicknav a:active { background: #33425c; }
-
-    .section { background: var(--card); border: 1px solid var(--border); border-radius: 18px; padding: 22px 19px; margin-bottom: 18px; }
-    h2.sec-title { font-size: 25px; font-weight: 800; margin-bottom: 15px; display: flex; align-items: flex-start; gap: 10px; line-height: 1.38; text-wrap: balance; }
+    h2.sec-title {
+      font-size: 25px; font-weight: 800; line-height: var(--lh-title);
+      margin: 0 0 var(--gap-title); display: flex; align-items: flex-start; gap: 10px;
+    }
+    h2.sec-title + p.sec-sub { margin-top: 0; }
     .sec-title .badge {
       display: inline-flex; align-items: center; justify-content: center; min-width: 35px; height: 35px;
-      border-radius: 9px; background: var(--accent); color: #0f172a; font-size: 19px; font-weight: 900; flex-shrink: 0; margin-top: 3px;
+      border-radius: var(--radius-xs); background: var(--accent); color: #0f172a; font-size: 19px; font-weight: 900; flex-shrink: 0; margin-top: 3px;
     }
-    .sec-sub { font-size: 20px; color: var(--muted); margin: -2px 0 16px; }
+    .sec-sub { font-size: 20px; color: var(--muted); margin: 0 0 var(--gap-box); }
     .sec-sub strong { color: #fff; }
+    p { font-size: inherit; }
 
-    h3.sub-h { font-size: 22px; font-weight: 800; color: #fff; margin: 24px 0 12px; line-height: 1.45; display: flex; align-items: flex-start; gap: 9px; text-wrap: balance; }
+    h3.sub-h {
+      font-size: 22px; font-weight: 800; color: #fff;
+      margin: var(--gap-sub-top) 0 var(--gap-sub-bottom);
+      line-height: var(--lh-title); display: flex; align-items: flex-start; gap: 9px;
+    }
     .sub-h::before { content: ""; width: 5px; height: 21px; border-radius: 2px; background: var(--accent); flex-shrink: 0; margin-top: 8px; }
 
-    ul.bullets { list-style: none; display: flex; flex-direction: column; gap: 12px; }
-    ul.bullets li { font-size: 21px; line-height: 1.7; padding-left: 20px; position: relative; }
+    /* ── 6) 본문 컴포넌트 ── */
+    .sum-item {
+      background: var(--card-soft); border: 1px solid var(--border);
+      border-radius: var(--radius-sm); padding: 14px 14px;
+      display: flex; align-items: flex-start; gap: 10px;
+    }
+    .sum-num {
+      font-size: 19px; font-weight: 900; color: #0f172a; background: var(--accent);
+      border-radius: 7px; padding: 2px 9px; flex-shrink: 0; margin-top: 2px; line-height: 1.4;
+    }
+    .sum-body { min-width: 0; }
+    .sum-name { font-size: 21px; font-weight: 800; color: #fff; line-height: var(--lh-tight); margin-bottom: 3px; }
+    .sum-money { font-size: 24px; font-weight: 900; color: var(--accent); line-height: 1.35; }
+    .sum-meta { font-size: 19px; color: var(--muted); }
+    .sum-meta b { color: #fff; }
+
+    ul.bullets { list-style: none; display: flex; flex-direction: column; gap: 9px; }
+    ul.bullets li { font-size: 20px; padding-left: 20px; position: relative; }
     ul.bullets li::before { content: "•"; color: var(--accent); font-weight: 900; position: absolute; left: 0; top: 0; }
     ul.bullets strong { color: #fff; }
 
-    ol.steps { list-style: none; counter-reset: st; display: flex; flex-direction: column; gap: 11px; }
-    ol.steps li { counter-increment: st; position: relative; padding-left: 43px; font-size: 20px; line-height: 1.65; }
+    ol.steps { list-style: none; counter-reset: st; display: flex; flex-direction: column; gap: 9px; margin-bottom: var(--gap-box); }
+    ol.steps li { counter-increment: st; position: relative; padding-left: 43px; font-size: 20px; }
     ol.steps li::before {
       content: counter(st); position: absolute; left: 0; top: 2px;
       width: 30px; height: 30px; border-radius: 8px;
       background: rgba(250, 204, 21, 0.16); border: 1px solid rgba(250, 204, 21, 0.5);
       color: var(--accent); font-size: 17px; font-weight: 900;
       display: flex; align-items: center; justify-content: center;
+      line-height: 1;
     }
     ol.steps li strong { color: #fff; }
 
-    .kpi { background: var(--card-soft); border: 1px solid var(--border); border-radius: 14px; padding: 18px 16px; margin-bottom: 16px; }
-    .kpi .num { font-size: 34px; font-weight: 900; color: var(--accent); line-height: 1.3; letter-spacing: -0.02em; margin-bottom: 9px; }
-    .kpi .num small { display: block; font-size: 22px; font-weight: 800; color: var(--text); margin: 5px 0 0 0; letter-spacing: 0; line-height: 1.4; }
-    .kpi .cap { font-size: 20px; color: var(--muted); font-weight: 700; line-height: 1.68; }
+    .kpi { background: var(--card-soft); border: 1px solid var(--border); border-radius: 14px; padding: 16px 15px; margin-bottom: var(--gap-box); }
+    .kpi .num { font-size: 31px; font-weight: 900; color: var(--accent); line-height: 1.3; letter-spacing: -0.02em; margin-bottom: 8px; text-wrap: balance; }
+    .kpi .num small { display: block; font-size: 21px; font-weight: 800; color: var(--text); margin: 4px 0 0 0; letter-spacing: 0; line-height: 1.4; }
+    .kpi .cap { font-size: 20px; color: var(--muted); font-weight: 600; }
     .kpi .cap strong { color: #fff; }
 
-    .sum-list { display: flex; flex-direction: column; gap: 10px; }
-    .sum-item { background: var(--card-soft); border: 1px solid var(--border); border-radius: 14px; padding: 16px; }
-    .sum-top { display: flex; align-items: flex-start; gap: 9px; margin-bottom: 6px; }
-    .sum-num { font-size: 19px; font-weight: 900; color: #0f172a; background: var(--accent); border-radius: 7px; padding: 2px 10px; flex-shrink: 0; margin-top: 2px; }
-    .sum-name { font-size: 22px; font-weight: 800; color: #fff; line-height: 1.4; }
-    .sum-money { font-size: 24px; font-weight: 900; color: var(--accent); margin-bottom: 5px; line-height: 1.35; }
-    .sum-meta { font-size: 19px; color: var(--muted); line-height: 1.65; }
-    .sum-meta b { color: #fff; }
-
-    .cond { display: flex; gap: 13px; padding: 16px; border-radius: 13px; background: var(--card-soft); border: 1px solid var(--border); margin-bottom: 10px; }
-    .cond:last-of-type { margin-bottom: 0; }
-    .cond-badge {
-      flex-shrink: 0; width: 33px; height: 33px; border-radius: 9px;
-      background: var(--accent); color: #0f172a; font-size: 19px; font-weight: 900;
-      display: flex; align-items: center; justify-content: center; margin-top: 2px;
-    }
-    .cond-text { min-width: 0; }
-    .cond-text strong { display: block; font-size: 21px; font-weight: 800; margin-bottom: 4px; line-height: 1.45; }
-    .cond-text span { display: block; font-size: 20px; color: var(--muted); line-height: 1.65; }
-    .cond-text span b { color: #fff; }
-
-    .tbl-wrap { overflow-x: auto; margin: 0 -4px 4px; }
+    /* ── 4) [v3 공통] 표 규칙 ───────────────────────────────────────
+       · 표 숫자·금액·시간 열은 th.num / td.num 으로 오른쪽 정렬(모바일 스택 시 왼쪽)
+       · 모바일(≤480px)에서는 .stack 표가 제목 위·내용 아래 카드형 행으로 쌓임 */
+    .tbl-wrap { overflow-x: auto; margin: 0 -4px var(--gap-box); }
     table.tbl { width: 100%; border-collapse: collapse; font-size: 19px; }
-    table.tbl th, table.tbl td { padding: 14px 7px; border-bottom: 1px solid var(--border); text-align: left; vertical-align: top; line-height: 1.62; }
+    table.tbl th, table.tbl td { padding: 12px 7px; border-bottom: 1px solid var(--border); text-align: left; vertical-align: top; }
     table.tbl th { font-size: 18.5px; font-weight: 800; color: var(--muted); background: var(--card-soft); }
     table.tbl td:first-child, table.tbl th:first-child { padding-left: 9px; padding-right: 4px; }
+    table.tbl th.num, table.tbl td.num { text-align: right; font-variant-numeric: tabular-nums; }
     table.tbl td b { color: #fff; }
     table.tbl td .gold { color: var(--accent); font-weight: 800; }
     table.tbl td .cy { color: var(--blue); font-weight: 800; }
     table.tbl td .kill { color: #fecdd3; font-weight: 800; }
     table.tbl td .live { color: #86efac; font-weight: 800; }
     table.tbl small { font-size: 17px; color: var(--muted); font-weight: 600; line-height: 1.5; display: inline-block; }
-    table.tbl.cmp3 { table-layout: fixed; font-size: 19.5px; }
-    table.tbl.cmp3 th { font-size: 18.5px; }
-    table.tbl.cmp3 th:nth-child(2), table.tbl.cmp3 td:nth-child(2),
-    table.tbl.cmp3 th:nth-child(3), table.tbl.cmp3 td:nth-child(3) { text-align: center; }
-    table.tbl.cmp3 td { vertical-align: middle; }
-    table.tbl.cmp3 td:first-child { padding-left: 9px; padding-right: 5px; }
-    table.tbl.cmp3 tr:last-child td { border-bottom: none; }
+    table.tbl tr:last-child td { border-bottom: none; }
     .nw { white-space: nowrap; }
-    .tbl-note { font-size: 18px; color: #b9c5d4; line-height: 1.65; margin-top: 12px; }
+    .tbl-note { font-size: 18px; color: #b9c5d4; margin-top: 10px; }
 
-    .warn-box { margin-top: 18px; background: rgba(251, 113, 133, 0.12); border: 1px solid rgba(251, 113, 133, 0.5); border-radius: 14px; padding: 18px 17px; font-size: 20px; line-height: 1.7; }
+    .warn-box { margin-top: var(--gap-box); background: rgba(251, 113, 133, 0.12); border: 1px solid rgba(251, 113, 133, 0.5); border-radius: 14px; padding: 16px 16px; font-size: 20px; }
     .warn-box strong { color: #fecdd3; }
-    .ok-box { margin-top: 18px; background: rgba(56, 189, 248, 0.1); border: 1px solid rgba(56, 189, 248, 0.5); border-radius: 14px; padding: 18px 17px; font-size: 20px; line-height: 1.7; }
+    .amber-box { margin-top: var(--gap-box); background: rgba(250, 204, 21, 0.1); border: 1px solid rgba(250, 204, 21, 0.55); border-radius: 14px; padding: 16px 16px; font-size: 20px; }
+    .amber-box strong { color: #fef08a; }
+    .ok-box { margin-top: var(--gap-box); background: rgba(56, 189, 248, 0.1); border: 1px solid rgba(56, 189, 248, 0.5); border-radius: 14px; padding: 16px 16px; font-size: 20px; }
     .ok-box strong { color: #bae6fd; }
 
     .tag-unknown {
@@ -189,8 +232,8 @@
     }
 
     .check-item {
-      display: flex; align-items: flex-start; gap: 14px; padding: 16px; border-radius: 13px;
-      background: var(--card-soft); border: 1px solid var(--border); margin-bottom: 10px; cursor: pointer;
+      display: flex; align-items: flex-start; gap: 14px; padding: 15px; border-radius: var(--radius-sm);
+      background: var(--card-soft); border: 1px solid var(--border); margin-bottom: var(--gap-item); cursor: pointer;
       transition: all 0.15s ease; -webkit-tap-highlight-color: transparent;
     }
     .check-item:last-of-type { margin-bottom: 0; }
@@ -202,8 +245,8 @@
     }
     .check-item.done .check-box { background: var(--green); border-color: var(--green); color: #052e16; }
     .check-text { min-width: 0; }
-    .check-text strong { display: block; font-size: 21px; margin-bottom: 4px; line-height: 1.5; }
-    .check-text span { font-size: 19px; color: var(--muted); line-height: 1.6; display: block; }
+    .check-text strong { display: block; font-size: 20px; margin-bottom: 3px; }
+    .check-text span { font-size: 18.5px; color: var(--muted); display: block; }
     .check-text span b { color: var(--text); }
 
     .cta-btn {
@@ -217,13 +260,75 @@
     .cta-btn:active { filter: brightness(0.94); }
     .cta-sub:active { background: #33425c; }
 
-    .src-list { display: flex; flex-direction: column; gap: 10px; }
-    .src-item {
-      display: block; text-decoration: none; background: var(--card-soft); border: 1px solid var(--border);
-      border-radius: 13px; padding: 16px 17px; color: var(--text); font-size: 20px; font-weight: 800; line-height: 1.5;
+    /* ── 5) [v3 공통] 버튼 모듈 ─────────────────────────────────────
+       5-a) 공식 사이트 버튼 : 2열 그리드(2×2) · 진한 노란(#facc15) 버튼
+       5-b) 전화 문의처      : 2열 카드 (기관명 작게 위 · 번호 크게 아래) · 연노랑 재질(rgba(250,204,21,.12) 배경) 전화 카드
+       → 24개 가이드 공통. 가이드마다 항목만 교체해 그대로 재사용한다. */
+    .site-grid {
+      display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px; margin-bottom: var(--gap-box);
     }
-    .src-item:active { background: #33425c; }
-    .src-item em { display: block; font-style: normal; font-size: 18px; color: var(--muted); font-weight: 500; margin-top: 5px; line-height: 1.6; }
+    .site-btn {
+      box-sizing: border-box; word-break: keep-all; min-width: 0;
+      display: flex; flex-direction: column; align-items: flex-start; gap: 2px;
+      text-decoration: none; text-align: left;
+      background: var(--accent); color: #0f172a;
+      border: 1px solid var(--accent); border-radius: var(--radius-sm);
+      padding: 12px 13px;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .site-btn .site-ico { font-size: 20px; line-height: 1.25; }
+    .site-btn .site-name { font-size: var(--site-name-size, 19px); font-weight: 900; line-height: var(--lh-tight); }
+    .site-btn .site-host { font-size: var(--site-host-size, 15px); font-weight: 700; line-height: 1.35; color: #3f3206; overflow-wrap: anywhere; }
+    .site-btn:active { filter: brightness(0.94); }
+
+    .tel-grid {
+      display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px; margin-bottom: var(--gap-box);
+    }
+    .tel-card {
+      box-sizing: border-box; word-break: keep-all; min-width: 0;
+      display: flex; flex-direction: column; justify-content: center; gap: 3px;
+      text-decoration: none; text-align: left;
+      background: rgba(250, 204, 21, 0.12); border: 1px solid rgba(250, 204, 21, 0.4);
+      border-radius: var(--radius-sm); padding: 12px 13px;
+      -webkit-tap-highlight-color: transparent;
+      transition: background-color 0.15s ease, border-color 0.15s ease, filter 0.1s ease;
+    }
+    @media (hover: hover) {
+      .tel-card:hover { background: rgba(250,204,21,.18); border-color: rgba(250,204,21,.55); }
+    }
+    .tel-card:active { background: rgba(250,204,21,.24); border-color: var(--accent); }
+    .tel-card:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+    .tel-org { font-size: var(--tel-org-size, 16px); font-weight: 700; color: var(--muted); line-height: 1.35; }
+    .tel-num {
+      font-size: var(--tel-num-size, 22px); font-weight: 900; color: var(--accent);
+      line-height: 1.25; letter-spacing: -0.01em; white-space: nowrap; font-variant-numeric: tabular-nums;
+    }
+
+    /* 버튼 모듈 크기 변수: 기본(390~400px) → font-ctrl 모드별 보정 */
+    .wrap {
+      --site-name-size: 18.5px;
+      --site-host-size: 14.5px;
+      --tel-org-size: 15.5px;
+      --tel-num-size: 21px;
+    }
+    html[data-htb-font="md"] .wrap {
+      --site-name-size: 17.5px;
+      --site-host-size: 14px;
+      --tel-org-size: 15px;
+      --tel-num-size: 19px;
+    }
+    html[data-htb-font="lg"] .wrap {
+      --site-name-size: 15.5px;
+      --site-host-size: 13px;
+      --tel-org-size: 14px;
+      --tel-num-size: 16.5px;
+    }
+    html[data-htb-font="md"] .wrap .site-btn,
+    html[data-htb-font="lg"] .wrap .site-btn,
+    html[data-htb-font="md"] .wrap .tel-card,
+    html[data-htb-font="lg"] .wrap .tel-card { padding: 11px 10px; }
 
     .social-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 14px; }
     .social-btn {
@@ -232,25 +337,43 @@
       min-width: 0;
     }
     .social-btn em { display: block; font-style: normal; font-size: 17px; letter-spacing: -0.01em; color: #b9c5d4; font-weight: 500; margin-top: 3px; overflow-wrap: normal; }
-    .footnote { margin-top: 24px; font-size: 17.5px; color: #b9c5d4; line-height: 1.7; }
+    .footnote { margin-top: 24px; font-size: 17.5px; color: #b9c5d4; }
 
+    /* ── 7) 반응형 ── */
     @media (max-width: 400px) {
       body { padding: 22px 13px 52px; font-size: 20px; }
       .lead { font-size: 20px; }
-      .hero-stat { padding: 20px 16px; }
-      .kpi { padding: 17px 14px; }
-      .kpi .num { font-size: 31px; }
+      .hero-stat { padding: 18px 15px; }
+      .kpi { padding: 15px 14px; }
+      .kpi .num { font-size: 29px; }
       .section { padding: 20px 15px; }
       h2.sec-title { font-size: 24px; }
       h3.sub-h { font-size: 21px; }
-      .sum-name { font-size: 21px; }
-      .sum-money { font-size: 23px; }
+      .sum-name { font-size: 20px; }
       .sum-meta { font-size: 18.5px; }
       table.tbl { font-size: 18.5px; }
       table.tbl th { font-size: 18px; }
+      .wrap {
+        --site-name-size: 18px;
+        --site-host-size: 14px;
+        --tel-org-size: 15px;
+        --tel-num-size: 20px;
+      }
+      html[data-htb-font="md"] .wrap {
+        --site-name-size: 17px;
+        --site-host-size: 13.5px;
+        --tel-org-size: 14.5px;
+        --tel-num-size: 18.5px;
+      }
+      html[data-htb-font="lg"] .wrap {
+        --site-name-size: 15.5px;
+        --site-host-size: 13px;
+        --tel-org-size: 13.5px;
+        --tel-num-size: 16.5px;
+      }
     }
 
-    /* ── 모바일(≤480px): 설명이 긴 2열 표는 제목 위·설명 아래 카드형 행으로 쌓는다 ── */
+    /* ── 모바일(≤480px): 설명이 긴 표는 제목 위·내용 아래 카드형 행으로 쌓는다 ── */
     @media (max-width: 480px) {
       table.tbl.stack, table.tbl.stack tbody, table.tbl.stack tr, table.tbl.stack td { display: block; width: 100%; }
       table.tbl.stack thead { display: none; }
@@ -260,7 +383,8 @@
         padding: 13px 15px 14px; margin-bottom: 10px;
       }
       table.tbl.stack tr:last-child { margin-bottom: 0; }
-      table.tbl.stack td { border: 0; padding: 0; min-width: 0; line-height: 1.58; font-size: 20px; }
+      table.tbl.stack td { border: 0; padding: 0; min-width: 0; font-size: 20px; text-align: left; }
+      table.tbl.stack td.num { text-align: left; }
       table.tbl.stack td:first-child { font-size: 20px; font-weight: 800; line-height: 1.42; margin-bottom: 3px; padding-left: 0; }
       table.tbl.stack td:first-child b { color: var(--accent); }
       table.tbl.stack td:last-child { color: var(--muted); }
@@ -270,467 +394,410 @@
       table.tbl.stack td .live { color: #86efac; }
       table.tbl.stack td .kill { color: #fecdd3; }
 
-      /* 3열 숫자 비교표는 3열 그대로 두고 글자만 맞춘다 */
-      table.tbl.cmp3 { font-size: 18.5px; }
-      table.tbl.cmp3 th { font-size: 18px; }
-      table.tbl.cmp3 td { padding-left: 4px; padding-right: 4px; }
-      table.tbl.cmp3 td:first-child { padding-left: 8px; }
+      /* 짧은 2열 표(.stack.oneline): 카드 안에서 '항목 — 값'을 한 줄에 이어 붙인다.
+         긴 설명·복수 열 비교표·전화 문의처 6행 표는 기존 stack 카드형 그대로 둔다. */
+      table.tbl.stack.oneline tr { display: block; }
+      table.tbl.stack.oneline td { display: inline; width: auto; margin-bottom: 0; }
+      table.tbl.stack.oneline td:first-child { margin-bottom: 0; }
+      table.tbl.stack.oneline td:last-child::before {
+        content: " —\00a0"; color: #94a3b8; font-weight: 500;
+        /* 앞 공백에서만 줄바꿈 — 줄 끝에 '—'가 홀로 남지 않고 값과 붙어 다음 줄로 간다 */
+      }
+      table.tbl.stack.oneline td br { display: none; }
+      table.tbl.stack.oneline td:last-child b { white-space: nowrap; } /* 값("다음 영업일 입금" 등)은 중간에서 쪼개지지 않게 */
+      table.tbl.stack.oneline td small { display: block; margin-top: 2px; }
+      /* 크게(lg=1.30)에서도 '항목 — 값'이 한 줄에 들어오도록 좁은 폭만큼 글자를 완만하게 줄이고 좌우 여백을 줄인다 */
+      html[data-htb-font="lg"] .wrap table.tbl.stack.oneline tr { padding-left: 11px; padding-right: 11px; }
+      html[data-htb-font="lg"] .wrap table.tbl.stack.oneline td { font-size: 17px; }
+      html[data-htb-font="lg"] .wrap table.tbl.stack.oneline td small { font-size: 15.5px; }
     }
+
+    /* font-ctrl 확대(lg)에서 nowrap 해제 · 리드 2줄 유지 보정 */
+    html[data-htb-font="lg"] .wrap .nw { white-space: normal; }
+    html[data-htb-font="lg"] .wrap .lead { font-size: 19px; }
+
+    /* ── 8) [v3 공통] 표 돋보기(확대) 모달 ─────────────────────────────
+       · 모바일(≤767px): 표 위에 힌트가 보이고, 표를 누르면 원본 표를 모달로 크게 본다.
+       · 클래스: .tip-table-hint / .tip-table-modal / .tip-table-modal-card /
+         -head / -title / -tools / -zoom / -close / -body
+       · 배율: A− / A+ 로 1 → 1.25 → 1.5 → 1.8배 (body 의 --tip-zoom 변수)
+       · 24개 가이드 공통 블록 — 그대로 복사해 쓰고, 색은 :root 토큰을 따른다. */
+    .tip-table-hint { display: none; }
+    @media screen and (max-width: 767px) {
+      .tip-table-hint {
+        display: block; margin: 0 0 8px; padding-left: 2px;
+        color: #cbd5e1; font-size: 16px; font-weight: 700; line-height: 1.4; letter-spacing: -0.01em;
+      }
+      .wrap table.tbl { cursor: zoom-in; }
+      .wrap table.tbl:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+    }
+
+    .tip-table-modal {
+      position: fixed; inset: 0; z-index: 100000;
+      display: flex; align-items: center; justify-content: center;
+      box-sizing: border-box; padding: 12px;
+      background: rgba(2, 6, 23, 0.86);
+      -webkit-backdrop-filter: blur(3px); backdrop-filter: blur(3px);
+      font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", "Noto Sans KR", sans-serif;
+    }
+    .tip-table-modal[hidden] { display: none; }
+    .tip-table-modal *, .tip-table-modal *::before, .tip-table-modal *::after { box-sizing: border-box; }
+    .tip-table-modal-card {
+      display: flex; flex-direction: column; width: 100%; max-width: 920px;
+      max-height: calc(100vh - 24px); max-height: calc(100dvh - 24px);
+      overflow: hidden; background: var(--card);
+      border: 1px solid var(--border); border-radius: 16px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+    }
+    .tip-table-modal-head {
+      display: flex; align-items: center; justify-content: space-between; flex: 0 0 auto; gap: 8px;
+      padding: 10px 12px 10px 14px; background: #0f172a; color: #fff; border-bottom: 1px solid var(--border);
+    }
+    .tip-table-modal-title { font-size: 17px; font-weight: 800; line-height: 1.3; letter-spacing: -0.01em; white-space: nowrap; }
+    .tip-table-modal-tools { display: flex; align-items: center; gap: 6px; }
+    .tip-table-modal-tools button { font-family: inherit; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+    .tip-table-modal-zoom {
+      min-width: 44px; height: 38px; padding: 0 10px;
+      border: 1px solid rgba(255, 255, 255, 0.35); border-radius: 999px;
+      background: rgba(255, 255, 255, 0.08); color: #fff; font-size: 16px; font-weight: 800; line-height: 1;
+    }
+    .tip-table-modal-zoom[disabled] { opacity: 0.35; }
+    .tip-table-modal-close {
+      height: 38px; padding: 0 14px; border: 0; border-radius: 999px;
+      background: var(--accent); color: #111827; font-size: 15px; font-weight: 800; line-height: 1; white-space: nowrap;
+    }
+    .tip-table-modal-body {
+      flex: 1 1 auto; overflow: auto; -webkit-overflow-scrolling: touch; overscroll-behavior: contain;
+      padding: 14px 12px 20px; background: var(--bg);
+    }
+    .tip-table-modal-body table {
+      width: 100%; min-width: 100%; margin: 0 auto; border-collapse: collapse !important; table-layout: auto;
+      background: var(--card);
+    }
+    .tip-table-modal-body table col { width: auto !important; }
+    .tip-table-modal-body table th,
+    .tip-table-modal-body table td {
+      padding: calc(9px * var(--tip-zoom, 1)) 7px !important;
+      border: 1px solid var(--border) !important;
+      font-size: calc(16px * var(--tip-zoom, 1)) !important;
+      line-height: 1.5 !important; letter-spacing: -0.01em;
+      white-space: normal !important; word-break: keep-all; overflow-wrap: break-word;
+      vertical-align: top; text-align: left; background: transparent;
+    }
+    .tip-table-modal-body table th { background: var(--card-soft) !important; color: var(--muted) !important; font-weight: 800 !important; }
+    .tip-table-modal-body table td { color: var(--text) !important; }
+    .tip-table-modal-body table th.num,
+    .tip-table-modal-body table td.num { text-align: right; }
+    .tip-table-modal-body table small { font-size: calc(13px * var(--tip-zoom, 1)); color: var(--muted); font-weight: 600; line-height: 1.45; display: inline-block; }
+    body.tip-table-modal-open { overflow: hidden; }
+
+    @media screen and (max-width: 767px) {
+      .tip-table-modal { padding: 8px; }
+      .tip-table-modal-card { max-height: calc(100vh - 16px); max-height: calc(100dvh - 16px); border-radius: 14px; }
+      .tip-table-modal-head { padding: 9px 10px 9px 12px; }
+      .tip-table-modal-title { font-size: 16px; }
+      .tip-table-modal-body { padding: 12px 8px 18px; }
+    }
+  
   </style>
 </head>
 
 <body>
   <div class="wrap">
-    <div class="brand">🍯 꿀팁저장소&nbsp;· @honey.tipbox</div>
     <a class="hub-top" href="https://honeytipbox.github.io/">← 꿀팁저장소 가이드 모음</a>
 
-    <h1>2026년 귀속<br/>연말정산<br/><span>달라진 혜택 5가지</span></h1>
-    <p class="lead">
-      <strong>2026년 귀속 연말정산</strong>은 <strong>2027년 1~2월</strong>에 회사에서 하게 됩니다.
-      국세청이 <strong>2026년 12월&nbsp;16일</strong> 발표한 보도참고자료 기준으로,
-      올해부터 주거·양육을 위한 세제 혜택 <strong>다섯&nbsp;가지</strong>가 달라졌습니다.
-      좋아진 제도인 줄 알았는데 요건을 놓쳐 못 받거나, 지난해처럼 넣었다가 추징당하는
-      빈틈까지 한 장에 정리했습니다.
-    </p>
-
+    <h1>2026년 귀속 연말정산<br/><span>달라진 혜택 5가지</span></h1>
+    <p class="lead">2026년 귀속 연말정산, 달라진 <strong>혜택 5가지</strong></p>
     <div class="dday-pill"><span class="dot"></span>2026.12.31 기준 · 2027년 초 연말정산 반영</div>
 
-    <div class="hero-stat">
-      <div class="label">한 줄 요약</div>
-      <div class="big">
-        주거·양육 혜택<br/>
-        <em>다섯 가지</em> 확대<br/>
-        놓치면 그대로 손해
-      </div>
-      <div class="sub">
-        <strong>①</strong> 맞벌이 주말부부 월세 각각 공제(부부 합산 <strong>1,000만&nbsp;원</strong>)&nbsp;·
-        <strong>②</strong> 보육수당 <strong>자녀 1인당 월 20만&nbsp;원</strong>&nbsp;·
-        <strong>③</strong> 9세 미만·초2 예능·체육 학원비 <strong>연 300만&nbsp;원·15%</strong>&nbsp;·
-        <strong>④</strong> 카드 소득공제 자녀 1명 <strong>350만</strong>·2명 이상 <strong>400만&nbsp;원</strong>&nbsp;·
-        <strong>⑤</strong> 혼인·출산세액공제 모바일 안내.<br/>
-        2026.12.16 국세청 보도참고자료 확인 기준입니다.
-      </div>
-    </div>
-
-
-    <!-- 0 -->
-    <div class="section" id="s0">
-      <h2 class="sec-title"><span class="badge">✓</span> 30초 요약 — 달라진 혜택 다섯 가지</h2>
+    <div class="hero-stat" id="s0">
+      <div class="label">30초 요약</div>
       <div class="sum-list">
         <div class="sum-item">
-          <div class="sum-top"><span class="sum-num">①</span><span class="sum-name">맞벌이 주말부부 월세 세액공제 — 각자 공제</span></div>
-          <div class="sum-money">부부 합산 연 1,000만&nbsp;원 한도</div>
-          <div class="sum-meta">서로 다른 시·군·구에 전입한 <b>무주택 맞벌이 주말부부</b>는 각자 공제&nbsp;· 각자 총급여 <b>8,000만&nbsp;원 이하</b>, 공제율 <b>17% 또는 15%</b>&nbsp;· 계약서=등본 주소 일치·<b>전입신고 필수</b>&nbsp;· 양가 동거 직계존비속·형제자매도 무주택&nbsp;· 합산 1,000만&nbsp;원 초과분은 <b>배우자 몫에서 차감</b></div>
+          <span class="sum-num">①</span>
+          <div class="sum-body">
+            <div class="sum-name">맞벌이 주말부부 <b>월세 각자 공제</b> — 부부 합산 연 1,000만 원 한도</div>
+            <div class="sum-meta">각자 총급여 8,000만 원 이하, 공제율 17% 또는 15% · 계약서=등본 주소 일치·전입신고 필수 · 양가 동거 직계존비속·형제자매도 무주택</div>
+          </div>
         </div>
         <div class="sum-item">
-          <div class="sum-top"><span class="sum-num">②</span><span class="sum-name">보육수당 비과세 — 근로자 1인당 → 자녀 1인당</span></div>
-          <div class="sum-money">자녀 1인당 월 20만&nbsp;원</div>
-          <div class="sum-meta">과세기간 개시일(<b>2026.1.1</b>) 기준 <b>6세 이하</b>(2020.1.1 이후 출생)&nbsp;· 2명이면 월 40만&nbsp;원·<b>연 480만&nbsp;원</b>&nbsp;· 맞벌이는 각각 한도 적용 가능(회사가 <b>실제 지급한 보육수당</b> 한도 내)</div>
+          <span class="sum-num">②</span>
+          <div class="sum-body">
+            <div class="sum-name">보육수당 비과세 — <b>자녀 1인당 월 20만 원</b></div>
+            <div class="sum-meta">2026.1.1 기준 6세 이하(2020.1.1 이후 출생) · 2명이면 월 40만 원·연 480만 원 · 맞벌이는 각각 한도 적용 가능(회사가 실제 지급한 한도 내)</div>
+          </div>
         </div>
         <div class="sum-item">
-          <div class="sum-top"><span class="sum-num">③</span><span class="sum-name">교육비 세액공제 — 9세 미만·초2 예능·체육 포함</span></div>
-          <div class="sum-money">학생당 연 300만&nbsp;원 · 15%</div>
-          <div class="sum-meta"><b>2026.12.31 기준</b> 9세 미만 또는 초2 이하 자녀의 <b>예능학원</b>(음악·미술·무용)·<b>체육시설</b>(주 1회 이상 월 단위 수강료)&nbsp;· 교과·바둑 제외&nbsp;· 간소화 미조회 시 <b>납입증명서 직접 제출</b>&nbsp;· 대학생 자녀 <b>소득요건 폐지</b>(연 900만&nbsp;원·15%, 기본공제 소득요건은 유지)</div>
+          <span class="sum-num">③</span>
+          <div class="sum-body">
+            <div class="sum-name">교육비 세액공제 — <b>9세 미만·초2 예능·체육</b> 연 300만 원·15%</div>
+            <div class="sum-meta">교과·바둑 제외 · 간소화 미조회 시 납입증명서 제출 · 대학생 자녀 소득요건 폐지(연 900만 원·15%, 기본공제 소득요건은 유지)</div>
+          </div>
         </div>
         <div class="sum-item">
-          <div class="sum-top"><span class="sum-num">④</span><span class="sum-name">신용카드 소득공제 기본한도 — 자녀 수만큼 상향</span></div>
-          <div class="sum-money">1명 350만 · 2명 이상 400만&nbsp;원</div>
-          <div class="sum-meta">총급여 <b>7,000만&nbsp;원 이하</b> 300만 → 자녀 1명 <b>350만</b>·2명 이상 <b>400만&nbsp;원</b>&nbsp;· 7,000만&nbsp;원 초과 250만 → <b>275만·300만&nbsp;원</b>&nbsp;· 총급여의 <b>25% 초과 사용분</b>부터 적용</div>
+          <span class="sum-num">④</span>
+          <div class="sum-body">
+            <div class="sum-name">신용카드 소득공제 기본한도 — <b>자녀 1명 350만·2명 이상 400만 원</b></div>
+            <div class="sum-meta">총급여 7,000만 원 이하 300만 → 350만·400만 원 · 7,000만 원 초과 250만 → 275만·300만 원 · 총급여의 25% 초과 사용분부터</div>
+          </div>
         </div>
         <div class="sum-item">
-          <div class="sum-top"><span class="sum-num">⑤</span><span class="sum-name">혼인·출산세액공제 — 모바일 맞춤 안내 신규 추가</span></div>
-          <div class="sum-money">82.7만 명 · 9종 안내</div>
-          <div class="sum-meta">12/16 <b>카카오톡</b> 1차 → 12/17 <b>KT-PASS</b> 2차(1차 실패 시)&nbsp;· <b>안내 수신 = 공제 확정 아님</b>, 12.31 기준 요건·결정세액 확인 필수&nbsp;· 혼인세액공제 <b>2024~2026.12.31 혼인신고, 생애 1회 50만&nbsp;원(부부 100만&nbsp;원)</b></div>
+          <span class="sum-num">⑤</span>
+          <div class="sum-body">
+            <div class="sum-name">혼인·출산세액공제 — <b>모바일 맞춤 안내 82.7만 명·9종</b></div>
+            <div class="sum-meta">12/16 카카오톡 1차 → 12/17 KT-PASS 2차(1차 실패 시) · 안내 수신 ≠ 공제 확정 · 12.31 기준 요건·결정세액 확인 필수 · 혼인세액공제 2024~2026.12.31 혼인신고 생애 1회 50만 원(부부 100만 원)</div>
+          </div>
         </div>
-      </div>
-      <div class="warn-box">
-        <strong>⚠ 가장 많이 놓치는 빈틈 — 2017년생 자녀세액공제 제외</strong><br/>
-        2026년 귀속부터 자녀세액공제 나이 요건이 9세 이상으로 올랐는데, <strong>2017년생은 아동수당 연계 부칙 경과규정으로 2026년 귀속 자녀세액공제에서 빠집니다.</strong>
-        13세가 되는 <strong>2030년 귀속부터 다시 대상</strong>입니다. 작년(8세)에 받았다고 올해 그대로 넣으면 추징될 수 있습니다. <a href="#s6" style="color:#fecdd3;font-weight:800">자세히 →</a>
       </div>
     </div>
 
-    <!-- 1 -->
+    <!-- 1 · ① 맞벌이 주말부부 월세 세액공제 — 각자 공제 -->
     <div class="section" id="s1">
       <h2 class="sec-title"><span class="badge">1</span> ① 맞벌이 주말부부 월세 세액공제 — 각자 공제</h2>
-      <p class="sec-sub">기존에는 세대당 1명만 받았지만, 2026년 귀속부터는 <strong>주소지를 달리하는 무주택 맞벌이 주말부부</strong>가 각자 월세 세액공제를 받을 수 있습니다. 단, 한도는 <strong>부부 합산</strong>입니다.</p>
-
+      <p class="sec-sub">2026년 귀속부터 주소지를 달리하는 무주택 맞벌이 주말부부가 각자 월세 세액공제를 받을 수 있습니다. 단, 한도는 <strong>부부 합산</strong>입니다.</p>
       <div class="kpi">
-        <div class="num">부부 합산 연 1,000만&nbsp;원<small>각자 1,000만&nbsp;원이 아닙니다</small></div>
-        <div class="cap">
-          세대주와 배우자가 각자 낸 월세를 합쳐 <strong>연 1,000만&nbsp;원</strong>까지 세액공제 대상입니다.
-          1,000만&nbsp;원을 넘으면 <strong>세대주 월세를 먼저 공제</strong>하고, <strong>초과분은 배우자 몫에서 차감</strong>합니다.
-        </div>
+        <div class="num">부부 합산 연 1,000만 원<small>각자 1,000만 원이 아닙니다 — 세대주와 배우자가 각자 낸 월세를 합쳐 연 1,000만 원까지</small></div>
+        <div class="cap">1,000만 원을 넘으면 세대주 월세를 먼저 공제하고, 초과분은 배우자 몫에서 차감합니다.</div>
       </div>
-
       <div class="tbl-wrap">
         <table class="tbl stack">
           <thead>
             <tr><th>요건</th><th>내용</th></tr>
           </thead>
           <tbody>
-            <tr><td><b>공제 대상자</b></td><td>세대주의 배우자로서 <b class="gold">각자 총급여 8,000만&nbsp;원 이하</b>인 근로자 (부부 합산이 아니라 개인별 기준)</td></tr>
-            <tr><td><b>주소지</b></td><td>세대주와 배우자의 주소지가 <b>서로 다른 시·군·자치구</b> (서로 다른 곳에 전입해 각자 월세를 냄)</td></tr>
-            <tr><td><b>계약서 = 등본 주소</b></td><td>임대차 계약서와 <b>주민등록표 등본 주소지가 일치</b>해야 하고, <b class="kill">전입신고 필수</b> (전입신고 이전 지출분은 공제 불가)</td></tr>
-            <tr><td><b>무주택</b></td><td>2026.12.31 현재 세대주·배우자뿐 아니라 <b>배우자와 동거하는 양가의 직계존비속·형제자매도 모두 무주택</b>이어야 함</td></tr>
-            <tr><td><b>공제율</b></td><td>총급여 5,500만&nbsp;원 이하(종합소득금액 4,500만&nbsp;원 이하) <b class="gold">17%</b>&nbsp;· 그 밖의 대상 요건을 충족하는 총급여 8,000만&nbsp;원 이하 <b class="gold">15%</b></td></tr>
-            <tr><td><b>한도</b></td><td><b class="gold">부부 합산 연 1,000만&nbsp;원</b> — 초과분은 배우자 몫에서 차감</td></tr>
-            <tr><td><b>3자녀 이상 가구</b></td><td>기본공제 대상 자녀 등 3명 이상이면 주택 면적 기준이 85㎡ → <b class="gold">100㎡ 이하</b>로 완화 (또는 기준시가 <b>4억&nbsp;원 이하</b>)</td></tr>
+            <tr><td><b>공제 대상자</b></td><td>세대주의 배우자로서 각자 <b>총급여 8,000만 원 이하</b>인 근로자 (부부 합산이 아니라 개인별 기준)</td></tr>
+            <tr><td><b>주소지</b></td><td>세대주와 배우자의 주소지가 서로 다른 시·군·자치구 (서로 다른 곳에 전입해 각자 월세를 냄)</td></tr>
+            <tr><td><b>계약서 = 등본 주소</b></td><td>임대차 계약서와 주민등록표 등본 주소지가 일치해야 하고, 전입신고 필수 (전입신고 이전 지출분은 공제 불가)</td></tr>
+            <tr><td><b>무주택</b></td><td>2026.12.31 현재 세대주·배우자뿐 아니라 배우자와 동거하는 양가의 직계존비속·형제자매도 모두 무주택이어야 함</td></tr>
+            <tr><td><b>공제율</b></td><td>총급여 5,500만 원 이하(종합소득금액 4,500만 원 이하) <b>17%</b> · 그 밖의 대상 요건을 충족하는 총급여 8,000만 원 이하 <b>15%</b></td></tr>
+            <tr><td><b>한도</b></td><td>부부 합산 연 1,000만 원 — 초과분은 배우자 몫에서 차감</td></tr>
+            <tr><td><b>3자녀 이상 가구</b></td><td>기본공제 대상 자녀 등 3명 이상이면 주택 면적 기준이 85㎡ → 100㎡ 이하로 완화 (또는 기준시가 4억 원 이하)</td></tr>
           </tbody>
         </table>
       </div>
-
-      <h3 class="sub-h">부부 합산 1,000만&nbsp;원, 이렇게 계산합니다</h3>
       <div class="tbl-wrap">
-        <table class="tbl cmp3">
-          <colgroup><col style="width:26%" /><col style="width:30%" /><col style="width:44%" /></colgroup>
+        <table class="tbl stack oneline">
           <thead>
             <tr><th>구분</th><th>2026년 낸 월세</th><th>공제 대상 월세</th></tr>
           </thead>
           <tbody>
-            <tr><td><b>세대주</b></td><td>월 60만 × 12 = 720만&nbsp;원</td><td><b>720만&nbsp;원</b></td></tr>
-            <tr><td><b>배우자</b></td><td>월 40만 × 12 = 480만&nbsp;원</td><td><b>280만&nbsp;원</b><br/><small>480만 − 초과 200만</small></td></tr>
-            <tr><td><b>합계</b></td><td>1,200만&nbsp;원</td><td><span class="gold">1,000만&nbsp;원</span></td></tr>
+            <tr><td><b>세대주</b></td><td>월 60만 × 12 = 720만 원</td><td><b>720만 원</b></td></tr>
+            <tr><td><b>배우자</b></td><td>월 40만 × 12 = 480만 원</td><td><b>280만 원</b><br/><small>480만 − 초과 200만</small></td></tr>
+            <tr><td><b>합계</b></td><td>1,200만 원</td><td><b>1,000만 원</b></td></tr>
           </tbody>
         </table>
       </div>
-      <p class="tbl-note">
-        ※ 공제율은 각자 소득으로 따로 판단합니다. 예를 들어 세대주 15%, 배우자 17%라면 공제액은 각각 108만&nbsp;원·47만&nbsp;6,000원입니다.
-        세액공제는 내야 할 세금에서 빼 주는 금액이라, 계산한 액수가 그대로 통장에 입금되는 것은 아닙니다.
-      </p>
-
+      <p class="tbl-note">※ 공제율은 각자 소득으로 따로 판단합니다. 세대주 15%, 배우자 17%라면 공제액은 각각 108만 원·47만 6,000원입니다. 세액공제는 내야 할 세금에서 빼 주는 금액이라, 계산한 액수가 그대로 통장에 입금되는 것은 아닙니다.</p>
       <div class="warn-box">
-        <strong>적용 시점과 자치구 주의</strong><br/>
-        ① 부부가 각각 공제받는 새 기준은 <strong>2026.1.1 이후 지출한 월세(2026년 귀속)</strong>부터입니다.<br/>
-        ② 특별시·광역시의 자치구(예: 마포구·영등포구)는 서로 다른 자치구로 인정되지만,
-        <strong>일반 시 안의 구</strong>(예: 수원시 장안구·팔달구)는 같은 시로 보아 인정되지 않을 수 있습니다.
-        <span style="font-size:18px;color:#b9c5d4">주소지 요건이 애매하면 국세상담센터(126)에서 먼저 확인하세요.</span><br/>
-        ③ 맞춤형 안내를 받았어도 <strong>12.31 현재 무주택 요건</strong>을 충족하지 못하면(예: 12.30 주택 취득) 월세 세액공제를 받을 수 없습니다.
+        <strong>적용 시점과 자치구 주의</strong> — ① 부부가 각각 공제받는 새 기준은 2026.1.1 이후 지출한 월세(2026년 귀속)부터입니다. ② 특별시·광역시의 자치구(예: 마포구·영등포구)는 서로 다른 자치구로 인정되지만, 일반 시 안의 구(예: 수원시 장안구·팔달구)는 같은 시로 보아 인정되지 않을 수 있습니다. 국세상담센터(126)에서 먼저 확인하세요. ③ 맞춤형 안내를 받았어도 12.31 현재 무주택 요건을 충족하지 못하면(예: 12.30 주택 취득) 월세 세액공제를 받을 수 없습니다.
       </div>
     </div>
 
-    <!-- 2 -->
+    <!-- 2 · ② 보육수당 비과세 — 자녀 1인당 월 20만 원 -->
     <div class="section" id="s2">
-      <h2 class="sec-title"><span class="badge">2</span> ② 보육수당 비과세 — 자녀 1인당 월 20만&nbsp;원</h2>
-      <p class="sec-sub">기존에는 근로자 1명당 월 20만&nbsp;원이었는데, 2026년 귀속부터 <strong>자녀 1명당 월 20만&nbsp;원</strong>으로 바뀌었습니다. 자녀가 많을수록 비과세 한도가 커집니다.</p>
-
+      <h2 class="sec-title"><span class="badge">2</span> ② 보육수당 비과세 — 자녀 1인당 월 20만 원</h2>
+      <p class="sec-sub">기존 근로자 1명당 월 20만 원 → 2026년 귀속부터 <strong>자녀 1명당</strong> 월 20만 원. 자녀가 많을수록 비과세 한도가 커집니다.</p>
       <div class="kpi">
-        <div class="num">자녀 1인당 월 20만&nbsp;원<small>2명이면 월 40만&nbsp;원 · 연 480만&nbsp;원</small></div>
-        <div class="cap">
-          과세기간 개시일인 <strong>2026년 1월&nbsp;1일 기준 6세 이하(2020년 1월&nbsp;1일 이후 출생)</strong> 자녀에 대한 보육수당이
-          자녀 1명당 <strong>월 20만&nbsp;원</strong>까지 소득세 비과세입니다.
-          회사가 급여규정 등에 따라 <strong>실제로 지급한 보육수당</strong> 범위 안에서만 비과세됩니다.
-        </div>
+        <div class="num">자녀 1인당 월 20만 원<small>2명이면 월 40만 원 · 연 480만 원</small></div>
+        <div class="cap">과세기간 개시일인 <strong>2026년 1월 1일</strong> 기준 <strong>6세 이하(2020년 1월 1일 이후 출생)</strong> 자녀에 대한 보육수당이 대상. 회사가 급여규정 등에 따라 실제로 지급한 보육수당 범위 안에서만 비과세됩니다.</div>
       </div>
-
       <div class="tbl-wrap">
-        <table class="tbl cmp3">
-          <colgroup><col style="width:34%" /><col style="width:30%" /><col style="width:36%" /></colgroup>
+        <table class="tbl stack oneline">
           <thead>
             <tr><th>구분</th><th>기존(2025년)</th><th>2026년 귀속</th></tr>
           </thead>
           <tbody>
-            <tr><td><b>비과세 기준</b></td><td>근로자 1인당</td><td><span class="gold">자녀 1인당</span></td></tr>
-            <tr><td><b>한도</b></td><td>월 20만&nbsp;원</td><td><span class="gold">자녀 1명당 월 20만&nbsp;원</span></td></tr>
-            <tr><td><b>자녀 2명</b></td><td>월 20만&nbsp;원</td><td><b>월 40만&nbsp;원 · 연 480만&nbsp;원</b></td></tr>
-            <tr><td><b>자녀 3명</b></td><td>월 20만&nbsp;원</td><td><b>월 60만&nbsp;원 · 연 720만&nbsp;원</b></td></tr>
+            <tr><td><b>비과세 기준</b></td><td>근로자 1인당</td><td><b class="gold">자녀 1인당</b></td></tr>
+            <tr><td><b>한도</b></td><td>월 20만 원</td><td>자녀 1명당 월 20만 원</td></tr>
+            <tr><td><b>자녀 2명</b></td><td>월 20만 원</td><td><b>월 40만 원 · 연 480만 원</b></td></tr>
+            <tr><td><b>자녀 3명</b></td><td>월 20만 원</td><td><b>월 60만 원 · 연 720만 원</b></td></tr>
           </tbody>
         </table>
       </div>
-      <p class="tbl-note">※ 자녀 수에 따른 보육수당 비과세 한도(국세청 2026-12-16 보도참고자료): 자녀 1명 월 20만&nbsp;원 / 2명 월 40만&nbsp;원 / 3명 월 60만&nbsp;원.</p>
-
       <ul class="bullets">
-        <li><strong>나이 기준</strong> — 과세기간 개시일(2026.1.1.) 기준 6세 이하, 즉 <strong>2020.1.1. 이후 출생</strong> 자녀가 대상입니다.</li>
-        <li><strong>맞벌이</strong> — 부부가 각자 회사에서 보육수당을 받으면 <strong>각각 비과세 한도를 적용</strong>받을 수 있습니다. 단, 회사가 실제로 지급한 보육수당 한도 내에서만 비과세됩니다(회사가 월 20만&nbsp;원만 지급하면 자녀가 2명이어도 20만&nbsp;원만 비과세).</li>
-        <li><strong>초과분</strong> — 월 20만&nbsp;원을 넘는 보육수당은 근로소득으로 과세됩니다.</li>
-        <li><strong>정부 지원금과 구분</strong> — 이 비과세는 <strong>회사(사용자)가 주는 보육수당</strong>에 대한 것입니다. 부모급여·아동수당 같은 정부 지원금과는 별개 제도입니다.</li>
+        <li><strong>맞벌이</strong> — 부부가 각자 회사에서 보육수당을 받으면 각각 비과세 한도를 적용받을 수 있습니다. 단, 회사가 실제로 지급한 보육수당 한도 내에서만 비과세됩니다(회사가 월 20만 원만 지급하면 자녀가 2명이어도 20만 원만 비과세).</li>
+        <li><strong>초과분</strong> — 월 20만 원을 넘는 보육수당은 근로소득으로 과세됩니다.</li>
+        <li><strong>정부 지원금과 구분</strong> — 회사(사용자)가 주는 보육수당에 대한 것입니다. 부모급여·아동수당 같은 정부 지원금과는 별개 제도입니다.</li>
       </ul>
     </div>
 
-    <!-- 3 -->
+    <!-- 3 · ③ 교육비 세액공제 확대 — 9세 미만·초2 예능·체육 + 대학생 소득요건 폐지 -->
     <div class="section" id="s3">
       <h2 class="sec-title"><span class="badge">3</span> ③ 교육비 세액공제 확대 — 9세 미만·초2 예능·체육 + 대학생 소득요건 폐지</h2>
-      <p class="sec-sub">기존에는 미취학 아동의 학원비만 공제됐는데, 2026년 귀속부터 <strong>9세 미만 또는 초등학교 2학년 이하</strong> 자녀의 <strong>예능학원비와 체육시설 수강료</strong>도 교육비 세액공제 대상에 들어갑니다.</p>
-
+      <p class="sec-sub">2026년 귀속부터 9세 미만 또는 초등학교 2학년 이하 자녀의 예능학원비와 체육시설 수강료도 교육비 세액공제 대상에 들어갑니다.</p>
       <div class="kpi">
-        <div class="num">9세 미만 또는 초2 이하<small>연 300만&nbsp;원 한도 · 15% 세액공제</small></div>
-        <div class="cap">
-          <strong>2026.12.31. 현재</strong> 9세 미만이거나 초등학교 2학년 이하인 자녀가 <strong>2026년 1.1.~12.31. 지출한</strong>
-          예능학원·체육시설 수강료가 학교 교육비와 합산해 <strong>학생 1명당 연 300만&nbsp;원</strong> 한도로 <strong>15%</strong> 공제됩니다.
-        </div>
+        <div class="num">9세 미만 또는 초2 이하<small>연 300만 원 한도 · 15% 세액공제</small></div>
+        <div class="cap"><strong>2026.12.31 현재</strong> 9세 미만이거나 초등학교 2학년 이하인 자녀가 2026년 1.1.~12.31. 지출한 예능학원·체육시설 수강료가 학교 교육비와 합산해 학생 1명당 연 300만 원 한도로 15% 공제됩니다.</div>
       </div>
-
       <div class="tbl-wrap">
         <table class="tbl stack">
           <thead>
             <tr><th>항목</th><th>내용</th></tr>
           </thead>
           <tbody>
-            <tr><td><b>대상 나이</b></td><td><b>2026.12.31. 기준 9세 미만 또는 초등학교 2학년 이하</b></td></tr>
-            <tr><td><b>적용 지출분</b></td><td><b>2026년 1월&nbsp;1일~12월&nbsp;31일 지출분</b> (2025년 지출분 소급 불가)</td></tr>
-            <tr><td><b>예능학원</b></td><td>「학원법 시행령」 별표2에 따른 <b class="gold">예능(음악·미술·무용)</b> 교습과정 학원</td></tr>
+            <tr><td><b>대상 나이</b></td><td>2026.12.31. 기준 9세 미만 또는 초등학교 2학년 이하</td></tr>
+            <tr><td><b>적용 지출분</b></td><td>2026년 1월 1일~12월 31일 지출분 (2025년 지출분 소급 불가)</td></tr>
+            <tr><td><b>예능학원</b></td><td>「학원법 시행령」 별표2에 따른 예능(음악·미술·무용) 교습과정 학원</td></tr>
             <tr><td><b>체육시설</b></td><td>「체육시설법」상 체육시설업자가 운영하는 체육시설(합기도장·국선도장·공수도장·단학장 등 유사 체육시설 포함), 국가·지방자치단체·청소년수련시설 허가·등록 시설</td></tr>
-            <tr><td><b>수강료 조건</b></td><td><b class="gold">1주 1회 이상, 월 단위</b>로 실시하는 교습과정의 수강료</td></tr>
-            <tr><td><b>제외</b></td><td><b class="kill">국·영·수 등 교과 학원, 바둑학원</b>은 제외</td></tr>
-            <tr><td><b>한도·공제율</b></td><td>학생 1명당 <b class="gold">연 300만&nbsp;원 · 15%</b> (학교 교육비 등 공제 대상 교육비와 합산)</td></tr>
-            <tr><td><b>간소화에 안 뜰 때</b></td><td>학원·체육시설에서 <b>교육비납입증명서</b>를 직접 발급받아 회사에 제출</td></tr>
+            <tr><td><b>수강료 조건</b></td><td>1주 1회 이상, 월 단위로 실시하는 교습과정의 수강료</td></tr>
+            <tr><td><b>제외</b></td><td>국·영·수 등 교과 학원, 바둑학원은 제외</td></tr>
+            <tr><td><b>한도·공제율</b></td><td>학생 1명당 연 300만 원 · 15% (학교 교육비 등 공제 대상 교육비와 합산)</td></tr>
+            <tr><td><b>간소화에 안 뜰 때</b></td><td>학원·체육시설에서 교육비납입증명서를 직접 발급받아 회사에 제출</td></tr>
           </tbody>
         </table>
       </div>
-
-      <h3 class="sub-h">대학생 자녀 — 소득요건 폐지(연 900만&nbsp;원·15%)</h3>
+      <h3 class="sub-h">대학생 자녀 — 소득요건 폐지(연 900만 원·15%)</h3>
       <ul class="bullets">
-        <li>대학생 자녀가 <strong>아르바이트 등으로 연 소득금액 100만&nbsp;원(근로소득만 있으면 총급여 500만&nbsp;원)을 초과</strong>해도, 부모가 낸 등록금은 <strong>교육비 세액공제</strong>를 받을 수 있습니다. <strong>대학생 1명당 연 900만&nbsp;원 한도·15%</strong>입니다.</li>
-        <li>단, <strong>교육비 세액공제의 소득요건만 폐지</strong>된 것입니다. 자녀를 <strong>기본공제(인적공제 150만&nbsp;원)에 올리려면 종전 소득요건(연 소득금액 100만&nbsp;원·총급여 500만&nbsp;원)이 그대로 유지</strong>됩니다.</li>
+        <li>대학생 자녀가 아르바이트 등으로 연 소득금액 100만 원(근로소득만 있으면 총급여 500만 원)을 초과해도, 부모가 낸 등록금은 교육비 세액공제를 받을 수 있습니다. 대학생 1명당 <strong>연 900만 원 한도·15%</strong>입니다.</li>
+        <li>단, <strong>교육비 세액공제의 소득요건만 폐지</strong>된 것입니다. 자녀를 기본공제(인적공제 150만 원)에 올리려면 종전 소득요건(연 소득금액 100만 원·총급여 500만 원)이 그대로 유지됩니다.</li>
       </ul>
       <div class="warn-box">
-        <strong>추징 주의 — “교육비는 공제되는데 인적공제는 안 됩니다”</strong><br/>
-        자녀의 소득이 종전 기준을 넘었는데 부모가 기본공제(150만&nbsp;원)까지 받으면 나중에 추징됩니다.
-        교육비 세액공제와 별개로 <strong>기본공제 소득요건은 따로 확인</strong>하세요.
+        <strong>추징 주의 — “교육비는 공제되는데 인적공제는 안 됩니다.”</strong> 자녀의 소득이 종전 기준을 넘었는데 부모가 기본공제(150만 원)까지 받으면 나중에 추징됩니다. 교육비 세액공제와 별개로 기본공제 소득요건은 따로 확인하세요.
       </div>
     </div>
 
-    <!-- 4 -->
+    <!-- 4 · ④ 신용카드 소득공제 기본한도 · ⑤ 혼인·출산세액공제 -->
     <div class="section" id="s4">
-      <h2 class="sec-title"><span class="badge">4</span> ④ 신용카드 등 소득공제 기본한도 — 자녀 수만큼 상향</h2>
-      <p class="sec-sub">총급여 7,000만&nbsp;원 이하 직장인의 기본한도가 300만&nbsp;원에 머물렀다면, 2026년 귀속부터는 <strong>자녀 수에 따라</strong> 최대 400만&nbsp;원까지 늘어납니다.</p>
-
+      <h2 class="sec-title"><span class="badge">4</span> ④ 신용카드 소득공제 기본한도 · ⑤ 혼인·출산세액공제</h2>
       <div class="tbl-wrap">
-        <table class="tbl cmp3">
-          <colgroup><col style="width:42%" /><col style="width:29%" /><col style="width:29%" /></colgroup>
+        <table class="tbl stack oneline">
           <thead>
-            <tr><th>총급여 구분</th><th>기존</th><th>2026년 귀속</th></tr>
+            <tr><th>총급여 구분</th><th class="num">기존</th><th class="num">2026년 귀속</th></tr>
           </thead>
           <tbody>
-            <tr>
-              <td><b>7,000만 이하</b><br/><small>자녀 없음 (기본)</small></td>
-              <td>300만&nbsp;원</td>
-              <td><b>300만&nbsp;원</b> (좌동)</td>
-            </tr>
-            <tr>
-              <td><b>7,000만 이하</b><br/><small>자녀 1명</small></td>
-              <td>300만&nbsp;원</td>
-              <td><span class="gold">350만&nbsp;원</span></td>
-            </tr>
-            <tr>
-              <td><b>7,000만 이하</b><br/><small>자녀 2명 이상</small></td>
-              <td>300만&nbsp;원</td>
-              <td><span class="gold">400만&nbsp;원</span></td>
-            </tr>
-            <tr>
-              <td><b>7,000만 초과</b><br/><small>자녀 없음 (기본)</small></td>
-              <td>250만&nbsp;원</td>
-              <td><b>250만&nbsp;원</b> (좌동)</td>
-            </tr>
-            <tr>
-              <td><b>7,000만 초과</b><br/><small>자녀 1명</small></td>
-              <td>250만&nbsp;원</td>
-              <td><span class="gold">275만&nbsp;원</span></td>
-            </tr>
-            <tr>
-              <td><b>7,000만 초과</b><br/><small>자녀 2명 이상</small></td>
-              <td>250만&nbsp;원</td>
-              <td><span class="gold">300만&nbsp;원</span></td>
-            </tr>
+            <tr><td><b>7,000만 이하 · 자녀 없음 (기본)</b></td><td class="num">300만 원</td><td class="num">300만 원 (좌동)</td></tr>
+            <tr><td><b>7,000만 이하 · 자녀 1명</b></td><td class="num">300만 원</td><td class="num"><b class="gold">350만 원</b></td></tr>
+            <tr><td><b>7,000만 이하 · 자녀 2명 이상</b></td><td class="num">300만 원</td><td class="num"><b class="gold">400만 원</b></td></tr>
+            <tr><td><b>7,000만 초과 · 자녀 없음 (기본)</b></td><td class="num">250만 원</td><td class="num">250만 원 (좌동)</td></tr>
+            <tr><td><b>7,000만 초과 · 자녀 1명</b></td><td class="num">250만 원</td><td class="num"><b class="gold">275만 원</b></td></tr>
+            <tr><td><b>7,000만 초과 · 자녀 2명 이상</b></td><td class="num">250만 원</td><td class="num"><b class="gold">300만 원</b></td></tr>
           </tbody>
         </table>
       </div>
-      <p class="tbl-note">
-        ※ 7,000만&nbsp;원 이하 자녀 없는 경우의 기본한도는 300만&nbsp;원(기존과 동일), 7,000만&nbsp;원 초과 자녀 없는 경우는 250만&nbsp;원(기존과 동일)입니다.
-        자녀 수는 <b>기본공제 대상 직계비속</b>(동거입양자·위탁아동·재혼자의 자녀 포함, 다른 거주자의 기본공제를 받지 않는 경우) 기준입니다.
-      </p>
-
+      <p class="tbl-note">※ 자녀 수는 기본공제 대상 직계비속(동거입양자·위탁아동·재혼자의 자녀 포함, 다른 거주자의 기본공제를 받지 않는 경우) 기준입니다.</p>
       <ul class="bullets">
-        <li><strong>적용 방법</strong> — 총급여의 <strong>25%를 초과해 사용한 금액</strong>부터 신용카드 15%·체크카드·현금영수증 30% 등의 공제율을 곱해 소득공제합니다.</li>
-        <li><strong>400만&nbsp;원은 환급액이 아닙니다</strong> — <strong>소득공제 한도</strong>입니다. 세금에서 바로 빼 주는 세액공제가 아니라, 과세표준을 낮춰 세율을 곱하는 소득공제이므로 실제 절약 세액은 그보다 작습니다.</li>
+        <li><strong>적용 방법</strong> — 총급여의 25%를 초과해 사용한 금액부터 신용카드 15%·체크카드·현금영수증 30% 등의 공제율을 곱해 소득공제합니다.</li>
+        <li><strong>400만 원은 환급액이 아닙니다</strong> — 소득공제 한도입니다. 과세표준을 낮춰 세율을 곱하는 소득공제이므로 실제 절약 세액은 그보다 작습니다.</li>
         <li><strong>맞벌이</strong> — 부부가 자녀를 나눠 기본공제받으면, 각자 공제받는 자녀 수만큼 한도가 적용됩니다.</li>
       </ul>
-    </div>
 
-    <!-- 5 -->
-    <div class="section" id="s5">
-      <h2 class="sec-title"><span class="badge">5</span> ⑤ 혼인·출산세액공제 — 모바일 맞춤 안내, 받았다고 확정 아님</h2>
-      <p class="sec-sub">국세청이 공제·감면을 받을 가능성이 높은 근로자 <strong>82.7만&nbsp;명</strong>에게 맞춤형 모바일 안내를 보냅니다. 올해는 <strong>혼인세액공제·출산세액공제</strong>가 신규 안내항목(9종)으로 추가됐습니다.</p>
-
+      <h3 class="sub-h">⑤ 혼인·출산세액공제 — 모바일 맞춤 안내, 받았다고 확정 아님</h3>
       <div class="kpi">
-        <div class="num">82.7만&nbsp;명 · 9종 안내<small>12/16 카카오톡 → 12/17 KT-PASS(1차 실패 시)</small></div>
-        <div class="cap">
-          맞춤형 안내는 <strong>분석 시점의 자료</strong>로 대상을 선별합니다.
-          <strong>안내를 받았다고 공제가 확정되는 것은 아닙니다.</strong>
-          연도 말(<strong>12.31.</strong>) 기준으로 공제 요건을 충족하는지 본인이 직접 확인해야 합니다.
-        </div>
+        <div class="num">82.7만 명 · 9종 안내<small>12/16 카카오톡 → 12/17 KT-PASS(1차 실패 시)</small></div>
+        <div class="cap">국세청이 공제·감면을 받을 가능성이 높은 근로자 82.7만 명에게 맞춤형 모바일 안내를 보냅니다. 올해는 혼인세액공제·출산세액공제가 신규 안내항목(9종)으로 추가됐습니다.</div>
       </div>
-
       <div class="tbl-wrap">
-        <table class="tbl stack">
+        <table class="tbl stack oneline">
           <thead>
             <tr><th>구분</th><th>내용</th></tr>
           </thead>
           <tbody>
-            <tr><td><b>발송 일정</b></td><td>12.16.(수) 카카오톡 1차 발송 → 1차 발송 실패 시 12.17.(목) KT-PASS 2차 발송</td></tr>
-            <tr><td><b>신규 안내 항목</b></td><td>혼인세액공제·출산세액공제 (맞춤형 안내 9종에 새로 추가)<br/><small>중소기업 취업자 소득세 감면 안내 대상도 34.5만 명으로 확대</small></td></tr>
-            <tr><td><b>혼인세액공제</b></td><td><b class="gold">2024년~2026년 12월&nbsp;31일</b> 이전 혼인신고 → <b>생애 1회 50만&nbsp;원</b> (부부 각각 받으면 <b>부부 100만&nbsp;원</b>)</td></tr>
-            <tr><td><b>출산·입양세액공제</b></td><td>첫째 <b>30만&nbsp;원</b> · 둘째 <b>50만&nbsp;원</b> · 셋째 이상 <b>70만&nbsp;원</b> (그해 출산·입양 신고 자녀)</td></tr>
-            <tr><td><b>확인해야 할 것</b></td><td>안내 수신 = 공제 확정이 아님 · <b>12.31. 기준 요건</b>과 <b>결정세액</b> 확인 필수</td></tr>
+            <tr><td><b>발송 일정</b></td><td>12.16.(수) 카카오톡 1차 → 1차 실패 시 12.17.(목) KT-PASS 2차</td></tr>
+            <tr><td><b>신규 안내 항목</b></td><td>혼인세액공제·출산세액공제 (9종에 새로 추가) · 중소기업 취업자 소득세 감면 안내 대상도 34.5만 명으로 확대</td></tr>
+            <tr><td><b>혼인세액공제</b></td><td>2024년~2026년 12월 31일 이전 혼인신고 → 생애 1회 50만 원 (부부 각각 받으면 부부 100만 원)</td></tr>
+            <tr><td><b>출산·입양세액공제</b></td><td>첫째 30만 원 · 둘째 50만 원 · 셋째 이상 70만 원 (그해 출산·입양 신고 자녀)</td></tr>
+            <tr><td><b>확인해야 할 것</b></td><td>안내 수신 = 공제 확정이 아님 · 12.31. 기준 요건과 결정세액 확인 필수</td></tr>
           </tbody>
         </table>
       </div>
-
       <div class="warn-box">
-        <strong>안내를 받아도 12.31 기준으로 다시 확인하세요</strong><br/>
-        예를 들어 12.16. 맞춤형 안내를 받을 당시에는 무주택자였는데 <strong>12.30. 주택을 취득</strong>하면 월세액 세액공제를 적용받을 수 없습니다.
-        또 <strong>결정세액이 0원</strong>이면 혼인·출산세액공제를 받아도 <strong>환급액은 늘지 않습니다.</strong>
+        <strong>안내를 받아도 12.31 기준으로 다시 확인하세요.</strong> 예를 들어 12.16. 안내 당시 무주택자였는데 12.30. 주택을 취득하면 월세액 세액공제를 적용받을 수 없습니다. 또 결정세액이 0원이면 혼인·출산세액공제를 받아도 환급액은 늘지 않습니다.
       </div>
     </div>
 
-    <!-- 6 -->
-    <div class="section" id="s6">
+    <!-- 5 · 주의할 빈틈 — 2017년생은 자녀세액공제에서 제외 -->
+    <div class="section" id="s5">
       <h2 class="sec-title"><span class="badge">!</span> 주의할 빈틈 — 2017년생은 자녀세액공제에서 제외</h2>
-      <p class="sec-sub">2026년 귀속부터 자녀세액공제 나이 요건이 8세 → <strong>9세 이상</strong>으로 올랐습니다. 그런데 <strong>2017년생은 예외</strong>입니다.</p>
-
+      <p class="sec-sub">2026년 귀속부터 자녀세액공제 나이 요건이 8세 → 9세 이상으로 올랐습니다. 그런데 2017년생은 예외입니다.</p>
       <div class="kpi">
-        <div class="num">2017년생 제외<small>2026년 귀속 자녀세액공제에서 빠집니다</small></div>
-        <div class="cap">
-          2026년부터 2029년까지 과세기간분의 자녀세액공제 나이 기준은 <strong>경과규정</strong>으로 매년 한 살씩 올라갑니다.
-          다만 <strong>2017년생은 13세가 되기 전까지 아동수당이 지급</strong>되므로 이 경과규정이 적용되지 않고,
-          <strong>13세 이상이 되는 2030년 귀속부터</strong> 다시 자녀세액공제 대상이 됩니다.
-        </div>
+        <div class="num">2017년생 제외<small>2026년 귀속 자녀세액공제에서 빠집니다 · 2030년 귀속부터 다시 대상</small></div>
+        <div class="cap">2026년부터 2029년까지 과세기간분의 자녀세액공제 나이 기준은 경과규정으로 매년 한 살씩 올라갑니다. 다만 2017년생은 13세가 되기 전까지 아동수당이 지급되므로 이 경과규정이 적용되지 않고, 13세 이상이 되는 2030년 귀속부터 다시 대상이 됩니다.</div>
       </div>
-
       <div class="tbl-wrap">
-        <table class="tbl cmp3">
-          <colgroup><col style="width:40%" /><col style="width:60%" /></colgroup>
+        <table class="tbl stack oneline">
           <thead>
             <tr><th>과세기간</th><th>자녀세액공제 나이 요건</th></tr>
           </thead>
           <tbody>
-            <tr><td><b>2026년 귀속</b></td><td><span class="gold">9세 이상</span> <small>(단, 2017년생은 제외)</small></td></tr>
+            <tr><td><b>2026년 귀속</b></td><td>9세 이상 <b class="kill">(단, 2017년생은 제외)</b></td></tr>
             <tr><td><b>2027년 귀속</b></td><td>10세 이상</td></tr>
             <tr><td><b>2028년 귀속</b></td><td>11세 이상</td></tr>
             <tr><td><b>2029년 귀속</b></td><td>12세 이상</td></tr>
-            <tr><td><b>2030년 귀속</b></td><td>13세 이상 — <span class="live">2017년생 다시 대상</span></td></tr>
+            <tr><td><b>2030년 귀속</b></td><td>13세 이상 — 2017년생 다시 대상</td></tr>
           </tbody>
         </table>
       </div>
-      <p class="tbl-note">
-        ※ 2026년 귀속 자녀세액공제 금액(소득세법 제59조의2): 자녀 1명 25만&nbsp;원 / 2명 55만&nbsp;원 / 3명 이상 55만&nbsp;원 + 1명당 40만&nbsp;원.
-      </p>
-
+      <p class="tbl-note">※ 2026년 귀속 자녀세액공제 금액(소득세법 제59조의2): 자녀 1명 25만 원 / 2명 55만 원 / 3명 이상 55만 원 + 1명당 40만 원.</p>
       <div class="warn-box">
-        <strong>“작년에 8세로 받았으니 올해도” — 이대로 넣으면 추징 위험</strong><br/>
-        2017년생은 2026년 귀속 자녀세액공제 대상이 아닙니다. 회사 연말정산 간소화·인적공제 입력 전에 <strong>2017년생 자녀를 자녀세액공제에서 빼고</strong> 신고하세요.
+        <strong>“작년에 8세로 받았으니 올해도” — 이대로 넣으면 추징 위험.</strong> 2017년생은 2026년 귀속 자녀세액공제 대상이 아닙니다. 회사 연말정산 간소화·인적공제 입력 전에 2017년생 자녀를 자녀세액공제에서 빼고 신고하세요.
       </div>
     </div>
 
-    <!-- 7 -->
-    <div class="section" id="s7">
-      <h2 class="sec-title"><span class="badge">?</span> 자주 묻는 질문</h2>
-      <ul class="bullets">
-        <li><strong>맞벌이 주말부부인데 월세 한도를 각자 1,000만&nbsp;원씩 받나요?</strong><br/>아니요. <b>부부 합산 연 1,000만&nbsp;원</b>입니다. 합산액이 1,000만&nbsp;원을 넘으면 세대주 월세를 먼저 공제하고, 초과분은 배우자 몫에서 차감합니다.</li>
-        <li><strong>부부가 같은 구에 살면 안 되나요?</strong><br/>서로 다른 <b>시·군·자치구</b>에 전입해야 합니다. 특별시·광역시의 자치구(마포구·영등포구 등)는 서로 다른 자치구로 인정되지만, 일반 시 안의 구(수원시 장안구·팔달구 등)는 인정되지 않을 수 있어 국세상담센터(126)에서 확인하세요. 전입신고 이전에 낸 월세는 공제되지 않습니다.</li>
-        <li><strong>월세 계약서 주소와 등본 주소가 다르면요?</strong><br/>공제받을 수 없습니다. 계약서와 주민등록표 등본 주소가 일치해야 하고, 해당 주택에 <b>전입신고</b>가 되어 있어야 합니다.</li>
-        <li><strong>맞벌이인데 보육수당 비과세를 부부가 각각 받을 수 있나요?</strong><br/>네. 부부가 각자 회사에서 보육수당을 받으면 각각 비과세 한도를 적용받을 수 있습니다. 단, <b>회사가 실제로 지급한 보육수당 한도 내</b>에서만 비과세됩니다.</li>
-        <li><strong>부모급여·아동수당도 보육수당 비과세인가요?</strong><br/>이 조항은 <b>회사(사용자)가 지급하는 보육수당</b>에 대한 비과세입니다. 정부가 주는 부모급여·아동수당과는 별개 제도입니다.</li>
-        <li><strong>초2 아이 피아노 학원비가 간소화 서비스에 안 뜨면요?</strong><br/>학원·체육시설에서 <b>교육비납입증명서</b>를 발급받아 회사에 직접 제출하면 됩니다. 주 1회 이상 월 단위 교습과정만 인정됩니다.</li>
-        <li><strong>국·영·수 학원비와 바둑학원도 되나요?</strong><br/>안 됩니다. <b>교과 학원과 바둑학원은 제외</b>입니다. 음악·미술·무용 예능학원과 체육시설만 대상입니다.</li>
-        <li><strong>대학생 아들이 아르바이트로 100만&nbsp;원 넘게 벌었는데 등록금 공제되나요?</strong><br/>교육비 세액공제는 소득요건이 폐지되어 <b>연 900만&nbsp;원·15%</b>로 공제받을 수 있습니다. 단, 자녀를 <b>기본공제(인적공제 150만&nbsp;원)</b>에 올리려면 종전 소득요건(연 소득금액 100만&nbsp;원·총급여 500만&nbsp;원)을 그대로 충족해야 합니다.</li>
-        <li><strong>신용카드 400만&nbsp;원이면 400만&nbsp;원을 돌려받나요?</strong><br/>아니요. 400만&nbsp;원은 <b>소득공제 한도</b>입니다. 총급여의 25%를 초과한 사용분부터 공제율(신용카드 15% 등)을 곱해 과세표준을 줄여 줍니다.</li>
-        <li><strong>국세청 안내를 받았으면 공제가 확정된 건가요?</strong><br/>아닙니다. 안내는 <b>분석 시점 기준</b>입니다. 12.31. 현재 요건을 다시 확인하고, <b>결정세액이 0원</b>이면 공제해도 환급액은 늘지 않습니다. 혼인세액공제는 <b>2024년~2026.12.31 혼인신고</b>가 대상이며 생애 1회 50만&nbsp;원(부부 100만&nbsp;원)입니다.</li>
-        <li><strong>2017년생 자녀도 올해 자녀세액공제 되나요?</strong><br/>2026년 귀속에서는 <b>제외</b>됩니다. 아동수당 연계 부칙 경과규정 때문에 <b>2030년(13세) 귀속부터</b> 다시 대상이 됩니다.</li>
-      </ul>
-    </div>
-
-    <!-- 8 -->
-    <div class="section" id="s8">
+    <!-- 체크리스트 -->
+    <div class="section" id="checklist">
       <h2 class="sec-title"><span class="badge">✓</span> 2027년 초 연말정산 체크리스트</h2>
-      <div class="check-item" onclick="toggleCheck(this)" data-key="tax2026-chk-1">
+      <div class="check-item" onclick="toggleCheck(this)" data-key="tax2026-chk-v3-1">
         <div class="check-box"></div>
-        <div class="check-text"><strong>① 12.31 현재 무주택 · 전입신고 · 계약서=등본 주소 확인</strong>
-          <span>무주택 맞벌이 주말부부 월세 세액공제&nbsp;· 배우자와 동거하는 양가 직계존비속·형제자매도 무주택&nbsp;· 다른 시·군·구 전입</span></div>
+        <div class="check-text"><strong>① 12.31 현재 무주택·전입신고·계약서=등본 주소 확인</strong>
+          <span>배우자와 동거하는 양가 직계존비속·형제자매도 무주택 · 다른 시·군·구 전입 · 부부 합산 월세 1,000만 원 한도(각자 1,000만 원이 아님) · 각자 총급여 8,000만 원 이하·17%/15%</span></div>
       </div>
-      <div class="check-item" onclick="toggleCheck(this)" data-key="tax2026-chk-2">
+      <div class="check-item" onclick="toggleCheck(this)" data-key="tax2026-chk-v3-2">
         <div class="check-box"></div>
-        <div class="check-text"><strong>② 부부 합산 월세 1,000만&nbsp;원 한도 배분 확인</strong>
-          <span>각자 1,000만&nbsp;원이 아님&nbsp;· 초과분은 배우자 몫에서 차감&nbsp;· 각자 총급여 8,000만&nbsp;원 이하·17%/15%</span></div>
-      </div>
-      <div class="check-item" onclick="toggleCheck(this)" data-key="tax2026-chk-3">
-        <div class="check-box"></div>
-        <div class="check-text"><strong>③ 3자녀 이상 가구 — 주택 면적 100㎡ 이하 또는 기준시가 4억&nbsp;원 이하 확인</strong>
+        <div class="check-text"><strong>② 3자녀 이상 가구 — 주택 면적 100㎡ 이하 또는 기준시가 4억 원 이하</strong>
           <span>기본공제 대상 자녀 등 3명 이상이면 85㎡ → 100㎡ 이하로 완화</span></div>
       </div>
-      <div class="check-item" onclick="toggleCheck(this)" data-key="tax2026-chk-4">
+      <div class="check-item" onclick="toggleCheck(this)" data-key="tax2026-chk-v3-3">
         <div class="check-box"></div>
-        <div class="check-text"><strong>④ 2026.1.1 기준 6세 이하 자녀 보육수당 — 자녀 1인당 월 20만&nbsp;원</strong>
-          <span>2020.1.1 이후 출생&nbsp;· 2명 월 40만·연 480만&nbsp;원&nbsp;· 맞벌이 각각 가능&nbsp;· 회사 실제 지급분 한도 내</span></div>
+        <div class="check-text"><strong>③ 2026.1.1 기준 6세 이하 자녀 보육수당 — 자녀 1인당 월 20만 원</strong>
+          <span>2020.1.1 이후 출생 · 2명 월 40만·연 480만 원 · 맞벌이 각각 가능 · 회사 실제 지급분 한도 내</span></div>
       </div>
-      <div class="check-item" onclick="toggleCheck(this)" data-key="tax2026-chk-5">
+      <div class="check-item" onclick="toggleCheck(this)" data-key="tax2026-chk-v3-4">
         <div class="check-box"></div>
-        <div class="check-text"><strong>⑤ 9세 미만·초2 예능·체육 수강료 — 납입증명서 챙기기</strong>
-          <span>2026.12.31 기준 9세 미만 또는 초2 이하&nbsp;· 주 1회 이상 월 단위&nbsp;· 교과·바둑 제외&nbsp;· 간소화 미조회 시 납입증명서 제출</span></div>
+        <div class="check-text"><strong>④ 9세 미만·초2 예능·체육 수강료 · 대학생 자녀 교육비</strong>
+          <span>2026.12.31 기준 9세 미만 또는 초2 이하 · 주 1회 이상 월 단위 · 교과·바둑 제외 · 간소화 미조회 시 납입증명서 제출 · 대학생 연 900만 원·15%(기본공제 150만 원은 소득요건 유지)</span></div>
       </div>
-      <div class="check-item" onclick="toggleCheck(this)" data-key="tax2026-chk-6">
+      <div class="check-item" onclick="toggleCheck(this)" data-key="tax2026-chk-v3-5">
         <div class="check-box"></div>
-        <div class="check-text"><strong>⑥ 대학생 자녀 교육비 — 소득요건 폐지, 기본공제 요건은 별도</strong>
-          <span>연 900만&nbsp;원·15%&nbsp;· 교육비는 소득요건 폐지&nbsp;· 기본공제(150만&nbsp;원)는 소득요건 유지(추징 주의)</span></div>
-      </div>
-      <div class="check-item" onclick="toggleCheck(this)" data-key="tax2026-chk-7">
-        <div class="check-box"></div>
-        <div class="check-text"><strong>⑦ 신용카드 기본한도 자녀 수 반영 확인</strong>
-          <span>7,000만 이하 1명 350만·2명 이상 400만&nbsp;· 7,000만 초과 1명 275만·2명 이상 300만&nbsp;· 총급여 25% 초과분부터</span></div>
-      </div>
-      <div class="check-item" onclick="toggleCheck(this)" data-key="tax2026-chk-8">
-        <div class="check-box"></div>
-        <div class="check-text"><strong>⑧ 혼인·출산 안내 수신 시 12.31 기준 요건·결정세액 확인 + 2017년생 제외</strong>
-          <span>혼인신고 2024~2026.12.31·생애 1회 50만(부부 100만)&nbsp;· 안내 수신 ≠ 공제 확정&nbsp;· 2017년생 자녀세액공제 제외</span></div>
-      </div>
-
-    </div>
-
-    <!-- 9 -->
-    <div class="section" id="s9">
-      <h2 class="sec-title"><span class="badge">9</span> 공식 자료 바로가기</h2>
-      <p class="sec-sub">세제는 해마다 바뀝니다. <strong>국세청 공식 안내와 12.31 기준 요건</strong>이 마지막 기준입니다.</p>
-      <div class="src-list">
-        <a class="src-item" href="https://www.nts.go.kr/nts/na/ntt/selectNttInfo.do?nttSn=1356780" target="_blank" rel="noopener">📋 국세청 — 연말정산 꼼꼼하게 챙겨서 혜택으로 돌려받으세요 (2026.12.16 보도참고자료)
-          <em>2026년 귀속 달라지는 세제 혜택 원문&nbsp;· 맞춤형 안내 82.7만 명&nbsp;· 2017년생 경과규정</em></a>
-        <a class="src-item" href="https://www.korea.kr/news/policyNewsView.do?newsId=148978036" target="_blank" rel="noopener">🏛️ 대한민국 정책브리핑 — 올해 달라진 연말정산 혜택 (2026.12.16)
-          <em>초2 피아노 학원비 공제&nbsp;· 주말부부 월세&nbsp;· 자녀 수별 카드 소득공제&nbsp;· 간소화 일정</em></a>
-        <a class="src-item" href="https://call.nts.go.kr/call/qna/selectQnaInfo.do?ctgId=CTG11906&amp;mi=1318" target="_blank" rel="noopener">📞 국세상담센터 — 월세액 세액공제 자주 묻는 Q&amp;A
-          <em>무주택 맞벌이 주말부부 요건&nbsp;· 부부 합산 1,000만 원 한도&nbsp;· 전입신고·계약서 주소 일치</em></a>
-        <a class="src-item" href="https://www.nts.go.kr/nts/cm/cntnts/cntntsView.do?cntntsId=7675&amp;mi=2304" target="_blank" rel="noopener">📘 국세청 — 연말정산 종합 안내
-          <em>공제·감면 요건&nbsp;· 신고 절차&nbsp;· 국세청 연말정산 안내자료</em></a>
-        <a class="src-item" href="https://www.law.go.kr/법령/조세특례제한법" target="_blank" rel="noopener">⚖️ 국가법령정보센터 — 조세특례제한법 제95조의2 (월세액 세액공제)
-          <em>부부 각각 공제&nbsp;· 부부 합산 연 1,000만 원 한도&nbsp;· 3자녀 이상 면적 완화</em></a>
-        <a class="src-item" href="https://www.law.go.kr/법령/소득세법" target="_blank" rel="noopener">⚖️ 국가법령정보센터 — 소득세법 제12조·제59조의2·제59조의4
-          <em>보육수당 비과세&nbsp;· 자녀세액공제 나이 요건&nbsp;· 교육비 세액공제</em></a>
-        <a class="src-item" href="https://www.hometax.go.kr" target="_blank" rel="noopener">📄 국세청 홈택스 — 연말정산 미리보기·간소화 서비스
-          <em>2027.1.15 간소화 서비스 개통 예정&nbsp;· 1.19 일괄제공 동의 기한</em></a>
-        <a class="src-item" href="https://call.nts.go.kr" target="_blank" rel="noopener">☎️ 국세상담센터 126 — 전국 어디서나 무료 상담
-          <em>연말정산 상담 단축번호: 126 → 1 → 5(간소화 상담) / 126 → 2 → 3(세법 상담)</em></a>
+        <div class="check-text"><strong>⑤ 신용카드 기본한도 자녀 수 반영 · 혼인·출산 안내 확인 · 2017년생 제외</strong>
+          <span>7,000만 이하 1명 350만·2명 이상 400만 · 7,000만 초과 1명 275만·2명 이상 300만 · 안내 수신 ≠ 공제 확정 · 2017년생 자녀세액공제 제외</span></div>
       </div>
     </div>
 
     <!-- 공식 사이트·문의처 -->
     <div class="section" id="official-contact">
       <h2 class="sec-title"><span class="badge">☎</span> 공식 사이트·문의처</h2>
-      <p class="sec-sub">신청·조회는 공식 사이트에서, 궁금한 점은 아래 공식 문의처로 확인하세요.</p>
-      <div class="src-list">
-        <a class="src-item" href="https://www.nts.go.kr" target="_blank" rel="noopener">🏛️ 국세청 — nts.go.kr
-          <em>2026년 귀속 연말정산 보도참고자료·종합 안내</em></a>
-        <a class="src-item" href="https://www.hometax.go.kr" target="_blank" rel="noopener">💻 국세청 홈택스 — hometax.go.kr
-          <em>연말정산 미리보기·간소화 서비스</em></a>
-        <a class="src-item" href="https://call.nts.go.kr" target="_blank" rel="noopener">☎️ 국세상담센터 126 — call.nts.go.kr
-          <em>연말정산 상담(126 → 1 → 5)·세법 상담(126 → 2 → 3)</em></a>
+      <p class="sec-sub">세제 안내는 공식 사이트에서, 문의는 공식 문의처로 확인하세요.</p>
+      <h3 class="sub-h">공식 사이트</h3>
+      <div class="site-grid">
+        <a class="site-btn" href="https://www.nts.go.kr" target="_blank" rel="noopener">
+          <span class="site-ico">🏛️</span>
+          <span class="site-name">국세청 — 2026년 귀속 연말정산</span>
+          <span class="site-host">nts.<wbr/>go.kr</span>
+        </a>
+        <a class="site-btn" href="https://www.hometax.go.kr" target="_blank" rel="noopener">
+          <span class="site-ico">💻</span>
+          <span class="site-name">국세청 홈택스 — 연말정산 미리보기·간소화</span>
+          <span class="site-host">hometax.<wbr/>go.kr</span>
+        </a>
+        <a class="site-btn" href="https://call.nts.go.kr" target="_blank" rel="noopener">
+          <span class="site-ico">☎️</span>
+          <span class="site-name">국세상담센터 126</span>
+          <span class="site-host">call.<wbr/>nts.<wbr/>go.kr</span>
+        </a>
       </div>
-      <a class="cta-btn" href="https://www.nts.go.kr" target="_blank" rel="noopener">🏛️ 국세청 바로가기</a>
-      <a class="cta-btn" href="https://www.hometax.go.kr" target="_blank" rel="noopener">💻 국세청 홈택스 바로가기</a>
-      <a class="cta-btn" href="https://call.nts.go.kr" target="_blank" rel="noopener">☎️ 국세상담센터 <span class="nw">126</span> 바로가기</a>
-      <a class="cta-btn" href="tel:126">📞 국세상담센터 <span class="nw">126</span> 바로 걸기</a>
-      <a class="cta-btn" href="https://www.nts.go.kr/nts/na/ntt/selectNttInfo.do?nttSn=1356780" target="_blank" rel="noopener">📋 국세청 <span class="nw">2026-12-16</span> 보도참고자료 보기</a>
-
-      <div class="tbl-note" style="margin-top:12px">
-        ☎ 국세상담센터 국번없이 <b class="nw">126</b> (평일 09:00~18:00, 유료)
+      <h3 class="sub-h">전화 문의처</h3>
+      <div class="tel-grid">
+        <a class="tel-card" href="tel:126">
+          <span class="tel-org">국세상담센터</span>
+          <span class="tel-num">126</span>
+        </a>
       </div>
+      <ul class="bullets">
+        <li><strong>국세청</strong> nts.go.kr — 보도참고자료·종합 안내 · <a href="https://www.nts.go.kr/nts/na/ntt/selectNttInfo.do?nttSn=1356780" target="_blank" rel="noopener" style="color:var(--accent);font-weight:800">2026-12-16 보도참고자료</a> · <strong>홈택스</strong> hometax.go.kr — 연말정산 미리보기·간소화 서비스(2027.1.15 간소화 서비스 개통 예정 · 1.19 일괄제공 동의 기한)</li>
+        <li><strong>국세상담센터 126</strong> — 전국 어디서나 무료 상담 · 연말정산 상담 단축번호: 126 → 1 → 5(간소화 상담) / 126 → 2 → 3(세법 상담)</li>
+        <li><strong>공식 자료</strong> — <a href="https://www.korea.kr/news/policyNewsView.do?newsId=148978036" target="_blank" rel="noopener" style="color:var(--accent);font-weight:800">대한민국 정책브리핑(2026.12.16)</a> · <a href="https://call.nts.go.kr/call/qna/selectQnaInfo.do?ctgId=CTG11906&mi=1318" target="_blank" rel="noopener" style="color:var(--accent);font-weight:800">국세상담센터 월세액 세액공제 Q&amp;A</a> · <a href="https://www.nts.go.kr/nts/cm/cntnts/cntntsView.do?cntntsId=7675&mi=2304" target="_blank" rel="noopener" style="color:var(--accent);font-weight:800">국세청 연말정산 종합 안내</a> · <a href="https://www.law.go.kr/법령/조세특례제한법" target="_blank" rel="noopener" style="color:var(--accent);font-weight:800">조세특례제한법 제95조의2(월세액 세액공제)</a> · <a href="https://www.law.go.kr/법령/소득세법" target="_blank" rel="noopener" style="color:var(--accent);font-weight:800">소득세법 제12조·제59조의2·제59조의4</a></li>
+      </ul>
+      <p class="tbl-note">☎ 국세상담센터 국번없이 126 (평일 09:00~18:00, 유료)</p>
     </div>
 
     <div class="social-row">
@@ -742,11 +809,7 @@
     <a class="cta-sub" href="https://honeytipbox.github.io/">🏠 꿀팁저장소 가이드 모음으로 돌아가기</a>
 
     <p class="footnote">
-      출처: 국세청 2026-12-16 보도참고자료(원천세과, <span class="nw">nttSn=1356780</span>)&nbsp;· 대한민국 정책브리핑(2026-12-16)&nbsp;·
-      국세상담센터 월세액 세액공제 Q&amp;A&nbsp;· 국세청 연말정산 종합 안내&nbsp;· 국가법령정보센터 소득세법·조세특례제한법 —
-      2026.12.21 확인 기준, 2026년 귀속(2027년 초 연말정산) 안내입니다.
-      괄호 안 경과규정·12.31 기준 요건은 국세청 공식 안내문과 회사 인사팀 안내를 마지막 기준으로 확인하세요.
-      이 페이지는 정보 안내이며 개별 세무 자문이 아닙니다.
+      출처: 국세청 2026-12-16 보도참고자료(원천세과, nttSn=1356780) · 대한민국 정책브리핑(2026-12-16) · 국세상담센터 월세액 세액공제 Q&A · 국세청 연말정산 종합 안내 · 국가법령정보센터 소득세법·조세특례제한법 — 2026.12.21 확인 기준, 2026년 귀속(2027년 초 연말정산) 안내입니다. 괄호 안 경과규정·12.31 기준 요건은 국세청 공식 안내문과 회사 인사팀 안내를 마지막 기준으로 확인하세요. 이 페이지는 정보 안내이며 개별 세무 자문이 아닙니다.
     </p>
   </div>
 
@@ -770,6 +833,178 @@
         try { localStorage.setItem(el.getAttribute('data-key'), done ? '1' : '0'); } catch (e) {}
       };
     })();
+  
+  </script>
+  <!-- [v3 공통] 표 돋보기(확대) 모달 — 모바일(≤767px) 전용. 24개 가이드 공통 블록 -->
+  <script>
+    (function () {
+      function initTipTableZoom() {
+        var view = document.querySelector('.wrap');
+        if (!view) return;
+        var tables = view.querySelectorAll('table');
+        if (!tables.length) return;
+
+        var mq = window.matchMedia ? window.matchMedia('(max-width: 767px)') : null;
+        function isMobile() {
+          return mq ? mq.matches : window.innerWidth <= 767;
+        }
+
+        function decorateTables() {
+          var mobile = isMobile();
+          for (var i = 0; i < tables.length; i++) {
+            var tb = tables[i];
+            var prev = tb.previousElementSibling;
+            var hasHint = !!(prev && prev.className === 'tip-table-hint');
+            if (mobile) {
+              if (!tb.hasAttribute('tabindex')) tb.setAttribute('tabindex', '0');
+              tb.setAttribute('role', 'button');
+              tb.setAttribute('aria-label', '표 확대해서 보기');
+              if (!tb.getAttribute('title')) tb.setAttribute('title', '표를 누르면 크게 볼 수 있어요');
+              if (!hasHint) {
+                var hint = document.createElement('div');
+                hint.className = 'tip-table-hint';
+                hint.textContent = '🔍 표를 누르면 크게 볼 수 있어요';
+                tb.parentNode.insertBefore(hint, tb);
+              }
+            } else {
+              tb.removeAttribute('tabindex');
+              tb.removeAttribute('role');
+              tb.removeAttribute('aria-label');
+              if (tb.getAttribute('title') === '표를 누르면 크게 볼 수 있어요') tb.removeAttribute('title');
+              if (hasHint) prev.parentNode.removeChild(prev);
+            }
+          }
+        }
+
+        decorateTables();
+
+        var modal = document.getElementById('tipTableModal');
+        if (!modal) {
+          modal = document.createElement('div');
+          modal.id = 'tipTableModal';
+          modal.className = 'tip-table-modal';
+          modal.setAttribute('role', 'dialog');
+          modal.setAttribute('aria-modal', 'true');
+          modal.setAttribute('aria-labelledby', 'tipTableModalTitle');
+          modal.hidden = true;
+          modal.innerHTML =
+            '<div class="tip-table-modal-card" role="document">' +
+              '<div class="tip-table-modal-head">' +
+                '<strong class="tip-table-modal-title" id="tipTableModalTitle">🔍 표 확대 보기</strong>' +
+                '<div class="tip-table-modal-tools">' +
+                  '<button type="button" class="tip-table-modal-zoom" data-tip-zoom="-1" aria-label="글자 작게">A−</button>' +
+                  '<button type="button" class="tip-table-modal-zoom" data-tip-zoom="1" aria-label="글자 크게">A+</button>' +
+                  '<button type="button" class="tip-table-modal-close" aria-label="확대 보기 닫기">✕ 닫기</button>' +
+                '</div>' +
+              '</div>' +
+              '<div class="tip-table-modal-body" tabindex="0"></div>' +
+            '</div>';
+          document.body.appendChild(modal);
+        }
+
+        var body = modal.querySelector('.tip-table-modal-body');
+        var closeBtn = modal.querySelector('.tip-table-modal-close');
+        var zoomSteps = [1, 1.25, 1.5, 1.8];
+        var zoomIndex = 0;
+        var lastFocus = null;
+
+        function applyZoom() {
+          body.style.setProperty('--tip-zoom', String(zoomSteps[zoomIndex]));
+          var btns = modal.querySelectorAll('.tip-table-modal-zoom');
+          for (var i = 0; i < btns.length; i++) {
+            var dir = parseInt(btns[i].getAttribute('data-tip-zoom'), 10);
+            btns[i].disabled = (dir < 0 && zoomIndex === 0) || (dir > 0 && zoomIndex === zoomSteps.length - 1);
+          }
+        }
+
+        function openModal(srcTable) {
+          if (!isMobile()) return;
+          body.innerHTML = '';
+          body.scrollTop = 0;
+          body.scrollLeft = 0;
+          var clone = srcTable.cloneNode(true);
+          clone.removeAttribute('id');
+          clone.removeAttribute('title');
+          clone.removeAttribute('tabindex');
+          clone.removeAttribute('role');
+          clone.removeAttribute('aria-label');
+          if (clone.classList) clone.classList.remove('stack', 'oneline'); /* 모달 안에서는 카드형이 아닌 원본 표 그대로 */
+          body.appendChild(clone);
+          zoomIndex = 0;
+          applyZoom();
+          lastFocus = document.activeElement;
+          modal.hidden = false;
+          document.body.classList.add('tip-table-modal-open');
+          closeBtn.focus();
+        }
+
+        function closeModal() {
+          if (modal.hidden) return;
+          modal.hidden = true;
+          document.body.classList.remove('tip-table-modal-open');
+          body.innerHTML = '';
+          if (lastFocus && lastFocus.focus) lastFocus.focus();
+        }
+
+        view.addEventListener('click', function (e) {
+          if (!isMobile()) return;
+          var t = e.target;
+          if (e.target && e.target.closest && e.target.closest('a, button, input, select, textarea')) return;
+          while (t && t !== view && t.tagName !== 'TABLE') t = t.parentNode;
+          if (!t || t.tagName !== 'TABLE') return;
+          if (window.getSelection && String(window.getSelection()).length > 0) return;
+          e.preventDefault();
+          openModal(t);
+        });
+
+        view.addEventListener('keydown', function (e) {
+          if (!isMobile()) return;
+          if (e.key !== 'Enter' && e.key !== ' ') return;
+          if (e.target && e.target.tagName === 'TABLE') {
+            e.preventDefault();
+            openModal(e.target);
+          }
+        });
+
+        modal.addEventListener('click', function (e) {
+          if (e.target === modal) { closeModal(); return; }
+          var zb = e.target.closest ? e.target.closest('[data-tip-zoom]') : null;
+          if (zb) {
+            var dir = parseInt(zb.getAttribute('data-tip-zoom'), 10);
+            zoomIndex = Math.max(0, Math.min(zoomSteps.length - 1, zoomIndex + dir));
+            applyZoom();
+            return;
+          }
+          if (e.target.closest && e.target.closest('.tip-table-modal-close')) closeModal();
+        });
+
+        document.addEventListener('keydown', function (e) {
+          if (e.key === 'Escape' && !modal.hidden) {
+            e.preventDefault();
+            closeModal();
+          }
+        });
+
+        function onViewportChange() {
+          if (!isMobile()) closeModal();
+          decorateTables();
+        }
+
+        if (mq) {
+          if (mq.addEventListener) mq.addEventListener('change', onViewportChange);
+          else if (mq.addListener) mq.addListener(onViewportChange);
+        } else {
+          window.addEventListener('resize', onViewportChange);
+        }
+      }
+
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', initTipTableZoom);
+      } else {
+        initTipTableZoom();
+      }
+    })();
+  
   </script>
   <script src="/font-ctrl.js"></script>
 </body>

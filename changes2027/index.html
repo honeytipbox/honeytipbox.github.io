@@ -20,8 +20,24 @@
   <meta name="twitter:title" content="2027년 1월 1일부터 바뀌는 20가지 — 월세 1,400만·근로장려금 360만·최저임금 10,700원" />
   <meta name="twitter:description" content="2027년 1월 1일부터 시행·적용되는 제도 20가지를 공식 자료로 확인해 정리. 쇼츠에서 다룬 12가지 표시." />
   <meta name="twitter:image" content="https://honeytipbox.github.io/og/og-changes2027.png" />
+  
   <style>
+    /* ════════════════════════════════════════════════════════════════
+       꿀팁저장소 웹가이드 v3 "다이어트" 공통 모듈
+       — hidden-money 시범 적용. 24개 가이드 일괄 적용용으로 모듈화.
+       ▶ 가이드별 교체 항목: :root 색상 토큰(강조색 등)과 본문 콘텐츠뿐.
+       ▶ 목차
+         1) 디자인 토큰 (색 · 타입 · 간격)
+         2) 공통 줄맞춤 (왼쪽 정렬 · word-break:keep-all · 1.65 · pretty/balance)
+         3) 간격 규칙 (섹션 18px · 제목-본문 · 박스)
+         4) 표 규칙 (숫자·금액 열 오른쪽 정렬 = .num)
+         5) 버튼 모듈 (공식 사이트 2×2 그리드 · 전화 카드 2열)
+         6) 본문 컴포넌트 (섹션·박스·스텝·KPI·요약·체크리스트)
+         7) 반응형 (≤400px / ≤480px 표 스택) · font-ctrl 확대 보정
+         8) 표 돋보기(확대) 모달 — 모바일(≤767px) 전용 · 24개 가이드 공통
+       ════════════════════════════════════════════════════════════════ */
     :root {
+      /* ── 1) 색상 토큰 ── */
       --bg: #0f172a;
       --card: #1e293b;
       --card-soft: #26334a;
@@ -33,29 +49,56 @@
       --blue: #38bdf8;
       --mint: #72f5b8;
       --red: #fb7185;
+
+      /* ── 1) [v3 공통] 타입 토큰 ── */
+      --fs-body: 21px;        /* 본문 기본 (≤400px: 20px) */
+      --lh-body: 1.65;        /* 본문 행간 — 전 가이드 공통 */
+      --lh-title: 1.38;       /* 제목 행간 */
+      --lh-tight: 1.45;       /* 카드·목록 행간 */
+
+      /* ── 1) [v3 공통] 간격 토큰 ── */
+      --gap-section: 18px;    /* 섹션 사이 간격 (고정) */
+      --gap-title: 12px;      /* 섹션 제목 → 바로 아래 본문 */
+      --gap-sub-top: 22px;    /* 소제목(h3) 위 간격 */
+      --gap-sub-bottom: 10px; /* 소제목(h3) 아래 간격 */
+      --gap-box: 14px;        /* 문단·표·박스 사이 간격 */
+      --gap-item: 10px;       /* 카드·행 목록 사이 간격 */
+      --pad-section: 22px 19px;
+      --radius: 18px;
+      --radius-sm: 13px;
+      --radius-xs: 9px;
     }
+
     * { box-sizing: border-box; margin: 0; padding: 0; }
     html { -webkit-text-size-adjust: 100%; }
     body {
       font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", "Noto Sans KR", sans-serif;
       background: var(--bg);
       color: var(--text);
-      font-size: 21.5px;
-      line-height: 1.72;
+      font-size: var(--fs-body);
+      line-height: var(--lh-body);
       padding: 26px 16px 60px;
       -webkit-font-smoothing: antialiased;
       word-break: keep-all;
       overflow-wrap: break-word;
     }
-    .wrap { max-width: 560px; margin: 0 auto; }
+    .wrap { max-width: 560px; margin: 0 auto; text-align: left; }
 
-    .brand {
-      display: inline-flex; align-items: center; gap: 8px;
-      background: rgba(250, 204, 21, 0.14);
-      border: 1px solid rgba(250, 204, 21, 0.35);
-      color: var(--accent); font-size: 17px; font-weight: 700;
-      padding: 8px 15px; border-radius: 999px; margin-bottom: 16px;
+    /* ── 2) [v3 공통] 줄맞춤 규칙 ────────────────────────────────────
+       모든 본문 왼쪽 정렬 · 어절 단위 줄바꿈(keep-all) · 행간 1.65
+       문단은 text-wrap:pretty, 제목은 text-wrap:balance */
+    .wrap p, .wrap li, .wrap td, .wrap th, .wrap .sum-meta, .wrap .cap,
+    .wrap .check-text strong, .wrap .check-text span, .wrap .tel-org,
+    .wrap .site-name, .wrap .site-host {
+      word-break: keep-all;
+      line-height: var(--lh-body);
+      text-wrap: pretty;
     }
+    .wrap h1, .wrap h2, .wrap h3, .wrap .sec-title, .wrap .sub-h {
+      text-wrap: balance;
+    }
+
+    /* 상단 링크 */
     .hub-top {
       display: flex; width: fit-content; align-items: center; gap: 6px;
       background: var(--card-soft); border: 1px solid var(--border);
@@ -63,104 +106,141 @@
       padding: 10px 16px; border-radius: 999px; margin-bottom: 16px;
     }
     .hub-top:active { background: #33425c; }
-    h1 { font-size: clamp(30px, 9.2vw, 36px); font-weight: 800; line-height: 1.34; letter-spacing: -0.02em; margin-bottom: 16px; }
+    h1 { font-size: clamp(32px, 8.8vw, 40px); font-weight: 800; line-height: 1.34; letter-spacing: -0.02em; margin-bottom: 14px; }
     h1 span { color: var(--accent); }
-    .lead { font-size: 21px; color: var(--muted); margin-bottom: 20px; }
+    .lead { font-size: 21px; color: var(--muted); margin-bottom: 18px; }
     .lead strong { color: #fff; }
 
+    .dday-pill {
+      display: inline-flex; align-items: center; gap: 9px;
+      background: rgba(250, 204, 21, 0.13); border: 1px solid rgba(250, 204, 21, 0.5);
+      color: #fef9c3; font-size: 19px; font-weight: 800; line-height: 1.4;
+      padding: 10px 17px; border-radius: 999px; margin-bottom: 18px;
+    }
+    .dday-pill .dot {
+      width: 9px; height: 9px; border-radius: 50%;
+      background: var(--accent); box-shadow: 0 0 0 4px rgba(250, 204, 21, 0.2); flex-shrink: 0;
+    }
+
+    /* 30초 요약 (hero-stat) */
     .hero-stat {
       background: linear-gradient(135deg, #1e293b 0%, #3b2a0e 100%);
-      border: 2px solid var(--accent); border-radius: 18px;
-      padding: 22px 20px; margin-bottom: 22px;
+      border: 2px solid var(--accent); border-radius: var(--radius);
+      padding: 20px 18px; margin-bottom: var(--gap-section);
     }
-    .hero-stat .label { font-size: 18px; color: var(--accent); font-weight: 800; margin-bottom: 9px; }
-    .hero-stat .big { font-size: clamp(31px, 9.4vw, 37px); font-weight: 900; color: #fff; margin-bottom: 12px; letter-spacing: -0.02em; line-height: 1.26; }
-    .hero-stat .sub { font-size: 20px; color: var(--muted); }
-    .hero-stat .sub strong { color: #fde68a; }
+    .hero-stat .label { font-size: 19px; color: var(--accent); font-weight: 900; margin-bottom: 10px; letter-spacing: 0.01em; }
+    .sum-list { display: flex; flex-direction: column; gap: var(--gap-item); }
 
-    .quicknav { display: flex; flex-wrap: wrap; gap: 9px; margin-bottom: 22px; }
-    .quicknav a {
-      display: inline-block; text-decoration: none; font-size: 19px; font-weight: 800;
-      color: var(--text); background: var(--card-soft); border: 1px solid var(--border);
-      border-radius: 999px; padding: 11px 17px;
+    /* ── 3) [v3 공통] 간격 규칙 ──────────────────────────────────── */
+    .section {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: var(--pad-section);
+      margin-bottom: var(--gap-section);
     }
-    .quicknav a:active { background: #33425c; }
-
-    .section { background: var(--card); border: 1px solid var(--border); border-radius: 18px; padding: 22px 19px; margin-bottom: 18px; }
-    .sec-title { font-size: 27px; font-weight: 800; margin-bottom: 15px; display: flex; align-items: flex-start; gap: 10px; line-height: 1.38; text-wrap: balance; }
+    h2.sec-title {
+      font-size: 25px; font-weight: 800; line-height: var(--lh-title);
+      margin: 0 0 var(--gap-title); display: flex; align-items: flex-start; gap: 10px;
+    }
+    h2.sec-title + p.sec-sub { margin-top: 0; }
     .sec-title .badge {
       display: inline-flex; align-items: center; justify-content: center; min-width: 35px; height: 35px;
-      border-radius: 9px; background: var(--accent); color: #0f172a; font-size: 19px; font-weight: 900; flex-shrink: 0; margin-top: 3px;
+      border-radius: var(--radius-xs); background: var(--accent); color: #0f172a; font-size: 19px; font-weight: 900; flex-shrink: 0; margin-top: 3px;
     }
-    .sec-sub { font-size: 20px; color: var(--muted); margin: -2px 0 16px; }
+    .sec-sub { font-size: 20px; color: var(--muted); margin: 0 0 var(--gap-box); }
     .sec-sub strong { color: #fff; }
+    p { font-size: inherit; }
 
-    .sub-h { font-size: 23px; font-weight: 800; color: #fff; margin: 24px 0 12px; line-height: 1.45; display: flex; align-items: flex-start; gap: 9px; }
+    h3.sub-h {
+      font-size: 22px; font-weight: 800; color: #fff;
+      margin: var(--gap-sub-top) 0 var(--gap-sub-bottom);
+      line-height: var(--lh-title); display: flex; align-items: flex-start; gap: 9px;
+    }
     .sub-h::before { content: ""; width: 5px; height: 21px; border-radius: 2px; background: var(--accent); flex-shrink: 0; margin-top: 8px; }
 
-    ul.bullets { list-style: none; display: flex; flex-direction: column; gap: 12px; }
-    ul.bullets li { font-size: 21px; line-height: 1.7; padding-left: 20px; position: relative; }
+    /* ── 6) 본문 컴포넌트 ── */
+    .sum-item {
+      background: var(--card-soft); border: 1px solid var(--border);
+      border-radius: var(--radius-sm); padding: 14px 14px;
+      display: flex; align-items: flex-start; gap: 10px;
+    }
+    .sum-num {
+      font-size: 19px; font-weight: 900; color: #0f172a; background: var(--accent);
+      border-radius: 7px; padding: 2px 9px; flex-shrink: 0; margin-top: 2px; line-height: 1.4;
+    }
+    .sum-body { min-width: 0; }
+    .sum-name { font-size: 21px; font-weight: 800; color: #fff; line-height: var(--lh-tight); margin-bottom: 3px; }
+    .sum-money { font-size: 24px; font-weight: 900; color: var(--accent); line-height: 1.35; }
+    .sum-meta { font-size: 19px; color: var(--muted); }
+    .sum-meta b { color: #fff; }
+
+    ul.bullets { list-style: none; display: flex; flex-direction: column; gap: 9px; }
+    ul.bullets li { font-size: 20px; padding-left: 20px; position: relative; }
     ul.bullets li::before { content: "•"; color: var(--accent); font-weight: 900; position: absolute; left: 0; top: 0; }
     ul.bullets strong { color: #fff; }
 
-    ol.steps { list-style: none; counter-reset: st; display: flex; flex-direction: column; gap: 11px; }
-    ol.steps li { counter-increment: st; position: relative; padding-left: 43px; font-size: 20px; line-height: 1.65; }
+    ol.steps { list-style: none; counter-reset: st; display: flex; flex-direction: column; gap: 9px; margin-bottom: var(--gap-box); }
+    ol.steps li { counter-increment: st; position: relative; padding-left: 43px; font-size: 20px; }
     ol.steps li::before {
       content: counter(st); position: absolute; left: 0; top: 2px;
       width: 30px; height: 30px; border-radius: 8px;
       background: rgba(250, 204, 21, 0.16); border: 1px solid rgba(250, 204, 21, 0.5);
       color: var(--accent); font-size: 17px; font-weight: 900;
       display: flex; align-items: center; justify-content: center;
+      line-height: 1;
     }
     ol.steps li strong { color: #fff; }
 
-    .kpi { background: var(--card-soft); border: 1px solid var(--border); border-radius: 14px; padding: 18px 16px; margin-bottom: 16px; }
-    .kpi .num { font-size: 34px; font-weight: 900; color: var(--accent); line-height: 1.3; letter-spacing: -0.02em; margin-bottom: 9px; }
-    .kpi .num small { font-size: 22px; font-weight: 800; color: var(--text); margin-left: 7px; letter-spacing: 0; }
-    .kpi .cap { font-size: 20px; color: var(--muted); font-weight: 700; line-height: 1.68; }
+    .kpi { background: var(--card-soft); border: 1px solid var(--border); border-radius: 14px; padding: 16px 15px; margin-bottom: var(--gap-box); }
+    .kpi .num { font-size: 31px; font-weight: 900; color: var(--accent); line-height: 1.3; letter-spacing: -0.02em; margin-bottom: 8px; text-wrap: balance; }
+    .kpi .num small { display: block; font-size: 21px; font-weight: 800; color: var(--text); margin: 4px 0 0 0; letter-spacing: 0; line-height: 1.4; }
+    .kpi .cap { font-size: 20px; color: var(--muted); font-weight: 600; }
     .kpi .cap strong { color: #fff; }
 
-    .sum-list { display: flex; flex-direction: column; gap: 10px; }
-    .sum-item { background: var(--card-soft); border: 1px solid var(--border); border-radius: 14px; padding: 16px; }
-    .sum-top { display: flex; align-items: flex-start; gap: 9px; margin-bottom: 6px; }
-    .sum-num { font-size: 19px; font-weight: 900; color: #0f172a; background: var(--accent); border-radius: 7px; padding: 2px 10px; flex-shrink: 0; margin-top: 2px; }
-    .sum-name { font-size: 22px; font-weight: 800; color: #fff; line-height: 1.4; }
-    .sum-money { font-size: 24px; font-weight: 900; color: var(--accent); margin-bottom: 5px; line-height: 1.35; }
-    .sum-meta { font-size: 19px; color: var(--muted); line-height: 1.65; }
-    .sum-meta b { color: #fff; }
-
-    .tbl-wrap { overflow-x: auto; margin: 0 -4px 4px; }
+    /* ── 4) [v3 공통] 표 규칙 ───────────────────────────────────────
+       · 표 숫자·금액·시간 열은 th.num / td.num 으로 오른쪽 정렬(모바일 스택 시 왼쪽)
+       · 모바일(≤480px)에서는 .stack 표가 제목 위·내용 아래 카드형 행으로 쌓임 */
+    .tbl-wrap { overflow-x: auto; margin: 0 -4px var(--gap-box); }
     table.tbl { width: 100%; border-collapse: collapse; font-size: 19px; }
-    table.tbl th, table.tbl td { padding: 14px 7px; border-bottom: 1px solid var(--border); text-align: left; vertical-align: top; line-height: 1.62; }
+    table.tbl th, table.tbl td { padding: 12px 7px; border-bottom: 1px solid var(--border); text-align: left; vertical-align: top; }
     table.tbl th { font-size: 18.5px; font-weight: 800; color: var(--muted); background: var(--card-soft); }
-    table.tbl td:first-child, table.tbl th:first-child { padding-left: 9px; padding-right: 4px; min-width: 5.4em; }
+    table.tbl td:first-child, table.tbl th:first-child { padding-left: 9px; padding-right: 4px; }
+    table.tbl th.num, table.tbl td.num { text-align: right; font-variant-numeric: tabular-nums; }
     table.tbl td b { color: #fff; }
     table.tbl td .gold { color: var(--accent); font-weight: 800; }
     table.tbl td .cy { color: var(--blue); font-weight: 800; }
     table.tbl td .kill { color: #fecdd3; font-weight: 800; }
     table.tbl td .live { color: #86efac; font-weight: 800; }
-    table.tbl td .old { color: #a7b4c6; text-decoration: line-through; }
+    table.tbl small { font-size: 17px; color: var(--muted); font-weight: 600; line-height: 1.5; display: inline-block; }
+    table.tbl tr:last-child td { border-bottom: none; }
     .nw { white-space: nowrap; }
-    .tbl-note { font-size: 18px; color: #b9c5d4; line-height: 1.65; margin-top: 12px; }
+    .tbl-note { font-size: 18px; color: #b9c5d4; margin-top: 10px; }
 
-    .cmp-grid { display: grid; grid-template-columns: 1fr; gap: 10px; }
-    .cmp-card { display: flex; flex-direction: column; background: var(--card-soft); border: 1px solid var(--border); border-radius: 14px; overflow: hidden; }
-    .cmp-head { font-size: 20px; font-weight: 900; color: var(--text); padding: 12px 14px; background: rgba(148, 163, 184, 0.12); border-bottom: 2px solid var(--border); }
-    .cmp-card.yes { border-color: rgba(34, 197, 94, 0.5); }
-    .cmp-card.yes .cmp-head { color: #86efac; background: rgba(34, 197, 94, 0.14); border-bottom-color: rgba(34, 197, 94, 0.6); }
-    .cmp-body { padding: 14px 14px 15px; display: flex; flex-direction: column; gap: 13px; }
-    .cmp-body p { font-size: 19.5px; line-height: 1.6; color: var(--muted); }
-    .cmp-body p b { color: #fff; }
-
-    .warn-box { margin-top: 18px; background: rgba(251, 113, 133, 0.12); border: 1px solid rgba(251, 113, 133, 0.5); border-radius: 14px; padding: 18px 17px; font-size: 20px; line-height: 1.7; }
+    .warn-box { margin-top: var(--gap-box); background: rgba(251, 113, 133, 0.12); border: 1px solid rgba(251, 113, 133, 0.5); border-radius: 14px; padding: 16px 16px; font-size: 20px; }
     .warn-box strong { color: #fecdd3; }
-    .ok-box { margin-top: 18px; background: rgba(56, 189, 248, 0.1); border: 1px solid rgba(56, 189, 248, 0.5); border-radius: 14px; padding: 18px 17px; font-size: 20px; line-height: 1.7; }
+    .amber-box { margin-top: var(--gap-box); background: rgba(250, 204, 21, 0.1); border: 1px solid rgba(250, 204, 21, 0.55); border-radius: 14px; padding: 16px 16px; font-size: 20px; }
+    .amber-box strong { color: #fef08a; }
+    .ok-box { margin-top: var(--gap-box); background: rgba(56, 189, 248, 0.1); border: 1px solid rgba(56, 189, 248, 0.5); border-radius: 14px; padding: 16px 16px; font-size: 20px; }
     .ok-box strong { color: #bae6fd; }
 
+    .tag-unknown {
+      display: inline-block; font-size: 17px; font-weight: 800; line-height: 1.4;
+      color: #fde68a; background: rgba(250, 204, 21, 0.14);
+      border: 1px dashed rgba(250, 204, 21, 0.7); border-radius: 7px;
+      padding: 0 8px; white-space: nowrap; vertical-align: baseline;
+      margin-right: 4px;
+    }
+    .tag-confirmed {
+      display: inline-block; font-size: 17px; font-weight: 800; line-height: 1.4;
+      color: #bbf7d0; background: rgba(34, 197, 94, 0.14);
+      border: 1px solid rgba(34, 197, 94, 0.55); border-radius: 7px;
+      padding: 0 8px; white-space: nowrap; vertical-align: baseline;
+      margin-right: 4px;
+    }
+
     .check-item {
-      display: flex; align-items: flex-start; gap: 14px; padding: 16px; border-radius: 13px;
-      background: var(--card-soft); border: 1px solid var(--border); margin-bottom: 10px; cursor: pointer;
-      transition: all 0.15s ease;
+      display: flex; align-items: flex-start; gap: 14px; padding: 15px; border-radius: var(--radius-sm);
+      background: var(--card-soft); border: 1px solid var(--border); margin-bottom: var(--gap-item); cursor: pointer;
+      transition: all 0.15s ease; -webkit-tap-highlight-color: transparent;
     }
     .check-item:last-of-type { margin-bottom: 0; }
     .check-item.done { border-color: var(--green); background: rgba(34, 197, 94, 0.12); }
@@ -171,8 +251,9 @@
     }
     .check-item.done .check-box { background: var(--green); border-color: var(--green); color: #052e16; }
     .check-text { min-width: 0; }
-    .check-text strong { display: block; font-size: 21px; margin-bottom: 4px; line-height: 1.5; }
-    .check-text span { font-size: 19px; color: var(--muted); line-height: 1.6; display: block; }
+    .check-text strong { display: block; font-size: 20px; margin-bottom: 3px; }
+    .check-text span { font-size: 18.5px; color: var(--muted); display: block; }
+    .check-text span b { color: var(--text); }
 
     .cta-btn {
       display: block; width: 100%; text-align: center; background: var(--accent); color: #0f172a;
@@ -185,39 +266,120 @@
     .cta-btn:active { filter: brightness(0.94); }
     .cta-sub:active { background: #33425c; }
 
-    .src-list { display: flex; flex-direction: column; gap: 10px; }
-    .src-item {
-      display: block; text-decoration: none; background: var(--card-soft); border: 1px solid var(--border);
-      border-radius: 13px; padding: 16px 17px; color: var(--text); font-size: 20px; font-weight: 800; line-height: 1.5;
+    /* ── 5) [v3 공통] 버튼 모듈 ─────────────────────────────────────
+       5-a) 공식 사이트 버튼 : 2열 그리드(2×2) · 진한 노란(#facc15) 버튼
+       5-b) 전화 문의처      : 2열 카드 (기관명 작게 위 · 번호 크게 아래) · 연노랑 재질(rgba(250,204,21,.12) 배경) 전화 카드
+       → 24개 가이드 공통. 가이드마다 항목만 교체해 그대로 재사용한다. */
+    .site-grid {
+      display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px; margin-bottom: var(--gap-box);
     }
-    .src-item:active { background: #33425c; }
-    .src-item em { display: block; font-style: normal; font-size: 18px; color: var(--muted); font-weight: 500; margin-top: 5px; line-height: 1.6; }
+    .site-btn {
+      box-sizing: border-box; word-break: keep-all; min-width: 0;
+      display: flex; flex-direction: column; align-items: flex-start; gap: 2px;
+      text-decoration: none; text-align: left;
+      background: var(--accent); color: #0f172a;
+      border: 1px solid var(--accent); border-radius: var(--radius-sm);
+      padding: 12px 13px;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .site-btn .site-ico { font-size: 20px; line-height: 1.25; }
+    .site-btn .site-name { font-size: var(--site-name-size, 19px); font-weight: 900; line-height: var(--lh-tight); }
+    .site-btn .site-host { font-size: var(--site-host-size, 15px); font-weight: 700; line-height: 1.35; color: #3f3206; overflow-wrap: anywhere; }
+    .site-btn:active { filter: brightness(0.94); }
+
+    .tel-grid {
+      display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px; margin-bottom: var(--gap-box);
+    }
+    .tel-card {
+      box-sizing: border-box; word-break: keep-all; min-width: 0;
+      display: flex; flex-direction: column; justify-content: center; gap: 3px;
+      text-decoration: none; text-align: left;
+      background: rgba(250, 204, 21, 0.12); border: 1px solid rgba(250, 204, 21, 0.4);
+      border-radius: var(--radius-sm); padding: 12px 13px;
+      -webkit-tap-highlight-color: transparent;
+      transition: background-color 0.15s ease, border-color 0.15s ease, filter 0.1s ease;
+    }
+    @media (hover: hover) {
+      .tel-card:hover { background: rgba(250,204,21,.18); border-color: rgba(250,204,21,.55); }
+    }
+    .tel-card:active { background: rgba(250,204,21,.24); border-color: var(--accent); }
+    .tel-card:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+    .tel-org { font-size: var(--tel-org-size, 16px); font-weight: 700; color: var(--muted); line-height: 1.35; }
+    .tel-num {
+      font-size: var(--tel-num-size, 22px); font-weight: 900; color: var(--accent);
+      line-height: 1.25; letter-spacing: -0.01em; white-space: nowrap; font-variant-numeric: tabular-nums;
+    }
+
+    /* 버튼 모듈 크기 변수: 기본(390~400px) → font-ctrl 모드별 보정 */
+    .wrap {
+      --site-name-size: 18.5px;
+      --site-host-size: 14.5px;
+      --tel-org-size: 15.5px;
+      --tel-num-size: 21px;
+    }
+    html[data-htb-font="md"] .wrap {
+      --site-name-size: 17.5px;
+      --site-host-size: 14px;
+      --tel-org-size: 15px;
+      --tel-num-size: 19px;
+    }
+    html[data-htb-font="lg"] .wrap {
+      --site-name-size: 15.5px;
+      --site-host-size: 13px;
+      --tel-org-size: 14px;
+      --tel-num-size: 16.5px;
+    }
+    html[data-htb-font="md"] .wrap .site-btn,
+    html[data-htb-font="lg"] .wrap .site-btn,
+    html[data-htb-font="md"] .wrap .tel-card,
+    html[data-htb-font="lg"] .wrap .tel-card { padding: 11px 10px; }
 
     .social-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 14px; }
     .social-btn {
-      display: block; text-align: center; padding: 13px 6px; border-radius: 13px; background: var(--card);
+      display: block; text-align: center; padding: 13px 4px; border-radius: 13px; background: var(--card);
       border: 1px solid var(--border); color: var(--text); font-size: 17px; font-weight: 800; text-decoration: none; line-height: 1.35;
+      min-width: 0;
     }
-    .social-btn em { display: block; font-style: normal; font-size: 15px; color: #b9c5d4; font-weight: 500; margin-top: 3px; }
-    .footnote { margin-top: 24px; font-size: 17.5px; color: #b9c5d4; line-height: 1.7; }
+    .social-btn em { display: block; font-style: normal; font-size: 17px; letter-spacing: -0.01em; color: #b9c5d4; font-weight: 500; margin-top: 3px; overflow-wrap: normal; }
+    .footnote { margin-top: 24px; font-size: 17.5px; color: #b9c5d4; }
 
+    /* ── 7) 반응형 ── */
     @media (max-width: 400px) {
-      body { padding: 22px 13px 52px; font-size: 21px; }
+      body { padding: 22px 13px 52px; font-size: 20px; }
       .lead { font-size: 20px; }
-      .hero-stat { padding: 20px 16px; }
-      .kpi { padding: 17px 14px; }
-      .kpi .num { font-size: 31px; }
+      .hero-stat { padding: 18px 15px; }
+      .kpi { padding: 15px 14px; }
+      .kpi .num { font-size: 29px; }
+      .section { padding: 20px 15px; }
+      h2.sec-title { font-size: 24px; }
+      h3.sub-h { font-size: 21px; }
+      .sum-name { font-size: 20px; }
+      .sum-meta { font-size: 18.5px; }
       table.tbl { font-size: 18.5px; }
       table.tbl th { font-size: 18px; }
-      .section { padding: 20px 15px; }
-      .sec-title { font-size: 26px; }
-      .sub-h { font-size: 22px; }
-      .sum-name { font-size: 21px; }
-      .sum-money { font-size: 23px; }
-      .sum-meta { font-size: 18.5px; }
+      .wrap {
+        --site-name-size: 18px;
+        --site-host-size: 14px;
+        --tel-org-size: 15px;
+        --tel-num-size: 20px;
+      }
+      html[data-htb-font="md"] .wrap {
+        --site-name-size: 17px;
+        --site-host-size: 13.5px;
+        --tel-org-size: 14.5px;
+        --tel-num-size: 18.5px;
+      }
+      html[data-htb-font="lg"] .wrap {
+        --site-name-size: 15.5px;
+        --site-host-size: 13px;
+        --tel-org-size: 13.5px;
+        --tel-num-size: 16.5px;
+      }
     }
 
-    /* ── 모바일(≤480px): 설명이 긴 2열 표는 제목 위·설명 아래 카드형 행으로 쌓는다 ── */
+    /* ── 모바일(≤480px): 설명이 긴 표는 제목 위·내용 아래 카드형 행으로 쌓는다 ── */
     @media (max-width: 480px) {
       table.tbl.stack, table.tbl.stack tbody, table.tbl.stack tr, table.tbl.stack td { display: block; width: 100%; }
       table.tbl.stack thead { display: none; }
@@ -227,401 +389,388 @@
         padding: 13px 15px 14px; margin-bottom: 10px;
       }
       table.tbl.stack tr:last-child { margin-bottom: 0; }
-      table.tbl.stack td { border: 0; padding: 0; min-width: 0; line-height: 1.58; }
-      table.tbl.stack td:first-child { font-size: 20px; font-weight: 800; line-height: 1.42; margin-bottom: 3px; }
+      table.tbl.stack td { border: 0; padding: 0; min-width: 0; font-size: 20px; text-align: left; }
+      table.tbl.stack td.num { text-align: left; }
+      table.tbl.stack td:first-child { font-size: 20px; font-weight: 800; line-height: 1.42; margin-bottom: 3px; padding-left: 0; }
       table.tbl.stack td:first-child b { color: var(--accent); }
       table.tbl.stack td:last-child { color: var(--muted); }
       table.tbl.stack td b { color: #fff; }
       table.tbl.stack td .gold { color: var(--accent); }
       table.tbl.stack td .cy { color: var(--blue); }
       table.tbl.stack td .live { color: #86efac; }
+      table.tbl.stack td .kill { color: #fecdd3; }
 
-      /* 3열 숫자 비교표(8월 정부안 vs 지금)는 3열 그대로 두고 글자만 키움 */
-      table.tbl.cmp3 { font-size: 19.5px; }
-      table.tbl.cmp3 th { font-size: 18.5px; }
-
-      /* 일반형 vs 서민·농어민형 카드: 모바일 본문 20px */
-      .cmp-body p { font-size: 20px; }
+      /* 짧은 2열 표(.stack.oneline): 카드 안에서 '항목 — 값'을 한 줄에 이어 붙인다.
+         긴 설명·복수 열 비교표·전화 문의처 6행 표는 기존 stack 카드형 그대로 둔다. */
+      table.tbl.stack.oneline tr { display: block; }
+      table.tbl.stack.oneline td { display: inline; width: auto; margin-bottom: 0; }
+      table.tbl.stack.oneline td:first-child { margin-bottom: 0; }
+      table.tbl.stack.oneline td:last-child::before {
+        content: " —\00a0"; color: #94a3b8; font-weight: 500;
+        /* 앞 공백에서만 줄바꿈 — 줄 끝에 '—'가 홀로 남지 않고 값과 붙어 다음 줄로 간다 */
+      }
+      table.tbl.stack.oneline td br { display: none; }
+      table.tbl.stack.oneline td:last-child b { white-space: nowrap; } /* 값("다음 영업일 입금" 등)은 중간에서 쪼개지지 않게 */
+      table.tbl.stack.oneline td small { display: block; margin-top: 2px; }
+      /* 크게(lg=1.30)에서도 '항목 — 값'이 한 줄에 들어오도록 좁은 폭만큼 글자를 완만하게 줄이고 좌우 여백을 줄인다 */
+      html[data-htb-font="lg"] .wrap table.tbl.stack.oneline tr { padding-left: 11px; padding-right: 11px; }
+      html[data-htb-font="lg"] .wrap table.tbl.stack.oneline td { font-size: 17px; }
+      html[data-htb-font="lg"] .wrap table.tbl.stack.oneline td small { font-size: 15.5px; }
     }
 
-    /* 자동차 소모품 가이드 — 4항목 행 내부 라벨 */
-    table.tbl.stack td .lbl { color: var(--accent); font-weight: 800; }
-    table.tbl.stack td .sep { color: #64748b; padding: 0 4px; }
-    </style>
+    /* font-ctrl 확대(lg)에서 nowrap 해제 · 리드 2줄 유지 보정 */
+    html[data-htb-font="lg"] .wrap .nw { white-space: normal; }
+    html[data-htb-font="lg"] .wrap .lead { font-size: 19px; }
 
-  <style>
-    .yt-chip { display:inline-block; margin-left:8px; vertical-align:middle; background:rgba(250,204,21,.18); border:1px solid rgba(250,204,21,.6); color:#fde68a; font-size:17px; font-weight:900; border-radius:999px; padding:3px 11px; white-space:nowrap; }
-    .plan-chip { background:rgba(56,189,248,.14); border-color:rgba(56,189,248,.55); color:#bae6fd; }
-    .sec-title { flex-wrap:wrap; }
-    .sec-title .tt { flex:1 1 auto; min-width:0; }
-    .mini-note { font-size:18px; color:var(--muted); margin:-6px 0 14px; }
-    .fact-grid { display:grid; grid-template-columns:1fr; gap:10px; margin-bottom:14px; }
-    .fact { background:var(--card-soft); border:1px solid var(--border); border-radius:13px; padding:14px 15px; }
-    .fact .k { font-size:18px; color:var(--accent); font-weight:800; margin-bottom:4px; }
-    .fact .v { font-size:21px; font-weight:800; color:#fff; line-height:1.5; }
-    .fact .s { font-size:18px; color:var(--muted); line-height:1.6; margin-top:3px; }
-    .divider-h { height:1px; background:var(--border); margin:22px 0 18px; }
-    .top-link { font-size:18px; color:var(--muted); text-decoration:none; font-weight:700; }
+    /* ── 8) [v3 공통] 표 돋보기(확대) 모달 ─────────────────────────────
+       · 모바일(≤767px): 표 위에 힌트가 보이고, 표를 누르면 원본 표를 모달로 크게 본다.
+       · 클래스: .tip-table-hint / .tip-table-modal / .tip-table-modal-card /
+         -head / -title / -tools / -zoom / -close / -body
+       · 배율: A− / A+ 로 1 → 1.25 → 1.5 → 1.8배 (body 의 --tip-zoom 변수)
+       · 24개 가이드 공통 블록 — 그대로 복사해 쓰고, 색은 :root 토큰을 따른다. */
+    .tip-table-hint { display: none; }
+    @media screen and (max-width: 767px) {
+      .tip-table-hint {
+        display: block; margin: 0 0 8px; padding-left: 2px;
+        color: #cbd5e1; font-size: 16px; font-weight: 700; line-height: 1.4; letter-spacing: -0.01em;
+      }
+      .wrap table.tbl { cursor: zoom-in; }
+      .wrap table.tbl:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+    }
 
-    .dday-pill { display:inline-flex; align-items:center; gap:8px; background:rgba(250,204,21,.13); border:1px solid rgba(250,204,21,.5); color:#fef9c3; font-size:18px; font-weight:800; padding:10px 16px; border-radius:999px; margin-bottom:20px; }
-    .dday-pill .dot { width:8px; height:8px; border-radius:50%; background:var(--accent); box-shadow:0 0 0 4px rgba(250,204,21,.2); flex-shrink:0; }
-    .hero-stat .big em { font-style:normal; color:var(--accent); }
-    td .same { color:var(--green); font-weight:800; }
-    .tip-note { margin-top:14px; font-size:20px; color:var(--text); line-height:1.7; background:rgba(56,189,248,.09); border:1px solid rgba(56,189,248,.42); border-radius:14px; padding:16px 16px; word-break:keep-all; }
-    .tip-note strong { color:var(--blue); }
-    .tip-note b { color:#fff; }
-    .warn-note { margin-top:14px; font-size:20px; color:var(--text); line-height:1.7; background:rgba(251,113,133,.10); border:1px solid rgba(251,113,133,.45); border-radius:14px; padding:16px 16px; word-break:keep-all; }
-    .warn-note strong { color:var(--red); }
-    .warn-note b { color:#fff; }
+    .tip-table-modal {
+      position: fixed; inset: 0; z-index: 100000;
+      display: flex; align-items: center; justify-content: center;
+      box-sizing: border-box; padding: 12px;
+      background: rgba(2, 6, 23, 0.86);
+      -webkit-backdrop-filter: blur(3px); backdrop-filter: blur(3px);
+      font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", "Noto Sans KR", sans-serif;
+    }
+    .tip-table-modal[hidden] { display: none; }
+    .tip-table-modal *, .tip-table-modal *::before, .tip-table-modal *::after { box-sizing: border-box; }
+    .tip-table-modal-card {
+      display: flex; flex-direction: column; width: 100%; max-width: 920px;
+      max-height: calc(100vh - 24px); max-height: calc(100dvh - 24px);
+      overflow: hidden; background: var(--card);
+      border: 1px solid var(--border); border-radius: 16px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+    }
+    .tip-table-modal-head {
+      display: flex; align-items: center; justify-content: space-between; flex: 0 0 auto; gap: 8px;
+      padding: 10px 12px 10px 14px; background: #0f172a; color: #fff; border-bottom: 1px solid var(--border);
+    }
+    .tip-table-modal-title { font-size: 17px; font-weight: 800; line-height: 1.3; letter-spacing: -0.01em; white-space: nowrap; }
+    .tip-table-modal-tools { display: flex; align-items: center; gap: 6px; }
+    .tip-table-modal-tools button { font-family: inherit; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+    .tip-table-modal-zoom {
+      min-width: 44px; height: 38px; padding: 0 10px;
+      border: 1px solid rgba(255, 255, 255, 0.35); border-radius: 999px;
+      background: rgba(255, 255, 255, 0.08); color: #fff; font-size: 16px; font-weight: 800; line-height: 1;
+    }
+    .tip-table-modal-zoom[disabled] { opacity: 0.35; }
+    .tip-table-modal-close {
+      height: 38px; padding: 0 14px; border: 0; border-radius: 999px;
+      background: var(--accent); color: #111827; font-size: 15px; font-weight: 800; line-height: 1; white-space: nowrap;
+    }
+    .tip-table-modal-body {
+      flex: 1 1 auto; overflow: auto; -webkit-overflow-scrolling: touch; overscroll-behavior: contain;
+      padding: 14px 12px 20px; background: var(--bg);
+    }
+    .tip-table-modal-body table {
+      width: 100%; min-width: 100%; margin: 0 auto; border-collapse: collapse !important; table-layout: auto;
+      background: var(--card);
+    }
+    .tip-table-modal-body table col { width: auto !important; }
+    .tip-table-modal-body table th,
+    .tip-table-modal-body table td {
+      padding: calc(9px * var(--tip-zoom, 1)) 7px !important;
+      border: 1px solid var(--border) !important;
+      font-size: calc(16px * var(--tip-zoom, 1)) !important;
+      line-height: 1.5 !important; letter-spacing: -0.01em;
+      white-space: normal !important; word-break: keep-all; overflow-wrap: break-word;
+      vertical-align: top; text-align: left; background: transparent;
+    }
+    .tip-table-modal-body table th { background: var(--card-soft) !important; color: var(--muted) !important; font-weight: 800 !important; }
+    .tip-table-modal-body table td { color: var(--text) !important; }
+    .tip-table-modal-body table th.num,
+    .tip-table-modal-body table td.num { text-align: right; }
+    .tip-table-modal-body table small { font-size: calc(13px * var(--tip-zoom, 1)); color: var(--muted); font-weight: 600; line-height: 1.45; display: inline-block; }
+    body.tip-table-modal-open { overflow: hidden; }
+
+    @media screen and (max-width: 767px) {
+      .tip-table-modal { padding: 8px; }
+      .tip-table-modal-card { max-height: calc(100vh - 16px); max-height: calc(100dvh - 16px); border-radius: 14px; }
+      .tip-table-modal-head { padding: 9px 10px 9px 12px; }
+      .tip-table-modal-title { font-size: 16px; }
+      .tip-table-modal-body { padding: 12px 8px 18px; }
+    }
+  
   </style>
-
 </head>
 
 <body>
   <div class="wrap">
-    <div class="brand">🍯 꿀팁저장소&nbsp;· @honey.tipbox</div>
     <a class="hub-top" href="https://honeytipbox.github.io/">← 꿀팁저장소 가이드 모음</a>
 
-    <h1>2027년 1월 1일부터<br/><span>바뀌는 20가지</span><br/>총정리</h1>
-    <p class="lead">
-      2027년 <strong>1월 1일부터 시행·적용되는 제도</strong>만 공식 자료로 확인해 20가지로 모았습니다.
-      연말 마감(12월 31일) 항목은 뺐고, 법안·시행령이 아직 남은 것은 <strong>‘예정’</strong>으로 표시했습니다.
-      쇼츠에서 다룬 12가지에는 <span class="yt-chip">🎬 쇼츠</span> 표시를 붙였어요.
-    </p>
+    <h1>2027년 1월 1일부터<br/><span>바뀌는 20가지</span> 총정리</h1>
+    <p class="lead">2027년 1월 1일부터 바뀌는 <strong>20가지</strong> 총정리</p>
+    <div class="dday-pill"><span class="dot"></span>2027년 1월 1일 시행 · 2026.12.19 기준</div>
 
-    <div class="dday-pill"><span class="dot"></span><span id="dday">2027년&nbsp;1월&nbsp;1일 시행</span></div>
-
-    <div class="hero-stat">
-      <div class="label">✔ 30초 요약 — 이것만 기억하세요</div>
-      <div class="big">2027년 1월 1일부터<br/><em>20가지</em>가 바뀝니다</div>
-      <div class="sub">
-        월세 세액공제 한도 <strong>1,400만&nbsp;원</strong>, 근로장려금 최대 <strong>360만&nbsp;원</strong>,
-        최저임금 <strong>10,700원</strong>. 내 월급·세금·복지·생활에 바로 닿는 제도만 공식 자료로 확인했습니다.
-      </div>
-    </div>
-
-
-    <div class="section">
-      <div class="sec-title"><span class="badge">✓</span><span class="tt">30초 요약 — 5줄로 보기</span></div>
+    <div class="hero-stat" id="s0">
+      <div class="label">30초 요약</div>
       <div class="sum-list">
         <div class="sum-item">
-          <div class="sum-top"><span class="sum-num">①</span><span class="sum-name">세금 3종 — 월세 1,400만·부양가족 300만·프리랜서 2.2%</span></div>
-          <div class="sum-money">2027년 귀속(2028년 초 연말정산)·2027년 지급분부터</div>
-          <div class="sum-meta">2027년 1~2월에 하는 <b>2026년 귀속 연말정산은 종전 기준</b>입니다. 프리랜서 원천징수는 3.3%→2.2%.</div>
+          <span class="sum-num">①</span>
+          <div class="sum-body">
+            <div class="sum-name">세금 3종 — 월세 1,400만·부양가족 300만·프리랜서 2.2%</div>
+            <div class="sum-meta">2027년 귀속(2028년 초 연말정산)·2027년 지급분부터 · 2027년 1~2월 2026년 귀속 연말정산은 종전 기준</div>
+          </div>
         </div>
         <div class="sum-item">
-          <div class="sum-top"><span class="sum-num">②</span><span class="sum-name">근로장려금 — 최대 360만·맞벌이 5,200만까지</span></div>
-          <div class="sum-money">2027년에 번 소득부터 · 첫 적용은 2027년 9월 신청</div>
-          <div class="sum-meta">단독 2,600만·180만 / 홑벌이 3,700만·310만 / 맞벌이 5,200만·360만. 2027년 5월 정기신청은 종전 기준.</div>
+          <span class="sum-num">②</span>
+          <div class="sum-body">
+            <div class="sum-name">근로장려금 — 최대 360만·맞벌이 5,200만까지</div>
+            <div class="sum-meta">2027년에 번 소득부터 · 첫 적용은 2027년 9월 신청 · 2027년 5월 정기신청은 종전 기준</div>
+          </div>
         </div>
         <div class="sum-item">
-          <div class="sum-top"><span class="sum-num">③</span><span class="sum-name">복지·연금 — 신청주의 1.21·크레딧 15개월·2009년생 41,000원</span></div>
-          <div class="sum-money">아동수당·부모급여 신청 없이 · 둘째 크레딧 15개월</div>
-          <div class="sum-meta">신청주의 개선은 <b>2027.1.21 이후 출생아부터</b>. 국민취업지원제도 월 65만&nbsp;원, 65세 이상 완치아 임플란트 2개 건보.</div>
+          <span class="sum-num">③</span>
+          <div class="sum-body">
+            <div class="sum-name">복지·연금 — 신청주의 1.21·크레딧 15개월·2009년생 41,000원</div>
+            <div class="sum-meta">아동수당·부모급여 신청 없이(2027.1.21 이후 출생아부터) · 국민취업지원제도 월 65만 원 · 65세 이상 완치아 임플란트 2개 건보</div>
+          </div>
         </div>
         <div class="sum-item">
-          <div class="sum-top"><span class="sum-num">④</span><span class="sum-name">직장 — 최저임금 10,700원·국민연금 10%·연차 반일</span></div>
-          <div class="sum-money">시급 10,700원 · 국민연금 10% · 장기요양 0.9994%</div>
-          <div class="sum-meta">건강보험료율 7.19%는 동결. 월급 300만&nbsp;원 직장인은 세 항목 합쳐 월 <b>8,320원</b> 더 냅니다.</div>
+          <span class="sum-num">④</span>
+          <div class="sum-body">
+            <div class="sum-name">직장 — 최저임금 10,700원·국민연금 10%·연차 반일</div>
+            <div class="sum-meta">건강보험료율 7.19% 동결 · 장기요양 0.9994% · 월급 300만 원 직장인은 세 항목 합쳐 월 8,320원 더 냅니다</div>
+          </div>
         </div>
         <div class="sum-item">
-          <div class="sum-top"><span class="sum-num">⑤</span><span class="sum-name">생활 — 전세대출 보증 70%·종이팩 분리·대체공휴일 7회</span></div>
-          <div class="sum-money">1주택자 보증 80→70% · 대체공휴일 7회 · 추석 9일</div>
-          <div class="sum-meta">비거주 1주택자는 제한. 공동주택 종이팩은 따로 배출(종이컵은 종이류). 추석 연차 2일이면 9일 연휴.</div>
+          <span class="sum-num">⑤</span>
+          <div class="sum-body">
+            <div class="sum-name">생활 — 전세대출 보증 70%·종이팩 분리·대체공휴일 7회</div>
+            <div class="sum-meta">1주택자 보증 80→70% · 대체공휴일 7회 · 추석 9일 · 비거주 1주택자는 제한</div>
+          </div>
         </div>
       </div>
     </div>
 
-    <!-- ============================================================ 세금·금융 -->
-    <div class="section" id="tax">
-      <div class="sec-title"><span class="badge">1</span><span class="tt">세금·금융 — 5가지</span></div>
-      <div class="sec-sub">2026.12.2 국회 본회의 통과 → 12.15 국무회의 공포안 의결. <strong>2026년 귀속·2026년 사용분은 종전 규정</strong>입니다.</div>
-
-      <div class="sub-h">① 연말정산 세제 3종 — 월세 1,400만·부양가족 300만·프리랜서 2.2%<span class="yt-chip">🎬 쇼츠</span></div>
-      <p class="sec-sub">2027년 <strong>귀속 과세기간분</strong>과 2027년 <strong>지급분</strong>부터입니다. 실제 반영 시점을 꼭 확인하세요.</p>
-
-      <div class="fact-grid">
-        <div class="fact">
-          <div class="k">월세 세액공제 — 대상 월세액 한도 1,000만 → 1,400만 원</div>
-          <div class="v">공제율 15% · 청년은 17%</div>
-          <div class="s">2027.1.1 이후 지급하는 월세분부터 · 총급여 5,500만 원 이하 17%, 청년(15~34세)은 총급여와 무관하게 17%(2027~2029년 지급분) · 최대 공제액 210만 원(15%)·238만 원(17%) · 무주택 세대주, 전입신고·계약서 주소 일치 등 기존 요건 유지</div>
-        </div>
-        <div class="fact">
-          <div class="k">배우자·부양가족 기본공제 소득요건 100만 → 300만 원</div>
-          <div class="v">근로소득만 있으면 총급여 500만 → 750만 원</div>
-          <div class="s">2027년 귀속 과세기간분부터 → 실제 반영은 2028년 초(2027년 귀속) 연말정산</div>
-        </div>
-        <div class="fact">
-          <div class="k">프리랜서 원천징수 3% → 2% (지방소득세 포함 3.3% → 2.2%)</div>
-          <div class="v">2027.1.1 이후 지급분부터</div>
-          <div class="s">의료보건 용역·보험모집인·방문판매원·음료품 계약배달은 3% 유지 · 세금 자체가 줄어드는 게 아니라 미리 떼는 돈(기납부세액)이 줄어드는 것 → 5월 종합소득세 때 환급이 줄거나 납부액이 늘 수 있음</div>
-        </div>
+    <!-- 1 · 세금·금융 — 5가지 -->
+    <div class="section" id="s1">
+      <h2 class="sec-title"><span class="badge">1</span> 세금·금융 — 5가지</h2>
+      <p class="sec-sub">2026.12.2 국회 본회의 통과 → 12.15 국무회의 공포안 의결. 2026년 귀속·2026년 사용분은 종전 규정입니다.</p>
+      <h3 class="sub-h">① 연말정산 세제 3종 — 월세 1,400만·부양가족 300만·프리랜서 2.2% 🎬</h3>
+      <ul class="bullets">
+        <li><strong>월세 세액공제</strong> — 대상 월세액 한도 <b>1,000만 → 1,400만 원</b>. 공제율 15%, 청년은 17%. <strong>2027.1.1 이후 지급하는 월세분부터</strong> · 총급여 5,500만 원 이하 17%, 청년(15~34세)은 총급여와 무관하게 17%(2027~2029년 지급분) · 최대 공제액 210만 원(15%)·238만 원(17%) · 무주택 세대주, 전입신고·계약서 주소 일치 등 기존 요건 유지</li>
+        <li><strong>배우자·부양가족 기본공제 소득요건</strong> — 100만 → <b>300만 원</b>, 근로소득만 있으면 총급여 500만 → <b>750만 원</b>. 2027년 귀속 과세기간분부터 → 실제 반영은 2028년 초(2027년 귀속) 연말정산</li>
+        <li><strong>프리랜서 원천징수</strong> — 3% → <b>2%</b>(지방소득세 포함 3.3% → 2.2%), 2027.1.1 이후 지급분부터. 의료보건 용역·보험모집인·방문판매원·음료품 계약배달은 3% 유지. 세금 자체가 줄어드는 게 아니라 미리 떼는 돈(기납부세액)이 줄어드는 것 → 5월 종합소득세 때 환급이 줄거나 납부액이 늘 수 있음</li>
+      </ul>
+      <div class="warn-box">
+        <strong>2027년 1~2월 연말정산(2026년 귀속)은 종전 기준</strong> — 부양가족 100만·총급여 500만, 월세 한도 1,000만 원이 그대로 적용됩니다. 새 기준은 2028년 초 연말정산부터 반영됩니다.
       </div>
 
-      <div class="warn-note">
-        <strong>2027년 1~2월 연말정산(2026년 귀속)은 종전 기준</strong><br/>
-        부양가족 100만·총급여 500만, 월세 한도 1,000만 원이 그대로 적용됩니다. 새 기준은 <b>2028년 초 연말정산</b>부터 반영됩니다.
-      </div>
-
-      <div class="divider-h"></div>
-
-      <div class="sub-h">② 근로장려금 — 소득요건 완화·최대 360만 원<span class="yt-chip">🎬 쇼츠</span></div>
+      <h3 class="sub-h">② 근로장려금 — 소득요건 완화·최대 360만 원 🎬</h3>
       <div class="tbl-wrap">
-        <table class="tbl stack">
-          <thead><tr><th>가구 유형</th><th>총소득 기준(미만)</th><th>최대 지급액</th></tr></thead>
+        <table class="tbl stack oneline">
+          <thead>
+            <tr><th>가구 유형</th><th class="num">총소득 기준(미만)</th><th class="num">최대 지급액</th></tr>
+          </thead>
           <tbody>
-            <tr><td><b>단독</b></td><td>2,200 → <span class="gold">2,600만 원</span></td><td>165 → <span class="gold">180만 원</span></td></tr>
-            <tr><td><b>홑벌이</b></td><td>3,200 → <span class="gold">3,700만 원</span></td><td>285 → <span class="gold">310만 원</span></td></tr>
-            <tr><td><b>맞벌이</b></td><td>4,400 → <span class="gold">5,200만 원</span></td><td>330 → <span class="gold">360만 원</span></td></tr>
+            <tr><td><b>단독</b></td><td class="num">2,200 → <b>2,600만 원</b></td><td class="num">165 → <b>180만 원</b></td></tr>
+            <tr><td><b>홑벌이</b></td><td class="num">3,200 → <b>3,700만 원</b></td><td class="num">285 → <b>310만 원</b></td></tr>
+            <tr><td><b>맞벌이</b></td><td class="num">4,400 → <b>5,200만 원</b></td><td class="num">330 → <b>360만 원</b></td></tr>
           </tbody>
         </table>
       </div>
-      <ul class="bullets" style="margin-top:14px;">
-        <li><strong>2027년에 번 소득부터</strong> 적용됩니다. 2027년 5월 정기신청(2026년 소득)은 종전 기준, <strong>첫 적용은 2027년 9월 반기신청</strong>입니다.</li>
-        <li>맞벌이 평탄구간이 총급여 800~1,700만 → <strong>800~1,800만 원</strong>으로 넓어집니다.</li>
-        <li>재산요건(가구원 합산 2.4억 원 미만), 가구 유형 요건은 그대로입니다.</li>
-      </ul>
-      <div class="warn-note">
-        <strong>최저임금 전액 과세 단독가구는 요건을 못 채울 수 있습니다</strong><br/>
-        2027년 최저임금 연봉(월 209시간 기준 2,683만 5,600원)은 단독가구 새 기준 2,600만 원을 넘습니다.
-        다만 <b>비과세 식대 월 20만 원</b>이 있으면 소득 판정액이 2,443만 원으로 낮아져 충족합니다.
-      </div>
-
-      <div class="divider-h"></div>
-
-      <div class="sub-h">③ 신용카드 소득공제 개편 — 대중교통 40% 폐지·문화비 문턱 폐지</div>
       <ul class="bullets">
-        <li><strong>2027년 사용분부터</strong>(실제 반영은 2028년 초 연말정산). 2026년 사용분은 종전 규정.</li>
-        <li>대중교통 40% 우대공제 폐지 → <strong>기본공제(신용 15%·체크·현금영수증 30%)로 일원화</strong>. 교통비도 공제 대상에서 빠지는 건 아닙니다.</li>
-        <li>도서·공연·박물관·미술관·영화관람료·체육시설 30% 공제의 <strong>총급여 7,000만 원 요건 폐지</strong> → 고소득자도 받습니다.</li>
-        <li>추가공제 한도는 7,000만 원 이하 300→<strong>200만 원</strong>, 7,000만 원 초과 200→<strong>100만 원</strong>(전통시장+문화체육 합산).</li>
-        <li><strong>빈틈</strong>: 2026.12.31까지 결제분(결제일 기준)은 대중교통 40%·추가한도 300만·200만 원이 그대로입니다.</li>
+        <li>2027년에 번 소득부터 적용됩니다. 2027년 5월 정기신청(2026년 소득)은 종전 기준, 첫 적용은 <strong>2027년 9월 반기신청</strong>입니다. 맞벌이 평탄구간은 총급여 800~1,700만 → 800~1,800만 원으로 넓어집니다. 재산요건(가구원 합산 2.4억 원 미만), 가구 유형 요건은 그대로입니다.</li>
+        <li><strong>최저임금 전액 과세 단독가구는 요건을 못 채울 수 있습니다</strong> — 2027년 최저임금 연봉(월 209시간 기준 2,683만 5,600원)은 단독가구 새 기준 2,600만 원을 넘습니다. 다만 비과세 식대 월 20만 원이 있으면 소득 판정액이 2,443만 원으로 낮아져 충족합니다.</li>
       </ul>
 
-      <div class="divider-h"></div>
-
-      <div class="sub-h">④ 가상자산(코인) 과세 2년 유예 — 2027~2028년 비과세</div>
+      <h3 class="sub-h">③ 신용카드 소득공제 개편 — 대중교통 40% 폐지·문화비 문턱 폐지</h3>
       <ul class="bullets">
-        <li>2027.1.1 시행 예정이던 가상자산 소득 과세를 <strong>2029.1.1로 2년 유예</strong>. 2027~2028년 양도·대여 소득은 비과세입니다.</li>
-        <li>2029년부터 기본공제 <strong>250만 원</strong>·세율 <strong>20%</strong>(지방소득세 포함 22%), 손실 <strong>3년 이월공제</strong>, 의제취득가액 기준일 2028.12.31.</li>
+        <li>2027년 사용분부터(실제 반영은 2028년 초 연말정산). 2026년 사용분은 종전 규정.</li>
+        <li><strong>대중교통 40% 우대공제 폐지</strong> → 기본공제(신용 15%·체크·현금영수증 30%)로 일원화. 교통비도 공제 대상에서 빠지는 건 아닙니다.</li>
+        <li>도서·공연·박물관·미술관·영화관람료·체육시설 30% 공제의 총급여 7,000만 원 요건 폐지 → 고소득자도 받습니다.</li>
+        <li>추가공제 한도는 7,000만 원 이하 <b>300→200만 원</b>, 7,000만 원 초과 <b>200→100만 원</b>(전통시장+문화체육 합산).</li>
+        <li><strong>빈틈</strong> — 2026.12.31까지 결제분(결제일 기준)은 대중교통 40%·추가한도 300만·200만 원이 그대로입니다.</li>
       </ul>
-      <div class="warn-note">
-        <strong>‘코인 세금 다 없어짐’이 아닙니다</strong><br/>
-        상속세·증여세는 지금도 과세이고, <b>2027.1.1부터 국세청의 가상자산사업자 대상 일괄조회·질문조사권</b>이 시행됩니다.
-        거래소의 거래자료(가명처리) 제출도 2027년부터 시작됩니다.
-      </div>
 
-      <div class="divider-h"></div>
+      <h3 class="sub-h">④ 가상자산(코인) 과세 2년 유예 — 2027~2028년 비과세</h3>
+      <ul class="bullets">
+        <li>2027.1.1 시행 예정이던 가상자산 소득 과세를 <strong>2029.1.1</strong>로 2년 유예. 2027~2028년 양도·대여 소득은 비과세입니다.</li>
+        <li>2029년부터 기본공제 250만 원·세율 20%(지방소득세 포함 22%), 손실 3년 이월공제, 의제취득가액 기준일 2028.12.31.</li>
+        <li><strong>‘코인 세금 다 없어짐’이 아닙니다</strong> — 상속세·증여세는 지금도 과세이고, 2027.1.1부터 국세청의 가상자산사업자 대상 일괄조회·질문조사권이 시행됩니다. 거래소의 거래자료(가명처리) 제출도 2027년부터 시작됩니다.</li>
+      </ul>
 
-      <div class="sub-h">⑤ 1주택자 전세대출 규제 강화 — 보증비율 70%·비거주 1주택자 제한<span class="yt-chip">🎬 쇼츠</span></div>
+      <h3 class="sub-h">⑤ 1주택자 전세대출 규제 강화 — 보증비율 70%·비거주 1주택자 제한 🎬</h3>
       <div class="tbl-wrap">
-        <table class="tbl stack">
-          <thead><tr><th>구분</th><th>2026년</th><th>2027.1.1부터</th></tr></thead>
+        <table class="tbl stack oneline">
+          <thead>
+            <tr><th>구분</th><th class="num">2026년</th><th class="num">2027.1.1부터</th></tr>
+          </thead>
           <tbody>
-            <tr><td><b>1주택자 · 수도권·규제지역</b></td><td><span class="old">80%</span></td><td><span class="gold">70%</span></td></tr>
-            <tr><td><b>1주택자 · 그 외 지역</b></td><td><span class="old">90%</span></td><td><span class="gold">80%</span></td></tr>
-            <tr><td><b>무주택자</b></td><td>80% / 90%</td><td><span class="same">현행 유지</span></td></tr>
+            <tr><td><b>1주택자 · 수도권·규제지역</b></td><td class="num">80%</td><td class="num"><b class="gold">70%</b></td></tr>
+            <tr><td><b>1주택자 · 그 외 지역</b></td><td class="num">90%</td><td class="num"><b class="gold">80%</b></td></tr>
+            <tr><td><b>무주택자</b></td><td class="num">80% / 90%</td><td class="num">현행 유지</td></tr>
           </tbody>
         </table>
       </div>
-      <ul class="bullets" style="margin-top:14px;">
-        <li><strong>비거주 1주택자</strong>는 신규·만기연장이 원칙적으로 제한됩니다. ① 수도권·규제지역 아파트 보유(부부 합산) ② 임대 중 ③ 부부 모두 그 집에 실거주한 적 없음 — <strong>세 가지를 모두</strong> 충족해야 대상입니다.</li>
-        <li>예외: 법적 의무 실거주 예정, 임대차계약 승계 조건 매입, 임대인 보증금 미반환, 퇴거 일정 조정을 위한 단기 연장, 금융회사 여신심사위원회 인정.</li>
-        <li><strong>경과조치</strong>: 2026.12.31까지 만기 도래 대출·임대차계약 체결·대출 접수는 종전 규정. 묵시적 갱신은 새 계약 시작일의 2개월 전을 체결일로 봅니다.</li>
-        <li>같은 날 시행: DSR 소득산정 합리화(소득상승률 20% 초과 시 최근 2개년 평균, 30% 초과 시 3개년 평균).</li>
+      <ul class="bullets">
+        <li><strong>비거주 1주택자</strong>는 신규·만기연장이 원칙적으로 제한됩니다. ① 수도권·규제지역 아파트 보유(부부 합산) ② 임대 중 ③ 부부 모두 그 집에 실거주한 적 없음 — 세 가지를 모두 충족해야 대상입니다.</li>
+        <li><strong>예외</strong> — 법적 의무 실거주 예정, 임대차계약 승계 조건 매입, 임대인 보증금 미반환, 퇴거 일정 조정을 위한 단기 연장, 금융회사 여신심사위원회 인정.</li>
+        <li><strong>경과조치</strong> — 2026.12.31까지 만기 도래 대출·임대차계약 체결·대출 접수는 종전 규정. 묵시적 갱신은 새 계약 시작일의 2개월 전을 체결일로 봅니다.</li>
+        <li><strong>같은 날 시행</strong> — DSR 소득산정 합리화(소득상승률 20% 초과 시 최근 2개년 평균, 30% 초과 시 3개년 평균).</li>
+        <li>대상은 <strong>아파트만</strong> — 단독·다가구 등 비아파트 보유자는 해당 없고, 한 번이라도 주민등록을 옮겨 살 이력이 있으면 규제 대상에서 빠집니다.</li>
       </ul>
-      <div class="tip-note">
-        <strong>대상은 아파트만</strong><br/>
-        단독·다가구 등 비아파트 보유자는 해당 없고, <b>한 번이라도 주민등록을 옮겨 살 이력</b>이 있으면 규제 대상에서 빠집니다.
-      </div>
     </div>
 
-    <!-- ============================================================ 복지·청년·육아 -->
-    <div class="section" id="welfare">
-      <div class="sec-title"><span class="badge">2</span><span class="tt">복지·청년·육아 — 7가지</span></div>
-      <div class="sec-sub">신청하지 않아도 받는 급여, 연금, 임플란트까지. <strong>날짜와 적용 대상(출생아·전역일·신청일)</strong>이 핵심입니다.</div>
-
-      <div class="sub-h">⑥ 기준 중위소득 6.7% 인상 — 4인 6,929,885원</div>
+    <!-- 2 · 복지·청년·육아 — 7가지 -->
+    <div class="section" id="s2">
+      <h2 class="sec-title"><span class="badge">2</span> 복지·청년·육아 — 7가지</h2>
+      <p class="sec-sub">신청하지 않아도 받는 급여, 연금, 임플란트까지. 날짜와 적용 대상(출생아·전역일·신청일)이 핵심입니다.</p>
+      <h3 class="sub-h">⑥ 기준 중위소득 6.7% 인상 — 4인 6,929,885원</h3>
       <div class="tbl-wrap">
-        <table class="tbl stack">
-          <thead><tr><th>가구원 수</th><th>2026년(월)</th><th>2027년(월)</th></tr></thead>
+        <table class="tbl stack oneline">
+          <thead>
+            <tr><th>가구원 수</th><th class="num">2026년(월)</th><th class="num">2027년(월)</th></tr>
+          </thead>
           <tbody>
-            <tr><td><b>1인</b></td><td>2,564,238원</td><td><span class="gold">2,736,042원</span></td></tr>
-            <tr><td><b>2인</b></td><td>4,199,292원</td><td><span class="gold">4,480,645원</span></td></tr>
-            <tr><td><b>3인</b></td><td>5,359,036원</td><td><span class="gold">5,718,091원</span></td></tr>
-            <tr><td><b>4인</b></td><td>6,494,738원</td><td><span class="gold">6,929,885원</span></td></tr>
-            <tr><td><b>5인</b></td><td>7,556,719원</td><td><span class="gold">8,063,019원</span></td></tr>
-            <tr><td><b>6인</b></td><td>8,555,952원</td><td><span class="gold">9,129,201원</span></td></tr>
+            <tr><td><b>1인</b></td><td class="num">2,564,238원</td><td class="num"><b>2,736,042원</b></td></tr>
+            <tr><td><b>2인</b></td><td class="num">4,199,292원</td><td class="num"><b>4,480,645원</b></td></tr>
+            <tr><td><b>3인</b></td><td class="num">5,359,036원</td><td class="num"><b>5,718,091원</b></td></tr>
+            <tr><td><b>4인</b></td><td class="num">6,494,738원</td><td class="num"><b>6,929,885원</b></td></tr>
+            <tr><td><b>5인</b></td><td class="num">7,556,719원</td><td class="num"><b>8,063,019원</b></td></tr>
+            <tr><td><b>6인</b></td><td class="num">8,555,952원</td><td class="num"><b>9,129,201원</b></td></tr>
           </tbody>
         </table>
       </div>
-      <ul class="bullets" style="margin-top:14px;">
-        <li>2027.1.1 시행 · 2015년 이후 <strong>최대 인상률</strong>. 생계급여 선정기준(32%)은 1인 <strong>875,533원</strong>·4인 <strong>2,217,563원</strong>.</li>
-        <li>기준 중위소득은 기초생활보장을 포함한 <strong>80개 복지사업</strong>의 선정기준이라 다른 급여의 문턱도 같이 올라갑니다.</li>
-      </ul>
-      <div class="warn-note">
-        <strong>“4인 221만 원 다 받는다”는 아닙니다</strong><br/>
-        생계급여는 선정기준액에서 <b>가구의 소득인정액을 뺀 차액</b>만 지급합니다(재산도 소득으로 환산).
-      </div>
-
-      <div class="divider-h"></div>
-
-      <div class="sub-h">⑦ 신청주의 개선 6법 — 2027.1.21부터 신청 없이 지급<span class="yt-chip">🎬 쇼츠</span></div>
       <ul class="bullets">
-        <li><strong>아동수당·부모급여·첫만남이용권</strong>: 신청 절차 폐지, 출생신고 등으로 확인해 <strong>출생한 달부터</strong> 지급(첫만남이용권은 의무 지급).</li>
-        <li><strong>장애인연금 → 기초연금 신청 간주</strong>(65세 도래 시), 생계·의료급여 중증장애인 → 장애인연금 신청 간주, 위기가구 → 공무원 직권신청.</li>
-        <li>2026.10.20 공포(아동수당법 등) → 공포 후 3개월, <strong>2027.1.21 시행</strong>.</li>
+        <li>2027.1.1 시행 · 2015년 이후 최대 인상률. 생계급여 선정기준(32%)은 1인 875,533원·4인 2,217,563원. 기준 중위소득은 기초생활보장을 포함한 80개 복지사업의 선정기준이라 다른 급여의 문턱도 같이 올라갑니다.</li>
+        <li>“4인 221만 원 다 받는다”는 아닙니다 — 생계급여는 선정기준액에서 가구의 소득인정액을 뺀 차액만 지급합니다(재산도 소득으로 환산).</li>
       </ul>
-      <div class="warn-note">
-        <strong>2027.1.21 이후 출생아부터입니다</strong><br/>
-        그 전에 태어난 아이는 종전대로 <b>출생 후 60일 안에 직접 신청</b>해야 출생한 달부터 받습니다.
-        ‘신청’만 면제될 뿐 <b>소득·재산 조사와 계좌 확인 동의는 그대로</b>입니다. 아동수당 금액은 2027년 만 10세 미만 월 10만 원 그대로입니다.
-      </div>
 
-      <div class="divider-h"></div>
-
-      <div class="sub-h">⑧ 아이맞이지원금·아동기본수당 + 우리아이자립펀드<span class="yt-chip plan-chip">예정</span></div>
+      <h3 class="sub-h">⑦ 신청주의 개선 6법 — 2027.1.21부터 신청 없이 지급 🎬</h3>
       <ul class="bullets">
-        <li><strong>아동기본수당</strong>(아동수당 개편): 13세 미만 월 20만 원(기본지역, 현금 10만+지역사랑상품권 10만), 우대지역 30만 원. 0~1세 가정양육 시 월 30만 원 추가.</li>
-        <li><strong>아이맞이지원금</strong>: 기본지역 첫째 1,000만·둘째 1,200만·셋째 이상 1,500만 원(우대지역 +500만 원). 출생 후 1년간 분기별 4회 현금.</li>
-        <li><strong>우리아이자립펀드</strong>: 18세 미만 전용계좌 이자·배당 전액 비과세, 부모 납입+정부기여금 합산 연 200만 원 한도. 세제는 2027.1.1 시행, <strong>가입 창구는 2027년 하반기</strong>.</li>
+        <li><strong>아동수당·부모급여·첫만남이용권</strong> — 신청 절차 폐지, 출생신고 등으로 확인해 출생한 달부터 지급(첫만남이용권은 의무 지급).</li>
+        <li>장애인연금 → 기초연금 신청 간주(65세 도래 시), 생계·의료급여 중증장애인 → 장애인연금 신청 간주, 위기가구 → 공무원 직권신청. 2026.10.20 공포 → 공포 후 3개월, 2027.1.21 시행.</li>
+        <li><strong>2027.1.21 이후 출생아부터</strong>입니다. 그 전에 태어난 아이는 종전대로 출생 후 60일 안에 직접 신청해야 출생한 달부터 받습니다. ‘신청’만 면제될 뿐 소득·재산 조사와 계좌 확인 동의는 그대로입니다. 아동수당 금액은 2027년 만 10세 미만 월 10만 원 그대로입니다.</li>
       </ul>
-      <div class="warn-note">
-        <strong>조건부·예정 — 2026.12.18 기준 법사위·본회의 전</strong><br/>
-        예산은 확정(아동기본수당 3조 3,000억·아이맞이지원금 1조 1,000억)됐고, 법안은 12.7 보건복지위를 통과했지만 본회의 통과 전입니다.
-        지급 개시는 <b>2027년 7월 1일(1월 1일 이후 출생아 소급)</b> 예정이고, 자립펀드는 <b>1월에 가입할 수 없습니다</b>.
-      </div>
 
-      <div class="divider-h"></div>
-
-      <div class="sub-h">⑨ 국민연금 크레딧 확대 + 2009년생 첫 달 41,000원<span class="yt-chip">🎬 쇼츠</span></div>
+      <h3 class="sub-h">⑧ 아이맞이지원금·아동기본수당 + 우리아이자립펀드(예정)</h3>
       <ul class="bullets">
-        <li><strong>출산 크레딧</strong>: 2027.1.1 이후 둘째 자녀를 얻은 사람부터 둘째 <strong>12 → 15개월</strong>(2명 27개월).</li>
-        <li><strong>군복무 크레딧</strong>: 2027.1.1 이후 복무를 마친 사람부터 <strong>복무기간 전체</strong> 인정(12개월 상한·6개월 미만 제외 폐지). 육군 18·해군 20·공군 21개월.</li>
-        <li><strong>2009년생</strong>: 2027년 만 18세가 되는 청년에게 생애 첫 국민연금 보험료 <strong>1개월분 41,000원</strong> 국비 지원. 18세 생일 3개월 전~27세 생일 전까지 <strong>신청 필수</strong>(공단 누리집·‘내 곁에 국민연금’·1355).</li>
+        <li><strong>아동기본수당</strong>(아동수당 개편) — 13세 미만 월 20만 원(기본지역, 현금 10만+지역사랑상품권 10만), 우대지역 30만 원. 0~1세 가정양육 시 월 30만 원 추가.</li>
+        <li><strong>아이맞이지원금</strong> — 기본지역 첫째 1,000만·둘째 1,200만·셋째 이상 1,500만 원(우대지역 +500만 원). 출생 후 1년간 분기별 4회 현금.</li>
+        <li><strong>우리아이자립펀드</strong> — 18세 미만 전용계좌 이자·배당 전액 비과세, 부모 납입+정부기여금 합산 연 200만 원 한도. 세제는 2027.1.1 시행, 가입 창구는 2027년 하반기.</li>
+        <li><strong>조건부·예정</strong> — 2026.12.18 기준 법사위·본회의 전. 예산은 확정(아동기본수당 3조 3,000억·아이맞이지원금 1조 1,000억)됐고, 법안은 12.7 보건복지위를 통과했지만 본회의 통과 전입니다. 지급 개시는 2027년 7월 1일(1월 1일 이후 출생아 소급) 예정이고, 자립펀드는 1월에 가입할 수 없습니다.</li>
       </ul>
-      <div class="tip-note">
-        <strong>기준은 입대일이 아니라 전역일</strong><br/>
-        2021년 입대해 2027년 전역하면 새 규정이 적용되고, 2026년 중 둘째를 이미 얻었다면 종전 12개월입니다.
-        이미 보험료를 낸 청년은 1개월분 지원 대신 가입기간 1개월을 더 인정받습니다.
-      </div>
 
-      <div class="divider-h"></div>
-
-      <div class="sub-h">⑩ 기초연금 국내 거주 5년 요건 — 2027.4.21 이후 신규 신청자부터</div>
+      <h3 class="sub-h">⑨ 국민연금 크레딧 확대 + 2009년생 첫 달 41,000원 🎬</h3>
       <ul class="bullets">
-        <li>2027.4.21 시행 · <strong>19세 이후 국내에 5년 이상 거주</strong>하지 않으면 기초연금 지급 제외(대통령령 예외 있음).</li>
+        <li><strong>출산 크레딧</strong> — 2027.1.1 이후 둘째 자녀를 얻은 사람부터 둘째 12 → <b>15개월</b>(2명 27개월).</li>
+        <li><strong>군복무 크레딧</strong> — 2027.1.1 이후 복무를 마친 사람부터 복무기간 전체 인정(12개월 상한·6개월 미만 제외 폐지). 육군 18·해군 20·공군 21개월.</li>
+        <li><strong>2009년생</strong> — 2027년 만 18세가 되는 청년에게 생애 첫 국민연금 보험료 1개월분 <b>41,000원</b> 국비 지원. 18세 생일 3개월 전~27세 생일 전까지 신청 필수(공단 누리집·‘내 곁에 국민연금’·1355).</li>
+        <li>기준은 입대일이 아니라 <strong>전역일</strong> — 2021년 입대해 2027년 전역하면 새 규정이 적용되고, 2026년 중 둘째를 이미 얻었다면 종전 12개월입니다. 이미 보험료를 낸 청년은 1개월분 지원 대신 가입기간 1개월을 더 인정받습니다.</li>
+      </ul>
+
+      <h3 class="sub-h">⑩ 기초연금 국내 거주 5년 요건 — 2027.4.21 이후 신규 신청자부터</h3>
+      <ul class="bullets">
+        <li>2027.4.21 시행 · 19세 이후 국내에 5년 이상 거주하지 않으면 기초연금 지급 제외(대통령령 예외 있음).</li>
         <li>2027.4.21 이후 신청자부터 적용되고 기존 수급자는 소급 적용이 없습니다. 신청 시 국외 소득·재산 신고 의무도 신설.</li>
       </ul>
 
-      <div class="divider-h"></div>
-
-      <div class="sub-h">⑪ 국민취업지원제도 월 65만 원 + 청년 첫취업지원제도 신설<span class="yt-chip">🎬 쇼츠</span></div>
+      <h3 class="sub-h">⑪ 국민취업지원제도 월 65만 원 + 청년 첫취업지원제도 신설 🎬</h3>
       <ul class="bullets">
-        <li>2027년 1월부터 구직촉진수당 <strong>월 60 → 65만 원</strong>(기존 참여자 포함), 최대 6개월 <strong>390만 원</strong>.</li>
-        <li><strong>청년 첫취업지원제도 신설</strong>(15~34세): 최근 2년 내 100일 이상 취업 경험 요건을 완화해 취업·알바 경험이 없는 청년도 지원. 구직촉진수당 월 65만 원×최대 6개월, 참여수당 최대 25만 원.</li>
+        <li>2027년 1월부터 구직촉진수당 월 60 → <b>65만 원</b>(기존 참여자 포함), 최대 6개월 390만 원.</li>
+        <li><strong>청년 첫취업지원제도 신설(15~34세)</strong> — 최근 2년 내 100일 이상 취업 경험 요건을 완화해 취업·알바 경험이 없는 청년도 지원. 구직촉진수당 월 65만 원×최대 6개월, 참여수당 최대 25만 원.</li>
         <li>세부 소득·재산 기준과 신청 시기는 2027년 사업 공고에서 확인해야 합니다(아직 미발표).</li>
       </ul>
 
-      <div class="divider-h"></div>
-
-      <div class="sub-h">⑫ 65세 이상 무치악 임플란트 2개 건강보험<span class="yt-chip">🎬 쇼츠</span></div>
+      <h3 class="sub-h">⑫ 65세 이상 무치악 임플란트 2개 건강보험 🎬</h3>
       <ul class="bullets">
-        <li>2027년 1월부터 만 65세 이상 <strong>완전 무치악</strong>(위턱 또는 아래턱에 치아가 하나도 없음)에 임플란트 <strong>2개</strong> 건강보험 적용.</li>
-        <li>1인당 약 <strong>228만 원</strong> 부담 감소, 약 <strong>7만 명</strong> 혜택(복지부 추계).</li>
+        <li>2027년 1월부터 만 65세 이상 완전 무치악(위턱 또는 아래턱에 치아가 하나도 없음)에 임플란트 2개 건강보험 적용. 1인당 약 228만 원 부담 감소, 약 7만 명 혜택(복지부 추계).</li>
+        <li>완전틀니를 받은 날부터 <b>7년</b> — 완전틀니를 이미 받았다면 7년이 지나야 임플란트 급여가 가능하고, 피개의치(오버덴처)는 전 과정 비급여입니다.</li>
       </ul>
-      <div class="warn-note">
-        <strong>완전틀니를 받은 날부터 7년</strong><br/>
-        건강보험으로 완전틀니를 이미 받았다면 7년이 지나야 임플란트 급여가 가능하고, <b>피개의치(오버덴처)</b>는 전 과정 비급여입니다.
-      </div>
     </div>
 
-    <!-- ============================================================ 직장·사장님 -->
-    <div class="section" id="work">
-      <div class="sec-title"><span class="badge">3</span><span class="tt">직장·사장님 — 4가지</span></div>
-      <div class="sec-sub">1월 급여명세서에서 먼저 확인할 것들입니다.</div>
-
-      <div class="sub-h">⑬ 최저임금 시급 10,700원 — 월 2,236,300원<span class="yt-chip">🎬 쇼츠</span></div>
+    <!-- 3 · 직장·사장님 — 4가지 -->
+    <div class="section" id="s3">
+      <h2 class="sec-title"><span class="badge">3</span> 직장·사장님 — 4가지</h2>
+      <p class="sec-sub">1월 급여명세서에서 먼저 확인할 것들입니다.</p>
+      <h3 class="sub-h">⑬ 최저임금 시급 10,700원 — 월 2,236,300원 🎬</h3>
       <ul class="bullets">
-        <li>2027.1.1~12.31 적용 · 주 40시간·월 209시간 기준 월 환산 <strong>2,236,300원</strong>. 2026년 10,320원보다 380원(3.7%) 인상.</li>
-        <li>업종 구분 없이 모든 사업장 동일. 수습 3개월 내 근로자는 10% 감액 가능(단순노무 직종 제외), <strong>가사사용인은 적용 제외</strong>.</li>
-        <li>12월 근로분은 2026년 최저임금(10,320원)으로 계산되고, <strong>2027년 1월 급여부터</strong> 10,700원이 적용됩니다.</li>
+        <li>2027.1.1~12.31 적용 · 주 40시간·월 209시간 기준 월 환산 <b>2,236,300원</b>. 2026년 10,320원보다 380원(3.7%) 인상.</li>
+        <li>업종 구분 없이 모든 사업장 동일. 수습 3개월 내 근로자는 10% 감액 가능(단순노무 직종 제외), 가사사용인은 적용 제외.</li>
+        <li>12월 근로분은 2026년 최저임금(10,320원)으로 계산되고, 2027년 1월 급여부터 10,700원이 적용됩니다.</li>
       </ul>
 
-      <div class="divider-h"></div>
-
-      <div class="sub-h">⑭ 국민연금 10% · 건강보험 7.19% 동결 · 장기요양 0.9994%<span class="yt-chip">🎬 쇼츠</span></div>
+      <h3 class="sub-h">⑭ 국민연금 10% · 건강보험 7.19% 동결 · 장기요양 0.9994% 🎬</h3>
       <div class="tbl-wrap">
-        <table class="tbl stack">
-          <thead><tr><th>항목</th><th>2026년</th><th>2027년</th></tr></thead>
+        <table class="tbl stack oneline">
+          <thead>
+            <tr><th>항목</th><th class="num">2026년</th><th class="num">2027년</th></tr>
+          </thead>
           <tbody>
-            <tr><td><b>국민연금 — 직장인 본인</b></td><td><span class="old">4.75%</span></td><td><span class="gold">5.0%</span></td></tr>
-            <tr><td><b>국민연금 — 지역·자영업자</b></td><td><span class="old">9.5%</span></td><td><span class="gold">10.0%</span></td></tr>
-            <tr><td><b>건강보험료율</b></td><td>7.19%</td><td><span class="same">7.19% 동결</span></td></tr>
-            <tr><td><b>장기요양보험료율</b></td><td><span class="old">0.9448%</span></td><td><span class="gold">0.9994%</span> (+5.78%)</td></tr>
+            <tr><td><b>국민연금 — 직장인 본인</b></td><td class="num">4.75%</td><td class="num"><b>5.0%</b></td></tr>
+            <tr><td><b>국민연금 — 지역·자영업자</b></td><td class="num">9.5%</td><td class="num"><b>10.0%</b></td></tr>
+            <tr><td><b>건강보험료율</b></td><td class="num">7.19%</td><td class="num"><b>7.19% 동결</b></td></tr>
+            <tr><td><b>장기요양보험료율</b></td><td class="num">0.9448%</td><td class="num"><b>0.9994% (+5.78%)</b></td></tr>
           </tbody>
         </table>
       </div>
-      <ul class="bullets" style="margin-top:14px;">
-        <li>월급 300만 원 직장인: 국민연금 <strong>월 +7,500원</strong>, 장기요양 <strong>월 +820원</strong> → 합쳐 <strong>월 8,320원</strong> 증가. 세대당 장기요양 월평균은 19,029→20,129원(+1,100원).</li>
+      <ul class="bullets">
+        <li>월급 300만 원 직장인: 국민연금 월 +7,500원, 장기요양 월 +820원 → 합쳐 <b>월 8,320원 증가</b>. 세대당 장기요양 월평균은 19,029→20,129원(+1,100원).</li>
         <li>국민연금은 2033년 13%까지 매년 0.5%p씩 오릅니다(2028년 10.5%).</li>
       </ul>
 
-      <div class="divider-h"></div>
-
-      <div class="sub-h">⑮ 연차휴가 반일 단위 분할 사용 — 2027.6.10 시행</div>
+      <h3 class="sub-h">⑮ 연차휴가 반일 단위 분할 사용 — 2027.6.10 시행</h3>
       <ul class="bullets">
-        <li>근로기준법 개정(법률 제21784호) · <strong>2027.6.10 시행</strong>. 근로자가 대통령령이 정한 단위·일수로 분할 청구하면 사용자는 부여해야 합니다.</li>
-        <li>시행령 입법예고안은 <strong>‘반일·연 5일’</strong>(반차 10회) — 1시간 단위는 회사 재량입니다. 최종 시행령은 공포 전입니다.</li>
-        <li>분할 청구를 거부하면 <strong>2년 이하 징역·2,000만 원 이하 벌금</strong>, 불리한 처우는 500만 원 이하 벌금. 상시 4명 이하 사업장은 적용 제외.</li>
+        <li>근로기준법 개정(법률 제21784호) · 2027.6.10 시행. 근로자가 대통령령이 정한 단위·일수로 분할 청구하면 사용자는 부여해야 합니다.</li>
+        <li>시행령 입법예고안은 ‘반일·연 5일’(반차 10회) — 1시간 단위는 회사 재량입니다. 최종 시행령은 공포 전입니다.</li>
+        <li>분할 청구를 거부하면 2년 이하 징역·2,000만 원 이하 벌금, 불리한 처우는 500만 원 이하 벌금. 상시 4명 이하 사업장은 적용 제외.</li>
       </ul>
 
-      <div class="divider-h"></div>
-
-      <div class="sub-h">⑯ 소상공인 신규 지원 — 건강돌봄비·청년창업안심보험<span class="yt-chip plan-chip">예정</span></div>
+      <h3 class="sub-h">⑯ 소상공인 신규 지원 — 건강돌봄비·청년창업안심보험(예정)</h3>
       <ul class="bullets">
-        <li><strong>건강돌봄비</strong>(1,330억 원): 국가건강검진을 받은 소상공인에게 10만 원 이내 지원.</li>
-        <li><strong>청년창업안심보험</strong>(300억 원): 창업 5년 미만 청년 소상공인이 휴·폐업할 때 임차료·인건비 등을 보장하는 정책보험.</li>
+        <li><strong>건강돌봄비(1,330억 원)</strong> — 국가건강검진을 받은 소상공인에게 10만 원 이내 지원.</li>
+        <li><strong>청년창업안심보험(300억 원)</strong> — 창업 5년 미만 청년 소상공인이 휴·폐업할 때 임차료·인건비 등을 보장하는 정책보험.</li>
         <li>대상·신청 방법·지급 시기는 2027년 사업 공고에서 확정됩니다(예산만 확정).</li>
       </ul>
     </div>
 
-    <!-- ============================================================ 교통·생활 -->
-    <div class="section" id="life">
-      <div class="sec-title"><span class="badge">4</span><span class="tt">교통·생활 — 4가지</span></div>
-      <div class="sec-sub">차·술자리·분리배출·달력까지, 생활 속에서 바뀌는 것들입니다.</div>
-
-      <div class="sub-h">⑰ 친환경차 개별소비세 감면 축소·종료 — 2027.1.1 반출분부터</div>
+    <!-- 4 · 교통·생활 — 4가지 -->
+    <div class="section" id="s4">
+      <h2 class="sec-title"><span class="badge">4</span> 교통·생활 — 4가지</h2>
+      <p class="sec-sub">차·술자리·분리배출·달력까지, 생활 속에서 바뀌는 것들입니다.</p>
+      <h3 class="sub-h">⑰ 친환경차 개별소비세 감면 축소·종료 — 2027.1.1 반출분부터</h3>
       <ul class="bullets">
-        <li><strong>하이브리드차</strong>: 감면 종료(기존 최대 70만 원). 2026.12.31 반출분까지가 마지막입니다.</li>
-        <li><strong>전기차</strong>: 최대 300 → <strong>200만 원</strong> · <strong>수소차</strong>: 최대 400 → <strong>300만 원</strong>(2027년 반출분).</li>
-        <li>기준은 계약일·등록일이 아니라 <strong>제조장·보세구역 반출일</strong>입니다.</li>
+        <li><strong>하이브리드차</strong> — 감면 종료(기존 최대 70만 원). 2026.12.31 반출분까지가 마지막입니다.</li>
+        <li><strong>전기차</strong> — 최대 300 → 200만 원 · <strong>수소차</strong> — 최대 400 → 300만 원(2027년 반출분).</li>
+        <li>기준은 계약일·등록일이 아니라 제조장·보세구역 반출일입니다.</li>
       </ul>
 
-      <div class="divider-h"></div>
-
-      <div class="sub-h">⑱ 음주운전 조장 처벌 신설 · 반복 교통위반 과태료 가중 — 2027.6.3</div>
+      <h3 class="sub-h">⑱ 음주운전 조장 처벌 신설 · 반복 교통위반 과태료 가중 — 2027.6.3</h3>
       <ul class="bullets">
-        <li>술에 취한 상태(혈중알코올농도 0.03% 이상)임을 <strong>알면서</strong> 차 키를 건네거나 운전을 권유·동승 조장 → <strong>3년 이하 징역 또는 1,000만 원 이하 벌금</strong>.</li>
-        <li>최초 과태료 처분일부터 1년 이내에 신호·중앙선·속도·횡단보도 위반이 합산 <strong>3회 이상</strong>이면 과태료를 <strong>100만 원 이하에서 가중</strong> 부과(가중 금액표는 시행령 미정).</li>
-        <li>횟수는 운전자 개인이 아니라 <strong>차량 단위</strong>로 합산되고, 2027.6.3 이후 위반부터 셉니다.</li>
+        <li>술에 취한 상태(혈중알코올농도 0.03% 이상)임을 알면서 차 키를 건네거나 운전을 권유·동승 조장 → 3년 이하 징역 또는 1,000만 원 이하 벌금.</li>
+        <li>최초 과태료 처분일부터 1년 이내에 신호·중앙선·속도·횡단보도 위반이 합산 3회 이상이면 과태료를 100만 원 이하에서 가중 부과(가중 금액표는 시행령 미정).</li>
+        <li>횟수는 운전자 개인이 아니라 차량 단위로 합산되고, 2027.6.3 이후 위반부터 셉니다.</li>
       </ul>
 
-      <div class="divider-h"></div>
-
-      <div class="sub-h">⑲ 공동주택 종이팩 별도 분리배출 의무화<span class="yt-chip">🎬 쇼츠</span></div>
+      <h3 class="sub-h">⑲ 공동주택 종이팩 별도 분리배출 의무화 🎬</h3>
       <ul class="bullets">
-        <li>2027.1.1부터 <strong>의무관리대상 공동주택</strong>(300세대 이상 등)에서 종이팩(우유·두유·주스·멸균팩)을 전용 수거함에 따로 배출해야 합니다.</li>
+        <li>2027.1.1부터 의무관리대상 공동주택(300세대 이상 등)에서 종이팩(우유·두유·주스·멸균팩)을 전용 수거함에 따로 배출해야 합니다.</li>
         <li>내용물을 비우고 → 물로 헹구고 → 펼치거나 납작하게 → 빨대·뚜껑을 떼어 전용함에 배출.</li>
         <li><strong>종이컵은 종이팩이 아니라 종이류</strong>입니다. 종이팩 전용함에 넣지 마세요.</li>
       </ul>
 
-      <div class="divider-h"></div>
-
-      <div class="sub-h">⑳ 2027년 대체공휴일 7회 · 추석 9일 연휴<span class="yt-chip">🎬 쇼츠</span></div>
+      <h3 class="sub-h">⑳ 2027년 대체공휴일 7회 · 추석 9일 연휴 🎬</h3>
       <div class="tbl-wrap">
-        <table class="tbl stack">
-          <thead><tr><th>대체공휴일</th><th>요일</th><th>이유</th></tr></thead>
+        <table class="tbl stack oneline">
+          <thead>
+            <tr><th>대체공휴일</th><th>요일</th><th>이유</th></tr>
+          </thead>
           <tbody>
             <tr><td><b>2월 9일</b></td><td>화</td><td>설 연휴</td></tr>
             <tr><td><b>5월 3일</b></td><td>월</td><td>노동절(5/1 토)</td></tr>
@@ -633,144 +782,111 @@
           </tbody>
         </table>
       </div>
-      <ul class="bullets" style="margin-top:14px;">
-        <li><strong>추석</strong> 9/14(화)~16(목): 9/13(월)·9/17(금)에 연차 2일을 쓰면 9/11(토)~19(일) <strong>9일 연휴</strong>.</li>
+      <ul class="bullets">
+        <li><strong>추석 9/14(화)~16(목)</strong>: 9/13(월)·9/17(금)에 연차 2일을 쓰면 9/11(토)~19(일) 9일 연휴.</li>
         <li>설 연휴는 2/6(토)~9(화) 4일. 현충일(6/6 일)·1/1은 대체공휴일 대상이 아닙니다.</li>
       </ul>
     </div>
 
-    <!-- ============================================================ 체크리스트 -->
-    <div class="section" id="check">
-      <div class="sec-title"><span class="badge">✓</span><span class="tt">2027년 챙길 것 — 눌러서 체크</span></div>
-      <div class="sec-sub">한 번 누르면 체크됩니다. 이 화면을 닫아도 이 기기에 남아 있습니다.</div>
-      <div class="check-item" data-key="c27x01" onclick="toggleCheck(this)">
+    <!-- 체크리스트 -->
+    <div class="section" id="checklist">
+      <h2 class="sec-title"><span class="badge">✓</span> 2027년 챙길 것</h2>
+      <div class="check-item" onclick="toggleCheck(this)" data-key="changes2027-chk-v3-1">
         <div class="check-box"></div>
-        <div class="check-text"><strong>① 월세 세액공제 — 2027년 지급분부터 한도 1,400만 원</strong><span>무주택 세대주·전입신고·계약서 주소 일치를 확인하세요.</span></div>
+        <div class="check-text"><strong>① 월세 세액공제 — 2027년 지급분부터 한도 1,400만 원</strong>
+          <span>무주택 세대주·전입신고·계약서 주소 일치를 확인하세요 · 부양가족 공제 소득요건 300만 원은 2027년 귀속분부터(2027년 1~2월 연말정산은 종전 기준 100만·총급여 500만)</span></div>
       </div>
-      <div class="check-item" data-key="c27x02" onclick="toggleCheck(this)">
+      <div class="check-item" onclick="toggleCheck(this)" data-key="changes2027-chk-v3-2">
         <div class="check-box"></div>
-        <div class="check-text"><strong>② 부양가족 공제 — 2027년 귀속분부터 소득요건 300만 원</strong><span>2027년 1~2월 연말정산은 종전 기준(100만·총급여 500만)입니다.</span></div>
+        <div class="check-text"><strong>② 근로장려금 — 2027년 9월 반기신청이 첫 적용</strong>
+          <span>맞벌이 총소득 5,200만 원까지, 최대 360만 원</span></div>
       </div>
-      <div class="check-item" data-key="c27x03" onclick="toggleCheck(this)">
+      <div class="check-item" onclick="toggleCheck(this)" data-key="changes2027-chk-v3-3">
         <div class="check-box"></div>
-        <div class="check-text"><strong>③ 근로장려금 — 2027년 9월 반기신청이 첫 적용</strong><span>맞벌이 총소득 5,200만 원까지, 최대 360만 원.</span></div>
+        <div class="check-text"><strong>③ 아동수당·부모급여 — 2027.1.21 이후 출생아는 신청 없이</strong>
+          <span>그 전 출생아는 출생 후 60일 안에 직접 신청 · 2009년생 자녀가 있다면 국민연금 첫 달 41,000원 신청(18세 생일 3개월 전~27세 생일 전)</span></div>
       </div>
-      <div class="check-item" data-key="c27x04" onclick="toggleCheck(this)">
+      <div class="check-item" onclick="toggleCheck(this)" data-key="changes2027-chk-v3-4">
         <div class="check-box"></div>
-        <div class="check-text"><strong>④ 아동수당·부모급여 — 2027.1.21 이후 출생아는 신청 없이</strong><span>그 전 출생아는 출생 후 60일 안에 직접 신청해야 합니다.</span></div>
+        <div class="check-text"><strong>④ 1월 급여명세서에서 국민연금 5.0%·장기요양 0.9994% 확인</strong>
+          <span>건강보험료율 7.19%는 동결 · 월급 300만 원이면 월 8,320원 더 냅니다 · 1주택자 전세대출은 12/31까지 갱신·접수 경과조치 확인(수도권·규제지역 보증 80→70%, 비거주 1주택자 제한)</span></div>
       </div>
-      <div class="check-item" data-key="c27x05" onclick="toggleCheck(this)">
+      <div class="check-item" onclick="toggleCheck(this)" data-key="changes2027-chk-v3-5">
         <div class="check-box"></div>
-        <div class="check-text"><strong>⑤ 2009년생 자녀가 있다면 국민연금 첫 달 41,000원 신청</strong><span>18세 생일 3개월 전~27세 생일 전 · 신청해야 받습니다.</span></div>
-      </div>
-      <div class="check-item" data-key="c27x06" onclick="toggleCheck(this)">
-        <div class="check-box"></div>
-        <div class="check-text"><strong>⑥ 1월 급여명세서에서 국민연금 5.0%·장기요양 0.9994% 확인</strong><span>건강보험료율 7.19%는 동결. 월급 300만 원이면 월 8,320원 더 냅니다.</span></div>
-      </div>
-      <div class="check-item" data-key="c27x07" onclick="toggleCheck(this)">
-        <div class="check-box"></div>
-        <div class="check-text"><strong>⑦ 1주택자 전세대출 — 12/31까지 갱신·접수 경과조치 확인</strong><span>수도권·규제지역 보증 80→70%, 비거주 1주택자는 제한됩니다.</span></div>
-      </div>
-      <div class="check-item" data-key="c27x08" onclick="toggleCheck(this)">
-        <div class="check-box"></div>
-        <div class="check-text"><strong>⑧ 부모님이 만 65세 이상 완전 무치악이면 임플란트 2개 건보</strong><span>완전틀니를 받은 날부터 7년이 지나야 합니다.</span></div>
-      </div>
-      <div class="check-item" data-key="c27x09" onclick="toggleCheck(this)">
-        <div class="check-box"></div>
-        <div class="check-text"><strong>⑨ 공동주택 종이팩은 따로, 종이컵은 종이류로</strong><span>2027.1.1부터 의무관리대상 공동주택에서 시행됩니다.</span></div>
-      </div>
-      <div class="check-item" data-key="c27x10" onclick="toggleCheck(this)">
-        <div class="check-box"></div>
-        <div class="check-text"><strong>⑩ 추석 연차 2일(9/13·9/17) 예약 — 9일 연휴</strong><span>대체공휴일은 2/9 · 5/3 · 7/19 · 8/16 · 10/4 · 10/11 · 12/27.</span></div>
-      </div>
-    </div>
-
-    <!-- ============================================================ 공식 출처 -->
-    <div class="section" id="sources">
-      <div class="sec-title"><span class="badge">?</span><span class="tt">공식 출처로 확인하기</span></div>
-      <div class="sec-sub">숫자는 아래 1차 자료에서 확인했습니다. 헷갈리면 원문을 보세요.</div>
-      <div class="src-list">
-        <a class="src-item" href="https://www.yna.co.kr/view/AKR20261215057600001" target="_blank" rel="noopener">연합뉴스(2026.12.15) — 2026년 세법 공포안 국무회의 통과<em>부양가족 300만·월세 1,400만·프리랜서 2.2%·근로장려금·카드 공제</em></a>
-        <a class="src-item" href="https://nabo.go.kr/ko/report/studiesView.do?idx=9610&key=2509110010" target="_blank" rel="noopener">국회예산정책처 — 2026년 개정세법 심의 결과 및 주요 내용<em>2026.12.18 · 조특법·소득세법 개정 요약</em></a>
-        <a class="src-item" href="https://www.nts.go.kr/nts/na/ntt/selectNttInfo.do?bbsId=1011&mi=2207&nttSn=1354752" target="_blank" rel="noopener">국세청 — 2027년 9월 신청분부터 달라지는 근로장려금<em>2027년 소득분부터 적용 · 첫 신청 2027년 9월</em></a>
-        <a class="src-item" href="https://www.korea.kr/briefing/pressReleaseView.do?newsId=156773219" target="_blank" rel="noopener">기획재정부 — 2026년 세제개편안<em>신용카드 소득공제·친환경차 개별소비세</em></a>
-        <a class="src-item" href="https://www.nts.go.kr/nts/cm/cntnts/cntntsView.do?cntntsId=238935&mi=40369" target="_blank" rel="noopener">국세청 — 가상자산소득 과세제도<em>2029년 시행 · 기본공제 250만 원·세율 20%</em></a>
-        <a class="src-item" href="https://www.korea.kr/multi/visualNewsView.do?newsId=148970085" target="_blank" rel="noopener">정책브리핑 카드뉴스(2026.8.14) — 부동산 시장 안정 금융 종합대책 ②<em>1주택자 전세대출 보증비율 70%·비거주 1주택자 제한</em></a>
-        <a class="src-item" href="https://www.korea.kr/news/policyNewsView.do?newsId=148968956" target="_blank" rel="noopener">정책브리핑(2026.7.28) — 2027년 기준 중위소득 6.7% 인상<em>4인 6,929,885원 · 생계급여 4인 2,217,563원</em></a>
-        <a class="src-item" href="https://www.mohw.go.kr/board.es?act=view&bid=0027&list_no=1492126&mid=a10503010100" target="_blank" rel="noopener">보건복지부(2026.10.1) — 복지급여 신청주의 대폭 개선<em>2027.1.21 시행 · 아동수당·부모급여 신청 절차 폐지</em></a>
-        <a class="src-item" href="https://www.fsc.go.kr/no040101?cnId=3591" target="_blank" rel="noopener">금융위원회 카드뉴스(2026.12.9) — 우리아이자립펀드 2027년 하반기 출시<em>세제 2027.1.1 시행 · 가입 창구는 하반기</em></a>
-        <a class="src-item" href="https://www.nps.or.kr/pnsinfo/databbs/getOHAF0275M1Detail.do?menuId=24001492&pstId=ZZ202600000000001139" target="_blank" rel="noopener">국민연금공단 — 국민연금법 일부개정법률 공포 및 시행 안내<em>둘째 15개월·군복무 전체 · 2009년생 첫 달 41,000원</em></a>
-        <a class="src-item" href="https://moel.go.kr/news/enews/report/enewsView.do?news_seq=20433" target="_blank" rel="noopener">고용노동부(2026.12.17) — 국민취업지원제도 구직촉진수당 인상<em>월 65만 원 · 청년 첫취업지원제도 신설</em></a>
-        <a class="src-item" href="https://www.korea.kr/briefing/policyBriefingView.do?newsId=156780681" target="_blank" rel="noopener">보건복지부 제15차 건정심 브리핑(2026.9.8)<em>완전 무치악 임플란트 2개 급여 · 건강보험료율 7.19% 동결</em></a>
-        <a class="src-item" href="https://www.law.go.kr/LSW/admRulLsInfoP.do?admRulSeq=2100000283564" target="_blank" rel="noopener">국가법령정보센터 — 2027년 적용 최저임금 고시<em>고용노동부 고시 제2026-60호 · 시급 10,700원</em></a>
-        <a class="src-item" href="https://www.law.go.kr/LSW/lsRvsDocInfoR.do?lsiSeq=286771" target="_blank" rel="noopener">국가법령정보센터 — 근로기준법(법률 제21784호)<em>연차휴가 반일 단위 분할 사용 · 시행 2027.6.10</em></a>
-        <a class="src-item" href="https://www.korea.kr/news/policyFocusView.do?newsId=148977435&pkgId=49500845" target="_blank" rel="noopener">정책브리핑(2026.12.8) — 2027년 소상공인 지원 이렇게 달라집니다<em>건강돌봄비·청년창업안심보험</em></a>
-        <a class="src-item" href="https://www.law.go.kr/LSW/lsRvsDocInfoR.do?lsiSeq=286419" target="_blank" rel="noopener">국가법령정보센터 — 도로교통법(법률 제21728호)<em>음주운전 조장 처벌 · 시행 2027.6.3</em></a>
-        <a class="src-item" href="https://www.korea.kr/multi/visualNewsView.do?newsId=148973308" target="_blank" rel="noopener">정책브리핑 카드뉴스(2026.10.13) — 공동주택 종이팩 별도 분리배출<em>종이팩 전용함 · 종이컵은 종이류</em></a>
-        <a class="src-item" href="https://www.kasa.go.kr/prog/plcyBrf/brief/kor/sub01_01_04/view.do?plcyBrfNo=431" target="_blank" rel="noopener">우주항공청 — 2027년 월력요항<em>대체공휴일 7회 · 추석 연휴</em></a>
+        <div class="check-text"><strong>⑤ 공동주택 종이팩은 따로, 종이컵은 종이류로 · 추석 연차 2일 예약 · 부모님 임플란트 확인</strong>
+          <span>대체공휴일 2/9·5/3·7/19·8/16·10/4·10/11·12/27 · 추석 9/13·9/17 연차로 9일 연휴 · 만 65세 이상 완전 무치악 임플란트 2개 건보(완전틀니 받은 날부터 7년)</span></div>
       </div>
     </div>
 
     <!-- 공식 사이트·문의처 -->
     <div class="section" id="official-contact">
-      <div class="sec-title"><span class="badge">☎</span> 공식 사이트·문의처</div>
-      <p class="sec-sub">신청·조회는 공식 사이트에서, 궁금한 점은 아래 공식 문의처로 확인하세요.</p>
-      <div class="src-list">
-        <a class="src-item" href="https://www.gov.kr" target="_blank" rel="noopener">🏛️ 정부24 — gov.kr
-          <em>2027년 달라지는 제도 신청·확인</em></a>
-        <a class="src-item" href="https://www.korea.kr" target="_blank" rel="noopener">📰 대한민국 정책브리핑 — korea.kr
-          <em>2027년 제도 변화 공식 보도자료</em></a>
-        <a class="src-item" href="https://www.nts.go.kr" target="_blank" rel="noopener">🧾 국세청 — nts.go.kr
-          <em>세금·연말정산·가상자산 과세 안내</em></a>
-        <a class="src-item" href="https://www.mohw.go.kr" target="_blank" rel="noopener">🤝 보건복지부 — mohw.go.kr
-          <em>복지급여·기초연금·신청주의 개선 안내</em></a>
+      <h2 class="sec-title"><span class="badge">☎</span> 공식 사이트·문의처</h2>
+      <p class="sec-sub">제도 확인·신청은 공식 사이트에서, 문의는 공식 문의처로 확인하세요.</p>
+      <h3 class="sub-h">공식 사이트</h3>
+      <div class="site-grid">
+        <a class="site-btn" href="https://www.gov.kr" target="_blank" rel="noopener">
+          <span class="site-ico">🏛️</span>
+          <span class="site-name">정부24</span>
+          <span class="site-host">gov.<wbr/>kr</span>
+        </a>
+        <a class="site-btn" href="https://www.korea.kr" target="_blank" rel="noopener">
+          <span class="site-ico">📰</span>
+          <span class="site-name">대한민국 정책브리핑</span>
+          <span class="site-host">korea.<wbr/>kr</span>
+        </a>
+        <a class="site-btn" href="https://www.nts.go.kr" target="_blank" rel="noopener">
+          <span class="site-ico">🧾</span>
+          <span class="site-name">국세청</span>
+          <span class="site-host">nts.<wbr/>go.<wbr/>kr</span>
+        </a>
+        <a class="site-btn" href="https://www.mohw.go.kr" target="_blank" rel="noopener">
+          <span class="site-ico">🤝</span>
+          <span class="site-name">보건복지부</span>
+          <span class="site-host">mohw.<wbr/>go.kr</span>
+        </a>
       </div>
-      <a class="cta-btn" href="https://www.gov.kr" target="_blank" rel="noopener">🏛️ 정부24 바로가기</a>
-      <a class="cta-btn" href="https://www.korea.kr" target="_blank" rel="noopener">📰 대한민국 정책브리핑 바로가기</a>
-      <a class="cta-btn" href="https://www.nts.go.kr" target="_blank" rel="noopener">🧾 국세청 바로가기</a>
-      <a class="cta-btn" href="https://www.mohw.go.kr" target="_blank" rel="noopener">🤝 보건복지부 바로가기</a>
-      <a class="cta-btn" href="tel:110">📞 국민콜 <span class="nw">110</span> 바로 걸기</a>
-      <a class="cta-btn" href="tel:126">📞 국세상담센터 <span class="nw">126</span> 바로 걸기</a>
-      <a class="cta-btn" href="tel:129">📞 보건복지상담센터 <span class="nw">129</span> 바로 걸기</a>
-      <a class="cta-btn" href="tel:1350">📞 고용노동부 고객상담센터 <span class="nw">1350</span> 바로 걸기</a>
-      <a class="cta-btn" href="tel:1355">📞 국민연금공단 <span class="nw">1355</span> 바로 걸기</a>
-
-      <div class="tbl-note" style="margin-top:12px">
-        ☎ 국민콜 <b class="nw">110</b> (365일 24시간, 무료)<br/>
-        ☎ 국세상담센터 <b class="nw">126</b> · 보건복지상담센터 <b class="nw">129</b> · 고용노동부 고객상담센터 <b class="nw">1350</b> · 국민연금공단 <b class="nw">1355</b> (각 평일 09:00~18:00)
+      <h3 class="sub-h">전화 문의처</h3>
+      <div class="tel-grid">
+        <a class="tel-card" href="tel:110">
+          <span class="tel-org">국민콜 (365일 24시간, 무료)</span>
+          <span class="tel-num">110</span>
+        </a>
+        <a class="tel-card" href="tel:126">
+          <span class="tel-org">국세상담센터</span>
+          <span class="tel-num">126</span>
+        </a>
+        <a class="tel-card" href="tel:129">
+          <span class="tel-org">보건복지상담센터</span>
+          <span class="tel-num">129</span>
+        </a>
+        <a class="tel-card" href="tel:1350">
+          <span class="tel-org">고용노동부 고객상담센터</span>
+          <span class="tel-num">1350</span>
+        </a>
+        <a class="tel-card" href="tel:1355">
+          <span class="tel-org">국민연금공단</span>
+          <span class="tel-num">1355</span>
+        </a>
       </div>
+      <p class="tbl-note">☎ 국민콜 110 (365일 24시간, 무료) ☎ 국세상담센터 126 · 보건복지상담센터 129 · 고용노동부 고객상담센터 1350 · 국민연금공단 1355 (각 평일 09:00~18:00)</p>
     </div>
 
     <div class="social-row">
-      <a class="social-btn" href="https://www.instagram.com/honey.tipbox/" target="_blank" rel="noopener">📸 인스타<em>@honey.tipbox</em></a>
-      <a class="social-btn" href="https://www.threads.com/@honey.tipbox" target="_blank" rel="noopener">🧵 스레드<em>@honey.tipbox</em></a>
+      <a class="social-btn" href="https://www.instagram.com/honey.tipbox/" target="_blank" rel="noopener">📸 인스타<em>@honey.<wbr/>tipbox</em></a>
+      <a class="social-btn" href="https://www.threads.com/@honey.tipbox" target="_blank" rel="noopener">🧵 스레드<em>@honey.<wbr/>tipbox</em></a>
       <a class="social-btn" href="https://www.youtube.com/@honey.tipbox" target="_blank" rel="noopener">▶️ 유튜브<em>꿀팁왔숑</em></a>
     </div>
 
     <a class="cta-sub" href="https://honeytipbox.github.io/">🏠 꿀팁저장소 가이드 모음으로 돌아가기</a>
 
     <p class="footnote">
-      <strong>2026년 12월 19일 기준 · 2027년 1월 1일부터 시행·적용되는 제도 20가지를 공식 자료로 정리했습니다.</strong><br/>
-      확정/예정 구분: ⑧ 아이맞이지원금·아동기본수당(법안 본회의 전), ⑮ 연차휴가 시행령(입법예고안), ⑯ 소상공인 세부 공고는 확정 전입니다.
-      국민연금·장기요양보험료율, 세법 개정 공포번호는 시행 전에 한 번 더 확인하세요.
-      이 페이지는 정보 안내이며 특정 상품·업체를 권유하는 글이 아닙니다.
+      2026년 12월 19일 기준 · 2027년 1월 1일부터 시행·적용되는 제도 20가지를 공식 자료로 정리했습니다. 확정/예정 구분: ⑧ 아이맞이지원금·아동기본수당(법안 본회의 전), ⑮ 연차휴가 시행령(입법예고안), ⑯ 소상공인 세부 공고는 확정 전입니다. 국민연금·장기요양보험료율, 세법 개정 공포번호는 시행 전에 한 번 더 확인하세요. 출처: 연합뉴스(2026.12.15) · 국회예산정책처(2026.12.18) · 국세청 · 기획재정부 · 정책브리핑(2026.8.14 · 2026.7.28 · 2026.12.8 · 2026.10.13) · 보건복지부(2026.10.1) · 금융위원회 카드뉴스(2026.12.9) · 국민연금공단 · 고용노동부(2026.12.17) · 보건복지부 제15차 건정심(2026.9.8) · 국가법령정보센터(최저임금 고시 제2026-60호 · 근로기준법 제21784호 · 도로교통법 제21728호) · 우주항공청 2027년 월력요항. 이 페이지는 정보 안내이며 특정 상품·업체를 권유하는 글이 아닙니다.
     </p>
   </div>
 
   <script>
     (function () {
-      function kstDate(d) {
-        var t = new Date(d.getTime() + 9 * 60 * 60 * 1000);
-        return t.getUTCFullYear() + '-' + String(t.getUTCMonth() + 1).padStart(2, '0') + '-' + String(t.getUTCDate()).padStart(2, '0');
-      }
-      var now = new Date();
-      var today = kstDate(now);
-      var diffDays = Math.round((Date.parse('2027-01-01') - Date.parse(today)) / 86400000);
-      var started = now >= new Date('2027-01-01T00:00:00+09:00');
-      var head = document.getElementById('dday');
-      if (started) head.textContent = '2027년 1월 1일 — 시행 중';
-      else head.textContent = '2027년 1월 1일 시행까지 D-' + diffDays;
-
+      // 체크리스트: 이 기기 브라우저에만 저장
       var items = document.querySelectorAll('.check-item');
       items.forEach(function (el) {
         var key = el.getAttribute('data-key');
@@ -788,6 +904,178 @@
         try { localStorage.setItem(el.getAttribute('data-key'), done ? '1' : '0'); } catch (e) {}
       };
     })();
+  
+  </script>
+  <!-- [v3 공통] 표 돋보기(확대) 모달 — 모바일(≤767px) 전용. 24개 가이드 공통 블록 -->
+  <script>
+    (function () {
+      function initTipTableZoom() {
+        var view = document.querySelector('.wrap');
+        if (!view) return;
+        var tables = view.querySelectorAll('table');
+        if (!tables.length) return;
+
+        var mq = window.matchMedia ? window.matchMedia('(max-width: 767px)') : null;
+        function isMobile() {
+          return mq ? mq.matches : window.innerWidth <= 767;
+        }
+
+        function decorateTables() {
+          var mobile = isMobile();
+          for (var i = 0; i < tables.length; i++) {
+            var tb = tables[i];
+            var prev = tb.previousElementSibling;
+            var hasHint = !!(prev && prev.className === 'tip-table-hint');
+            if (mobile) {
+              if (!tb.hasAttribute('tabindex')) tb.setAttribute('tabindex', '0');
+              tb.setAttribute('role', 'button');
+              tb.setAttribute('aria-label', '표 확대해서 보기');
+              if (!tb.getAttribute('title')) tb.setAttribute('title', '표를 누르면 크게 볼 수 있어요');
+              if (!hasHint) {
+                var hint = document.createElement('div');
+                hint.className = 'tip-table-hint';
+                hint.textContent = '🔍 표를 누르면 크게 볼 수 있어요';
+                tb.parentNode.insertBefore(hint, tb);
+              }
+            } else {
+              tb.removeAttribute('tabindex');
+              tb.removeAttribute('role');
+              tb.removeAttribute('aria-label');
+              if (tb.getAttribute('title') === '표를 누르면 크게 볼 수 있어요') tb.removeAttribute('title');
+              if (hasHint) prev.parentNode.removeChild(prev);
+            }
+          }
+        }
+
+        decorateTables();
+
+        var modal = document.getElementById('tipTableModal');
+        if (!modal) {
+          modal = document.createElement('div');
+          modal.id = 'tipTableModal';
+          modal.className = 'tip-table-modal';
+          modal.setAttribute('role', 'dialog');
+          modal.setAttribute('aria-modal', 'true');
+          modal.setAttribute('aria-labelledby', 'tipTableModalTitle');
+          modal.hidden = true;
+          modal.innerHTML =
+            '<div class="tip-table-modal-card" role="document">' +
+              '<div class="tip-table-modal-head">' +
+                '<strong class="tip-table-modal-title" id="tipTableModalTitle">🔍 표 확대 보기</strong>' +
+                '<div class="tip-table-modal-tools">' +
+                  '<button type="button" class="tip-table-modal-zoom" data-tip-zoom="-1" aria-label="글자 작게">A−</button>' +
+                  '<button type="button" class="tip-table-modal-zoom" data-tip-zoom="1" aria-label="글자 크게">A+</button>' +
+                  '<button type="button" class="tip-table-modal-close" aria-label="확대 보기 닫기">✕ 닫기</button>' +
+                '</div>' +
+              '</div>' +
+              '<div class="tip-table-modal-body" tabindex="0"></div>' +
+            '</div>';
+          document.body.appendChild(modal);
+        }
+
+        var body = modal.querySelector('.tip-table-modal-body');
+        var closeBtn = modal.querySelector('.tip-table-modal-close');
+        var zoomSteps = [1, 1.25, 1.5, 1.8];
+        var zoomIndex = 0;
+        var lastFocus = null;
+
+        function applyZoom() {
+          body.style.setProperty('--tip-zoom', String(zoomSteps[zoomIndex]));
+          var btns = modal.querySelectorAll('.tip-table-modal-zoom');
+          for (var i = 0; i < btns.length; i++) {
+            var dir = parseInt(btns[i].getAttribute('data-tip-zoom'), 10);
+            btns[i].disabled = (dir < 0 && zoomIndex === 0) || (dir > 0 && zoomIndex === zoomSteps.length - 1);
+          }
+        }
+
+        function openModal(srcTable) {
+          if (!isMobile()) return;
+          body.innerHTML = '';
+          body.scrollTop = 0;
+          body.scrollLeft = 0;
+          var clone = srcTable.cloneNode(true);
+          clone.removeAttribute('id');
+          clone.removeAttribute('title');
+          clone.removeAttribute('tabindex');
+          clone.removeAttribute('role');
+          clone.removeAttribute('aria-label');
+          if (clone.classList) clone.classList.remove('stack', 'oneline'); /* 모달 안에서는 카드형이 아닌 원본 표 그대로 */
+          body.appendChild(clone);
+          zoomIndex = 0;
+          applyZoom();
+          lastFocus = document.activeElement;
+          modal.hidden = false;
+          document.body.classList.add('tip-table-modal-open');
+          closeBtn.focus();
+        }
+
+        function closeModal() {
+          if (modal.hidden) return;
+          modal.hidden = true;
+          document.body.classList.remove('tip-table-modal-open');
+          body.innerHTML = '';
+          if (lastFocus && lastFocus.focus) lastFocus.focus();
+        }
+
+        view.addEventListener('click', function (e) {
+          if (!isMobile()) return;
+          var t = e.target;
+          if (e.target && e.target.closest && e.target.closest('a, button, input, select, textarea')) return;
+          while (t && t !== view && t.tagName !== 'TABLE') t = t.parentNode;
+          if (!t || t.tagName !== 'TABLE') return;
+          if (window.getSelection && String(window.getSelection()).length > 0) return;
+          e.preventDefault();
+          openModal(t);
+        });
+
+        view.addEventListener('keydown', function (e) {
+          if (!isMobile()) return;
+          if (e.key !== 'Enter' && e.key !== ' ') return;
+          if (e.target && e.target.tagName === 'TABLE') {
+            e.preventDefault();
+            openModal(e.target);
+          }
+        });
+
+        modal.addEventListener('click', function (e) {
+          if (e.target === modal) { closeModal(); return; }
+          var zb = e.target.closest ? e.target.closest('[data-tip-zoom]') : null;
+          if (zb) {
+            var dir = parseInt(zb.getAttribute('data-tip-zoom'), 10);
+            zoomIndex = Math.max(0, Math.min(zoomSteps.length - 1, zoomIndex + dir));
+            applyZoom();
+            return;
+          }
+          if (e.target.closest && e.target.closest('.tip-table-modal-close')) closeModal();
+        });
+
+        document.addEventListener('keydown', function (e) {
+          if (e.key === 'Escape' && !modal.hidden) {
+            e.preventDefault();
+            closeModal();
+          }
+        });
+
+        function onViewportChange() {
+          if (!isMobile()) closeModal();
+          decorateTables();
+        }
+
+        if (mq) {
+          if (mq.addEventListener) mq.addEventListener('change', onViewportChange);
+          else if (mq.addListener) mq.addListener(onViewportChange);
+        } else {
+          window.addEventListener('resize', onViewportChange);
+        }
+      }
+
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', initTipTableZoom);
+      } else {
+        initTipTableZoom();
+      }
+    })();
+  
   </script>
   <script src="/font-ctrl.js"></script>
 </body>

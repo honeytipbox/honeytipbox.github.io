@@ -21,945 +21,875 @@
   <meta name="twitter:title" content="지원사업 4곳만 즐겨찾기 — 공고·신청·판로 끝" />
   <meta name="twitter:description" content="기업마당·K-Startup·소상공인24·판판대로. 정부 지원사업 공식 포털 4곳을 내 상황에 맞춰 고르는 체크리스트까지." />
   <meta name="twitter:image" content="https://honeytipbox.github.io/og/og-bizsites.png" />
+  
   <style>
+    /* ════════════════════════════════════════════════════════════════
+       꿀팁저장소 웹가이드 v3 "다이어트" 공통 모듈
+       — hidden-money 시범 적용. 24개 가이드 일괄 적용용으로 모듈화.
+       ▶ 가이드별 교체 항목: :root 색상 토큰(강조색 등)과 본문 콘텐츠뿐.
+       ▶ 목차
+         1) 디자인 토큰 (색 · 타입 · 간격)
+         2) 공통 줄맞춤 (왼쪽 정렬 · word-break:keep-all · 1.65 · pretty/balance)
+         3) 간격 규칙 (섹션 18px · 제목-본문 · 박스)
+         4) 표 규칙 (숫자·금액 열 오른쪽 정렬 = .num)
+         5) 버튼 모듈 (공식 사이트 2×2 그리드 · 전화 카드 2열)
+         6) 본문 컴포넌트 (섹션·박스·스텝·KPI·요약·체크리스트)
+         7) 반응형 (≤400px / ≤480px 표 스택) · font-ctrl 확대 보정
+         8) 표 돋보기(확대) 모달 — 모바일(≤767px) 전용 · 24개 가이드 공통
+       ════════════════════════════════════════════════════════════════ */
     :root {
-      --bg: #eef3fc;
-      --card: #ffffff;
-      --soft: #f4f8ff;
-      --line: #d3e0f4;
-      --text: #0e1e3a;
-      --muted: #44546f;
-      --blue: #2254bc;
-      --deep: #102c72;
-      --mint: #24e2b0;
-      --mint-ink: #0a7f61;
-      --mint-soft: #e3fbf3;
-      --warn: #b4530a;
-      --warn-soft: #fff3e4;
-      --warn-line: #f4c48b;
+      /* ── 1) 색상 토큰 ── */
+      --bg: #0f172a;
+      --card: #1e293b;
+      --card-soft: #26334a;
+      --border: #3b4a63;
+      --text: #f8fafc;
+      --muted: #d5dde7;
+      --accent: #facc15;
+      --green: #22c55e;
+      --blue: #38bdf8;
+      --mint: #72f5b8;
+      --red: #fb7185;
+
+      /* ── 1) [v3 공통] 타입 토큰 ── */
+      --fs-body: 21px;        /* 본문 기본 (≤400px: 20px) */
+      --lh-body: 1.65;        /* 본문 행간 — 전 가이드 공통 */
+      --lh-title: 1.38;       /* 제목 행간 */
+      --lh-tight: 1.45;       /* 카드·목록 행간 */
+
+      /* ── 1) [v3 공통] 간격 토큰 ── */
+      --gap-section: 18px;    /* 섹션 사이 간격 (고정) */
+      --gap-title: 12px;      /* 섹션 제목 → 바로 아래 본문 */
+      --gap-sub-top: 22px;    /* 소제목(h3) 위 간격 */
+      --gap-sub-bottom: 10px; /* 소제목(h3) 아래 간격 */
+      --gap-box: 14px;        /* 문단·표·박스 사이 간격 */
+      --gap-item: 10px;       /* 카드·행 목록 사이 간격 */
+      --pad-section: 22px 19px;
+      --radius: 18px;
+      --radius-sm: 13px;
+      --radius-xs: 9px;
     }
+
     * { box-sizing: border-box; margin: 0; padding: 0; }
     html { -webkit-text-size-adjust: 100%; }
     body {
       font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", "Noto Sans KR", sans-serif;
       background: var(--bg);
       color: var(--text);
-      line-height: 1.72;
+      font-size: var(--fs-body);
+      line-height: var(--lh-body);
       padding: 26px 16px 60px;
       -webkit-font-smoothing: antialiased;
       word-break: keep-all;
-      font-size: 21px;
       overflow-wrap: break-word;
     }
-    .wrap { max-width: 560px; margin: 0 auto; }
+    .wrap { max-width: 560px; margin: 0 auto; text-align: left; }
 
-    /* 상단 바 */
-    .top-bar {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      margin-bottom: 14px;
-      flex-wrap: wrap;
-      row-gap: 8px;
+    /* ── 2) [v3 공통] 줄맞춤 규칙 ────────────────────────────────────
+       모든 본문 왼쪽 정렬 · 어절 단위 줄바꿈(keep-all) · 행간 1.65
+       문단은 text-wrap:pretty, 제목은 text-wrap:balance */
+    .wrap p, .wrap li, .wrap td, .wrap th, .wrap .sum-meta, .wrap .cap,
+    .wrap .check-text strong, .wrap .check-text span, .wrap .tel-org,
+    .wrap .site-name, .wrap .site-host {
+      word-break: keep-all;
+      line-height: var(--lh-body);
+      text-wrap: pretty;
     }
-    .brand {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      background: #fff3c4;
-      border: 1px solid #f2d675;
-      color: #6a4b00;
-      font-size: 17px;
-      font-weight: 800;
-      padding: 8px 14px;
-      border-radius: 999px;
-      white-space: nowrap;
-    }
-    .back-link {
-      font-size: 17px;
-      font-weight: 800;
-      color: var(--muted);
-      text-decoration: none;
-      white-space: nowrap;
-      border: 1px solid var(--line);
-      background: #fff;
-      border-radius: 999px;
-      padding: 8px 14px;
+    .wrap h1, .wrap h2, .wrap h3, .wrap .sec-title, .wrap .sub-h {
+      text-wrap: balance;
     }
 
-    h1 {
-      font-size: clamp(30px, 7.5vw, 36px);
-      font-weight: 900;
-      line-height: 1.34;
-      letter-spacing: -0.03em;
-      margin-bottom: 16px;
+    /* 상단 링크 */
+    .hub-top {
+      display: flex; width: fit-content; align-items: center; gap: 6px;
+      background: var(--card-soft); border: 1px solid var(--border);
+      color: var(--muted); font-size: 18px; font-weight: 800; text-decoration: none;
+      padding: 10px 16px; border-radius: 999px; margin-bottom: 16px;
     }
-    h1 em { font-style: normal; color: var(--blue); }
-    .lead {
-      font-size: 21px;
-      color: var(--muted);
-      line-height: 1.72;
-      margin-bottom: 20px;
-      font-weight: 500;
-    }
-    .lead b { color: var(--text); }
+    .hub-top:active { background: #33425c; }
+    h1 { font-size: clamp(32px, 8.8vw, 40px); font-weight: 800; line-height: 1.34; letter-spacing: -0.02em; margin-bottom: 14px; }
+    h1 span { color: var(--accent); }
+    .lead { font-size: 21px; color: var(--muted); margin-bottom: 18px; }
+    .lead strong { color: #fff; }
 
-    /* 30초 핵심 요약 */
-    .hero {
-      background: linear-gradient(150deg, #2254bc 0%, #102c72 100%);
-      border-radius: 20px;
-      padding: 24px 20px 22px;
-      margin-bottom: 20px;
-      box-shadow: 0 10px 26px rgba(16, 44, 114, 0.22);
-      color: #fff;
+    .dday-pill {
+      display: inline-flex; align-items: center; gap: 9px;
+      background: rgba(250, 204, 21, 0.13); border: 1px solid rgba(250, 204, 21, 0.5);
+      color: #fef9c3; font-size: 19px; font-weight: 800; line-height: 1.4;
+      padding: 10px 17px; border-radius: 999px; margin-bottom: 18px;
     }
-    .hero .label {
-      display: inline-block;
-      font-size: 17px;
-      font-weight: 900;
-      letter-spacing: 0.02em;
-      color: #062b21;
-      background: var(--mint);
-      border-radius: 999px;
-      padding: 6px 14px;
-      margin-bottom: 14px;
-    }
-    .hero .big {
-      font-size: clamp(26px, 7.6vw, 32px);
-      font-weight: 900;
-      line-height: 1.36;
-      letter-spacing: -0.02em;
-      margin-bottom: 12px;
-    }
-    .hero .big em { font-style: normal; color: var(--mint); }
-    .hero .sub {
-      font-size: 20px;
-      color: #d7e3fa;
-      line-height: 1.7;
-      margin-bottom: 18px;
-    }
-    .hero .sub b { color: #fff; }
-    .hero-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px;
-    }
-    .hero-cell {
-      background: rgba(255, 255, 255, 0.10);
-      border: 1px solid rgba(255, 255, 255, 0.24);
-      border-radius: 13px;
-      padding: 14px 14px;
-    }
-    .hero-cell .k {
-      font-size: 17px;
-      font-weight: 800;
-      color: var(--mint);
-      margin-bottom: 3px;
-    }
-    .hero-cell .v {
-      font-size: 20px;
-      font-weight: 900;
-      line-height: 1.3;
-      color: #fff;
-      letter-spacing: -0.01em;
+    .dday-pill .dot {
+      width: 9px; height: 9px; border-radius: 50%;
+      background: var(--accent); box-shadow: 0 0 0 4px rgba(250, 204, 21, 0.2); flex-shrink: 0;
     }
 
-    /* 섹션 */
+    /* 30초 요약 (hero-stat) */
+    .hero-stat {
+      background: linear-gradient(135deg, #1e293b 0%, #3b2a0e 100%);
+      border: 2px solid var(--accent); border-radius: var(--radius);
+      padding: 20px 18px; margin-bottom: var(--gap-section);
+    }
+    .hero-stat .label { font-size: 19px; color: var(--accent); font-weight: 900; margin-bottom: 10px; letter-spacing: 0.01em; }
+    .sum-list { display: flex; flex-direction: column; gap: var(--gap-item); }
+
+    /* ── 3) [v3 공통] 간격 규칙 ──────────────────────────────────── */
     .section {
-      background: var(--card);
-      border: 1px solid var(--line);
-      border-radius: 20px;
-      padding: 22px 19px 22px;
-      margin-bottom: 18px;
-      box-shadow: 0 2px 10px rgba(28, 53, 97, 0.05);
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: var(--pad-section);
+      margin-bottom: var(--gap-section);
     }
-    .sec-head {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      margin-bottom: 10px;
+    h2.sec-title {
+      font-size: 25px; font-weight: 800; line-height: var(--lh-title);
+      margin: 0 0 var(--gap-title); display: flex; align-items: flex-start; gap: 10px;
     }
-    .sec-num {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      width: 34px;
-      height: 34px;
-      border-radius: 9px;
-      background: var(--blue);
-      color: #fff;
-      font-size: 19px;
-      font-weight: 900;
-      flex-shrink: 0;
-      margin-top: 3px;
+    h2.sec-title + p.sec-sub { margin-top: 0; }
+    .sec-title .badge {
+      display: inline-flex; align-items: center; justify-content: center; min-width: 35px; height: 35px;
+      border-radius: var(--radius-xs); background: var(--accent); color: #0f172a; font-size: 19px; font-weight: 900; flex-shrink: 0; margin-top: 3px;
     }
-    .sec-title {
-      font-size: 26px;
-      font-weight: 900;
-      line-height: 1.38;
-      letter-spacing: -0.02em;
-      align-items: flex-start;
-    }
-    .sec-sub {
-      font-size: 20px;
-      color: var(--muted);
-      margin-bottom: 16px;
-      line-height: 1.68;
-      font-weight: 500;
-    }
-    .sec-sub b { color: var(--text); }
+    .sec-sub { font-size: 20px; color: var(--muted); margin: 0 0 var(--gap-box); }
+    .sec-sub strong { color: #fff; }
+    p { font-size: inherit; }
 
-    /* 사이트 카드 */
-    .site {
-      position: relative;
-      border: 1.5px solid var(--line);
-      border-radius: 16px;
-      padding: 18px 16px 16px;
-      margin-bottom: 14px;
-      background: var(--soft);
-      transition: border-color .18s ease, box-shadow .18s ease, background .18s ease;
+    h3.sub-h {
+      font-size: 22px; font-weight: 800; color: #fff;
+      margin: var(--gap-sub-top) 0 var(--gap-sub-bottom);
+      line-height: var(--lh-title); display: flex; align-items: flex-start; gap: 9px;
     }
-    .site:last-of-type { margin-bottom: 0; }
-    .site.match {
-      border-color: var(--mint-ink);
-      background: var(--mint-soft);
-      box-shadow: 0 0 0 3px rgba(36, 226, 176, 0.28);
-    }
-    .site-top {
-      display: flex;
-      align-items: flex-start;
-      gap: 11px;
-      margin-bottom: 6px;
-    }
-    .site-no {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      width: 34px;
-      height: 34px;
-      border-radius: 10px;
-      background: var(--deep);
-      color: var(--mint);
-      font-size: 18px;
-      font-weight: 900;
-      flex-shrink: 0;
-      margin-top: 2px;
-    }
-    .site-name {
-      font-size: 24px;
-      font-weight: 900;
-      line-height: 1.32;
-      letter-spacing: -0.02em;
-      flex: 1;
-    }
-    .site-name small {
-      display: block;
-      font-size: 17px;
-      font-weight: 700;
-      color: var(--blue);
-      letter-spacing: 0;
-      margin-top: 3px;
-      word-break: break-all;
-    }
-    .picked {
-      display: none;
-      background: var(--mint-ink);
-      color: #fff;
-      font-size: 15px;
-      font-weight: 900;
-      border-radius: 999px;
-      padding: 5px 10px;
-      white-space: nowrap;
-      flex-shrink: 0;
-      margin-top: 3px;
-    }
-    .site.match .picked { display: inline-block; }
+    .sub-h::before { content: ""; width: 5px; height: 21px; border-radius: 2px; background: var(--accent); flex-shrink: 0; margin-top: 8px; }
 
-    .org {
-      font-size: 18px;
-      color: var(--muted);
-      font-weight: 700;
-      margin: 0 0 12px 45px;
-      line-height: 1.55;
+    /* ── 6) 본문 컴포넌트 ── */
+    .sum-item {
+      background: var(--card-soft); border: 1px solid var(--border);
+      border-radius: var(--radius-sm); padding: 14px 14px;
+      display: flex; align-items: flex-start; gap: 10px;
     }
-    .rows { display: flex; flex-direction: column; gap: 9px; margin-bottom: 15px; }
-    .row {
-      display: flex;
-      gap: 9px;
-      font-size: 20px;
-      line-height: 1.6;
+    .sum-num {
+      font-size: 19px; font-weight: 900; color: #0f172a; background: var(--accent);
+      border-radius: 7px; padding: 2px 9px; flex-shrink: 0; margin-top: 2px; line-height: 1.4;
     }
-    .row .rk {
-      flex-shrink: 0;
-      width: 54px;
-      font-size: 17px;
-      font-weight: 900;
-      color: var(--blue);
-      padding-top: 2px;
-    }
-    .row .rv { font-weight: 600; }
-    .row .rv b { font-weight: 900; }
+    .sum-body { min-width: 0; }
+    .sum-name { font-size: 21px; font-weight: 800; color: #fff; line-height: var(--lh-tight); margin-bottom: 3px; }
+    .sum-money { font-size: 24px; font-weight: 900; color: var(--accent); line-height: 1.35; }
+    .sum-meta { font-size: 19px; color: var(--muted); }
+    .sum-meta b { color: #fff; }
 
-    .warn-box {
-      background: var(--warn-soft);
-      border: 1.5px solid var(--warn-line);
-      border-radius: 14px;
-      padding: 16px 16px;
-      font-size: 20px;
-      line-height: 1.7;
-      color: #5c2d05;
-      font-weight: 600;
-      margin-bottom: 14px;
-    }
-    .warn-box strong { color: #8a3d00; font-weight: 900; }
+    ul.bullets { list-style: none; display: flex; flex-direction: column; gap: 9px; }
+    ul.bullets li { font-size: 20px; padding-left: 20px; position: relative; }
+    ul.bullets li::before { content: "•"; color: var(--accent); font-weight: 900; position: absolute; left: 0; top: 0; }
+    ul.bullets strong { color: #fff; }
 
-    .site-actions {
-      display: flex;
-      gap: 8px;
-      align-items: stretch;
-    }
-    .go {
-      flex: 1;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
-      min-height: 54px;
-      background: var(--blue);
-      color: #fff;
-      font-size: 21px;
-      font-weight: 900;
-      text-decoration: none;
-      border-radius: 14px;
-      letter-spacing: -0.01em;
-    }
-    .go:active { background: var(--deep); }
-    .star-btn {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 5px;
-      min-height: 54px;
-      padding: 0 15px;
-      background: #fff;
-      border: 1.5px solid var(--line);
-      border-radius: 14px;
-      color: var(--muted);
-      font-family: inherit;
-      font-size: 17px;
-      font-weight: 900;
-      cursor: pointer;
-      white-space: nowrap;
-    }
-    .star-btn .star { font-size: 19px; line-height: 1; }
-    .star-btn.on {
-      background: #fff8dc;
-      border-color: #e8b93a;
-      color: #6a4b00;
-    }
-
-    /* 체크리스트 */
-    .check-item {
-      display: flex;
-      align-items: flex-start;
-      gap: 14px;
-      min-height: 66px;
-      padding: 16px;
-      border-radius: 14px;
-      background: var(--soft);
-      border: 1.5px solid var(--line);
-      margin-bottom: 10px;
-      cursor: pointer;
-      -webkit-tap-highlight-color: transparent;
-      transition: border-color .15s ease, background .15s ease;
-    }
-    .check-item:last-of-type { margin-bottom: 0; }
-    .check-item.done {
-      background: var(--mint-soft);
-      border-color: var(--mint-ink);
-    }
-    .cbox {
-      width: 30px;
-      height: 30px;
-      border-radius: 9px;
-      border: 2.5px solid #9db4d6;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      color: #fff;
-      font-size: 20px;
-      font-weight: 900;
-      flex-shrink: 0;
-      margin-top: 1px;
+    ol.steps { list-style: none; counter-reset: st; display: flex; flex-direction: column; gap: 9px; margin-bottom: var(--gap-box); }
+    ol.steps li { counter-increment: st; position: relative; padding-left: 43px; font-size: 20px; }
+    ol.steps li::before {
+      content: counter(st); position: absolute; left: 0; top: 2px;
+      width: 30px; height: 30px; border-radius: 8px;
+      background: rgba(250, 204, 21, 0.16); border: 1px solid rgba(250, 204, 21, 0.5);
+      color: var(--accent); font-size: 17px; font-weight: 900;
+      display: flex; align-items: center; justify-content: center;
       line-height: 1;
     }
-    .check-item.done .cbox {
-      background: var(--mint-ink);
-      border-color: var(--mint-ink);
-    }
-    .ctext { flex: 1; }
-    .ctext strong {
-      display: block;
-      font-size: 21px;
-      font-weight: 900;
-      line-height: 1.5;
-      letter-spacing: -0.01em;
-      margin-bottom: 4px;
-    }
-    .ctext span {
-      display: block;
-      font-size: 20px;
-      color: var(--muted);
-      font-weight: 700;
-      line-height: 1.6;
-    }
+    ol.steps li strong { color: #fff; }
 
-    .result {
-      margin-top: 16px;
-      background: linear-gradient(135deg, #eaf1ff 0%, #e3fbf3 100%);
-      border: 1.5px solid #b9d6ff;
-      border-radius: 14px;
-      padding: 16px 16px;
-    }
-    .result .rlabel {
-      font-size: 17px;
-      font-weight: 900;
-      color: var(--blue);
-      margin-bottom: 6px;
-      letter-spacing: 0.01em;
-    }
-    .result .rvalue {
-      font-size: 22px;
-      font-weight: 900;
-      line-height: 1.45;
-      letter-spacing: -0.02em;
-      color: var(--deep);
-    }
-    .result .rnote {
-      font-size: 19px;
-      color: var(--muted);
-      font-weight: 700;
-      line-height: 1.6;
-      margin-top: 6px;
-    }
+    .kpi { background: var(--card-soft); border: 1px solid var(--border); border-radius: 14px; padding: 16px 15px; margin-bottom: var(--gap-box); }
+    .kpi .num { font-size: 31px; font-weight: 900; color: var(--accent); line-height: 1.3; letter-spacing: -0.02em; margin-bottom: 8px; text-wrap: balance; }
+    .kpi .num small { display: block; font-size: 21px; font-weight: 800; color: var(--text); margin: 4px 0 0 0; letter-spacing: 0; line-height: 1.4; }
+    .kpi .cap { font-size: 20px; color: var(--muted); font-weight: 600; }
+    .kpi .cap strong { color: #fff; }
 
-    /* 순서 안내 */
-    .steps { display: flex; flex-direction: column; gap: 10px; }
-    .step {
-      display: flex;
-      gap: 12px;
-      align-items: flex-start;
-      background: var(--soft);
-      border: 1.5px solid var(--line);
-      border-radius: 14px;
-      padding: 15px 16px;
-    }
-    .step-no {
-      width: 32px;
-      height: 32px;
-      border-radius: 999px;
-      background: var(--mint);
-      color: #06301f;
-      font-size: 18px;
-      font-weight: 900;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
-      margin-top: 1px;
-    }
-    .step-text { font-size: 20px; font-weight: 700; line-height: 1.65; }
-    .step-text b { font-weight: 900; }
-
-    .tip-note {
-      margin-top: 14px;
-      font-size: 20px;
-      line-height: 1.7;
-      font-weight: 600;
-      color: #123b63;
-      background: #eaf4ff;
-      border: 1.5px solid #bcd9f8;
-      border-radius: 12px;
-      padding: 15px 16px;
-    }
-    .tip-note strong { color: var(--blue); font-weight: 900; }
-
-    /* CTA */
-    .cta-card {
-      background: linear-gradient(150deg, #102c72 0%, #2254bc 100%);
-      border-radius: 20px;
-      padding: 24px 20px;
-      color: #fff;
-      margin-bottom: 18px;
-      box-shadow: 0 10px 26px rgba(16, 44, 114, 0.2);
-    }
-    .cta-card .cta-title {
-      font-size: 26px;
-      font-weight: 900;
-      line-height: 1.36;
-      letter-spacing: -0.02em;
-      margin-bottom: 10px;
-    }
-    .cta-card .cta-title em { font-style: normal; color: var(--mint); }
-    .cta-card .cta-sub {
-      font-size: 20px;
-      color: #d7e3fa;
-      line-height: 1.65;
-      font-weight: 600;
-      margin-bottom: 16px;
-    }
-    .cta-card .cta-sub b { color: #fff; }
-    .cta-btn {
-      display: block;
-      text-align: center;
-      background: var(--mint);
-      color: #062b21;
-      font-size: 19px;
-      font-weight: 900;
-      text-decoration: none;
-      padding: 13px 15px;
-      border-radius: 12px;
-      line-height: 1.35;
-      letter-spacing: -0.01em;
-      margin-top: 10px;
-    }
-    .cta-btn:active { background: #1ac79b; }
-
-    .social-row {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px;
-    }
-    .social-btn {
-      display: block;
-      text-align: center;
-      padding: 16px 8px;
-      border-radius: 13px;
-      background: #fff;
-      border: 1.5px solid var(--line);
-      color: var(--text);
-      font-size: 17px;
-      font-weight: 900;
-      text-decoration: none;
-      line-height: 1.4;
-    }
-
-    .footnote {
-      margin-top: 24px;
-      font-size: 17.5px;
-      color: #64748b;
-      line-height: 1.7;
-      font-weight: 500;
-    }
-    .footnote b { color: #475569; }
-  
-    /* 제목·버튼이 한 낱말만 다음 줄로 떨어지지 않게 줄을 고르게 나눔 */
-    h1, .hero-stat .big, .hero .big, .stat-big .num, .stat-big .desc, .cond-text strong,
-    .range-item strong, .time-text strong, .check-text strong, .step-t strong, .cta-btn,
-    .cta-card .cta-title, .info-pill, .dday-pill, .prompt-label, .use-item .nm, .rate-cell .val,
-    .site-name, .fix-txt b, .ex-cell .chg, .guide-card h2, .result .rvalue, .cmp-tag {
-      text-wrap: balance;
-      word-break: keep-all;
-    }
-    /* 좁은 화면: 라벨 폭만 살짝 줄이고 글자 크기는 그대로 유지 */
-    @media (max-width: 430px) {
-      .row .rk { width: 50px; }
-    }
-
-
+    /* ── 4) [v3 공통] 표 규칙 ───────────────────────────────────────
+       · 표 숫자·금액·시간 열은 th.num / td.num 으로 오른쪽 정렬(모바일 스택 시 왼쪽)
+       · 모바일(≤480px)에서는 .stack 표가 제목 위·내용 아래 카드형 행으로 쌓임 */
+    .tbl-wrap { overflow-x: auto; margin: 0 -4px var(--gap-box); }
+    table.tbl { width: 100%; border-collapse: collapse; font-size: 19px; }
+    table.tbl th, table.tbl td { padding: 12px 7px; border-bottom: 1px solid var(--border); text-align: left; vertical-align: top; }
+    table.tbl th { font-size: 18.5px; font-weight: 800; color: var(--muted); background: var(--card-soft); }
+    table.tbl td:first-child, table.tbl th:first-child { padding-left: 9px; padding-right: 4px; }
+    table.tbl th.num, table.tbl td.num { text-align: right; font-variant-numeric: tabular-nums; }
+    table.tbl td b { color: #fff; }
+    table.tbl td .gold { color: var(--accent); font-weight: 800; }
+    table.tbl td .cy { color: var(--blue); font-weight: 800; }
+    table.tbl td .kill { color: #fecdd3; font-weight: 800; }
+    table.tbl td .live { color: #86efac; font-weight: 800; }
+    table.tbl small { font-size: 17px; color: var(--muted); font-weight: 600; line-height: 1.5; display: inline-block; }
+    table.tbl tr:last-child td { border-bottom: none; }
     .nw { white-space: nowrap; }
+    .tbl-note { font-size: 18px; color: #b9c5d4; margin-top: 10px; }
 
-    /* ── 모바일(≤480px): 설명이 긴 2열 표는 제목 위·설명 아래 카드형 행으로 쌓는다 ── */
+    .warn-box { margin-top: var(--gap-box); background: rgba(251, 113, 133, 0.12); border: 1px solid rgba(251, 113, 133, 0.5); border-radius: 14px; padding: 16px 16px; font-size: 20px; }
+    .warn-box strong { color: #fecdd3; }
+    .amber-box { margin-top: var(--gap-box); background: rgba(250, 204, 21, 0.1); border: 1px solid rgba(250, 204, 21, 0.55); border-radius: 14px; padding: 16px 16px; font-size: 20px; }
+    .amber-box strong { color: #fef08a; }
+    .ok-box { margin-top: var(--gap-box); background: rgba(56, 189, 248, 0.1); border: 1px solid rgba(56, 189, 248, 0.5); border-radius: 14px; padding: 16px 16px; font-size: 20px; }
+    .ok-box strong { color: #bae6fd; }
+
+    .tag-unknown {
+      display: inline-block; font-size: 17px; font-weight: 800; line-height: 1.4;
+      color: #fde68a; background: rgba(250, 204, 21, 0.14);
+      border: 1px dashed rgba(250, 204, 21, 0.7); border-radius: 7px;
+      padding: 0 8px; white-space: nowrap; vertical-align: baseline;
+      margin-right: 4px;
+    }
+    .tag-confirmed {
+      display: inline-block; font-size: 17px; font-weight: 800; line-height: 1.4;
+      color: #bbf7d0; background: rgba(34, 197, 94, 0.14);
+      border: 1px solid rgba(34, 197, 94, 0.55); border-radius: 7px;
+      padding: 0 8px; white-space: nowrap; vertical-align: baseline;
+      margin-right: 4px;
+    }
+
+    .check-item {
+      display: flex; align-items: flex-start; gap: 14px; padding: 15px; border-radius: var(--radius-sm);
+      background: var(--card-soft); border: 1px solid var(--border); margin-bottom: var(--gap-item); cursor: pointer;
+      transition: all 0.15s ease; -webkit-tap-highlight-color: transparent;
+    }
+    .check-item:last-of-type { margin-bottom: 0; }
+    .check-item.done { border-color: var(--green); background: rgba(34, 197, 94, 0.12); }
+    .check-box {
+      width: 30px; height: 30px; border-radius: 8px; border: 2px solid var(--accent);
+      display: inline-flex; align-items: center; justify-content: center; font-weight: 900;
+      font-size: 18px; color: #0f172a; flex-shrink: 0; margin-top: 3px;
+    }
+    .check-item.done .check-box { background: var(--green); border-color: var(--green); color: #052e16; }
+    .check-text { min-width: 0; }
+    .check-text strong { display: block; font-size: 20px; margin-bottom: 3px; }
+    .check-text span { font-size: 18.5px; color: var(--muted); display: block; }
+    .check-text span b { color: var(--text); }
+
+    .cta-btn {
+      display: block; width: 100%; text-align: center; background: var(--accent); color: #0f172a;
+      font-size: 19px; font-weight: 900; text-decoration: none; padding: 13px 15px; border-radius: 12px; margin-top: 10px;
+    }
+    .cta-sub {
+      display: block; width: 100%; text-align: center; color: var(--text); font-size: 20px; font-weight: 800;
+      text-decoration: none; padding: 16px 18px; border-radius: 15px; margin-top: 10px; border: 1px solid var(--border);
+    }
+    .cta-btn:active { filter: brightness(0.94); }
+    .cta-sub:active { background: #33425c; }
+
+    /* ── 5) [v3 공통] 버튼 모듈 ─────────────────────────────────────
+       5-a) 공식 사이트 버튼 : 2열 그리드(2×2) · 진한 노란(#facc15) 버튼
+       5-b) 전화 문의처      : 2열 카드 (기관명 작게 위 · 번호 크게 아래) · 연노랑 재질(rgba(250,204,21,.12) 배경) 전화 카드
+       → 24개 가이드 공통. 가이드마다 항목만 교체해 그대로 재사용한다. */
+    .site-grid {
+      display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px; margin-bottom: var(--gap-box);
+    }
+    .site-btn {
+      box-sizing: border-box; word-break: keep-all; min-width: 0;
+      display: flex; flex-direction: column; align-items: flex-start; gap: 2px;
+      text-decoration: none; text-align: left;
+      background: var(--accent); color: #0f172a;
+      border: 1px solid var(--accent); border-radius: var(--radius-sm);
+      padding: 12px 13px;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .site-btn .site-ico { font-size: 20px; line-height: 1.25; }
+    .site-btn .site-name { font-size: var(--site-name-size, 19px); font-weight: 900; line-height: var(--lh-tight); }
+    .site-btn .site-host { font-size: var(--site-host-size, 15px); font-weight: 700; line-height: 1.35; color: #3f3206; overflow-wrap: anywhere; }
+    .site-btn:active { filter: brightness(0.94); }
+
+    .tel-grid {
+      display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px; margin-bottom: var(--gap-box);
+    }
+    .tel-card {
+      box-sizing: border-box; word-break: keep-all; min-width: 0;
+      display: flex; flex-direction: column; justify-content: center; gap: 3px;
+      text-decoration: none; text-align: left;
+      background: rgba(250, 204, 21, 0.12); border: 1px solid rgba(250, 204, 21, 0.4);
+      border-radius: var(--radius-sm); padding: 12px 13px;
+      -webkit-tap-highlight-color: transparent;
+      transition: background-color 0.15s ease, border-color 0.15s ease, filter 0.1s ease;
+    }
+    @media (hover: hover) {
+      .tel-card:hover { background: rgba(250,204,21,.18); border-color: rgba(250,204,21,.55); }
+    }
+    .tel-card:active { background: rgba(250,204,21,.24); border-color: var(--accent); }
+    .tel-card:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+    .tel-org { font-size: var(--tel-org-size, 16px); font-weight: 700; color: var(--muted); line-height: 1.35; }
+    .tel-num {
+      font-size: var(--tel-num-size, 22px); font-weight: 900; color: var(--accent);
+      line-height: 1.25; letter-spacing: -0.01em; white-space: nowrap; font-variant-numeric: tabular-nums;
+    }
+
+    /* 버튼 모듈 크기 변수: 기본(390~400px) → font-ctrl 모드별 보정 */
+    .wrap {
+      --site-name-size: 18.5px;
+      --site-host-size: 14.5px;
+      --tel-org-size: 15.5px;
+      --tel-num-size: 21px;
+    }
+    html[data-htb-font="md"] .wrap {
+      --site-name-size: 17.5px;
+      --site-host-size: 14px;
+      --tel-org-size: 15px;
+      --tel-num-size: 19px;
+    }
+    html[data-htb-font="lg"] .wrap {
+      --site-name-size: 15.5px;
+      --site-host-size: 13px;
+      --tel-org-size: 14px;
+      --tel-num-size: 16.5px;
+    }
+    html[data-htb-font="md"] .wrap .site-btn,
+    html[data-htb-font="lg"] .wrap .site-btn,
+    html[data-htb-font="md"] .wrap .tel-card,
+    html[data-htb-font="lg"] .wrap .tel-card { padding: 11px 10px; }
+
+    .social-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 14px; }
+    .social-btn {
+      display: block; text-align: center; padding: 13px 4px; border-radius: 13px; background: var(--card);
+      border: 1px solid var(--border); color: var(--text); font-size: 17px; font-weight: 800; text-decoration: none; line-height: 1.35;
+      min-width: 0;
+    }
+    .social-btn em { display: block; font-style: normal; font-size: 17px; letter-spacing: -0.01em; color: #b9c5d4; font-weight: 500; margin-top: 3px; overflow-wrap: normal; }
+    .footnote { margin-top: 24px; font-size: 17.5px; color: #b9c5d4; }
+
+    /* ── 7) 반응형 ── */
+    @media (max-width: 400px) {
+      body { padding: 22px 13px 52px; font-size: 20px; }
+      .lead { font-size: 20px; }
+      .hero-stat { padding: 18px 15px; }
+      .kpi { padding: 15px 14px; }
+      .kpi .num { font-size: 29px; }
+      .section { padding: 20px 15px; }
+      h2.sec-title { font-size: 24px; }
+      h3.sub-h { font-size: 21px; }
+      .sum-name { font-size: 20px; }
+      .sum-meta { font-size: 18.5px; }
+      table.tbl { font-size: 18.5px; }
+      table.tbl th { font-size: 18px; }
+      .wrap {
+        --site-name-size: 18px;
+        --site-host-size: 14px;
+        --tel-org-size: 15px;
+        --tel-num-size: 20px;
+      }
+      html[data-htb-font="md"] .wrap {
+        --site-name-size: 17px;
+        --site-host-size: 13.5px;
+        --tel-org-size: 14.5px;
+        --tel-num-size: 18.5px;
+      }
+      html[data-htb-font="lg"] .wrap {
+        --site-name-size: 15.5px;
+        --site-host-size: 13px;
+        --tel-org-size: 13.5px;
+        --tel-num-size: 16.5px;
+      }
+    }
+
+    /* ── 모바일(≤480px): 설명이 긴 표는 제목 위·내용 아래 카드형 행으로 쌓는다 ── */
     @media (max-width: 480px) {
       table.tbl.stack, table.tbl.stack tbody, table.tbl.stack tr, table.tbl.stack td { display: block; width: 100%; }
       table.tbl.stack thead { display: none; }
-      table.tbl.stack { border-collapse: separate; font-size: 20px; margin-bottom: 4px; }
+      table.tbl.stack { border-collapse: separate; font-size: 20px; }
       table.tbl.stack tr {
-        background: var(--soft); border: 1px solid var(--line); border-radius: 13px;
-        padding: 14px 15px 15px; margin-bottom: 10px;
+        background: var(--card-soft); border: 1px solid var(--border); border-radius: 13px;
+        padding: 13px 15px 14px; margin-bottom: 10px;
       }
       table.tbl.stack tr:last-child { margin-bottom: 0; }
-      table.tbl.stack td { border: 0; padding: 0; min-width: 0; text-align: left; line-height: 1.6; }
-      table.tbl.stack td:first-child { font-size: 20px; font-weight: 800; line-height: 1.42; margin-bottom: 4px; color: var(--blue); }
-      table.tbl.stack td:first-child b { color: var(--blue); }
+      table.tbl.stack td { border: 0; padding: 0; min-width: 0; font-size: 20px; text-align: left; }
+      table.tbl.stack td.num { text-align: left; }
+      table.tbl.stack td:first-child { font-size: 20px; font-weight: 800; line-height: 1.42; margin-bottom: 3px; padding-left: 0; }
+      table.tbl.stack td:first-child b { color: var(--accent); }
       table.tbl.stack td:last-child { color: var(--muted); }
-      table.tbl.stack td b { color: var(--text); }
+      table.tbl.stack td b { color: #fff; }
+      table.tbl.stack td .gold { color: var(--accent); }
+      table.tbl.stack td .cy { color: var(--blue); }
+      table.tbl.stack td .live { color: #86efac; }
+      table.tbl.stack td .kill { color: #fecdd3; }
+
+      /* 짧은 2열 표(.stack.oneline): 카드 안에서 '항목 — 값'을 한 줄에 이어 붙인다.
+         긴 설명·복수 열 비교표·전화 문의처 6행 표는 기존 stack 카드형 그대로 둔다. */
+      table.tbl.stack.oneline tr { display: block; }
+      table.tbl.stack.oneline td { display: inline; width: auto; margin-bottom: 0; }
+      table.tbl.stack.oneline td:first-child { margin-bottom: 0; }
+      table.tbl.stack.oneline td:last-child::before {
+        content: " —\00a0"; color: #94a3b8; font-weight: 500;
+        /* 앞 공백에서만 줄바꿈 — 줄 끝에 '—'가 홀로 남지 않고 값과 붙어 다음 줄로 간다 */
+      }
+      table.tbl.stack.oneline td br { display: none; }
+      table.tbl.stack.oneline td:last-child b { white-space: nowrap; } /* 값("다음 영업일 입금" 등)은 중간에서 쪼개지지 않게 */
+      table.tbl.stack.oneline td small { display: block; margin-top: 2px; }
+      /* 크게(lg=1.30)에서도 '항목 — 값'이 한 줄에 들어오도록 좁은 폭만큼 글자를 완만하게 줄이고 좌우 여백을 줄인다 */
+      html[data-htb-font="lg"] .wrap table.tbl.stack.oneline tr { padding-left: 11px; padding-right: 11px; }
+      html[data-htb-font="lg"] .wrap table.tbl.stack.oneline td { font-size: 17px; }
+      html[data-htb-font="lg"] .wrap table.tbl.stack.oneline td small { font-size: 15.5px; }
     }
 
-    /* 아주 좁은 화면(≤340px): 좌우 여백만 줄여 본문 폭을 확보한다 (글자 크기는 그대로) */
-    @media (max-width: 340px) {
-      body { padding-left: 12px; padding-right: 12px; }
-      .hero-grid { grid-template-columns: 1fr; }
+    /* font-ctrl 확대(lg)에서 nowrap 해제 · 리드 2줄 유지 보정 */
+    html[data-htb-font="lg"] .wrap .nw { white-space: normal; }
+    html[data-htb-font="lg"] .wrap .lead { font-size: 19px; }
+
+    /* ── 8) [v3 공통] 표 돋보기(확대) 모달 ─────────────────────────────
+       · 모바일(≤767px): 표 위에 힌트가 보이고, 표를 누르면 원본 표를 모달로 크게 본다.
+       · 클래스: .tip-table-hint / .tip-table-modal / .tip-table-modal-card /
+         -head / -title / -tools / -zoom / -close / -body
+       · 배율: A− / A+ 로 1 → 1.25 → 1.5 → 1.8배 (body 의 --tip-zoom 변수)
+       · 24개 가이드 공통 블록 — 그대로 복사해 쓰고, 색은 :root 토큰을 따른다. */
+    .tip-table-hint { display: none; }
+    @media screen and (max-width: 767px) {
+      .tip-table-hint {
+        display: block; margin: 0 0 8px; padding-left: 2px;
+        color: #cbd5e1; font-size: 16px; font-weight: 700; line-height: 1.4; letter-spacing: -0.01em;
+      }
+      .wrap table.tbl { cursor: zoom-in; }
+      .wrap table.tbl:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
     }
 
-</style>
+    .tip-table-modal {
+      position: fixed; inset: 0; z-index: 100000;
+      display: flex; align-items: center; justify-content: center;
+      box-sizing: border-box; padding: 12px;
+      background: rgba(2, 6, 23, 0.86);
+      -webkit-backdrop-filter: blur(3px); backdrop-filter: blur(3px);
+      font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", "Noto Sans KR", sans-serif;
+    }
+    .tip-table-modal[hidden] { display: none; }
+    .tip-table-modal *, .tip-table-modal *::before, .tip-table-modal *::after { box-sizing: border-box; }
+    .tip-table-modal-card {
+      display: flex; flex-direction: column; width: 100%; max-width: 920px;
+      max-height: calc(100vh - 24px); max-height: calc(100dvh - 24px);
+      overflow: hidden; background: var(--card);
+      border: 1px solid var(--border); border-radius: 16px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+    }
+    .tip-table-modal-head {
+      display: flex; align-items: center; justify-content: space-between; flex: 0 0 auto; gap: 8px;
+      padding: 10px 12px 10px 14px; background: #0f172a; color: #fff; border-bottom: 1px solid var(--border);
+    }
+    .tip-table-modal-title { font-size: 17px; font-weight: 800; line-height: 1.3; letter-spacing: -0.01em; white-space: nowrap; }
+    .tip-table-modal-tools { display: flex; align-items: center; gap: 6px; }
+    .tip-table-modal-tools button { font-family: inherit; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+    .tip-table-modal-zoom {
+      min-width: 44px; height: 38px; padding: 0 10px;
+      border: 1px solid rgba(255, 255, 255, 0.35); border-radius: 999px;
+      background: rgba(255, 255, 255, 0.08); color: #fff; font-size: 16px; font-weight: 800; line-height: 1;
+    }
+    .tip-table-modal-zoom[disabled] { opacity: 0.35; }
+    .tip-table-modal-close {
+      height: 38px; padding: 0 14px; border: 0; border-radius: 999px;
+      background: var(--accent); color: #111827; font-size: 15px; font-weight: 800; line-height: 1; white-space: nowrap;
+    }
+    .tip-table-modal-body {
+      flex: 1 1 auto; overflow: auto; -webkit-overflow-scrolling: touch; overscroll-behavior: contain;
+      padding: 14px 12px 20px; background: var(--bg);
+    }
+    .tip-table-modal-body table {
+      width: 100%; min-width: 100%; margin: 0 auto; border-collapse: collapse !important; table-layout: auto;
+      background: var(--card);
+    }
+    .tip-table-modal-body table col { width: auto !important; }
+    .tip-table-modal-body table th,
+    .tip-table-modal-body table td {
+      padding: calc(9px * var(--tip-zoom, 1)) 7px !important;
+      border: 1px solid var(--border) !important;
+      font-size: calc(16px * var(--tip-zoom, 1)) !important;
+      line-height: 1.5 !important; letter-spacing: -0.01em;
+      white-space: normal !important; word-break: keep-all; overflow-wrap: break-word;
+      vertical-align: top; text-align: left; background: transparent;
+    }
+    .tip-table-modal-body table th { background: var(--card-soft) !important; color: var(--muted) !important; font-weight: 800 !important; }
+    .tip-table-modal-body table td { color: var(--text) !important; }
+    .tip-table-modal-body table th.num,
+    .tip-table-modal-body table td.num { text-align: right; }
+    .tip-table-modal-body table small { font-size: calc(13px * var(--tip-zoom, 1)); color: var(--muted); font-weight: 600; line-height: 1.45; display: inline-block; }
+    body.tip-table-modal-open { overflow: hidden; }
+
+    @media screen and (max-width: 767px) {
+      .tip-table-modal { padding: 8px; }
+      .tip-table-modal-card { max-height: calc(100vh - 16px); max-height: calc(100dvh - 16px); border-radius: 14px; }
+      .tip-table-modal-head { padding: 9px 10px 9px 12px; }
+      .tip-table-modal-title { font-size: 16px; }
+      .tip-table-modal-body { padding: 12px 8px 18px; }
+    }
+  
+  </style>
 </head>
+
 <body>
   <div class="wrap">
-    <div class="top-bar">
-      <div class="brand">🍯 꿀팁저장소 · @honey.tipbox</div>
-      <a class="back-link" href="../">← 전체 가이드</a>
-    </div>
+    <a class="hub-top" href="https://honeytipbox.github.io/">← 꿀팁저장소 가이드 모음</a>
 
-    <h1>지원사업, <em>4곳</em>만<br/>즐겨찾기 하면 끝</h1>
-    <p class="lead">
-      마감 다음 날에 알면 억울하죠.<br/>
-      <b>공고 찾기 · 신청 접수 · 판로</b>를 한 번에 보는<br/>
-      정부 공식 포털 4곳입니다.
-    </p>
+    <h1>지원사업, <span>4곳</span>만<br/>즐겨찾기 하면 끝</h1>
+    <p class="lead">정부 공식 포털 <strong>4곳</strong>, 즐겨찾기만 하면 끝</p>
 
-    <!-- 30초 핵심 요약 -->
-    <div class="hero">
-      <div class="label">30초 핵심 요약</div>
-      <div class="big">
-        지원사업 찾을 땐 <em>이 4곳</em>,<br/>
-        나머지는 여기서 다 시작됩니다
-      </div>
-      <div class="sub">
-        부처·지자체 공고는 <b>기업마당</b>, 창업 지원은 <b>K-Startup</b>,
-        소상공인 사업은 <b>소상공인24</b>, 홈쇼핑·입점은 <b>판판대로</b>.
-      </div>
-      <div class="hero-grid">
-        <div class="hero-cell">
-          <div class="k">① 공고 찾기</div>
-          <div class="v">기업마당</div>
+    <div class="hero-stat" id="s0">
+      <div class="label">30초 요약</div>
+      <div class="sum-list">
+        <div class="sum-item">
+          <span class="sum-num">①</span>
+          <div class="sum-body">
+            <div class="sum-name">공고 찾기 — <b>기업마당</b> (bizinfo.go.kr)</div>
+            <div class="sum-meta">부처·지자체·공공기관 공고를 한 화면에서 통합 검색 · 중소기업 통합콜센터 <b>1357</b></div>
+          </div>
         </div>
-        <div class="hero-cell">
-          <div class="k">② 창업 접수</div>
-          <div class="v">K-Startup</div>
+        <div class="sum-item">
+          <span class="sum-num">②</span>
+          <div class="sum-body">
+            <div class="sum-name">창업 접수 — <b>K-Startup</b> (k-startup.go.kr)</div>
+            <div class="sum-meta">예비창업자 ~ 창업 7년 이내 · 공고 검색 → 온라인 신청·접수 → 결과·정산까지 한곳에서</div>
+          </div>
         </div>
-        <div class="hero-cell">
-          <div class="k">③ 소상공인 신청</div>
-          <div class="v">소상공인24</div>
+        <div class="sum-item">
+          <span class="sum-num">③</span>
+          <div class="sum-body">
+            <div class="sum-name">소상공인 신청 — <b>소상공인24</b> (sbiz24.kr)</div>
+            <div class="sum-meta">소진공·지자체 사업은 여기서 바로 온라인 신청 · 소상공인 통합콜센터 <b>1533-0100</b></div>
+          </div>
         </div>
-        <div class="hero-cell">
-          <div class="k">④ 입점·판로</div>
-          <div class="v">판판대로</div>
+        <div class="sum-item">
+          <span class="sum-num">④</span>
+          <div class="sum-body">
+            <div class="sum-name">입점·판로 — <b>판판대로</b> (fanfandaero.kr)</div>
+            <div class="sum-meta">홈쇼핑·온라인몰 입점, 마케팅 · 기능문의 <b>1533-2174</b></div>
+          </div>
         </div>
       </div>
     </div>
 
-    <!-- 1. 4곳 -->
-    <div class="section">
-      <div class="sec-head">
-        <span class="sec-num">1</span>
-        <div class="sec-title">공식 포털 4곳</div>
-      </div>
-      <div class="sec-sub">버튼을 누르면 바로 열립니다. <b>★ 즐겨찾기</b>를 눌러 두면 체크가 남아요.</div>
-
-      <!-- 1. 기업마당 -->
-      <div class="site" data-site="1">
-        <div class="site-top">
-          <span class="site-no">1</span>
-          <div class="site-name">기업마당<small>bizinfo.go.kr</small></div>
-          <span class="picked">내게 맞는 곳</span>
-        </div>
-        <div class="org">중소벤처기업부 · 중소벤처기업연구원</div>
-        <div class="rows">
-          <div class="row"><span class="rk">대상</span><span class="rv">중소기업 · 소상공인</span></div>
-          <div class="row"><span class="rk">핵심</span><span class="rv"><b>부처·지자체·공공기관 공고</b>를 한 화면에서 통합 검색</span></div>
-          <div class="row"><span class="rk">신청</span><span class="rv">공고에 적힌 <b>각 기관 사이트</b>에서 (기업마당은 공고 안내 중심)</span></div>
-        </div>
-        <div class="site-actions">
-          <a class="go" href="https://www.bizinfo.go.kr" target="_blank" rel="noopener">바로가기 →</a>
-          <button class="star-btn" type="button" data-bookmark="1"><span class="star">☆</span><span>즐겨찾기</span></button>
-        </div>
+    <!-- 1 · 공식 포털 4곳 -->
+    <div class="section" id="s1">
+      <h2 class="sec-title"><span class="badge">1</span> 공식 포털 4곳</h2>
+      <p class="sec-sub">공고 확인·신청은 아래 공식 포털에서 하세요.</p>
+      <div class="tbl-wrap">
+        <table class="tbl stack">
+          <thead>
+            <tr><th>포털 · 운영기관</th><th>대상</th><th>핵심 · 신청</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><b>기업마당</b><br/>bizinfo.go.kr<br/><small>중소벤처기업부 · 중소벤처기업연구원</small></td><td>중소기업 · 소상공인</td><td>부처·지자체·공공기관 공고를 한 화면에서 통합 검색<br/><small>신청은 공고에 적힌 각 기관 사이트에서 (기업마당은 공고 안내 중심)</small></td></tr>
+            <tr><td><b>K-Startup</b><br/>k-startup.go.kr<br/><small>창업진흥원 · 중소벤처기업부</small></td><td>예비창업자 ~ 창업 7년 이내</td><td>창업지원사업 공고 검색 → 온라인 신청·접수 → 결과·정산까지 한곳에서<br/><small>신청이 사이트에서 바로 온라인 접수</small></td></tr>
+            <tr><td><b>소상공인24</b><br/>sbiz24.kr<br/><small>소상공인시장진흥공단 · 중소벤처기업부</small></td><td>소상공인 (사업자등록이 있는 분)</td><td>소진공·지방정부·유관기관 지원사업 공고 조회<br/><small>소진공·지자체 사업은 여기서 바로 온라인 신청 (유관기관 사업은 조회만)</small></td></tr>
+            <tr><td><b>판판대로</b><br/>fanfandaero.kr<br/><small>한국중소벤처기업유통원 · 중소벤처기업부</small></td><td>중소기업 · 소상공인</td><td>판로지원사업 홍보·마케팅 / 유통·판로 / 교육·컨설팅 안내·신청<br/><small>TV홈쇼핑·데이터홈쇼핑 입점지원 온라인 접수처 (판판셀러·판판소싱)</small></td></tr>
+          </tbody>
+        </table>
       </div>
 
-      <!-- 2. K-Startup -->
-      <div class="site" data-site="2">
-        <div class="site-top">
-          <span class="site-no">2</span>
-          <div class="site-name">K-Startup<small>k-startup.go.kr</small></div>
-          <span class="picked">내게 맞는 곳</span>
-        </div>
-        <div class="org">창업진흥원 · 중소벤처기업부</div>
-        <div class="rows">
-          <div class="row"><span class="rk">대상</span><span class="rv"><b>예비창업자 ~ 창업 7년 이내</b></span></div>
-          <div class="row"><span class="rk">핵심</span><span class="rv">창업지원사업 <b>공고 검색 → 온라인 신청·접수 → 결과·정산</b>까지 한곳에서</span></div>
-          <div class="row"><span class="rk">신청</span><span class="rv">이 사이트에서 <b>바로 온라인 접수</b></span></div>
-        </div>
-        <div class="warn-box">
-          <strong>⚠ 지금은 점검 중입니다.</strong><br/>
-          12월&nbsp;12일 13:00 ~ <strong>12월&nbsp;13일 10:00</strong>까지 시스템 점검(서비스 통합·보안 패치).
-          그 시간에는 K-Startup과 창업에듀·창업공간플랫폼에 접속되지 않습니다.
-        </div>
-        <div class="site-actions">
-          <a class="go" href="https://www.k-startup.go.kr" target="_blank" rel="noopener">바로가기 →</a>
-          <button class="star-btn" type="button" data-bookmark="2"><span class="star">☆</span><span>즐겨찾기</span></button>
-        </div>
+      <div class="warn-box">
+        <strong>⚠ K-Startup 시스템 점검</strong> — 12월 12일 13:00 ~ 12월 13일 10:00까지 시스템 점검(서비스 통합·보안 패치). 그 시간에는 K-Startup과 창업에듀·창업공간플랫폼에 접속되지 않습니다.
       </div>
-
-      <!-- 3. 소상공인24 -->
-      <div class="site" data-site="3">
-        <div class="site-top">
-          <span class="site-no">3</span>
-          <div class="site-name">소상공인24<small>sbiz24.kr</small></div>
-          <span class="picked">내게 맞는 곳</span>
-        </div>
-        <div class="org">소상공인시장진흥공단 · 중소벤처기업부</div>
-        <div class="rows">
-          <div class="row"><span class="rk">대상</span><span class="rv">소상공인 (사업자등록이 있는 분)</span></div>
-          <div class="row"><span class="rk">핵심</span><span class="rv">소진공·지방정부·유관기관 <b>지원사업 공고 조회</b></span></div>
-          <div class="row"><span class="rk">신청</span><span class="rv">소진공·지자체 사업은 <b>여기서 바로 온라인 신청</b> (유관기관 사업은 조회만)</span></div>
-        </div>
-        <div class="tip-note">
-          <strong>☎ <span class="nw">1533-0100</span></strong> — 소상공인 통합콜센터. 신청 과정에 수수료는 없습니다.
-        </div>
-        <div style="height:12px"></div>
-        <div class="site-actions">
-          <a class="go" href="https://www.sbiz24.kr" target="_blank" rel="noopener">바로가기 →</a>
-          <button class="star-btn" type="button" data-bookmark="3"><span class="star">☆</span><span>즐겨찾기</span></button>
-        </div>
-      </div>
-
-      <!-- 4. 판판대로 -->
-      <div class="site" data-site="4">
-        <div class="site-top">
-          <span class="site-no">4</span>
-          <div class="site-name">판판대로<small>fanfandaero.kr</small></div>
-          <span class="picked">내게 맞는 곳</span>
-        </div>
-        <div class="org">한국중소벤처기업유통원 · 중소벤처기업부</div>
-        <div class="rows">
-          <div class="row"><span class="rk">대상</span><span class="rv">중소기업 · 소상공인</span></div>
-          <div class="row"><span class="rk">핵심</span><span class="rv"><b>판로지원사업</b> 홍보·마케팅 / 유통·판로 / 교육·컨설팅 안내·신청</span></div>
-          <div class="row"><span class="rk">신청</span><span class="rv"><b>TV홈쇼핑·데이터홈쇼핑 입점지원</b> 온라인 접수처가 이곳 (판판셀러·판판소싱)</span></div>
-        </div>
-        <div class="site-actions">
-          <a class="go" href="https://www.fanfandaero.kr" target="_blank" rel="noopener">바로가기 →</a>
-          <button class="star-btn" type="button" data-bookmark="4"><span class="star">☆</span><span>즐겨찾기</span></button>
-        </div>
+      <div class="ok-box">
+        ☎ <strong>1533-0100</strong> — 소상공인 통합콜센터. 신청 과정에 <strong>수수료는 없습니다</strong>.
       </div>
     </div>
 
-    <!-- 2. 내 상황에 맞는 곳 고르기 -->
-    <div class="section">
-      <div class="sec-head">
-        <span class="sec-num">2</span>
-        <div class="sec-title">내 상황에 맞는 곳 고르기</div>
-      </div>
-      <div class="sec-sub">해당되는 것만 눌러 보세요. 맞는 사이트에 <b>표시가 뜹니다</b> (다음에 열어도 기억해요).</div>
-
-      <div class="check-item" data-opt="a" data-targets="1">
-        <div class="cbox"></div>
-        <div class="ctext">
-          <strong>부처·지자체 공고를 한 번에 훑고 싶다</strong>
-          <span>→ 기업마당</span>
-        </div>
-      </div>
-      <div class="check-item" data-opt="b" data-targets="2">
-        <div class="cbox"></div>
-        <div class="ctext">
-          <strong>예비창업자이거나, 창업 7년 이내다</strong>
-          <span>→ K-Startup (지금은 12/13 10:00까지 점검)</span>
-        </div>
-      </div>
-      <div class="check-item" data-opt="c" data-targets="3 1">
-        <div class="cbox"></div>
-        <div class="ctext">
-          <strong>사업자등록이 있는 소상공인이다</strong>
-          <span>→ 소상공인24 · 기업마당</span>
-        </div>
-      </div>
-      <div class="check-item" data-opt="d" data-targets="4">
-        <div class="cbox"></div>
-        <div class="ctext">
-          <strong>홈쇼핑·온라인몰 입점, 마케팅 지원이 필요하다</strong>
-          <span>→ 판판대로</span>
-        </div>
-      </div>
-      <div class="check-item" data-opt="e" data-targets="1 3">
-        <div class="cbox"></div>
-        <div class="ctext">
-          <strong>지원금·보조금 공고를 꾸준히 확인하고 싶다</strong>
-          <span>→ 기업마당 · 소상공인24 (주 1회 확인 추천)</span>
-        </div>
-      </div>
-
-      <div class="result">
-        <div class="rlabel">✔ 지금 고르신 상황에 맞는 곳</div>
-        <div class="rvalue" id="resultValue">아직 아무것도 고르지 않았어요</div>
-        <div class="rnote" id="resultNote">위에서 해당되는 항목을 눌러 보세요.</div>
-      </div>
+    <!-- 2 · 내 상황에 맞는 곳 고르기 -->
+    <div class="section" id="s2">
+      <h2 class="sec-title"><span class="badge">2</span> 내 상황에 맞는 곳 고르기</h2>
+      <ul class="bullets">
+        <li>부처·지자체 공고를 한 번에 훑고 싶다 → <strong>기업마당</strong></li>
+        <li>예비창업자이거나, 창업 7년 이내다 → <strong>K-Startup</strong> (지금은 12/13 10:00까지 점검)</li>
+        <li>사업자등록이 있는 소상공인이다 → <strong>소상공인24 · 기업마당</strong></li>
+        <li>홈쇼핑·온라인몰 입점, 마케팅 지원이 필요하다 → <strong>판판대로</strong></li>
+        <li>지원금·보조금 공고를 꾸준히 확인하고 싶다 → <strong>기업마당 · 소상공인24</strong> (주 1회 확인 추천)</li>
+      </ul>
     </div>
 
-    <!-- 3. 이렇게 쓰세요 -->
-    <div class="section">
-      <div class="sec-head">
-        <span class="sec-num">3</span>
-        <div class="sec-title">이렇게 쓰세요</div>
-      </div>
-      <div class="sec-sub">딱 3가지만 하면 됩니다.</div>
-
-      <div class="steps">
-        <div class="step">
-          <span class="step-no">1</span>
-          <div class="step-text">폰 브라우저에서 <b>4곳 모두 ★ 즐겨찾기</b> (홈 화면에 추가하면 더 빨라요)</div>
-        </div>
-        <div class="step">
-          <span class="step-no">2</span>
-          <div class="step-text">위 체크리스트로 <b>내 상황에 맞는 곳</b>부터 열어 보기</div>
-        </div>
-        <div class="step">
-          <span class="step-no">3</span>
-          <div class="step-text">공고는 <b>마감일이 제각각</b> — 일주일에 한 번, 같은 요일에 확인하기</div>
-        </div>
-      </div>
+    <!-- 3 · 이렇게 쓰세요 — 딱 3가지만 -->
+    <div class="section" id="s3">
+      <h2 class="sec-title"><span class="badge">3</span> 이렇게 쓰세요 — 딱 3가지만</h2>
+      <ol class="steps">
+        <li>폰 브라우저에서 <strong>4곳 모두 ★ 즐겨찾기</strong> (홈 화면에 추가하면 더 빨라요)</li>
+        <li>위에서 내 상황에 맞는 곳부터 열어 보기</li>
+        <li>공고는 마감일이 제각각 — <strong>일주일에 한 번, 같은 요일에</strong> 확인하기</li>
+      </ol>
     </div>
 
-    <!-- 4. 주의 -->
-    <div class="section">
-      <div class="sec-head">
-        <span class="sec-num">4</span>
-        <div class="sec-title">알아 두실 것</div>
-      </div>
-      <div class="sec-sub">4곳 모두 <b>공식 사이트</b>입니다. 신청 전 한 번만 더 확인하세요.</div>
-
-      <div class="rows" style="margin-bottom:0">
-        <div class="row"><span class="rk">마감</span><span class="rv">사업마다 <b>마감일이 다릅니다.</b> 공고문에 적힌 날짜가 기준이에요.</span></div>
-        <div class="row"><span class="rk">자격</span><span class="rv">대상·지원금은 <b>해마다 바뀝니다.</b> 올해 공고를 꼭 확인하세요.</span></div>
-        <div class="row"><span class="rk">비용</span><span class="rv">공식 포털 신청은 <b>수수료 없음.</b> 돈을 먼저 달라는 곳은 사칭을 의심하세요.</span></div>
-      </div>
+    <!-- 4 · 알아 두실 것 -->
+    <div class="section" id="s4">
+      <h2 class="sec-title"><span class="badge">4</span> 알아 두실 것</h2>
+      <p class="sec-sub">4곳 모두 공식 사이트입니다. 신청 전 한 번만 더 확인하세요.</p>
+      <ul class="bullets">
+        <li><strong>마감</strong> — 사업마다 마감일이 다릅니다. 공고문에 적힌 날짜가 기준이에요.</li>
+        <li><strong>자격·지원금</strong> — 해마다 바뀝니다. 올해 공고를 꼭 확인하세요.</li>
+        <li><strong>비용</strong> — 공식 포털 신청은 수수료 없음. 돈을 먼저 달라는 곳은 사칭을 의심하세요.</li>
+      </ul>
     </div>
 
-    <!-- CTA -->
-    <div class="cta-card">
-      <div class="cta-title">이 페이지를 <em>즐겨찾기</em> 해두면<br/>4곳 링크를 잃어버리지 않아요</div>
-      <div class="cta-sub">영상에서 <b>댓글에 '지원사업'</b>을 남기면 이 링크를 DM으로 보내드려요.</div>
+    <!-- 체크리스트 -->
+    <div class="section" id="checklist">
+      <h2 class="sec-title"><span class="badge">✓</span> 지원사업 4곳 — 체크리스트</h2>
+      <div class="check-item" onclick="toggleCheck(this)" data-key="bizsites-chk-v3-1">
+        <div class="check-box"></div>
+        <div class="check-text"><strong>① 폰 브라우저에서 4곳 모두 ★ 즐겨찾기</strong>
+          <span>기업마당 · K-Startup · 소상공인24 · 판판대로 — 홈 화면에 추가하면 더 빨라요</span></div>
+      </div>
+      <div class="check-item" onclick="toggleCheck(this)" data-key="bizsites-chk-v3-2">
+        <div class="check-box"></div>
+        <div class="check-text"><strong>② 내 상황에 맞는 곳부터 열어 보기</strong>
+          <span>공고 훑기 → 기업마당 · 창업 → K-Startup · 소상공인 → 소상공인24 · 입점 → 판판대로</span></div>
+      </div>
+      <div class="check-item" onclick="toggleCheck(this)" data-key="bizsites-chk-v3-3">
+        <div class="check-box"></div>
+        <div class="check-text"><strong>③ 공고는 일주일에 한 번, 같은 요일에 확인</strong>
+          <span>사업마다 마감일이 다르니 공고문에 적힌 날짜가 기준</span></div>
+      </div>
+      <div class="check-item" onclick="toggleCheck(this)" data-key="bizsites-chk-v3-4">
+        <div class="check-box"></div>
+        <div class="check-text"><strong>④ 수수료 없음 — 돈을 먼저 달라는 곳은 사칭 의심</strong>
+          <span>비용은 공식 포털 신청에 수수료 없음</span></div>
+      </div>
     </div>
 
     <!-- 공식 사이트·문의처 -->
     <div class="section" id="official-contact">
-      <div class="sec-head">
-        <span class="sec-num">☎</span>
-        <div class="sec-title">공식 사이트·문의처</div>
+      <h2 class="sec-title"><span class="badge">☎</span> 공식 사이트·문의처</h2>
+      <p class="sec-sub">공고 확인·신청은 공식 포털에서, 문의는 공식 콜센터로 하세요.</p>
+      <h3 class="sub-h">공식 사이트</h3>
+      <div class="site-grid">
+        <a class="site-btn" href="https://www.bizinfo.go.kr" target="_blank" rel="noopener">
+          <span class="site-ico">🏛️</span>
+          <span class="site-name">기업마당</span>
+          <span class="site-host">bizinfo.<wbr/>go.kr</span>
+        </a>
+        <a class="site-btn" href="https://www.k-startup.go.kr" target="_blank" rel="noopener">
+          <span class="site-ico">🚀</span>
+          <span class="site-name">K-Startup</span>
+          <span class="site-host">k-startup.<wbr/>go.kr</span>
+        </a>
+        <a class="site-btn" href="https://www.sbiz24.kr" target="_blank" rel="noopener">
+          <span class="site-ico">🏪</span>
+          <span class="site-name">소상공인24</span>
+          <span class="site-host">sbiz24.<wbr/>kr</span>
+        </a>
+        <a class="site-btn" href="https://www.fanfandaero.kr" target="_blank" rel="noopener">
+          <span class="site-ico">🛒</span>
+          <span class="site-name">판판대로</span>
+          <span class="site-host">fanfandaero.<wbr/>kr</span>
+        </a>
       </div>
-      <p class="sec-sub">공고 확인·신청은 아래 공식 포털에서, 문의는 공식 콜센터로 하세요.</p>
-      <div class="rows">
-        <div class="row"><span class="rk" style="width:88px">기업마당</span><span class="rv"><a href="https://www.bizinfo.go.kr" target="_blank" rel="noopener" style="color:var(--blue);font-weight:900">bizinfo.go.kr</a> — 중소벤처기업부·중소벤처기업연구원 — 중소기업 통합콜센터 <b>1357</b> (평일 09:00~18:00)</span></div>
-        <div class="row"><span class="rk" style="width:88px">K-Startup</span><span class="rv"><a href="https://www.k-startup.go.kr" target="_blank" rel="noopener" style="color:var(--blue);font-weight:900">k-startup.go.kr</a> — 창업진흥원 — 중소기업 통합콜센터 <b>1357</b> → 4번(창업)·5번(모두의창업) (평일 09:00~18:00)</span></div>
-        <div class="row"><span class="rk" style="width:88px">소상공인24</span><span class="rv"><a href="https://www.sbiz24.kr" target="_blank" rel="noopener" style="color:var(--blue);font-weight:900">sbiz24.kr</a> — 소상공인시장진흥공단 — 소상공인 통합콜센터 <b>1533-0100</b> (평일 09:00~18:00)</span></div>
-        <div class="row"><span class="rk" style="width:88px">판판대로</span><span class="rv"><a href="https://www.fanfandaero.kr" target="_blank" rel="noopener" style="color:var(--blue);font-weight:900">fanfandaero.kr</a> — 한국중소벤처기업유통원 — 기능문의 <b>1533-2174</b> · 채팅 상담 평일 09:00~18:00 (챗봇 24시간)</span></div>
+      <h3 class="sub-h">전화 문의처</h3>
+      <div class="tel-grid">
+        <a class="tel-card" href="tel:1357">
+          <span class="tel-org">중소기업 통합콜센터</span>
+          <span class="tel-num">1357</span>
+        </a>
+        <a class="tel-card" href="tel:15330100">
+          <span class="tel-org">소상공인 통합콜센터</span>
+          <span class="tel-num">1533-0100</span>
+        </a>
+        <a class="tel-card" href="tel:15332174">
+          <span class="tel-org">판판대로 기능문의</span>
+          <span class="tel-num">1533-2174</span>
+        </a>
       </div>
-      <a class="cta-btn" href="tel:1357">📞 중소기업 통합콜센터 <span class="nw">1357</span> 바로 걸기</a>
-      <a class="cta-btn" href="tel:15330100">📞 소상공인 통합콜센터 <span class="nw">1533-0100</span> 바로 걸기</a>
-      <a class="cta-btn" href="tel:15332174">📞 판판대로 <span class="nw">1533-2174</span> 바로 걸기</a>
-      <div class="tip-note"><strong>☎ 문의처 운영시간</strong> — 중소기업 통합콜센터 <b>1357</b> · 소상공인 통합콜센터 <b>1533-0100</b>은 평일 09:00~18:00입니다. 댓글에 '지원사업'을 남기면 링크를 DM으로 보내드려요.</div>
+      <ul class="bullets">
+        <li><strong>기업마당</strong> bizinfo.go.kr — 중소벤처기업부·중소벤처기업연구원 — 중소기업 통합콜센터 <b class="nw">1357</b> (평일 09:00~18:00)</li>
+        <li><strong>K-Startup</strong> k-startup.go.kr — 창업진흥원 — 중소기업 통합콜센터 <b class="nw">1357</b> → 4번(창업)·5번(모두의창업) (평일 09:00~18:00)</li>
+        <li><strong>소상공인24</strong> sbiz24.kr — 소상공인시장진흥공단 — 소상공인 통합콜센터 <b class="nw">1533-0100</b> (평일 09:00~18:00)</li>
+        <li><strong>판판대로</strong> fanfandaero.kr — 한국중소벤처기업유통원 — 기능문의 <b class="nw">1533-2174</b> · 채팅 상담 평일 09:00~18:00 (챗봇 24시간)</li>
+      </ul>
+      <p class="tbl-note">☎ 문의처 운영시간 — 중소기업 통합콜센터 1357 · 소상공인 통합콜센터 1533-0100은 평일 09:00~18:00입니다.</p>
     </div>
 
     <div class="social-row">
-      <a class="social-btn" href="https://www.instagram.com/honey.tipbox/" target="_blank" rel="noopener">📸 @honey.tipbox 인스타</a>
-      <a class="social-btn" href="https://www.youtube.com/@honey.tipbox" target="_blank" rel="noopener">▶️ 꿀팁왔숑 유튜브</a>
+      <a class="social-btn" href="https://www.instagram.com/honey.tipbox/" target="_blank" rel="noopener">📸 인스타<em>@honey.<wbr/>tipbox</em></a>
+      <a class="social-btn" href="https://www.threads.com/@honey.tipbox" target="_blank" rel="noopener">🧵 스레드<em>@honey.<wbr/>tipbox</em></a>
+      <a class="social-btn" href="https://www.youtube.com/@honey.tipbox" target="_blank" rel="noopener">▶️ 유튜브<em>꿀팁왔숑</em></a>
     </div>
 
+    <a class="cta-sub" href="https://honeytipbox.github.io/">🏠 꿀팁저장소 가이드 모음으로 돌아가기</a>
+
     <p class="footnote">
-      출처: 기업마당(bizinfo.go.kr) · K-Startup(k-startup.go.kr) · 소상공인24(sbiz24.kr) · 판판대로(fanfandaero.kr)
-      공식 홈페이지와 공지, 2026년&nbsp;12월&nbsp;12일 확인.<br/>
-      운영기관: 기업마당 — 중소벤처기업부(실무 중소벤처기업연구원) · K-Startup — 창업진흥원 ·
-      소상공인24 — 소상공인시장진흥공단 · 판판대로 — 한국중소벤처기업유통원.<br/>
-      사업별 자격·지원금·마감일은 공고마다 다르니, 신청 전에 공고문을 한 번 더 확인하세요.
+      출처: 기업마당(bizinfo.go.kr) · K-Startup(k-startup.go.kr) · 소상공인24(sbiz24.kr) · 판판대로(fanfandaero.kr) 공식 홈페이지와 공지, 2026년 12월 12일 확인. 운영기관: 기업마당 — 중소벤처기업부(실무 중소벤처기업연구원) · K-Startup — 창업진흥원 · 소상공인24 — 소상공인시장진흥공단 · 판판대로 — 한국중소벤처기업유통원. 사업별 자격·지원금·마감일은 공고마다 다르니, 신청 전에 공고문을 한 번 더 확인하세요.
     </p>
   </div>
 
   <script>
     (function () {
-      var OPT_KEY = 'bizsites-opt-v1';
-      var BM_KEY = 'bizsites-bookmark-v1';
-
-      function read(key) {
-        try { return localStorage.getItem(key) || ''; } catch (e) { return ''; }
-      }
-      function write(key, val) {
-        try { localStorage.setItem(key, val); } catch (e) {}
-      }
-
-      /* ---------- 체크리스트 ---------- */
-      var items = Array.prototype.slice.call(document.querySelectorAll('.check-item'));
-      var siteEls = Array.prototype.slice.call(document.querySelectorAll('.site'));
-      var valEl = document.getElementById('resultValue');
-      var noteEl = document.getElementById('resultNote');
-      var names = { 1: '기업마당', 2: 'K-Startup', 3: '소상공인24', 4: '판판대로' };
-      var tips = {
-        1: '부처·지자체·공공기관 공고를 먼저 훑어보세요.',
-        2: 'K-Startup은 12월 13일 10:00까지 점검이니 그 뒤에 접속하세요.',
-        3: '소진공·지자체 사업은 소상공인24에서 바로 신청됩니다.',
-        4: '홈쇼핑·온라인몰 입점 공고는 판판대로에서 접수합니다.'
-      };
-
-      function savedOpts() {
-        return read(OPT_KEY).split(',').filter(function (v) { return v; });
-      }
-
-      function render() {
-        var chosen = items.filter(function (el) { return el.classList.contains('done'); });
-        write(OPT_KEY, chosen.map(function (el) { return el.getAttribute('data-opt'); }).join(','));
-
-        var counts = {};
-        chosen.forEach(function (el) {
-          el.getAttribute('data-targets').split(' ').forEach(function (n) {
-            counts[n] = (counts[n] || 0) + 1;
-          });
-        });
-        siteEls.forEach(function (el) {
-          el.classList.toggle('match', !!counts[el.getAttribute('data-site')]);
-        });
-
-        var order = Object.keys(counts).sort(function (a, b) { return counts[b] - counts[a]; });
-        if (!order.length) {
-          valEl.textContent = '아직 아무것도 고르지 않았어요';
-          noteEl.textContent = '위에서 해당되는 항목을 눌러 보세요.';
-          return;
-        }
-        var best = order[0];
-        valEl.textContent = order.map(function (n) { return names[n]; }).join(' · ');
-        noteEl.textContent = order.length === 1
-          ? tips[best]
-          : '가장 먼저 볼 곳은 ' + names[best] + '. ' + tips[best];
-      }
-
+      // 체크리스트: 이 기기 브라우저에만 저장
+      var items = document.querySelectorAll('.check-item');
       items.forEach(function (el) {
-        el.addEventListener('click', function () {
-          el.classList.toggle('done');
-          el.querySelector('.cbox').textContent = el.classList.contains('done') ? '✓' : '';
-          render();
-        });
+        var key = el.getAttribute('data-key');
+        var saved = null;
+        try { saved = localStorage.getItem(key); } catch (e) {}
+        if (saved === '1') {
+          el.classList.add('done');
+          el.querySelector('.check-box').textContent = '✓';
+        }
       });
+      window.toggleCheck = function (el) {
+        el.classList.toggle('done');
+        var done = el.classList.contains('done');
+        el.querySelector('.check-box').textContent = done ? '✓' : '';
+        try { localStorage.setItem(el.getAttribute('data-key'), done ? '1' : '0'); } catch (e) {}
+      };
+    })();
+  
+  </script>
+  <!-- [v3 공통] 표 돋보기(확대) 모달 — 모바일(≤767px) 전용. 24개 가이드 공통 블록 -->
+  <script>
+    (function () {
+      function initTipTableZoom() {
+        var view = document.querySelector('.wrap');
+        if (!view) return;
+        var tables = view.querySelectorAll('table');
+        if (!tables.length) return;
 
-      savedOpts().forEach(function (key) {
-        items.forEach(function (el) {
-          if (el.getAttribute('data-opt') === key) {
-            el.classList.add('done');
-            el.querySelector('.cbox').textContent = '✓';
+        var mq = window.matchMedia ? window.matchMedia('(max-width: 767px)') : null;
+        function isMobile() {
+          return mq ? mq.matches : window.innerWidth <= 767;
+        }
+
+        function decorateTables() {
+          var mobile = isMobile();
+          for (var i = 0; i < tables.length; i++) {
+            var tb = tables[i];
+            var prev = tb.previousElementSibling;
+            var hasHint = !!(prev && prev.className === 'tip-table-hint');
+            if (mobile) {
+              if (!tb.hasAttribute('tabindex')) tb.setAttribute('tabindex', '0');
+              tb.setAttribute('role', 'button');
+              tb.setAttribute('aria-label', '표 확대해서 보기');
+              if (!tb.getAttribute('title')) tb.setAttribute('title', '표를 누르면 크게 볼 수 있어요');
+              if (!hasHint) {
+                var hint = document.createElement('div');
+                hint.className = 'tip-table-hint';
+                hint.textContent = '🔍 표를 누르면 크게 볼 수 있어요';
+                tb.parentNode.insertBefore(hint, tb);
+              }
+            } else {
+              tb.removeAttribute('tabindex');
+              tb.removeAttribute('role');
+              tb.removeAttribute('aria-label');
+              if (tb.getAttribute('title') === '표를 누르면 크게 볼 수 있어요') tb.removeAttribute('title');
+              if (hasHint) prev.parentNode.removeChild(prev);
+            }
+          }
+        }
+
+        decorateTables();
+
+        var modal = document.getElementById('tipTableModal');
+        if (!modal) {
+          modal = document.createElement('div');
+          modal.id = 'tipTableModal';
+          modal.className = 'tip-table-modal';
+          modal.setAttribute('role', 'dialog');
+          modal.setAttribute('aria-modal', 'true');
+          modal.setAttribute('aria-labelledby', 'tipTableModalTitle');
+          modal.hidden = true;
+          modal.innerHTML =
+            '<div class="tip-table-modal-card" role="document">' +
+              '<div class="tip-table-modal-head">' +
+                '<strong class="tip-table-modal-title" id="tipTableModalTitle">🔍 표 확대 보기</strong>' +
+                '<div class="tip-table-modal-tools">' +
+                  '<button type="button" class="tip-table-modal-zoom" data-tip-zoom="-1" aria-label="글자 작게">A−</button>' +
+                  '<button type="button" class="tip-table-modal-zoom" data-tip-zoom="1" aria-label="글자 크게">A+</button>' +
+                  '<button type="button" class="tip-table-modal-close" aria-label="확대 보기 닫기">✕ 닫기</button>' +
+                '</div>' +
+              '</div>' +
+              '<div class="tip-table-modal-body" tabindex="0"></div>' +
+            '</div>';
+          document.body.appendChild(modal);
+        }
+
+        var body = modal.querySelector('.tip-table-modal-body');
+        var closeBtn = modal.querySelector('.tip-table-modal-close');
+        var zoomSteps = [1, 1.25, 1.5, 1.8];
+        var zoomIndex = 0;
+        var lastFocus = null;
+
+        function applyZoom() {
+          body.style.setProperty('--tip-zoom', String(zoomSteps[zoomIndex]));
+          var btns = modal.querySelectorAll('.tip-table-modal-zoom');
+          for (var i = 0; i < btns.length; i++) {
+            var dir = parseInt(btns[i].getAttribute('data-tip-zoom'), 10);
+            btns[i].disabled = (dir < 0 && zoomIndex === 0) || (dir > 0 && zoomIndex === zoomSteps.length - 1);
+          }
+        }
+
+        function openModal(srcTable) {
+          if (!isMobile()) return;
+          body.innerHTML = '';
+          body.scrollTop = 0;
+          body.scrollLeft = 0;
+          var clone = srcTable.cloneNode(true);
+          clone.removeAttribute('id');
+          clone.removeAttribute('title');
+          clone.removeAttribute('tabindex');
+          clone.removeAttribute('role');
+          clone.removeAttribute('aria-label');
+          if (clone.classList) clone.classList.remove('stack', 'oneline'); /* 모달 안에서는 카드형이 아닌 원본 표 그대로 */
+          body.appendChild(clone);
+          zoomIndex = 0;
+          applyZoom();
+          lastFocus = document.activeElement;
+          modal.hidden = false;
+          document.body.classList.add('tip-table-modal-open');
+          closeBtn.focus();
+        }
+
+        function closeModal() {
+          if (modal.hidden) return;
+          modal.hidden = true;
+          document.body.classList.remove('tip-table-modal-open');
+          body.innerHTML = '';
+          if (lastFocus && lastFocus.focus) lastFocus.focus();
+        }
+
+        view.addEventListener('click', function (e) {
+          if (!isMobile()) return;
+          var t = e.target;
+          if (e.target && e.target.closest && e.target.closest('a, button, input, select, textarea')) return;
+          while (t && t !== view && t.tagName !== 'TABLE') t = t.parentNode;
+          if (!t || t.tagName !== 'TABLE') return;
+          if (window.getSelection && String(window.getSelection()).length > 0) return;
+          e.preventDefault();
+          openModal(t);
+        });
+
+        view.addEventListener('keydown', function (e) {
+          if (!isMobile()) return;
+          if (e.key !== 'Enter' && e.key !== ' ') return;
+          if (e.target && e.target.tagName === 'TABLE') {
+            e.preventDefault();
+            openModal(e.target);
           }
         });
-      });
 
-      /* ---------- 즐겨찾기 체크 ---------- */
-      var bmBtns = Array.prototype.slice.call(document.querySelectorAll('[data-bookmark]'));
-      var saved = read(BM_KEY).split(',').filter(function (v) { return v; });
+        modal.addEventListener('click', function (e) {
+          if (e.target === modal) { closeModal(); return; }
+          var zb = e.target.closest ? e.target.closest('[data-tip-zoom]') : null;
+          if (zb) {
+            var dir = parseInt(zb.getAttribute('data-tip-zoom'), 10);
+            zoomIndex = Math.max(0, Math.min(zoomSteps.length - 1, zoomIndex + dir));
+            applyZoom();
+            return;
+          }
+          if (e.target.closest && e.target.closest('.tip-table-modal-close')) closeModal();
+        });
 
-      function paint(btn, on) {
-        btn.classList.toggle('on', on);
-        btn.querySelector('.star').textContent = on ? '★' : '☆';
-        btn.querySelector('span:last-child').textContent = on ? '완료' : '즐겨찾기';
+        document.addEventListener('keydown', function (e) {
+          if (e.key === 'Escape' && !modal.hidden) {
+            e.preventDefault();
+            closeModal();
+          }
+        });
+
+        function onViewportChange() {
+          if (!isMobile()) closeModal();
+          decorateTables();
+        }
+
+        if (mq) {
+          if (mq.addEventListener) mq.addEventListener('change', onViewportChange);
+          else if (mq.addListener) mq.addListener(onViewportChange);
+        } else {
+          window.addEventListener('resize', onViewportChange);
+        }
       }
 
-      bmBtns.forEach(function (btn) {
-        var id = btn.getAttribute('data-bookmark');
-        paint(btn, saved.indexOf(id) !== -1);
-        btn.addEventListener('click', function () {
-          var was = btn.classList.contains('on');
-          paint(btn, !was);
-          var list = read(BM_KEY).split(',').filter(function (v) { return v && v !== id; });
-          if (!was) list.push(id);
-          write(BM_KEY, list.join(','));
-        });
-      });
-
-      render();
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', initTipTableZoom);
+      } else {
+        initTipTableZoom();
+      }
     })();
+  
   </script>
   <script src="/font-ctrl.js"></script>
 </body>

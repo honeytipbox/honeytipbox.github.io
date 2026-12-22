@@ -14,8 +14,24 @@
   <meta property="og:image" content="https://honeytipbox.github.io/og/og-cover.png" />
   <meta property="og:locale" content="ko_KR" />
   <meta name="twitter:card" content="summary_large_image" />
+  
   <style>
+    /* ════════════════════════════════════════════════════════════════
+       꿀팁저장소 웹가이드 v3 "다이어트" 공통 모듈
+       — hidden-money 시범 적용. 24개 가이드 일괄 적용용으로 모듈화.
+       ▶ 가이드별 교체 항목: :root 색상 토큰(강조색 등)과 본문 콘텐츠뿐.
+       ▶ 목차
+         1) 디자인 토큰 (색 · 타입 · 간격)
+         2) 공통 줄맞춤 (왼쪽 정렬 · word-break:keep-all · 1.65 · pretty/balance)
+         3) 간격 규칙 (섹션 18px · 제목-본문 · 박스)
+         4) 표 규칙 (숫자·금액 열 오른쪽 정렬 = .num)
+         5) 버튼 모듈 (공식 사이트 2×2 그리드 · 전화 카드 2열)
+         6) 본문 컴포넌트 (섹션·박스·스텝·KPI·요약·체크리스트)
+         7) 반응형 (≤400px / ≤480px 표 스택) · font-ctrl 확대 보정
+         8) 표 돋보기(확대) 모달 — 모바일(≤767px) 전용 · 24개 가이드 공통
+       ════════════════════════════════════════════════════════════════ */
     :root {
+      /* ── 1) 색상 토큰 ── */
       --bg: #0f172a;
       --card: #1e293b;
       --card-soft: #26334a;
@@ -27,102 +43,198 @@
       --blue: #38bdf8;
       --mint: #72f5b8;
       --red: #fb7185;
+
+      /* ── 1) [v3 공통] 타입 토큰 ── */
+      --fs-body: 21px;        /* 본문 기본 (≤400px: 20px) */
+      --lh-body: 1.65;        /* 본문 행간 — 전 가이드 공통 */
+      --lh-title: 1.38;       /* 제목 행간 */
+      --lh-tight: 1.45;       /* 카드·목록 행간 */
+
+      /* ── 1) [v3 공통] 간격 토큰 ── */
+      --gap-section: 18px;    /* 섹션 사이 간격 (고정) */
+      --gap-title: 12px;      /* 섹션 제목 → 바로 아래 본문 */
+      --gap-sub-top: 22px;    /* 소제목(h3) 위 간격 */
+      --gap-sub-bottom: 10px; /* 소제목(h3) 아래 간격 */
+      --gap-box: 14px;        /* 문단·표·박스 사이 간격 */
+      --gap-item: 10px;       /* 카드·행 목록 사이 간격 */
+      --pad-section: 22px 19px;
+      --radius: 18px;
+      --radius-sm: 13px;
+      --radius-xs: 9px;
     }
+
     * { box-sizing: border-box; margin: 0; padding: 0; }
     html { -webkit-text-size-adjust: 100%; }
     body {
       font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", "Noto Sans KR", sans-serif;
       background: var(--bg);
       color: var(--text);
-      font-size: 21.5px;
-      line-height: 1.72;
+      font-size: var(--fs-body);
+      line-height: var(--lh-body);
       padding: 26px 16px 60px;
       -webkit-font-smoothing: antialiased;
       word-break: keep-all;
       overflow-wrap: break-word;
     }
-    .wrap { max-width: 560px; margin: 0 auto; }
+    .wrap { max-width: 560px; margin: 0 auto; text-align: left; }
 
-    .brand {
-      display: inline-flex; align-items: center; gap: 8px;
-      background: rgba(250, 204, 21, 0.14);
-      border: 1px solid rgba(250, 204, 21, 0.35);
-      color: var(--accent); font-size: 17px; font-weight: 700;
-      padding: 8px 15px; border-radius: 999px; margin-bottom: 16px;
+    /* ── 2) [v3 공통] 줄맞춤 규칙 ────────────────────────────────────
+       모든 본문 왼쪽 정렬 · 어절 단위 줄바꿈(keep-all) · 행간 1.65
+       문단은 text-wrap:pretty, 제목은 text-wrap:balance */
+    .wrap p, .wrap li, .wrap td, .wrap th, .wrap .sum-meta, .wrap .cap,
+    .wrap .check-text strong, .wrap .check-text span, .wrap .tel-org,
+    .wrap .site-name, .wrap .site-host {
+      word-break: keep-all;
+      line-height: var(--lh-body);
+      text-wrap: pretty;
     }
-    h1 { font-size: clamp(30px, 9.2vw, 36px); font-weight: 800; line-height: 1.34; letter-spacing: -0.02em; margin-bottom: 16px; }
+    .wrap h1, .wrap h2, .wrap h3, .wrap .sec-title, .wrap .sub-h {
+      text-wrap: balance;
+    }
+
+    /* 상단 링크 */
+    .hub-top {
+      display: flex; width: fit-content; align-items: center; gap: 6px;
+      background: var(--card-soft); border: 1px solid var(--border);
+      color: var(--muted); font-size: 18px; font-weight: 800; text-decoration: none;
+      padding: 10px 16px; border-radius: 999px; margin-bottom: 16px;
+    }
+    .hub-top:active { background: #33425c; }
+    h1 { font-size: clamp(32px, 8.8vw, 40px); font-weight: 800; line-height: 1.34; letter-spacing: -0.02em; margin-bottom: 14px; }
     h1 span { color: var(--accent); }
-    .lead { font-size: 21px; color: var(--muted); margin-bottom: 20px; }
+    .lead { font-size: 21px; color: var(--muted); margin-bottom: 18px; }
     .lead strong { color: #fff; }
 
+    .dday-pill {
+      display: inline-flex; align-items: center; gap: 9px;
+      background: rgba(250, 204, 21, 0.13); border: 1px solid rgba(250, 204, 21, 0.5);
+      color: #fef9c3; font-size: 19px; font-weight: 800; line-height: 1.4;
+      padding: 10px 17px; border-radius: 999px; margin-bottom: 18px;
+    }
+    .dday-pill .dot {
+      width: 9px; height: 9px; border-radius: 50%;
+      background: var(--accent); box-shadow: 0 0 0 4px rgba(250, 204, 21, 0.2); flex-shrink: 0;
+    }
+
+    /* 30초 요약 (hero-stat) */
     .hero-stat {
       background: linear-gradient(135deg, #1e293b 0%, #3b2a0e 100%);
-      border: 2px solid var(--accent); border-radius: 18px;
-      padding: 22px 20px; margin-bottom: 22px;
+      border: 2px solid var(--accent); border-radius: var(--radius);
+      padding: 20px 18px; margin-bottom: var(--gap-section);
     }
-    .hero-stat .label { font-size: 18px; color: var(--accent); font-weight: 800; margin-bottom: 9px; }
-    .hero-stat .big { font-size: clamp(31px, 9.4vw, 37px); font-weight: 900; color: #fff; margin-bottom: 12px; letter-spacing: -0.02em; line-height: 1.26; }
-    .hero-stat .sub { font-size: 20px; color: var(--muted); }
-    .hero-stat .sub strong { color: #fde68a; }
+    .hero-stat .label { font-size: 19px; color: var(--accent); font-weight: 900; margin-bottom: 10px; letter-spacing: 0.01em; }
+    .sum-list { display: flex; flex-direction: column; gap: var(--gap-item); }
 
-    .quicknav { display: flex; flex-wrap: wrap; gap: 9px; margin-bottom: 22px; }
-    .quicknav a {
-      display: inline-block; text-decoration: none; font-size: 19px; font-weight: 800;
-      color: var(--text); background: var(--card-soft); border: 1px solid var(--border);
-      border-radius: 999px; padding: 11px 17px;
+    /* ── 3) [v3 공통] 간격 규칙 ──────────────────────────────────── */
+    .section {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: var(--pad-section);
+      margin-bottom: var(--gap-section);
     }
-    .quicknav a:active { background: #33425c; }
-
-    .section { background: var(--card); border: 1px solid var(--border); border-radius: 18px; padding: 22px 19px; margin-bottom: 18px; }
-    .sec-title { font-size: 27px; font-weight: 800; margin-bottom: 15px; display: flex; align-items: flex-start; gap: 10px; line-height: 1.38; text-wrap: balance; }
+    h2.sec-title {
+      font-size: 25px; font-weight: 800; line-height: var(--lh-title);
+      margin: 0 0 var(--gap-title); display: flex; align-items: flex-start; gap: 10px;
+    }
+    h2.sec-title + p.sec-sub { margin-top: 0; }
     .sec-title .badge {
       display: inline-flex; align-items: center; justify-content: center; min-width: 35px; height: 35px;
-      border-radius: 9px; background: var(--accent); color: #0f172a; font-size: 19px; font-weight: 900; flex-shrink: 0; margin-top: 3px;
+      border-radius: var(--radius-xs); background: var(--accent); color: #0f172a; font-size: 19px; font-weight: 900; flex-shrink: 0; margin-top: 3px;
     }
-    .sec-sub { font-size: 20px; color: var(--muted); margin: -2px 0 16px; }
+    .sec-sub { font-size: 20px; color: var(--muted); margin: 0 0 var(--gap-box); }
     .sec-sub strong { color: #fff; }
+    p { font-size: inherit; }
 
-    ul.bullets { list-style: none; display: flex; flex-direction: column; gap: 12px; }
-    ul.bullets li { font-size: 21px; line-height: 1.7; padding-left: 20px; position: relative; }
+    h3.sub-h {
+      font-size: 22px; font-weight: 800; color: #fff;
+      margin: var(--gap-sub-top) 0 var(--gap-sub-bottom);
+      line-height: var(--lh-title); display: flex; align-items: flex-start; gap: 9px;
+    }
+    .sub-h::before { content: ""; width: 5px; height: 21px; border-radius: 2px; background: var(--accent); flex-shrink: 0; margin-top: 8px; }
+
+    /* ── 6) 본문 컴포넌트 ── */
+    .sum-item {
+      background: var(--card-soft); border: 1px solid var(--border);
+      border-radius: var(--radius-sm); padding: 14px 14px;
+      display: flex; align-items: flex-start; gap: 10px;
+    }
+    .sum-num {
+      font-size: 19px; font-weight: 900; color: #0f172a; background: var(--accent);
+      border-radius: 7px; padding: 2px 9px; flex-shrink: 0; margin-top: 2px; line-height: 1.4;
+    }
+    .sum-body { min-width: 0; }
+    .sum-name { font-size: 21px; font-weight: 800; color: #fff; line-height: var(--lh-tight); margin-bottom: 3px; }
+    .sum-money { font-size: 24px; font-weight: 900; color: var(--accent); line-height: 1.35; }
+    .sum-meta { font-size: 19px; color: var(--muted); }
+    .sum-meta b { color: #fff; }
+
+    ul.bullets { list-style: none; display: flex; flex-direction: column; gap: 9px; }
+    ul.bullets li { font-size: 20px; padding-left: 20px; position: relative; }
     ul.bullets li::before { content: "•"; color: var(--accent); font-weight: 900; position: absolute; left: 0; top: 0; }
     ul.bullets strong { color: #fff; }
 
-    .kpi { background: var(--card-soft); border: 1px solid var(--border); border-radius: 14px; padding: 18px 16px; margin-bottom: 16px; }
-    .kpi .num { font-size: 38px; font-weight: 900; color: var(--accent); line-height: 1.15; letter-spacing: -0.02em; margin-bottom: 9px; }
-    .kpi .num small { font-size: 22px; font-weight: 800; color: var(--text); margin-left: 7px; letter-spacing: 0; }
-    .kpi .cap { font-size: 20px; color: var(--muted); font-weight: 700; line-height: 1.68; }
+    ol.steps { list-style: none; counter-reset: st; display: flex; flex-direction: column; gap: 9px; margin-bottom: var(--gap-box); }
+    ol.steps li { counter-increment: st; position: relative; padding-left: 43px; font-size: 20px; }
+    ol.steps li::before {
+      content: counter(st); position: absolute; left: 0; top: 2px;
+      width: 30px; height: 30px; border-radius: 8px;
+      background: rgba(250, 204, 21, 0.16); border: 1px solid rgba(250, 204, 21, 0.5);
+      color: var(--accent); font-size: 17px; font-weight: 900;
+      display: flex; align-items: center; justify-content: center;
+      line-height: 1;
+    }
+    ol.steps li strong { color: #fff; }
+
+    .kpi { background: var(--card-soft); border: 1px solid var(--border); border-radius: 14px; padding: 16px 15px; margin-bottom: var(--gap-box); }
+    .kpi .num { font-size: 31px; font-weight: 900; color: var(--accent); line-height: 1.3; letter-spacing: -0.02em; margin-bottom: 8px; text-wrap: balance; }
+    .kpi .num small { display: block; font-size: 21px; font-weight: 800; color: var(--text); margin: 4px 0 0 0; letter-spacing: 0; line-height: 1.4; }
+    .kpi .cap { font-size: 20px; color: var(--muted); font-weight: 600; }
     .kpi .cap strong { color: #fff; }
 
-    .sum-list { display: flex; flex-direction: column; gap: 10px; }
-    .sum-item { background: var(--card-soft); border: 1px solid var(--border); border-radius: 14px; padding: 16px; }
-    .sum-top { display: flex; align-items: flex-start; gap: 9px; margin-bottom: 6px; }
-    .sum-num { font-size: 19px; font-weight: 900; color: #0f172a; background: var(--accent); border-radius: 7px; padding: 2px 10px; flex-shrink: 0; margin-top: 2px; }
-    .sum-name { font-size: 22px; font-weight: 800; color: #fff; line-height: 1.4; }
-    .sum-money { font-size: 24px; font-weight: 900; color: var(--accent); margin-bottom: 5px; line-height: 1.35; }
-    .sum-meta { font-size: 19px; color: var(--muted); line-height: 1.65; }
-    .sum-meta b { color: #fff; }
-
-    .tbl-wrap { overflow-x: auto; margin: 0 -4px 4px; }
+    /* ── 4) [v3 공통] 표 규칙 ───────────────────────────────────────
+       · 표 숫자·금액·시간 열은 th.num / td.num 으로 오른쪽 정렬(모바일 스택 시 왼쪽)
+       · 모바일(≤480px)에서는 .stack 표가 제목 위·내용 아래 카드형 행으로 쌓임 */
+    .tbl-wrap { overflow-x: auto; margin: 0 -4px var(--gap-box); }
     table.tbl { width: 100%; border-collapse: collapse; font-size: 19px; }
-    table.tbl th, table.tbl td { padding: 14px 7px; border-bottom: 1px solid var(--border); text-align: left; vertical-align: top; line-height: 1.62; }
+    table.tbl th, table.tbl td { padding: 12px 7px; border-bottom: 1px solid var(--border); text-align: left; vertical-align: top; }
     table.tbl th { font-size: 18.5px; font-weight: 800; color: var(--muted); background: var(--card-soft); }
-    table.tbl td:first-child, table.tbl th:first-child { padding-left: 9px; padding-right: 4px; min-width: 5.4em; }
+    table.tbl td:first-child, table.tbl th:first-child { padding-left: 9px; padding-right: 4px; }
+    table.tbl th.num, table.tbl td.num { text-align: right; font-variant-numeric: tabular-nums; }
     table.tbl td b { color: #fff; }
-    table.tbl td .gold { color: var(--accent); font-weight: 800; white-space: nowrap; }
-    table.tbl td .cy { color: var(--blue); font-weight: 800; white-space: nowrap; }
-    table.tbl tr.hi td { color: var(--accent); font-weight: 800; }
+    table.tbl td .gold { color: var(--accent); font-weight: 800; }
+    table.tbl td .cy { color: var(--blue); font-weight: 800; }
+    table.tbl td .kill { color: #fecdd3; font-weight: 800; }
+    table.tbl td .live { color: #86efac; font-weight: 800; }
+    table.tbl small { font-size: 17px; color: var(--muted); font-weight: 600; line-height: 1.5; display: inline-block; }
+    table.tbl tr:last-child td { border-bottom: none; }
     .nw { white-space: nowrap; }
-    .tbl-note { font-size: 18px; color: #b9c5d4; line-height: 1.65; margin-top: 12px; }
+    .tbl-note { font-size: 18px; color: #b9c5d4; margin-top: 10px; }
 
-    .warn-box { margin-top: 18px; background: rgba(251, 113, 133, 0.12); border: 1px solid rgba(251, 113, 133, 0.5); border-radius: 14px; padding: 18px 17px; font-size: 20px; line-height: 1.7; }
+    .warn-box { margin-top: var(--gap-box); background: rgba(251, 113, 133, 0.12); border: 1px solid rgba(251, 113, 133, 0.5); border-radius: 14px; padding: 16px 16px; font-size: 20px; }
     .warn-box strong { color: #fecdd3; }
-    .ok-box { margin-top: 18px; background: rgba(56, 189, 248, 0.1); border: 1px solid rgba(56, 189, 248, 0.5); border-radius: 14px; padding: 18px 17px; font-size: 20px; line-height: 1.7; }
+    .amber-box { margin-top: var(--gap-box); background: rgba(250, 204, 21, 0.1); border: 1px solid rgba(250, 204, 21, 0.55); border-radius: 14px; padding: 16px 16px; font-size: 20px; }
+    .amber-box strong { color: #fef08a; }
+    .ok-box { margin-top: var(--gap-box); background: rgba(56, 189, 248, 0.1); border: 1px solid rgba(56, 189, 248, 0.5); border-radius: 14px; padding: 16px 16px; font-size: 20px; }
     .ok-box strong { color: #bae6fd; }
 
+    .tag-unknown {
+      display: inline-block; font-size: 17px; font-weight: 800; line-height: 1.4;
+      color: #fde68a; background: rgba(250, 204, 21, 0.14);
+      border: 1px dashed rgba(250, 204, 21, 0.7); border-radius: 7px;
+      padding: 0 8px; white-space: nowrap; vertical-align: baseline;
+      margin-right: 4px;
+    }
+    .tag-confirmed {
+      display: inline-block; font-size: 17px; font-weight: 800; line-height: 1.4;
+      color: #bbf7d0; background: rgba(34, 197, 94, 0.14);
+      border: 1px solid rgba(34, 197, 94, 0.55); border-radius: 7px;
+      padding: 0 8px; white-space: nowrap; vertical-align: baseline;
+      margin-right: 4px;
+    }
+
     .check-item {
-      display: flex; align-items: flex-start; gap: 14px; padding: 16px; border-radius: 13px;
-      background: var(--card-soft); border: 1px solid var(--border); margin-bottom: 10px; cursor: pointer;
-      transition: all 0.15s ease;
+      display: flex; align-items: flex-start; gap: 14px; padding: 15px; border-radius: var(--radius-sm);
+      background: var(--card-soft); border: 1px solid var(--border); margin-bottom: var(--gap-item); cursor: pointer;
+      transition: all 0.15s ease; -webkit-tap-highlight-color: transparent;
     }
     .check-item:last-of-type { margin-bottom: 0; }
     .check-item.done { border-color: var(--green); background: rgba(34, 197, 94, 0.12); }
@@ -133,8 +245,9 @@
     }
     .check-item.done .check-box { background: var(--green); border-color: var(--green); color: #052e16; }
     .check-text { min-width: 0; }
-    .check-text strong { display: block; font-size: 21px; margin-bottom: 4px; line-height: 1.5; }
-    .check-text span { font-size: 19px; color: var(--muted); line-height: 1.6; display: block; }
+    .check-text strong { display: block; font-size: 20px; margin-bottom: 3px; }
+    .check-text span { font-size: 18.5px; color: var(--muted); display: block; }
+    .check-text span b { color: var(--text); }
 
     .cta-btn {
       display: block; width: 100%; text-align: center; background: var(--accent); color: #0f172a;
@@ -145,25 +258,122 @@
       text-decoration: none; padding: 16px 18px; border-radius: 15px; margin-top: 10px; border: 1px solid var(--border);
     }
     .cta-btn:active { filter: brightness(0.94); }
+    .cta-sub:active { background: #33425c; }
 
-    .src-list { display: flex; flex-direction: column; gap: 10px; }
-    .src-item {
-      display: block; text-decoration: none; background: var(--card-soft); border: 1px solid var(--border);
-      border-radius: 13px; padding: 16px 17px; color: var(--text); font-size: 20px; font-weight: 800; line-height: 1.5;
+    /* ── 5) [v3 공통] 버튼 모듈 ─────────────────────────────────────
+       5-a) 공식 사이트 버튼 : 2열 그리드(2×2) · 진한 노란(#facc15) 버튼
+       5-b) 전화 문의처      : 2열 카드 (기관명 작게 위 · 번호 크게 아래) · 연노랑 재질(rgba(250,204,21,.12) 배경) 전화 카드
+       → 24개 가이드 공통. 가이드마다 항목만 교체해 그대로 재사용한다. */
+    .site-grid {
+      display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px; margin-bottom: var(--gap-box);
     }
-    .src-item:active { background: #33425c; }
-    .src-item em { display: block; font-style: normal; font-size: 18px; color: var(--muted); font-weight: 500; margin-top: 5px; line-height: 1.6; }
+    .site-btn {
+      box-sizing: border-box; word-break: keep-all; min-width: 0;
+      display: flex; flex-direction: column; align-items: flex-start; gap: 2px;
+      text-decoration: none; text-align: left;
+      background: var(--accent); color: #0f172a;
+      border: 1px solid var(--accent); border-radius: var(--radius-sm);
+      padding: 12px 13px;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .site-btn .site-ico { font-size: 20px; line-height: 1.25; }
+    .site-btn .site-name { font-size: var(--site-name-size, 19px); font-weight: 900; line-height: var(--lh-tight); }
+    .site-btn .site-host { font-size: var(--site-host-size, 15px); font-weight: 700; line-height: 1.35; color: #3f3206; overflow-wrap: anywhere; }
+    .site-btn:active { filter: brightness(0.94); }
+
+    .tel-grid {
+      display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px; margin-bottom: var(--gap-box);
+    }
+    .tel-card {
+      box-sizing: border-box; word-break: keep-all; min-width: 0;
+      display: flex; flex-direction: column; justify-content: center; gap: 3px;
+      text-decoration: none; text-align: left;
+      background: rgba(250, 204, 21, 0.12); border: 1px solid rgba(250, 204, 21, 0.4);
+      border-radius: var(--radius-sm); padding: 12px 13px;
+      -webkit-tap-highlight-color: transparent;
+      transition: background-color 0.15s ease, border-color 0.15s ease, filter 0.1s ease;
+    }
+    @media (hover: hover) {
+      .tel-card:hover { background: rgba(250,204,21,.18); border-color: rgba(250,204,21,.55); }
+    }
+    .tel-card:active { background: rgba(250,204,21,.24); border-color: var(--accent); }
+    .tel-card:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+    .tel-org { font-size: var(--tel-org-size, 16px); font-weight: 700; color: var(--muted); line-height: 1.35; }
+    .tel-num {
+      font-size: var(--tel-num-size, 22px); font-weight: 900; color: var(--accent);
+      line-height: 1.25; letter-spacing: -0.01em; white-space: nowrap; font-variant-numeric: tabular-nums;
+    }
+
+    /* 버튼 모듈 크기 변수: 기본(390~400px) → font-ctrl 모드별 보정 */
+    .wrap {
+      --site-name-size: 18.5px;
+      --site-host-size: 14.5px;
+      --tel-org-size: 15.5px;
+      --tel-num-size: 21px;
+    }
+    html[data-htb-font="md"] .wrap {
+      --site-name-size: 17.5px;
+      --site-host-size: 14px;
+      --tel-org-size: 15px;
+      --tel-num-size: 19px;
+    }
+    html[data-htb-font="lg"] .wrap {
+      --site-name-size: 15.5px;
+      --site-host-size: 13px;
+      --tel-org-size: 14px;
+      --tel-num-size: 16.5px;
+    }
+    html[data-htb-font="md"] .wrap .site-btn,
+    html[data-htb-font="lg"] .wrap .site-btn,
+    html[data-htb-font="md"] .wrap .tel-card,
+    html[data-htb-font="lg"] .wrap .tel-card { padding: 11px 10px; }
 
     .social-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 14px; }
     .social-btn {
-      display: block; text-align: center; padding: 13px 6px; border-radius: 13px; background: var(--card);
+      display: block; text-align: center; padding: 13px 4px; border-radius: 13px; background: var(--card);
       border: 1px solid var(--border); color: var(--text); font-size: 17px; font-weight: 800; text-decoration: none; line-height: 1.35;
       min-width: 0;
     }
-    .social-btn em { display: block; font-style: normal; font-size: 15px; color: #b9c5d4; font-weight: 500; margin-top: 3px; overflow-wrap: anywhere; }
-    .footnote { margin-top: 24px; font-size: 17.5px; color: #b9c5d4; line-height: 1.7; }
+    .social-btn em { display: block; font-style: normal; font-size: 17px; letter-spacing: -0.01em; color: #b9c5d4; font-weight: 500; margin-top: 3px; overflow-wrap: normal; }
+    .footnote { margin-top: 24px; font-size: 17.5px; color: #b9c5d4; }
 
-    /* ── 모바일(≤480px): 설명이 긴 2열 표는 제목 위·설명 아래 카드형 행으로 쌓는다 ── */
+    /* ── 7) 반응형 ── */
+    @media (max-width: 400px) {
+      body { padding: 22px 13px 52px; font-size: 20px; }
+      .lead { font-size: 20px; }
+      .hero-stat { padding: 18px 15px; }
+      .kpi { padding: 15px 14px; }
+      .kpi .num { font-size: 29px; }
+      .section { padding: 20px 15px; }
+      h2.sec-title { font-size: 24px; }
+      h3.sub-h { font-size: 21px; }
+      .sum-name { font-size: 20px; }
+      .sum-meta { font-size: 18.5px; }
+      table.tbl { font-size: 18.5px; }
+      table.tbl th { font-size: 18px; }
+      .wrap {
+        --site-name-size: 18px;
+        --site-host-size: 14px;
+        --tel-org-size: 15px;
+        --tel-num-size: 20px;
+      }
+      html[data-htb-font="md"] .wrap {
+        --site-name-size: 17px;
+        --site-host-size: 13.5px;
+        --tel-org-size: 14.5px;
+        --tel-num-size: 18.5px;
+      }
+      html[data-htb-font="lg"] .wrap {
+        --site-name-size: 15.5px;
+        --site-host-size: 13px;
+        --tel-org-size: 13.5px;
+        --tel-num-size: 16.5px;
+      }
+    }
+
+    /* ── 모바일(≤480px): 설명이 긴 표는 제목 위·내용 아래 카드형 행으로 쌓는다 ── */
     @media (max-width: 480px) {
       table.tbl.stack, table.tbl.stack tbody, table.tbl.stack tr, table.tbl.stack td { display: block; width: 100%; }
       table.tbl.stack thead { display: none; }
@@ -173,313 +383,538 @@
         padding: 13px 15px 14px; margin-bottom: 10px;
       }
       table.tbl.stack tr:last-child { margin-bottom: 0; }
-      table.tbl.stack td { border: 0; padding: 0; min-width: 0; line-height: 1.58; }
-      table.tbl.stack td:first-child { font-size: 20px; font-weight: 800; line-height: 1.42; margin-bottom: 3px; }
+      table.tbl.stack td { border: 0; padding: 0; min-width: 0; font-size: 20px; text-align: left; }
+      table.tbl.stack td.num { text-align: left; }
+      table.tbl.stack td:first-child { font-size: 20px; font-weight: 800; line-height: 1.42; margin-bottom: 3px; padding-left: 0; }
       table.tbl.stack td:first-child b { color: var(--accent); }
       table.tbl.stack td:last-child { color: var(--muted); }
       table.tbl.stack td b { color: #fff; }
       table.tbl.stack td .gold { color: var(--accent); }
       table.tbl.stack td .cy { color: var(--blue); }
       table.tbl.stack td .live { color: #86efac; }
-      table.tbl.stack td[data-label]::before { content: attr(data-label) " "; color: var(--muted); font-weight: 700; }
+      table.tbl.stack td .kill { color: #fecdd3; }
 
-      /* 3~4열 숫자 비교표는 열을 유지하고 글자 크기만 맞춘다 */
-      table.tbl.cmp3 { font-size: 19.5px; }
-      table.tbl.cmp3 th { font-size: 18.5px; }
-      table.tbl.cmp4 { font-size: 19px; }
-      table.tbl.cmp4 th { font-size: 18.5px; }
-      table.tbl.cmp3 td, table.tbl.cmp3 th, table.tbl.cmp4 td, table.tbl.cmp4 th { padding-left: 4px; padding-right: 4px; }
-      table.tbl.cmp3 td:first-child, table.tbl.cmp3 th:first-child,
-      table.tbl.cmp4 td:first-child, table.tbl.cmp4 th:first-child { min-width: 0; padding-left: 4px; }
-
-      /* 카드형 비교(되는 일 / 안 되는 일) 모바일 본문 20px */
-      .cmp-body li { font-size: 20px; }
+      /* 짧은 2열 표(.stack.oneline): 카드 안에서 '항목 — 값'을 한 줄에 이어 붙인다.
+         긴 설명·복수 열 비교표·전화 문의처 6행 표는 기존 stack 카드형 그대로 둔다. */
+      table.tbl.stack.oneline tr { display: block; }
+      table.tbl.stack.oneline td { display: inline; width: auto; margin-bottom: 0; }
+      table.tbl.stack.oneline td:first-child { margin-bottom: 0; }
+      table.tbl.stack.oneline td:last-child::before {
+        content: " —\00a0"; color: #94a3b8; font-weight: 500;
+        /* 앞 공백에서만 줄바꿈 — 줄 끝에 '—'가 홀로 남지 않고 값과 붙어 다음 줄로 간다 */
+      }
+      table.tbl.stack.oneline td br { display: none; }
+      table.tbl.stack.oneline td:last-child b { white-space: nowrap; } /* 값("다음 영업일 입금" 등)은 중간에서 쪼개지지 않게 */
+      table.tbl.stack.oneline td small { display: block; margin-top: 2px; }
+      /* 크게(lg=1.30)에서도 '항목 — 값'이 한 줄에 들어오도록 좁은 폭만큼 글자를 완만하게 줄이고 좌우 여백을 줄인다 */
+      html[data-htb-font="lg"] .wrap table.tbl.stack.oneline tr { padding-left: 11px; padding-right: 11px; }
+      html[data-htb-font="lg"] .wrap table.tbl.stack.oneline td { font-size: 17px; }
+      html[data-htb-font="lg"] .wrap table.tbl.stack.oneline td small { font-size: 15.5px; }
     }
 
-    /* 좁은 화면에서도 글자 크기는 줄이지 않는다 (여백만 조정) */
-    @media (max-width: 400px) {
-      body { padding: 22px 13px 52px; }
-      .hero-stat { padding: 20px 16px; }
-      .kpi { padding: 17px 14px; }
-      .section { padding: 20px 15px; }
+    /* font-ctrl 확대(lg)에서 nowrap 해제 · 리드 2줄 유지 보정 */
+    html[data-htb-font="lg"] .wrap .nw { white-space: normal; }
+    html[data-htb-font="lg"] .wrap .lead { font-size: 19px; }
+
+    /* ── 8) [v3 공통] 표 돋보기(확대) 모달 ─────────────────────────────
+       · 모바일(≤767px): 표 위에 힌트가 보이고, 표를 누르면 원본 표를 모달로 크게 본다.
+       · 클래스: .tip-table-hint / .tip-table-modal / .tip-table-modal-card /
+         -head / -title / -tools / -zoom / -close / -body
+       · 배율: A− / A+ 로 1 → 1.25 → 1.5 → 1.8배 (body 의 --tip-zoom 변수)
+       · 24개 가이드 공통 블록 — 그대로 복사해 쓰고, 색은 :root 토큰을 따른다. */
+    .tip-table-hint { display: none; }
+    @media screen and (max-width: 767px) {
+      .tip-table-hint {
+        display: block; margin: 0 0 8px; padding-left: 2px;
+        color: #cbd5e1; font-size: 16px; font-weight: 700; line-height: 1.4; letter-spacing: -0.01em;
+      }
+      .wrap table.tbl { cursor: zoom-in; }
+      .wrap table.tbl:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
     }
+
+    .tip-table-modal {
+      position: fixed; inset: 0; z-index: 100000;
+      display: flex; align-items: center; justify-content: center;
+      box-sizing: border-box; padding: 12px;
+      background: rgba(2, 6, 23, 0.86);
+      -webkit-backdrop-filter: blur(3px); backdrop-filter: blur(3px);
+      font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", "Noto Sans KR", sans-serif;
+    }
+    .tip-table-modal[hidden] { display: none; }
+    .tip-table-modal *, .tip-table-modal *::before, .tip-table-modal *::after { box-sizing: border-box; }
+    .tip-table-modal-card {
+      display: flex; flex-direction: column; width: 100%; max-width: 920px;
+      max-height: calc(100vh - 24px); max-height: calc(100dvh - 24px);
+      overflow: hidden; background: var(--card);
+      border: 1px solid var(--border); border-radius: 16px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+    }
+    .tip-table-modal-head {
+      display: flex; align-items: center; justify-content: space-between; flex: 0 0 auto; gap: 8px;
+      padding: 10px 12px 10px 14px; background: #0f172a; color: #fff; border-bottom: 1px solid var(--border);
+    }
+    .tip-table-modal-title { font-size: 17px; font-weight: 800; line-height: 1.3; letter-spacing: -0.01em; white-space: nowrap; }
+    .tip-table-modal-tools { display: flex; align-items: center; gap: 6px; }
+    .tip-table-modal-tools button { font-family: inherit; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+    .tip-table-modal-zoom {
+      min-width: 44px; height: 38px; padding: 0 10px;
+      border: 1px solid rgba(255, 255, 255, 0.35); border-radius: 999px;
+      background: rgba(255, 255, 255, 0.08); color: #fff; font-size: 16px; font-weight: 800; line-height: 1;
+    }
+    .tip-table-modal-zoom[disabled] { opacity: 0.35; }
+    .tip-table-modal-close {
+      height: 38px; padding: 0 14px; border: 0; border-radius: 999px;
+      background: var(--accent); color: #111827; font-size: 15px; font-weight: 800; line-height: 1; white-space: nowrap;
+    }
+    .tip-table-modal-body {
+      flex: 1 1 auto; overflow: auto; -webkit-overflow-scrolling: touch; overscroll-behavior: contain;
+      padding: 14px 12px 20px; background: var(--bg);
+    }
+    .tip-table-modal-body table {
+      width: 100%; min-width: 100%; margin: 0 auto; border-collapse: collapse !important; table-layout: auto;
+      background: var(--card);
+    }
+    .tip-table-modal-body table col { width: auto !important; }
+    .tip-table-modal-body table th,
+    .tip-table-modal-body table td {
+      padding: calc(9px * var(--tip-zoom, 1)) 7px !important;
+      border: 1px solid var(--border) !important;
+      font-size: calc(16px * var(--tip-zoom, 1)) !important;
+      line-height: 1.5 !important; letter-spacing: -0.01em;
+      white-space: normal !important; word-break: keep-all; overflow-wrap: break-word;
+      vertical-align: top; text-align: left; background: transparent;
+    }
+    .tip-table-modal-body table th { background: var(--card-soft) !important; color: var(--muted) !important; font-weight: 800 !important; }
+    .tip-table-modal-body table td { color: var(--text) !important; }
+    .tip-table-modal-body table th.num,
+    .tip-table-modal-body table td.num { text-align: right; }
+    .tip-table-modal-body table small { font-size: calc(13px * var(--tip-zoom, 1)); color: var(--muted); font-weight: 600; line-height: 1.45; display: inline-block; }
+    body.tip-table-modal-open { overflow: hidden; }
+
+    @media screen and (max-width: 767px) {
+      .tip-table-modal { padding: 8px; }
+      .tip-table-modal-card { max-height: calc(100vh - 16px); max-height: calc(100dvh - 16px); border-radius: 14px; }
+      .tip-table-modal-head { padding: 9px 10px 9px 12px; }
+      .tip-table-modal-title { font-size: 16px; }
+      .tip-table-modal-body { padding: 12px 8px 18px; }
+    }
+  
   </style>
 </head>
 
 <body>
   <div class="wrap">
-    <div class="brand">🍯 꿀팁저장소 · @honey.tipbox</div>
-    <h1>예금자보호 <span>1억&nbsp;원</span><br/>그런데 1억 다 넣으면<br/>이자 일부는 보호 밖</h1>
-    <p class="lead">
-      <strong>2025년 9월&nbsp;1일</strong>부터 예금자보호 한도가 5천만&nbsp;원에서 <strong>1억&nbsp;원</strong>으로 올랐습니다.
-      다만 보호 한도는 <strong>원금과 이자를 합쳐 1억&nbsp;원(세전 기준)</strong>입니다.
-      그래서 1년 만기 <strong>연 4.0%</strong> 기준으로 안전하게 지킬 수 있는 원금은 <strong>9,600만&nbsp;원</strong>입니다.
-      2026년부터는 <strong>비과세종합저축</strong> 가입 조건도 바뀌었습니다.
-    </p>
+    <a class="hub-top" href="https://honeytipbox.github.io/">← 꿀팁저장소 가이드 모음</a>
 
-    <div class="hero-stat">
-      <div class="label">한 줄 요약</div>
-      <div class="big">원금 9,600만&nbsp;원까지<br/>이자까지 1억&nbsp;원 안</div>
-      <div class="sub">
-        연 4.0% 1년이면 <strong>세전 9,984만&nbsp;원</strong> — 세전 이자 <strong>384만&nbsp;원</strong>(세후 324만 8,640원).
-        이자소득세 <strong>15.4%</strong> 원천징수, 한도는 <strong>세전</strong> 기준입니다.
-      </div>
-    </div>
+    <h1>예금자보호 1억 원<br/><span>그런데 1억 다 넣으면</span><br/>이자 일부는 보호 밖</h1>
+    <p class="lead">예금자보호 1억 — 안전 원금은 <strong>9,600만 원</strong></p>
+    <div class="dday-pill"><span class="dot"></span>원금 9,600만 원까지 이자까지 1억 원 안 · 2026년 비과세종합저축 조건 변경</div>
 
-
-    <!-- 0 -->
-    <div class="section" id="s0">
-      <div class="sec-title"><span class="badge">✓</span> 30초 요약 — 얼마까지, 어디까지, 2026년엔</div>
+    <div class="hero-stat" id="s0">
+      <div class="label">30초 요약</div>
       <div class="sum-list">
         <div class="sum-item">
-          <div class="sum-top"><span class="sum-num">①</span><span class="sum-name">원금+이자 합쳐 1억</span></div>
-          <div class="sum-money">세전 1억&nbsp;원까지 보호</div>
-          <div class="sum-meta">연 4.0% 1년 만기면 <b>원금 9,600만&nbsp;원</b>이 안전선 · 이자 384만&nbsp;원(세전)이 붙어 9,984만&nbsp;원</div>
+          <span class="sum-num">①</span>
+          <div class="sum-body">
+            <div class="sum-name">원금+이자 합쳐 <b>세전 1억 원</b>까지 보호</div>
+            <div class="sum-meta">연 4.0% 1년 만기면 원금 9,600만 원이 안전선 · 세전 이자 384만 원(세후 324만 8,640원)이 붙어 9,984만 원</div>
+          </div>
         </div>
         <div class="sum-item">
-          <div class="sum-top"><span class="sum-num">②</span><span class="sum-name">상호금융까지 전부 1억</span></div>
-          <div class="sum-money">은행·<wbr/>저축은행·<wbr/>보험·<wbr/>증권 + 농협·<wbr/>수협·<wbr/>신협·<wbr/>산림조합·<wbr/>새마을금고</div>
-          <div class="sum-meta">각 조합·금고 <b>법인별 1억&nbsp;원</b> · 퇴직연금(DC·<wbr/>IRP)·<wbr/>연금저축·<wbr/>사고보험금은 일반 예금과 <b>별도로 각각 1억</b></div>
+          <span class="sum-num">②</span>
+          <div class="sum-body">
+            <div class="sum-name">상호금융까지 <b>전부 1억</b></div>
+            <div class="sum-meta">은행·저축은행·보험·증권 + 농협·수협·신협·산림조합·새마을금고 · 각 조합·금고 법인별 1억 원 · 퇴직연금(DC·IRP)·연금저축·사고보험금은 별도로 각각 1억</div>
+          </div>
         </div>
         <div class="sum-item">
-          <div class="sum-top"><span class="sum-num">③</span><span class="sum-name">2026년 비과세종합저축</span></div>
-          <div class="sum-money">만 65세 이상 중 기초연금 수급자만</div>
-          <div class="sum-meta">2026년 1월&nbsp;1일 신규 가입분부터 · 한도 5천만&nbsp;원 · <b>2025년까지 가입한 계좌는 만기까지 유지</b>(연장·증액 불가)</div>
+          <span class="sum-num">③</span>
+          <div class="sum-body">
+            <div class="sum-name">2026년 비과세종합저축 — <b>만 65세 이상 중 기초연금 수급자만</b></div>
+            <div class="sum-meta">2026년 1월 1일 신규 가입분부터 · 한도 5천만 원 · 2025년까지 가입한 계좌는 만기까지 유지(연장·증액 불가)</div>
+          </div>
         </div>
       </div>
     </div>
 
-    <!-- 1 -->
+    <!-- 1 · 한도 5천만 → 1억 — 2025년 9월 1일부터 -->
     <div class="section" id="s1">
-      <div class="sec-title"><span class="badge">1</span> 한도 5천만 → 1억 — 2025년 9월&nbsp;1일부터</div>
-      <p class="sec-sub">2001년 이후 24년 만의 상향입니다. <strong>이미 가입한 예·적금도 가입 시점과 상관없이 1억&nbsp;원까지</strong> 보호됩니다.</p>
-
+      <h2 class="sec-title"><span class="badge">1</span> 한도 5천만 → 1억 — 2025년 9월 1일부터</h2>
+      <p class="sec-sub">2001년 이후 24년 만의 상향입니다. 이미 가입한 예·적금도 가입 시점과 상관없이 1억 원까지 보호됩니다.</p>
       <div class="kpi">
-        <div class="num">1억&nbsp;원<small>원금 + 이자</small></div>
-        <div class="cap">1인당·금융회사별 한도 · <strong>별도 신청 없이 자동 적용</strong> · 세전 기준</div>
+        <div class="num">1억 원<small>원금 + 이자 · 1인당·금융회사별 한도 · 별도 신청 없이 자동 적용 · 세전 기준</small></div>
+        <div class="cap">한도 상향을 위해 따로 신청할 필요가 없고, 기존 통장에도 그대로 적용됩니다.</div>
       </div>
-
       <ul class="bullets">
-        <li><strong>자동 적용</strong> — 한도 상향을 위해 따로 신청할 필요가 없습니다. 기존 통장에도 그대로 적용됩니다.</li>
-        <li><strong>같은 금융회사 안에서는 합산</strong> — 계좌를 여러 개로 쪼개도 한 금융회사의 예·적금 원금과 이자를 모두 합쳐 1억&nbsp;원까지입니다.</li>
-        <li><strong>금융회사가 다르면 각각</strong> — A은행 9천만&nbsp;원, B은행 8천만&nbsp;원이면 두 곳 모두 전액 보호됩니다.</li>
-        <li><strong>퇴직연금·<wbr/>연금저축·<wbr/>사고보험금은 별도</strong> — 같은 금융회사에서도 일반 예금과 따로 <strong>각각 1억&nbsp;원</strong>까지 보호됩니다.</li>
+        <li><strong>같은 금융회사 안에서는 합산</strong> — 계좌를 여러 개로 쪼개도 한 금융회사의 예·적금 원금과 이자를 모두 합쳐 1억 원까지입니다.</li>
+        <li><strong>금융회사가 다르면 각각</strong> — A은행 9천만 원, B은행 8천만 원이면 두 곳 모두 전액 보호됩니다.</li>
+        <li><strong>퇴직연금·연금저축·사고보험금은 별도</strong> — 같은 금융회사에서도 일반 예금과 따로 각각 1억 원까지 보호됩니다.</li>
       </ul>
-
       <div class="warn-box">
-        <strong>한도는 ‘세전’ 기준입니다.</strong>
-        예금보험금은 세전 금액으로 계산되고, 받은 이자에는 이자소득세가 붙습니다.
-        세후로 1억을 맞추려는 계산과 다르니 주의하세요.
+        <strong>한도는 ‘세전’ 기준입니다.</strong> 예금보험금은 세전 금액으로 계산되고, 받은 이자에는 이자소득세가 붙습니다. 세후로 1억을 맞추려는 계산과 다르니 주의하세요.
       </div>
     </div>
 
-    <!-- 2 -->
+    <!-- 2 · 안전 원금 계산 — 왜 9,600만 원인가 -->
     <div class="section" id="s2">
-      <div class="sec-title"><span class="badge">2</span> 안전 원금 계산 — 왜 9,600만&nbsp;원인가</div>
-      <p class="sec-sub">원금과 이자를 <strong>합쳐</strong> 1억&nbsp;원이 한도이기 때문에, 이자가 붙는 만큼 원금은 1억보다 적어야 합니다.</p>
-
+      <h2 class="sec-title"><span class="badge">2</span> 안전 원금 계산 — 왜 9,600만 원인가</h2>
+      <p class="sec-sub">원금과 이자를 합쳐 1억 원이 한도이기 때문에, 이자가 붙는 만큼 원금은 1억보다 적어야 합니다.</p>
       <div class="tbl-wrap">
-        <table class="tbl cmp3">
+        <table class="tbl stack oneline">
           <thead>
-            <tr><th>1년 만기 금리</th><th>안전 원금</th><th>만기 세전 원리금</th></tr>
+            <tr><th>1년 만기 금리</th><th class="num">안전 원금</th><th class="num">만기 세전 원리금</th></tr>
           </thead>
           <tbody>
-            <tr class="hi"><td>연 4.0%</td><td>9,600만&nbsp;원</td><td>9,984만&nbsp;원</td></tr>
-            <tr><td>연 3.5%</td><td>약 9,650만&nbsp;원</td><td>9,987만&nbsp;원대</td></tr>
+            <tr><td><b>연 4.0%</b></td><td class="num"><b class="gold">9,600만 원</b></td><td class="num">9,984만 원</td></tr>
+            <tr><td><b>연 3.5%</b></td><td class="num">약 9,650만 원</td><td class="num">9,987만 원대</td></tr>
           </tbody>
         </table>
       </div>
-
       <div class="kpi">
-        <div class="num">384만&nbsp;원<small>세전 이자</small></div>
-        <div class="cap">9,600만&nbsp;원 × 4.0% = 384만&nbsp;원 → 세전 9,984만&nbsp;원 · 이자소득세 <strong>15.4%</strong>(591,360원) 떼면 <strong>세후 324만 8,640원</strong></div>
+        <div class="num">384만 원<small>세전 이자 — 9,600만 원 × 4.0%</small></div>
+        <div class="cap">세전 9,984만 원 · 이자소득세 15.4%(591,360원) 떼면 <strong>세후 324만 8,640원</strong></div>
       </div>
-
       <ul class="bullets">
-        <li><strong>계산식</strong> — 안전 원금 = 1억&nbsp;원 ÷ (1 + 금리). 4.0%면 1억 ÷ 1.04 = <strong>9,615만&nbsp;원</strong>이 수학적 한계이고, 여유를 둔 실무 기준이 <strong>9,600만&nbsp;원</strong>입니다.</li>
-        <li><strong>이자소득세 15.4%</strong> — 소득세 14% + 지방소득세 1.4%를 원천징수합니다. 세후 이자는 324만 8,640원입니다.</li>
+        <li><strong>계산식</strong> — 안전 원금 = 1억 원 ÷ (1 + 금리). 4.0%면 1억 ÷ 1.04 = 9,615만 원이 수학적 한계이고, 여유를 둔 실무 기준이 9,600만 원입니다.</li>
+        <li><strong>이자소득세 15.4%</strong> — 소득세 14% + 지방소득세 1.4%를 원천징수합니다.</li>
         <li><strong>금리가 높을수록 원금은 줄여야</strong> — 4%보다 높은 특판에 1억을 넣으면 이자 일부가 보호 한도를 넘습니다.</li>
         <li><strong>이자 계산은 약정이율과 공시이율 중 낮은 쪽</strong> — 실제 보험사고 시 예보가 정한 이율로 계산될 수 있습니다.</li>
       </ul>
-      <p class="tbl-note">
-        ※ 위 금리는 계산 예시입니다. 실제 상품 금리·만기·과세는 가입 상품과 시점에 따라 다릅니다.
-      </p>
+      <p class="tbl-note">※ 위 금리는 계산 예시입니다. 실제 상품 금리·만기·과세는 가입 상품과 시점에 따라 다릅니다.</p>
     </div>
 
-    <!-- 3 -->
+    <!-- 3 · 어디까지 보호되나 — 상호금융도 똑같이 1억 -->
     <div class="section" id="s3">
-      <div class="sec-title"><span class="badge">3</span> 어디까지 보호되나 — 상호금융도 똑같이 1억</div>
-
+      <h2 class="sec-title"><span class="badge">3</span> 어디까지 보호되나 — 상호금융도 똑같이 1억</h2>
       <div class="tbl-wrap">
         <table class="tbl stack">
           <thead>
-            <tr><th>구분</th><th>보호 기관</th><th>한도</th></tr>
+            <tr><th>구분</th><th>보호 기관</th><th class="num">한도</th></tr>
           </thead>
           <tbody>
-            <tr><td><b>은행·저축은행</b></td><td>예금보험공사</td><td class="gold">1억&nbsp;원</td></tr>
-            <tr><td><b>보험·증권</b></td><td>예금보험공사<br/><span style="font-size:18px;color:#b9c5d4">보험은 해약환급금, 증권은 투자자예탁금</span></td><td class="gold">1억&nbsp;원</td></tr>
-            <tr><td><b>농협·수협·신협<br/>산림조합·새마을금고</b></td><td>각 중앙회 자체 기금<br/><span style="font-size:18px;color:#b9c5d4">조합·금고 법인별로 계산</span></td><td class="gold">법인별 1억&nbsp;원</td></tr>
-            <tr><td><b>우체국 예금</b></td><td>국가가 직접 책임<br/><span style="font-size:18px;color:#b9c5d4">예금자보호법 적용 대상 아님</span></td><td class="cy">전액</td></tr>
-            <tr><td><b>퇴직연금·연금저축<br/>사고보험금</b></td><td>일반 예금과 별도 보호</td><td class="gold">각각 1억&nbsp;원</td></tr>
+            <tr><td><b>은행·저축은행</b></td><td>예금보험공사</td><td class="num"><b>1억 원</b></td></tr>
+            <tr><td><b>보험·증권</b></td><td>예금보험공사<br/><small>보험은 해약환급금, 증권은 투자자예탁금</small></td><td class="num"><b>1억 원</b></td></tr>
+            <tr><td><b>농협·수협·신협·산림조합·새마을금고</b></td><td>각 중앙회 자체 기금<br/><small>조합·금고 법인별로 계산</small></td><td class="num"><b>법인별 1억 원</b></td></tr>
+            <tr><td><b>우체국 예금</b></td><td>국가가 직접 책임<br/><small>예금자보호법 적용 대상 아님</small></td><td class="num"><b>전액</b></td></tr>
+            <tr><td><b>퇴직연금·연금저축·사고보험금</b></td><td>일반 예금과 별도 보호</td><td class="num"><b>각각 1억 원</b></td></tr>
           </tbody>
         </table>
       </div>
-
       <ul class="bullets">
         <li><strong>NH농협은행과 지역 농·축협은 별개</strong> — 서로 다른 기관으로 따로 계산합니다. 같은 ‘농협’이라도 한도가 합쳐지지 않습니다.</li>
-        <li><strong>조합·금고 법인별</strong> — 신협 A조합과 B조합에 각각 예금했다면 조합마다 1억&nbsp;원까지 보호됩니다.</li>
+        <li><strong>조합·금고 법인별</strong> — 신협 A조합과 B조합에 각각 예금했다면 조합마다 1억 원까지 보호됩니다.</li>
         <li><strong>퇴직연금은 예금으로 운용된 부분만</strong> — DC·IRP 적립금이 펀드로 운용되면 그 부분은 보호되지 않습니다.</li>
         <li><strong>보호되지 않는 상품</strong> — 펀드, 실적배당형, 증권사 CMA, 후순위채, 변액보험의 최저보증 제외 부분 등.</li>
-        <li><strong>법인도 1억</strong> — 법인 예금도 법인별 1억&nbsp;원까지 보호되지만, 정부·지자체·한국은행 등의 예금은 제외됩니다.</li>
+        <li><strong>법인도 1억</strong> — 법인 예금도 법인별 1억 원까지 보호되지만, 정부·지자체·한국은행 등의 예금은 제외됩니다.</li>
       </ul>
-
       <div class="ok-box">
-        <strong>외화예금도 1억&nbsp;원까지 보호됩니다.</strong>
-        지급공고일 기준 최초 전신환매입율로 원화 환산한 뒤 1억&nbsp;원까지 적용됩니다.
+        <strong>외화예금도 1억 원까지 보호됩니다.</strong> 지급공고일 기준 최초 전신환매입율로 원화 환산한 뒤 1억 원까지 적용됩니다.
       </div>
     </div>
 
-    <!-- 4 -->
+    <!-- 4 · 2026년 비과세종합저축 — 조건이 바뀌었습니다 -->
     <div class="section" id="s4">
-      <div class="sec-title"><span class="badge">4</span> 2026년 비과세종합저축 — 조건이 바뀌었습니다</div>
-      <p class="sec-sub">「조세특례제한법」 제88조의2 개정으로 <strong>2026년 1월&nbsp;1일 신규 가입분부터</strong> 만 65세 이상 가입 요건이 강화됐습니다.</p>
-
+      <h2 class="sec-title"><span class="badge">4</span> 2026년 비과세종합저축 — 조건이 바뀌었습니다</h2>
+      <p class="sec-sub">「조세특례제한법」 제88조의2 개정으로 2026년 1월 1일 신규 가입분부터 만 65세 이상 가입 요건이 강화됐습니다.</p>
       <div class="tbl-wrap">
-        <table class="tbl cmp3">
+        <table class="tbl stack">
           <thead>
             <tr><th>구분</th><th>2025년까지</th><th>2026년 신규 가입</th></tr>
           </thead>
           <tbody>
-            <tr><td><b>만 65세 이상</b></td><td>모두 가입 가능</td><td class="gold">기초연금 수급자만</td></tr>
-            <tr><td><b>그 외 대상</b></td><td colspan="2">장애인·<wbr/>독립유공자·<wbr/>국가유공자 상이자·기초생활보장 수급자 등은 그대로</td></tr>
-            <tr><td><b>비과세 한도</b></td><td colspan="2">저축원금 5천만&nbsp;원</td></tr>
-            <tr><td><b>가입 가능 기간</b></td><td colspan="2">2028년 12월&nbsp;31일까지</td></tr>
+            <tr><td><b>만 65세 이상</b></td><td>모두 가입 가능</td><td><b class="kill">기초연금 수급자만</b></td></tr>
+            <tr><td><b>그 외 대상</b></td><td colspan="2">장애인·독립유공자·국가유공자 상이자·기초생활보장 수급자 등은 그대로</td></tr>
+            <tr><td><b>비과세 한도</b></td><td colspan="2"><b>저축원금 5천만 원</b></td></tr>
+            <tr><td><b>가입 가능 기간</b></td><td colspan="2"><b>2028년 12월 31일까지</b></td></tr>
           </tbody>
         </table>
       </div>
-
       <ul class="bullets">
         <li><strong>기초연금 수급자 증빙 필요</strong> — 기초연금수급확인서(주민센터 방문 또는 정부24)를 준비해야 합니다.</li>
-        <li><strong>기존 계좌는 만기까지</strong> — 2025년 12월&nbsp;31일까지 가입한 계좌는 만기까지 비과세 혜택이 유지됩니다.</li>
+        <li><strong>기존 계좌는 만기까지</strong> — 2025년 12월 31일까지 가입한 계좌는 만기까지 비과세 혜택이 유지됩니다.</li>
         <li><strong>연장·증액은 안 됩니다</strong> — 자동 만기연장(재예치)이나 한도 증액 시 가입 요건을 다시 확인하고, 요건이 안 되면 일반과세로 전환됩니다.</li>
-        <li><strong>만 65세 이상이면서 기초연금을 받지 않는다면</strong> — 신규 가입·한도 증액이 제한됩니다. 다른 비과세 상품(ISA 등)을 함께 검토하세요.</li>
+        <li>만 65세 이상이면서 기초연금을 받지 않는다면 신규 가입·한도 증액이 제한됩니다. 다른 비과세 상품(ISA 등)을 함께 검토하세요.</li>
       </ul>
-
       <div class="warn-box">
-        <strong>‘한도 상향’을 빙자한 사칭에 주의하세요.</strong>
-        예금자보호 한도 상향은 신청이 필요 없습니다. 한도를 이유로 개인정보·신용정보를 요구하거나 문자 링크 접속을 유도하면 사기입니다.
+        <strong>‘한도 상향’을 빙자한 사칭에 주의하세요.</strong> 예금자보호 한도 상향은 신청이 필요 없습니다. 한도를 이유로 개인정보·신용정보를 요구하거나 문자 링크 접속을 유도하면 사기입니다.
       </div>
     </div>
 
-    <!-- 5 -->
-    <div class="section" id="s5">
-      <div class="sec-title"><span class="badge">5</span> 자주 헷갈리는 5가지</div>
-      <ul class="bullets">
-        <li><strong>1억을 그대로 넣어도 되나요?</strong><br/>이자가 붙으면 원금+이자가 1억을 넘습니다. 연 4.0% 1년이면 원금 <b>9,600만&nbsp;원</b>이 안전선입니다.</li>
-        <li><strong>1억 한도가 세전인가요, 세후인가요?</strong><br/><b>세전</b>입니다. 지급된 이자에는 이자소득세 15.4%가 붙습니다.</li>
-        <li><strong>계좌를 여러 개로 나누면 더 보호되나요?</strong><br/>같은 금융회사면 <b>합산</b>입니다. 금융회사나 조합·금고 법인을 달리해야 각각 1억&nbsp;원이 됩니다.</li>
-        <li><strong>퇴직연금까지 1억인가요?</strong><br/>일반 예금과 <b>별도로 각각 1억&nbsp;원</b>입니다. DC·<wbr/>IRP·<wbr/>연금저축·<wbr/>사고보험금이 각각 적용되고, 예금으로 운용된 부분만 해당됩니다.</li>
-        <li><strong>비과세종합저축, 부모님 계좌는 어떻게 되나요?</strong><br/>2025년까지 가입한 계좌는 <b>만기까지 유지</b>됩니다. 다만 신규 가입·연장·증액은 기초연금 수급자만 가능합니다.</li>
-      </ul>
-    </div>
-
-    <!-- 6 -->
-    <div class="section" id="s6">
-      <div class="sec-title"><span class="badge">✓</span> 챙겨 둘 체크리스트</div>
-      <div class="check-item" onclick="toggleCheck(this)">
+    <!-- 체크리스트 -->
+    <div class="section" id="checklist">
+      <h2 class="sec-title"><span class="badge">✓</span> 챙겨 둘 체크리스트</h2>
+      <div class="check-item" onclick="toggleCheck(this)" data-key="deposit-100m-chk-v3-1">
         <div class="check-box"></div>
         <div class="check-text"><strong>① 예치 금액이 원금+이자 1억을 넘지 않는지 확인</strong>
-          <span>연 4.0% 1년이면 원금 9,600만&nbsp;원까지 · 세전 기준</span></div>
+          <span>연 4.0% 1년이면 원금 9,600만 원까지 · 세전 기준</span></div>
       </div>
-      <div class="check-item" onclick="toggleCheck(this)">
+      <div class="check-item" onclick="toggleCheck(this)" data-key="deposit-100m-chk-v3-2">
         <div class="check-box"></div>
         <div class="check-text"><strong>② 한 금융회사에 몰아둔 예금 합계 확인</strong>
           <span>같은 금융회사는 계좌를 나눠도 합산 1억 · 금융회사를 나누면 각각 1억</span></div>
       </div>
-      <div class="check-item" onclick="toggleCheck(this)">
+      <div class="check-item" onclick="toggleCheck(this)" data-key="deposit-100m-chk-v3-3">
         <div class="check-box"></div>
         <div class="check-text"><strong>③ 퇴직연금·연금저축은 따로 1억인지 확인</strong>
           <span>DC·IRP 적립금 중 예금으로 운용된 부분만 별도 보호</span></div>
       </div>
-      <div class="check-item" onclick="toggleCheck(this)">
+      <div class="check-item" onclick="toggleCheck(this)" data-key="deposit-100m-chk-v3-4">
         <div class="check-box"></div>
         <div class="check-text"><strong>④ 부모님 비과세종합저축 만기일 확인</strong>
           <span>2026년부터 기초연금 수급자가 아니면 연장·증액 불가 · 만기 전에 재가입 계획</span></div>
       </div>
-      <div class="check-item" onclick="toggleCheck(this)">
+      <div class="check-item" onclick="toggleCheck(this)" data-key="deposit-100m-chk-v3-5">
         <div class="check-box"></div>
         <div class="check-text"><strong>⑤ ‘한도 상향’ 사칭 문자·전화 주의</strong>
           <span>신청 절차 없음 · 개인정보·링크 요구는 사기</span></div>
-      </div>
-
-    </div>
-
-    <!-- 7 -->
-    <div class="section" id="s7">
-      <div class="sec-title"><span class="badge">7</span> 공식 자료 바로가기</div>
-      <p class="sec-sub">내용이 안내와 다르면 공식 발표가 맞습니다.</p>
-      <div class="src-list">
-        <a class="src-item" href="https://fsc.go.kr/no010101/84974" target="_blank" rel="noopener">🏛️ 금융위원회 보도자료 — ’25.9.1일부터 예금을 1억원까지 보호합니다
-          <em>2025.7.22 · 예금자보호법 시행령 등 6개 대통령령 개정 · 상호금융 동시 상향</em></a>
-        <a class="src-item" href="https://fsc.go.kr/po020201/84975" target="_blank" rel="noopener">❓ 금융위원회 — 예금보호한도 상향 관련 주요 Q&amp;A
-          <em>보호 대상 기관·상품, 원금+이자 합산, 별도보호한도(퇴직연금·<wbr/>연금저축·<wbr/>사고보험금)</em></a>
-        <a class="src-item" href="https://www.kdic.or.kr/sp/dpstrprot/ProtSystFaq/selectScrn.do" target="_blank" rel="noopener">🏦 예금보험공사 — 예금자보호제도 FAQ
-          <em>세전 기준, 계좌 합산, 외화예금, 상호금융·우체국은 예보 보호 대상 아님</em></a>
-        <a class="src-item" href="https://www.kdic.or.kr/sp/dpstrprot/ProtSystProtLmts/selectScrn.do" target="_blank" rel="noopener">📏 예금보험공사 — 보호한도 안내
-          <em>원금과 소정이자를 합쳐 1인당 1억&nbsp;원 · 초과 금액은 파산절차로 배당</em></a>
-        <a class="src-item" href="https://www.law.go.kr/LSW/lsLinkProc.do?joNo=008802&amp;lsNm=%EC%A1%B0%EC%84%B8%ED%8A%B9%EB%A1%80%EC%A0%9C%ED%95%9C%EB%B2%95&amp;mode=11" target="_blank" rel="noopener">⚖️ 조세특례제한법 제88조의2 — 비과세종합저축
-          <em>65세 이상 중 「기초연금법」상 기초연금 수급자 · 한도 5천만&nbsp;원 · 2028.12.31까지 가입</em></a>
-        <a class="src-item" href="https://fsc.go.kr/no010101/85200" target="_blank" rel="noopener">📰 금융위원회 — 오늘부터 새로운 예금보호한도 1억원 시대
-          <em>2025.9.1 시행 첫날 · 예금보험관계 표시·설명 제도</em></a>
       </div>
     </div>
 
     <!-- 공식 사이트·문의처 -->
     <div class="section" id="official-contact">
-      <div class="sec-title"><span class="badge">☎</span> 공식 사이트·문의처</div>
-      <p class="sec-sub">신청·조회는 공식 사이트에서, 궁금한 점은 아래 공식 문의처로 확인하세요.</p>
-      <div class="src-list">
-        <a class="src-item" href="https://www.kdic.or.kr" target="_blank" rel="noopener">🛡️ 예금보험공사 — kdic.or.kr
-          <em>예금자보호 한도·보호대상 조회·FAQ</em></a>
-        <a class="src-item" href="https://www.fsc.go.kr" target="_blank" rel="noopener">🏛️ 금융위원회 — fsc.go.kr
-          <em>예금보호한도 상향 보도자료·Q&A</em></a>
-        <a class="src-item" href="https://www.fss.or.kr/fss/main/contents.do?menuNo=201178" target="_blank" rel="noopener">🔎 금융감독원 — fss.or.kr
-          <em>금융민원상담·금융소비자 정보</em></a>
+      <h2 class="sec-title"><span class="badge">☎</span> 공식 사이트·문의처</h2>
+      <p class="sec-sub">보호 한도·FAQ는 공식 사이트에서, 문의는 공식 문의처로 확인하세요.</p>
+      <h3 class="sub-h">공식 사이트</h3>
+      <div class="site-grid">
+        <a class="site-btn" href="https://www.kdic.or.kr" target="_blank" rel="noopener">
+          <span class="site-ico">🛡️</span>
+          <span class="site-name">예금보험공사</span>
+          <span class="site-host">kdic.<wbr/>or.kr</span>
+        </a>
+        <a class="site-btn" href="https://www.fsc.go.kr" target="_blank" rel="noopener">
+          <span class="site-ico">🏛️</span>
+          <span class="site-name">금융위원회</span>
+          <span class="site-host">fsc.<wbr/>go.kr</span>
+        </a>
+        <a class="site-btn" href="https://www.fss.or.kr/fss/main/contents.do?menuNo=201178" target="_blank" rel="noopener">
+          <span class="site-ico">🔎</span>
+          <span class="site-name">금융감독원</span>
+          <span class="site-host">fss.<wbr/>or.kr</span>
+        </a>
       </div>
-      <a class="cta-btn" href="https://www.kdic.or.kr" target="_blank" rel="noopener">🛡️ 예금보험공사 바로가기</a>
-      <a class="cta-btn" href="https://www.fsc.go.kr" target="_blank" rel="noopener">🏛️ 금융위원회 바로가기</a>
-      <a class="cta-btn" href="https://www.fss.or.kr/fss/main/contents.do?menuNo=201178" target="_blank" rel="noopener">🔎 금융감독원 바로가기</a>
-      <a class="cta-btn" href="tel:15880037">📞 예금보험공사 고객센터 <span class="nw">1588-0037</span> 바로 걸기</a>
-      <a class="cta-btn" href="tel:1332">📞 금융감독원 콜센터 <span class="nw">1332</span> 바로 걸기</a>
-      <a class="cta-btn" href="https://www.kdic.or.kr/sp/dpstrprot/ProtSystFaq/selectScrn.do" target="_blank" rel="noopener">🏦 예금보험공사 예금자보호 FAQ 열기</a>
-      <a class="cta-btn" href="https://www.kdic.or.kr/cm/imtncal/selectPbcrAmtPlotCal.do" target="_blank" rel="noopener">내 예금 보호금액 모의계산 해 보기 →</a>
-
-      <div class="tbl-note" style="margin-top:12px">
-        ☎ 예금보험공사 고객센터 <b class="nw">1588-0037</b> (평일 09:00~18:00 · 토·일·공휴일 휴무)<br/>
-        ☎ 금융감독원 콜센터 국번없이 <b class="nw">1332</b> (평일 09:00~18:00)
+      <h3 class="sub-h">전화 문의처</h3>
+      <div class="tel-grid">
+        <a class="tel-card" href="tel:15880037">
+          <span class="tel-org">예금보험공사 고객센터</span>
+          <span class="tel-num">1588-0037</span>
+        </a>
+        <a class="tel-card" href="tel:1332">
+          <span class="tel-org">금융감독원 콜센터</span>
+          <span class="tel-num">1332</span>
+        </a>
       </div>
+      <ul class="bullets">
+        <li><strong>🛡️ 예금보험공사</strong> kdic.or.kr — 예금자보호 한도·보호대상 조회·FAQ · <a href="https://www.kdic.or.kr/sp/dpstrprot/ProtSystFaq/selectScrn.do" target="_blank" rel="noopener" style="color:var(--accent);font-weight:800">예금자보호 FAQ 열기</a> · <a href="https://www.kdic.or.kr/cm/imtncal/selectPbcrAmtPlotCal.do" target="_blank" rel="noopener" style="color:var(--accent);font-weight:800">내 예금 보호금액 모의계산 해 보기</a></li>
+        <li><strong>🏛️ 금융위원회</strong> fsc.go.kr — 예금보호한도 상향 보도자료·Q&amp;A · <strong>🔎 금융감독원</strong> fss.or.kr — 금융민원상담·금융소비자 정보</li>
+      </ul>
+      <p class="tbl-note">☎ 예금보험공사 고객센터 1588-0037 (평일 09:00~18:00 · 토·일·공휴일 휴무) ☎ 금융감독원 콜센터 국번없이 1332 (평일 09:00~18:00)</p>
     </div>
 
     <div class="social-row">
-      <a class="social-btn" href="https://www.instagram.com/honey.tipbox/" target="_blank" rel="noopener">📸 인스타<em>@honey.tipbox</em></a>
-      <a class="social-btn" href="https://www.threads.com/@honey.tipbox" target="_blank" rel="noopener">🧵 스레드<em>@honey.tipbox</em></a>
+      <a class="social-btn" href="https://www.instagram.com/honey.tipbox/" target="_blank" rel="noopener">📸 인스타<em>@honey.<wbr/>tipbox</em></a>
+      <a class="social-btn" href="https://www.threads.com/@honey.tipbox" target="_blank" rel="noopener">🧵 스레드<em>@honey.<wbr/>tipbox</em></a>
       <a class="social-btn" href="https://www.youtube.com/@honey.tipbox" target="_blank" rel="noopener">▶️ 유튜브<em>꿀팁왔숑</em></a>
     </div>
 
+    <a class="cta-sub" href="https://honeytipbox.github.io/">🏠 꿀팁저장소 가이드 모음으로 돌아가기</a>
+
     <p class="footnote">
-      출처: 금융위원회 보도자료(2025.7.22 · 2025.9.1) · 금융위원회 예금보호한도 상향 Q&amp;A · 예금보험공사 예금자보호제도 FAQ·보호한도 안내 ·
-      「조세특례제한법」 제88조의2(2025.12.23 개정) — 2026.12.17 확인.
-      이자 15.4%는 소득세 14% + 지방소득세 1.4% 기준입니다.
-      금리·세율·상품 조건은 금융회사와 시점에 따라 다를 수 있으며, 최종 내용은 가입 금융회사와 공식 공고를 확인하세요.
-      이 페이지는 정보 안내입니다.
+      출처: 금융위원회 보도자료(2025.7.22 · 2025.9.1) · 금융위원회 예금보호한도 상향 Q&A · 예금보험공사 예금자보호제도 FAQ·보호한도 안내 · 「조세특례제한법」 제88조의2(2025.12.23 개정) — 2026.12.17 확인. 이자 15.4%는 소득세 14% + 지방소득세 1.4% 기준입니다. 금리·세율·상품 조건은 금융회사와 시점에 따라 다를 수 있으며, 최종 내용은 가입 금융회사와 공식 공고를 확인하세요. 이 페이지는 정보 안내입니다.
     </p>
   </div>
 
   <script>
-    function toggleCheck(el) {
-      el.classList.toggle('done');
-      el.querySelector('.check-box').textContent = el.classList.contains('done') ? '✓' : '';
-    }
+    (function () {
+      // 체크리스트: 이 기기 브라우저에만 저장
+      var items = document.querySelectorAll('.check-item');
+      items.forEach(function (el) {
+        var key = el.getAttribute('data-key');
+        var saved = null;
+        try { saved = localStorage.getItem(key); } catch (e) {}
+        if (saved === '1') {
+          el.classList.add('done');
+          el.querySelector('.check-box').textContent = '✓';
+        }
+      });
+      window.toggleCheck = function (el) {
+        el.classList.toggle('done');
+        var done = el.classList.contains('done');
+        el.querySelector('.check-box').textContent = done ? '✓' : '';
+        try { localStorage.setItem(el.getAttribute('data-key'), done ? '1' : '0'); } catch (e) {}
+      };
+    })();
+  
+  </script>
+  <!-- [v3 공통] 표 돋보기(확대) 모달 — 모바일(≤767px) 전용. 24개 가이드 공통 블록 -->
+  <script>
+    (function () {
+      function initTipTableZoom() {
+        var view = document.querySelector('.wrap');
+        if (!view) return;
+        var tables = view.querySelectorAll('table');
+        if (!tables.length) return;
+
+        var mq = window.matchMedia ? window.matchMedia('(max-width: 767px)') : null;
+        function isMobile() {
+          return mq ? mq.matches : window.innerWidth <= 767;
+        }
+
+        function decorateTables() {
+          var mobile = isMobile();
+          for (var i = 0; i < tables.length; i++) {
+            var tb = tables[i];
+            var prev = tb.previousElementSibling;
+            var hasHint = !!(prev && prev.className === 'tip-table-hint');
+            if (mobile) {
+              if (!tb.hasAttribute('tabindex')) tb.setAttribute('tabindex', '0');
+              tb.setAttribute('role', 'button');
+              tb.setAttribute('aria-label', '표 확대해서 보기');
+              if (!tb.getAttribute('title')) tb.setAttribute('title', '표를 누르면 크게 볼 수 있어요');
+              if (!hasHint) {
+                var hint = document.createElement('div');
+                hint.className = 'tip-table-hint';
+                hint.textContent = '🔍 표를 누르면 크게 볼 수 있어요';
+                tb.parentNode.insertBefore(hint, tb);
+              }
+            } else {
+              tb.removeAttribute('tabindex');
+              tb.removeAttribute('role');
+              tb.removeAttribute('aria-label');
+              if (tb.getAttribute('title') === '표를 누르면 크게 볼 수 있어요') tb.removeAttribute('title');
+              if (hasHint) prev.parentNode.removeChild(prev);
+            }
+          }
+        }
+
+        decorateTables();
+
+        var modal = document.getElementById('tipTableModal');
+        if (!modal) {
+          modal = document.createElement('div');
+          modal.id = 'tipTableModal';
+          modal.className = 'tip-table-modal';
+          modal.setAttribute('role', 'dialog');
+          modal.setAttribute('aria-modal', 'true');
+          modal.setAttribute('aria-labelledby', 'tipTableModalTitle');
+          modal.hidden = true;
+          modal.innerHTML =
+            '<div class="tip-table-modal-card" role="document">' +
+              '<div class="tip-table-modal-head">' +
+                '<strong class="tip-table-modal-title" id="tipTableModalTitle">🔍 표 확대 보기</strong>' +
+                '<div class="tip-table-modal-tools">' +
+                  '<button type="button" class="tip-table-modal-zoom" data-tip-zoom="-1" aria-label="글자 작게">A−</button>' +
+                  '<button type="button" class="tip-table-modal-zoom" data-tip-zoom="1" aria-label="글자 크게">A+</button>' +
+                  '<button type="button" class="tip-table-modal-close" aria-label="확대 보기 닫기">✕ 닫기</button>' +
+                '</div>' +
+              '</div>' +
+              '<div class="tip-table-modal-body" tabindex="0"></div>' +
+            '</div>';
+          document.body.appendChild(modal);
+        }
+
+        var body = modal.querySelector('.tip-table-modal-body');
+        var closeBtn = modal.querySelector('.tip-table-modal-close');
+        var zoomSteps = [1, 1.25, 1.5, 1.8];
+        var zoomIndex = 0;
+        var lastFocus = null;
+
+        function applyZoom() {
+          body.style.setProperty('--tip-zoom', String(zoomSteps[zoomIndex]));
+          var btns = modal.querySelectorAll('.tip-table-modal-zoom');
+          for (var i = 0; i < btns.length; i++) {
+            var dir = parseInt(btns[i].getAttribute('data-tip-zoom'), 10);
+            btns[i].disabled = (dir < 0 && zoomIndex === 0) || (dir > 0 && zoomIndex === zoomSteps.length - 1);
+          }
+        }
+
+        function openModal(srcTable) {
+          if (!isMobile()) return;
+          body.innerHTML = '';
+          body.scrollTop = 0;
+          body.scrollLeft = 0;
+          var clone = srcTable.cloneNode(true);
+          clone.removeAttribute('id');
+          clone.removeAttribute('title');
+          clone.removeAttribute('tabindex');
+          clone.removeAttribute('role');
+          clone.removeAttribute('aria-label');
+          if (clone.classList) clone.classList.remove('stack', 'oneline'); /* 모달 안에서는 카드형이 아닌 원본 표 그대로 */
+          body.appendChild(clone);
+          zoomIndex = 0;
+          applyZoom();
+          lastFocus = document.activeElement;
+          modal.hidden = false;
+          document.body.classList.add('tip-table-modal-open');
+          closeBtn.focus();
+        }
+
+        function closeModal() {
+          if (modal.hidden) return;
+          modal.hidden = true;
+          document.body.classList.remove('tip-table-modal-open');
+          body.innerHTML = '';
+          if (lastFocus && lastFocus.focus) lastFocus.focus();
+        }
+
+        view.addEventListener('click', function (e) {
+          if (!isMobile()) return;
+          var t = e.target;
+          if (e.target && e.target.closest && e.target.closest('a, button, input, select, textarea')) return;
+          while (t && t !== view && t.tagName !== 'TABLE') t = t.parentNode;
+          if (!t || t.tagName !== 'TABLE') return;
+          if (window.getSelection && String(window.getSelection()).length > 0) return;
+          e.preventDefault();
+          openModal(t);
+        });
+
+        view.addEventListener('keydown', function (e) {
+          if (!isMobile()) return;
+          if (e.key !== 'Enter' && e.key !== ' ') return;
+          if (e.target && e.target.tagName === 'TABLE') {
+            e.preventDefault();
+            openModal(e.target);
+          }
+        });
+
+        modal.addEventListener('click', function (e) {
+          if (e.target === modal) { closeModal(); return; }
+          var zb = e.target.closest ? e.target.closest('[data-tip-zoom]') : null;
+          if (zb) {
+            var dir = parseInt(zb.getAttribute('data-tip-zoom'), 10);
+            zoomIndex = Math.max(0, Math.min(zoomSteps.length - 1, zoomIndex + dir));
+            applyZoom();
+            return;
+          }
+          if (e.target.closest && e.target.closest('.tip-table-modal-close')) closeModal();
+        });
+
+        document.addEventListener('keydown', function (e) {
+          if (e.key === 'Escape' && !modal.hidden) {
+            e.preventDefault();
+            closeModal();
+          }
+        });
+
+        function onViewportChange() {
+          if (!isMobile()) closeModal();
+          decorateTables();
+        }
+
+        if (mq) {
+          if (mq.addEventListener) mq.addEventListener('change', onViewportChange);
+          else if (mq.addListener) mq.addListener(onViewportChange);
+        } else {
+          window.addEventListener('resize', onViewportChange);
+        }
+      }
+
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', initTipTableZoom);
+      } else {
+        initTipTableZoom();
+      }
+    })();
+  
   </script>
   <script src="/font-ctrl.js"></script>
 </body>

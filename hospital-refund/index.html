@@ -21,388 +21,366 @@
   <meta name="twitter:title" content="병원비 843만 원 넘으면 환급 — 2026 상한액 90만~843만" />
   <meta name="twitter:description" content="1년 병원비가 내 소득분위 상한액을 넘으면 초과금은 건보공단 부담. 2025년 진료분 226만 명에게 평균 136만 원 지급 중." />
   <meta name="twitter:image" content="https://honeytipbox.github.io/og/og-hospital-refund.png" />
+  
   <style>
+    /* ════════════════════════════════════════════════════════════════
+       꿀팁저장소 웹가이드 v3 "다이어트" 공통 모듈
+       — hidden-money 시범 적용. 24개 가이드 일괄 적용용으로 모듈화.
+       ▶ 가이드별 교체 항목: :root 색상 토큰(강조색 등)과 본문 콘텐츠뿐.
+       ▶ 목차
+         1) 디자인 토큰 (색 · 타입 · 간격)
+         2) 공통 줄맞춤 (왼쪽 정렬 · word-break:keep-all · 1.65 · pretty/balance)
+         3) 간격 규칙 (섹션 18px · 제목-본문 · 박스)
+         4) 표 규칙 (숫자·금액 열 오른쪽 정렬 = .num)
+         5) 버튼 모듈 (공식 사이트 2×2 그리드 · 전화 카드 2열)
+         6) 본문 컴포넌트 (섹션·박스·스텝·KPI·요약·체크리스트)
+         7) 반응형 (≤400px / ≤480px 표 스택) · font-ctrl 확대 보정
+         8) 표 돋보기(확대) 모달 — 모바일(≤767px) 전용 · 24개 가이드 공통
+       ════════════════════════════════════════════════════════════════ */
     :root {
+      /* ── 1) 색상 토큰 ── */
       --bg: #0f172a;
       --card: #1e293b;
       --card-soft: #26334a;
-      --border: #334155;
+      --border: #3b4a63;
       --text: #f8fafc;
-      --muted: #cbd5e1;
-      --accent: #2dd4bf;
+      --muted: #d5dde7;
+      --accent: #facc15;
       --green: #22c55e;
-      --red: #fb7185;
       --blue: #38bdf8;
-      --gold: #facc15;
+      --mint: #72f5b8;
+      --red: #fb7185;
+
+      /* ── 1) [v3 공통] 타입 토큰 ── */
+      --fs-body: 21px;        /* 본문 기본 (≤400px: 20px) */
+      --lh-body: 1.65;        /* 본문 행간 — 전 가이드 공통 */
+      --lh-title: 1.38;       /* 제목 행간 */
+      --lh-tight: 1.45;       /* 카드·목록 행간 */
+
+      /* ── 1) [v3 공통] 간격 토큰 ── */
+      --gap-section: 18px;    /* 섹션 사이 간격 (고정) */
+      --gap-title: 12px;      /* 섹션 제목 → 바로 아래 본문 */
+      --gap-sub-top: 22px;    /* 소제목(h3) 위 간격 */
+      --gap-sub-bottom: 10px; /* 소제목(h3) 아래 간격 */
+      --gap-box: 14px;        /* 문단·표·박스 사이 간격 */
+      --gap-item: 10px;       /* 카드·행 목록 사이 간격 */
+      --pad-section: 22px 19px;
+      --radius: 18px;
+      --radius-sm: 13px;
+      --radius-xs: 9px;
     }
+
     * { box-sizing: border-box; margin: 0; padding: 0; }
     html { -webkit-text-size-adjust: 100%; }
     body {
       font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", "Noto Sans KR", sans-serif;
       background: var(--bg);
       color: var(--text);
-      font-size: 21.5px;
-      line-height: 1.72;
+      font-size: var(--fs-body);
+      line-height: var(--lh-body);
       padding: 26px 16px 60px;
       -webkit-font-smoothing: antialiased;
       word-break: keep-all;
       overflow-wrap: break-word;
     }
-    .wrap { max-width: 560px; margin: 0 auto; }
-    .brand {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      background: rgba(45, 212, 191, 0.14);
-      border: 1px solid rgba(45, 212, 191, 0.35);
-      color: var(--accent);
-      font-size: 17px;
-      font-weight: 700;
-      padding: 8px 15px;
-      border-radius: 999px;
-      margin-bottom: 16px;
-    }
-    h1 {
-      font-size: clamp(30px, 9.2vw, 36px);
-      font-weight: 800;
-      line-height: 1.34;
-      letter-spacing: -0.02em;
-      margin-bottom: 16px;
+    .wrap { max-width: 560px; margin: 0 auto; text-align: left; }
+
+    /* ── 2) [v3 공통] 줄맞춤 규칙 ────────────────────────────────────
+       모든 본문 왼쪽 정렬 · 어절 단위 줄바꿈(keep-all) · 행간 1.65
+       문단은 text-wrap:pretty, 제목은 text-wrap:balance */
+    .wrap p, .wrap li, .wrap td, .wrap th, .wrap .sum-meta, .wrap .cap,
+    .wrap .check-text strong, .wrap .check-text span, .wrap .tel-org,
+    .wrap .site-name, .wrap .site-host {
       word-break: keep-all;
+      line-height: var(--lh-body);
+      text-wrap: pretty;
+    }
+    .wrap h1, .wrap h2, .wrap h3, .wrap .sec-title, .wrap .sub-h {
       text-wrap: balance;
     }
+
+    /* 상단 링크 */
+    .hub-top {
+      display: flex; width: fit-content; align-items: center; gap: 6px;
+      background: var(--card-soft); border: 1px solid var(--border);
+      color: var(--muted); font-size: 18px; font-weight: 800; text-decoration: none;
+      padding: 10px 16px; border-radius: 999px; margin-bottom: 16px;
+    }
+    .hub-top:active { background: #33425c; }
+    h1 { font-size: clamp(32px, 8.8vw, 40px); font-weight: 800; line-height: 1.34; letter-spacing: -0.02em; margin-bottom: 14px; }
     h1 span { color: var(--accent); }
-    .lead {
-      font-size: 21px;
-      color: var(--muted);
-      margin-bottom: 20px;
-      word-break: keep-all;
+    .lead { font-size: 21px; color: var(--muted); margin-bottom: 18px; }
+    .lead strong { color: #fff; }
+
+    .dday-pill {
+      display: inline-flex; align-items: center; gap: 9px;
+      background: rgba(250, 204, 21, 0.13); border: 1px solid rgba(250, 204, 21, 0.5);
+      color: #fef9c3; font-size: 19px; font-weight: 800; line-height: 1.4;
+      padding: 10px 17px; border-radius: 999px; margin-bottom: 18px;
     }
+    .dday-pill .dot {
+      width: 9px; height: 9px; border-radius: 50%;
+      background: var(--accent); box-shadow: 0 0 0 4px rgba(250, 204, 21, 0.2); flex-shrink: 0;
+    }
+
+    /* 30초 요약 (hero-stat) */
     .hero-stat {
-      background: linear-gradient(135deg, #1e293b 0%, #10343a 100%);
-      border: 1px solid var(--accent);
-      border-radius: 18px;
-      padding: 22px 20px;
-      margin-bottom: 22px;
+      background: linear-gradient(135deg, #1e293b 0%, #3b2a0e 100%);
+      border: 2px solid var(--accent); border-radius: var(--radius);
+      padding: 20px 18px; margin-bottom: var(--gap-section);
     }
-    .hero-stat .label {
-      font-size: 18px;
-      color: var(--accent);
-      font-weight: 800;
-      margin-bottom: 9px;
-    }
-    .hero-stat .big {
-      font-size: clamp(31px, 9.4vw, 37px);
-      font-weight: 900;
-      color: #fff;
-      margin-bottom: 12px;
-      word-break: keep-all;
-      letter-spacing: -0.02em;
-      line-height: 1.26;
-    }
-    .hero-stat .sub {
-      font-size: 20px;
-      color: var(--muted);
-      word-break: keep-all;
-    }
+    .hero-stat .label { font-size: 19px; color: var(--accent); font-weight: 900; margin-bottom: 10px; letter-spacing: 0.01em; }
+    .sum-list { display: flex; flex-direction: column; gap: var(--gap-item); }
+
+    /* ── 3) [v3 공통] 간격 규칙 ──────────────────────────────────── */
     .section {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 18px;
-      padding: 22px 19px;
-      margin-bottom: 18px;
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: var(--pad-section);
+      margin-bottom: var(--gap-section);
     }
-    .sec-title {
-      font-size: 27px;
-      font-weight: 800;
-      margin-bottom: 15px;
-      display: flex;
-      align-items: flex-start;
-      gap: 10px;
-      word-break: keep-all;
-      line-height: 1.38;
-      text-wrap: balance;
+    h2.sec-title {
+      font-size: 25px; font-weight: 800; line-height: var(--lh-title);
+      margin: 0 0 var(--gap-title); display: flex; align-items: flex-start; gap: 10px;
     }
-    .sec-num {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      width: 35px;
-      height: 35px;
-      border-radius: 9px;
-      background: var(--accent);
-      color: #0f172a;
-      font-size: 19px;
-      font-weight: 900;
-      flex-shrink: 0;
-      margin-top: 3px;
+    h2.sec-title + p.sec-sub { margin-top: 0; }
+    .sec-title .badge {
+      display: inline-flex; align-items: center; justify-content: center; min-width: 35px; height: 35px;
+      border-radius: var(--radius-xs); background: var(--accent); color: #0f172a; font-size: 19px; font-weight: 900; flex-shrink: 0; margin-top: 3px;
     }
-    ul.bullets {
-      list-style: none;
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
+    .sec-sub { font-size: 20px; color: var(--muted); margin: 0 0 var(--gap-box); }
+    .sec-sub strong { color: #fff; }
+    p { font-size: inherit; }
+
+    h3.sub-h {
+      font-size: 22px; font-weight: 800; color: #fff;
+      margin: var(--gap-sub-top) 0 var(--gap-sub-bottom);
+      line-height: var(--lh-title); display: flex; align-items: flex-start; gap: 9px;
     }
-    ul.bullets li {
-      font-size: 21px;
-      line-height: 1.7;
-      color: var(--text);
-      padding-left: 20px;
-      position: relative;
-      word-break: keep-all;
+    .sub-h::before { content: ""; width: 5px; height: 21px; border-radius: 2px; background: var(--accent); flex-shrink: 0; margin-top: 8px; }
+
+    /* ── 6) 본문 컴포넌트 ── */
+    .sum-item {
+      background: var(--card-soft); border: 1px solid var(--border);
+      border-radius: var(--radius-sm); padding: 14px 14px;
+      display: flex; align-items: flex-start; gap: 10px;
     }
-    ul.bullets li::before {
-      content: "•";
-      color: var(--accent);
-      font-weight: 900;
-      position: absolute;
-      left: 0;
+    .sum-num {
+      font-size: 19px; font-weight: 900; color: #0f172a; background: var(--accent);
+      border-radius: 7px; padding: 2px 9px; flex-shrink: 0; margin-top: 2px; line-height: 1.4;
     }
+    .sum-body { min-width: 0; }
+    .sum-name { font-size: 21px; font-weight: 800; color: #fff; line-height: var(--lh-tight); margin-bottom: 3px; }
+    .sum-money { font-size: 24px; font-weight: 900; color: var(--accent); line-height: 1.35; }
+    .sum-meta { font-size: 19px; color: var(--muted); }
+    .sum-meta b { color: #fff; }
+
+    ul.bullets { list-style: none; display: flex; flex-direction: column; gap: 9px; }
+    ul.bullets li { font-size: 20px; padding-left: 20px; position: relative; }
+    ul.bullets li::before { content: "•"; color: var(--accent); font-weight: 900; position: absolute; left: 0; top: 0; }
     ul.bullets strong { color: #fff; }
 
-    /* 표 */
-    .tbl-wrap { overflow-x: auto; margin: 0 -4px 4px; }
-    table.tbl {
-      width: 100%;
-      border-collapse: collapse;
-      font-size: 19px;
-      margin-bottom: 6px;
+    ol.steps { list-style: none; counter-reset: st; display: flex; flex-direction: column; gap: 9px; margin-bottom: var(--gap-box); }
+    ol.steps li { counter-increment: st; position: relative; padding-left: 43px; font-size: 20px; }
+    ol.steps li::before {
+      content: counter(st); position: absolute; left: 0; top: 2px;
+      width: 30px; height: 30px; border-radius: 8px;
+      background: rgba(250, 204, 21, 0.16); border: 1px solid rgba(250, 204, 21, 0.5);
+      color: var(--accent); font-size: 17px; font-weight: 900;
+      display: flex; align-items: center; justify-content: center;
+      line-height: 1;
     }
-    table.tbl th, table.tbl td {
-      padding: 14px 7px;
-      text-align: center;
-      border-bottom: 1px solid var(--border);
-      word-break: keep-all;
-      line-height: 1.62;
-    }
-    table.tbl th {
-      font-size: 18.5px;
-      font-weight: 800;
-      color: var(--muted);
-      background: var(--card-soft);
-    }
-    table.tbl td:first-child, table.tbl th:first-child { text-align: left; padding-left: 9px; padding-right: 4px; min-width: 5.4em; }
-    table.tbl td.amt { font-weight: 800; color: #fff; }
-    table.tbl tr.hi td { color: var(--accent); font-weight: 800; }
-    table.tbl tr.sub-row td { font-size: 18.5px; color: var(--muted); font-weight: 600; }
-    .tbl-note {
-      font-size: 18px;
-      color: #b9c5d4;
-      word-break: keep-all;
-      line-height: 1.65;
-      margin-top: 12px;
-    }
+    ol.steps li strong { color: #fff; }
 
-    .cal { display: flex; flex-direction: column; gap: 10px; }
-    .cal-row {
-      display: grid;
-      grid-template-columns: 124px 1fr;
-      gap: 10px;
-      align-items: center;
-      padding: 14px 15px;
-      border-radius: 12px;
-      background: var(--card-soft);
-      border: 1px solid transparent;
-    }
-    .cal-row .d { font-size: 18px; font-weight: 800; color: var(--accent); white-space: nowrap; }
-    .cal-row .t { font-size: 20px; color: var(--text); word-break: keep-all; line-height: 1.6; }
+    .kpi { background: var(--card-soft); border: 1px solid var(--border); border-radius: 14px; padding: 16px 15px; margin-bottom: var(--gap-box); }
+    .kpi .num { font-size: 31px; font-weight: 900; color: var(--accent); line-height: 1.3; letter-spacing: -0.02em; margin-bottom: 8px; text-wrap: balance; }
+    .kpi .num small { display: block; font-size: 21px; font-weight: 800; color: var(--text); margin: 4px 0 0 0; letter-spacing: 0; line-height: 1.4; }
+    .kpi .cap { font-size: 20px; color: var(--muted); font-weight: 600; }
+    .kpi .cap strong { color: #fff; }
 
-    /* 좁은 화면: 라벨과 설명을 위아래로 쌓아 줄바꿈이 어색해지지 않게 */
-    @media (max-width: 430px) {
-      .cal-row { grid-template-columns: 1fr; gap: 4px; }
-      .cal-row .d { white-space: normal; }
-    }
+    /* ── 4) [v3 공통] 표 규칙 ───────────────────────────────────────
+       · 표 숫자·금액·시간 열은 th.num / td.num 으로 오른쪽 정렬(모바일 스택 시 왼쪽)
+       · 모바일(≤480px)에서는 .stack 표가 제목 위·내용 아래 카드형 행으로 쌓임 */
+    .tbl-wrap { overflow-x: auto; margin: 0 -4px var(--gap-box); }
+    table.tbl { width: 100%; border-collapse: collapse; font-size: 19px; }
+    table.tbl th, table.tbl td { padding: 12px 7px; border-bottom: 1px solid var(--border); text-align: left; vertical-align: top; }
+    table.tbl th { font-size: 18.5px; font-weight: 800; color: var(--muted); background: var(--card-soft); }
+    table.tbl td:first-child, table.tbl th:first-child { padding-left: 9px; padding-right: 4px; }
+    table.tbl th.num, table.tbl td.num { text-align: right; font-variant-numeric: tabular-nums; }
+    table.tbl td b { color: #fff; }
+    table.tbl td .gold { color: var(--accent); font-weight: 800; }
+    table.tbl td .cy { color: var(--blue); font-weight: 800; }
+    table.tbl td .kill { color: #fecdd3; font-weight: 800; }
+    table.tbl td .live { color: #86efac; font-weight: 800; }
+    table.tbl small { font-size: 17px; color: var(--muted); font-weight: 600; line-height: 1.5; display: inline-block; }
+    table.tbl tr:last-child td { border-bottom: none; }
+    .nw { white-space: nowrap; }
+    .tbl-note { font-size: 18px; color: #b9c5d4; margin-top: 10px; }
 
-    .warn-box {
-      margin-top: 18px;
-      background: rgba(251, 113, 133, 0.1);
-      border: 1px solid rgba(251, 113, 133, 0.45);
-      border-radius: 14px;
-      padding: 18px 17px;
-      font-size: 20px;
-      color: var(--text);
-      word-break: keep-all;
-      line-height: 1.7;
-    }
+    .warn-box { margin-top: var(--gap-box); background: rgba(251, 113, 133, 0.12); border: 1px solid rgba(251, 113, 133, 0.5); border-radius: 14px; padding: 16px 16px; font-size: 20px; }
     .warn-box strong { color: #fecdd3; }
+    .amber-box { margin-top: var(--gap-box); background: rgba(250, 204, 21, 0.1); border: 1px solid rgba(250, 204, 21, 0.55); border-radius: 14px; padding: 16px 16px; font-size: 20px; }
+    .amber-box strong { color: #fef08a; }
+    .ok-box { margin-top: var(--gap-box); background: rgba(56, 189, 248, 0.1); border: 1px solid rgba(56, 189, 248, 0.5); border-radius: 14px; padding: 16px 16px; font-size: 20px; }
+    .ok-box strong { color: #bae6fd; }
 
-    .ok-box {
-      margin-top: 18px;
-      background: rgba(45, 212, 191, 0.1);
-      border: 1px solid rgba(45, 212, 191, 0.45);
-      border-radius: 14px;
-      padding: 18px 17px;
-      font-size: 20px;
-      color: var(--text);
-      word-break: keep-all;
-      line-height: 1.7;
+    .tag-unknown {
+      display: inline-block; font-size: 17px; font-weight: 800; line-height: 1.4;
+      color: #fde68a; background: rgba(250, 204, 21, 0.14);
+      border: 1px dashed rgba(250, 204, 21, 0.7); border-radius: 7px;
+      padding: 0 8px; white-space: nowrap; vertical-align: baseline;
+      margin-right: 4px;
     }
-    .ok-box strong { color: #99f6e4; }
-
-    .ratio {
-      display: block;
-      margin: 4px 0 12px;
+    .tag-confirmed {
+      display: inline-block; font-size: 17px; font-weight: 800; line-height: 1.4;
+      color: #bbf7d0; background: rgba(34, 197, 94, 0.14);
+      border: 1px solid rgba(34, 197, 94, 0.55); border-radius: 7px;
+      padding: 0 8px; white-space: nowrap; vertical-align: baseline;
+      margin-right: 4px;
     }
-    .ratio .num {
-      display: block;
-      font-size: 40px;
-      font-weight: 900;
-      color: var(--accent);
-      line-height: 1.1;
-      letter-spacing: -0.02em;
-      margin-bottom: 6px;
-    }
-    .ratio .txt { display: block; font-size: 19px; color: var(--muted); font-weight: 700; word-break: keep-all; }
-
-    .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 4px; }
-    .chips span {
-      font-size: 18px;
-      font-weight: 700;
-      color: var(--text);
-      background: var(--card-soft);
-      border: 1px solid var(--border);
-      border-radius: 999px;
-      padding: 6px 13px;
-    }
-    .chips span.no { color: #fecdd3; border-color: rgba(251, 113, 133, 0.5); background: rgba(251, 113, 133, 0.1); }
-    .mini-label { font-size: 19px; font-weight: 800; color: var(--muted); margin: 18px 0 10px; }
-
-    .src-list {
-      margin-top: 16px;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-    /* 서류 안내 카드 */
-    .doc-item {
-      background: var(--card-soft);
-      border: 1px solid var(--border);
-      border-radius: 13px;
-      padding: 16px 17px;
-      margin-bottom: 10px;
-    }
-    .doc-item:last-of-type { margin-bottom: 0; }
-    .doc-item .who {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: baseline;
-      justify-content: space-between;
-      gap: 4px 8px;
-      margin-bottom: 4px;
-    }
-    .doc-item .who strong { font-size: 20px; color: #fff; word-break: keep-all; }
-    .doc-item .who em {
-      font-style: normal;
-      font-size: 16px;
-      font-weight: 800;
-      color: var(--accent);
-      background: rgba(45, 212, 191, 0.12);
-      border: 1px solid rgba(45, 212, 191, 0.4);
-      border-radius: 999px;
-      padding: 2px 8px;
-      white-space: nowrap;
-      flex-shrink: 0;
-    }
-    .doc-item .docs { font-size: 19px; color: var(--muted); word-break: keep-all; line-height: 1.6; }
-    .src-item {
-      display: block;
-      text-decoration: none;
-      background: var(--card-soft);
-      border: 1px solid var(--border);
-      border-radius: 13px;
-      padding: 16px 17px;
-      color: var(--text);
-      font-size: 20px;
-      font-weight: 800;
-    }
-    .src-item:active { background: #2e3d57; }
-    .src-item em { display: block; font-style: normal; font-size: 18px; color: var(--muted); font-weight: 500; margin-top: 5px; word-break: keep-all; line-height: 1.6; }
 
     .check-item {
-      display: flex;
-      align-items: flex-start;
-      gap: 14px;
-      padding: 16px;
-      border-radius: 13px;
-      background: var(--card-soft);
-      border: 1px solid var(--border);
-      margin-bottom: 10px;
-      cursor: pointer;
-      transition: all 0.15s ease;
+      display: flex; align-items: flex-start; gap: 14px; padding: 15px; border-radius: var(--radius-sm);
+      background: var(--card-soft); border: 1px solid var(--border); margin-bottom: var(--gap-item); cursor: pointer;
+      transition: all 0.15s ease; -webkit-tap-highlight-color: transparent;
     }
     .check-item:last-of-type { margin-bottom: 0; }
-    .check-item.done {
-      border-color: var(--green);
-      background: rgba(34, 197, 94, 0.12);
-    }
+    .check-item.done { border-color: var(--green); background: rgba(34, 197, 94, 0.12); }
     .check-box {
-      width: 30px;
-      height: 30px;
-      border-radius: 8px;
-      border: 2px solid var(--accent);
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      font-weight: 900;
-      font-size: 18px;
-      color: #0f172a;
-      flex-shrink: 0;
-      margin-top: 3px;
+      width: 30px; height: 30px; border-radius: 8px; border: 2px solid var(--accent);
+      display: inline-flex; align-items: center; justify-content: center; font-weight: 900;
+      font-size: 18px; color: #0f172a; flex-shrink: 0; margin-top: 3px;
     }
-    .check-item.done .check-box {
-      background: var(--green);
-      border-color: var(--green);
-      color: #052e16;
-    }
+    .check-item.done .check-box { background: var(--green); border-color: var(--green); color: #052e16; }
     .check-text { min-width: 0; }
-    .check-text strong { display: block; font-size: 21px; margin-bottom: 4px; word-break: keep-all; line-height: 1.5; }
-    .check-text span { font-size: 19px; color: var(--muted); word-break: keep-all; display: block; line-height: 1.6; }
+    .check-text strong { display: block; font-size: 20px; margin-bottom: 3px; }
+    .check-text span { font-size: 18.5px; color: var(--muted); display: block; }
+    .check-text span b { color: var(--text); }
 
     .cta-btn {
-      display: block;
-      width: 100%;
-      text-align: center;
-      background: var(--accent);
-      color: #0f172a;
-      font-size: 19px;
-      font-weight: 900;
-      text-decoration: none;
-      padding: 13px 15px;
-      border-radius: 12px;
-      margin-top: 10px;
-      box-shadow: 0 8px 20px rgba(45, 212, 191, 0.22);
+      display: block; width: 100%; text-align: center; background: var(--accent); color: #0f172a;
+      font-size: 19px; font-weight: 900; text-decoration: none; padding: 13px 15px; border-radius: 12px; margin-top: 10px;
     }
-    .social-row {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 8px;
-      margin-top: 14px;
+    .cta-sub {
+      display: block; width: 100%; text-align: center; color: var(--text); font-size: 20px; font-weight: 800;
+      text-decoration: none; padding: 16px 18px; border-radius: 15px; margin-top: 10px; border: 1px solid var(--border);
     }
-    .social-btn {
-      display: block;
-      text-align: center;
-      padding: 13px 6px;
-      border-radius: 13px;
-      background: var(--card);
-      border: 1px solid var(--border);
-      color: var(--text);
-      font-size: 17px;
-      font-weight: 800;
-      text-decoration: none;
-      line-height: 1.3;
-      min-width: 0;
+    .cta-btn:active { filter: brightness(0.94); }
+    .cta-sub:active { background: #33425c; }
+
+    /* ── 5) [v3 공통] 버튼 모듈 ─────────────────────────────────────
+       5-a) 공식 사이트 버튼 : 2열 그리드(2×2) · 진한 노란(#facc15) 버튼
+       5-b) 전화 문의처      : 2열 카드 (기관명 작게 위 · 번호 크게 아래) · 연노랑 재질(rgba(250,204,21,.12) 배경) 전화 카드
+       → 24개 가이드 공통. 가이드마다 항목만 교체해 그대로 재사용한다. */
+    .site-grid {
+      display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px; margin-bottom: var(--gap-box);
     }
-    .social-btn em { display: block; font-style: normal; font-size: 15px; color: #b9c5d4; font-weight: 500; margin-top: 3px; overflow-wrap: anywhere; }
-    .nw { white-space: nowrap; }
-    .footnote {
-      margin-top: 24px;
-      font-size: 17.5px;
-      color: #b9c5d4;
-      line-height: 1.7;
-      word-break: keep-all;
+    .site-btn {
+      box-sizing: border-box; word-break: keep-all; min-width: 0;
+      display: flex; flex-direction: column; align-items: flex-start; gap: 2px;
+      text-decoration: none; text-align: left;
+      background: var(--accent); color: #0f172a;
+      border: 1px solid var(--accent); border-radius: var(--radius-sm);
+      padding: 12px 13px;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .site-btn .site-ico { font-size: 20px; line-height: 1.25; }
+    .site-btn .site-name { font-size: var(--site-name-size, 19px); font-weight: 900; line-height: var(--lh-tight); }
+    .site-btn .site-host { font-size: var(--site-host-size, 15px); font-weight: 700; line-height: 1.35; color: #3f3206; overflow-wrap: anywhere; }
+    .site-btn:active { filter: brightness(0.94); }
+
+    .tel-grid {
+      display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px; margin-bottom: var(--gap-box);
+    }
+    .tel-card {
+      box-sizing: border-box; word-break: keep-all; min-width: 0;
+      display: flex; flex-direction: column; justify-content: center; gap: 3px;
+      text-decoration: none; text-align: left;
+      background: rgba(250, 204, 21, 0.12); border: 1px solid rgba(250, 204, 21, 0.4);
+      border-radius: var(--radius-sm); padding: 12px 13px;
+      -webkit-tap-highlight-color: transparent;
+      transition: background-color 0.15s ease, border-color 0.15s ease, filter 0.1s ease;
+    }
+    @media (hover: hover) {
+      .tel-card:hover { background: rgba(250,204,21,.18); border-color: rgba(250,204,21,.55); }
+    }
+    .tel-card:active { background: rgba(250,204,21,.24); border-color: var(--accent); }
+    .tel-card:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+    .tel-org { font-size: var(--tel-org-size, 16px); font-weight: 700; color: var(--muted); line-height: 1.35; }
+    .tel-num {
+      font-size: var(--tel-num-size, 22px); font-weight: 900; color: var(--accent);
+      line-height: 1.25; letter-spacing: -0.01em; white-space: nowrap; font-variant-numeric: tabular-nums;
     }
 
-    /* ── 모바일(≤480px): 설명이 긴 2열 표는 제목 위·설명 아래 카드형 행으로 쌓는다 ── */
+    /* 버튼 모듈 크기 변수: 기본(390~400px) → font-ctrl 모드별 보정 */
+    .wrap {
+      --site-name-size: 18.5px;
+      --site-host-size: 14.5px;
+      --tel-org-size: 15.5px;
+      --tel-num-size: 21px;
+    }
+    html[data-htb-font="md"] .wrap {
+      --site-name-size: 17.5px;
+      --site-host-size: 14px;
+      --tel-org-size: 15px;
+      --tel-num-size: 19px;
+    }
+    html[data-htb-font="lg"] .wrap {
+      --site-name-size: 15.5px;
+      --site-host-size: 13px;
+      --tel-org-size: 14px;
+      --tel-num-size: 16.5px;
+    }
+    html[data-htb-font="md"] .wrap .site-btn,
+    html[data-htb-font="lg"] .wrap .site-btn,
+    html[data-htb-font="md"] .wrap .tel-card,
+    html[data-htb-font="lg"] .wrap .tel-card { padding: 11px 10px; }
+
+    .social-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 14px; }
+    .social-btn {
+      display: block; text-align: center; padding: 13px 4px; border-radius: 13px; background: var(--card);
+      border: 1px solid var(--border); color: var(--text); font-size: 17px; font-weight: 800; text-decoration: none; line-height: 1.35;
+      min-width: 0;
+    }
+    .social-btn em { display: block; font-style: normal; font-size: 17px; letter-spacing: -0.01em; color: #b9c5d4; font-weight: 500; margin-top: 3px; overflow-wrap: normal; }
+    .footnote { margin-top: 24px; font-size: 17.5px; color: #b9c5d4; }
+
+    /* ── 7) 반응형 ── */
+    @media (max-width: 400px) {
+      body { padding: 22px 13px 52px; font-size: 20px; }
+      .lead { font-size: 20px; }
+      .hero-stat { padding: 18px 15px; }
+      .kpi { padding: 15px 14px; }
+      .kpi .num { font-size: 29px; }
+      .section { padding: 20px 15px; }
+      h2.sec-title { font-size: 24px; }
+      h3.sub-h { font-size: 21px; }
+      .sum-name { font-size: 20px; }
+      .sum-meta { font-size: 18.5px; }
+      table.tbl { font-size: 18.5px; }
+      table.tbl th { font-size: 18px; }
+      .wrap {
+        --site-name-size: 18px;
+        --site-host-size: 14px;
+        --tel-org-size: 15px;
+        --tel-num-size: 20px;
+      }
+      html[data-htb-font="md"] .wrap {
+        --site-name-size: 17px;
+        --site-host-size: 13.5px;
+        --tel-org-size: 14.5px;
+        --tel-num-size: 18.5px;
+      }
+      html[data-htb-font="lg"] .wrap {
+        --site-name-size: 15.5px;
+        --site-host-size: 13px;
+        --tel-org-size: 13.5px;
+        --tel-num-size: 16.5px;
+      }
+    }
+
+    /* ── 모바일(≤480px): 설명이 긴 표는 제목 위·내용 아래 카드형 행으로 쌓는다 ── */
     @media (max-width: 480px) {
       table.tbl.stack, table.tbl.stack tbody, table.tbl.stack tr, table.tbl.stack td { display: block; width: 100%; }
       table.tbl.stack thead { display: none; }
@@ -412,240 +390,536 @@
         padding: 13px 15px 14px; margin-bottom: 10px;
       }
       table.tbl.stack tr:last-child { margin-bottom: 0; }
-      table.tbl.stack td { border: 0; padding: 0; min-width: 0; line-height: 1.58; }
-      table.tbl.stack td:first-child { font-size: 20px; font-weight: 800; line-height: 1.42; margin-bottom: 3px; }
+      table.tbl.stack td { border: 0; padding: 0; min-width: 0; font-size: 20px; text-align: left; }
+      table.tbl.stack td.num { text-align: left; }
+      table.tbl.stack td:first-child { font-size: 20px; font-weight: 800; line-height: 1.42; margin-bottom: 3px; padding-left: 0; }
       table.tbl.stack td:first-child b { color: var(--accent); }
       table.tbl.stack td:last-child { color: var(--muted); }
       table.tbl.stack td b { color: #fff; }
       table.tbl.stack td .gold { color: var(--accent); }
       table.tbl.stack td .cy { color: var(--blue); }
       table.tbl.stack td .live { color: #86efac; }
-      table.tbl.stack td[data-label]::before { content: attr(data-label) " "; color: var(--muted); font-weight: 700; }
+      table.tbl.stack td .kill { color: #fecdd3; }
 
-      /* 3~4열 숫자 비교표는 열을 유지하고 글자 크기만 맞춘다 */
-      table.tbl.cmp3 { font-size: 19.5px; }
-      table.tbl.cmp3 th { font-size: 18.5px; }
-      table.tbl.cmp4 { font-size: 19px; }
-      table.tbl.cmp4 th { font-size: 18.5px; }
-      table.tbl.cmp3 td, table.tbl.cmp3 th, table.tbl.cmp4 td, table.tbl.cmp4 th { padding-left: 4px; padding-right: 4px; }
-      table.tbl.cmp3 td:first-child, table.tbl.cmp3 th:first-child,
-      table.tbl.cmp4 td:first-child, table.tbl.cmp4 th:first-child { min-width: 0; padding-left: 4px; }
-
-      /* 카드형 비교(되는 일 / 안 되는 일) 모바일 본문 20px */
-      .cmp-body li { font-size: 20px; }
+      /* 짧은 2열 표(.stack.oneline): 카드 안에서 '항목 — 값'을 한 줄에 이어 붙인다.
+         긴 설명·복수 열 비교표·전화 문의처 6행 표는 기존 stack 카드형 그대로 둔다. */
+      table.tbl.stack.oneline tr { display: block; }
+      table.tbl.stack.oneline td { display: inline; width: auto; margin-bottom: 0; }
+      table.tbl.stack.oneline td:first-child { margin-bottom: 0; }
+      table.tbl.stack.oneline td:last-child::before {
+        content: " —\00a0"; color: #94a3b8; font-weight: 500;
+        /* 앞 공백에서만 줄바꿈 — 줄 끝에 '—'가 홀로 남지 않고 값과 붙어 다음 줄로 간다 */
+      }
+      table.tbl.stack.oneline td br { display: none; }
+      table.tbl.stack.oneline td:last-child b { white-space: nowrap; } /* 값("다음 영업일 입금" 등)은 중간에서 쪼개지지 않게 */
+      table.tbl.stack.oneline td small { display: block; margin-top: 2px; }
+      /* 크게(lg=1.30)에서도 '항목 — 값'이 한 줄에 들어오도록 좁은 폭만큼 글자를 완만하게 줄이고 좌우 여백을 줄인다 */
+      html[data-htb-font="lg"] .wrap table.tbl.stack.oneline tr { padding-left: 11px; padding-right: 11px; }
+      html[data-htb-font="lg"] .wrap table.tbl.stack.oneline td { font-size: 17px; }
+      html[data-htb-font="lg"] .wrap table.tbl.stack.oneline td small { font-size: 15.5px; }
     }
 
-    /* 좁은 화면에서도 글자 크기는 줄이지 않는다 (여백만 조정) */
-    @media (max-width: 400px) {
-      body { padding: 22px 13px 52px; }
-      .hero-stat { padding: 20px 16px; }
-      .kpi { padding: 17px 14px; }
-      .section { padding: 20px 15px; }
+    /* font-ctrl 확대(lg)에서 nowrap 해제 · 리드 2줄 유지 보정 */
+    html[data-htb-font="lg"] .wrap .nw { white-space: normal; }
+    html[data-htb-font="lg"] .wrap .lead { font-size: 19px; }
+
+    /* ── 8) [v3 공통] 표 돋보기(확대) 모달 ─────────────────────────────
+       · 모바일(≤767px): 표 위에 힌트가 보이고, 표를 누르면 원본 표를 모달로 크게 본다.
+       · 클래스: .tip-table-hint / .tip-table-modal / .tip-table-modal-card /
+         -head / -title / -tools / -zoom / -close / -body
+       · 배율: A− / A+ 로 1 → 1.25 → 1.5 → 1.8배 (body 의 --tip-zoom 변수)
+       · 24개 가이드 공통 블록 — 그대로 복사해 쓰고, 색은 :root 토큰을 따른다. */
+    .tip-table-hint { display: none; }
+    @media screen and (max-width: 767px) {
+      .tip-table-hint {
+        display: block; margin: 0 0 8px; padding-left: 2px;
+        color: #cbd5e1; font-size: 16px; font-weight: 700; line-height: 1.4; letter-spacing: -0.01em;
+      }
+      .wrap table.tbl { cursor: zoom-in; }
+      .wrap table.tbl:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
     }
+
+    .tip-table-modal {
+      position: fixed; inset: 0; z-index: 100000;
+      display: flex; align-items: center; justify-content: center;
+      box-sizing: border-box; padding: 12px;
+      background: rgba(2, 6, 23, 0.86);
+      -webkit-backdrop-filter: blur(3px); backdrop-filter: blur(3px);
+      font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", "Noto Sans KR", sans-serif;
+    }
+    .tip-table-modal[hidden] { display: none; }
+    .tip-table-modal *, .tip-table-modal *::before, .tip-table-modal *::after { box-sizing: border-box; }
+    .tip-table-modal-card {
+      display: flex; flex-direction: column; width: 100%; max-width: 920px;
+      max-height: calc(100vh - 24px); max-height: calc(100dvh - 24px);
+      overflow: hidden; background: var(--card);
+      border: 1px solid var(--border); border-radius: 16px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+    }
+    .tip-table-modal-head {
+      display: flex; align-items: center; justify-content: space-between; flex: 0 0 auto; gap: 8px;
+      padding: 10px 12px 10px 14px; background: #0f172a; color: #fff; border-bottom: 1px solid var(--border);
+    }
+    .tip-table-modal-title { font-size: 17px; font-weight: 800; line-height: 1.3; letter-spacing: -0.01em; white-space: nowrap; }
+    .tip-table-modal-tools { display: flex; align-items: center; gap: 6px; }
+    .tip-table-modal-tools button { font-family: inherit; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+    .tip-table-modal-zoom {
+      min-width: 44px; height: 38px; padding: 0 10px;
+      border: 1px solid rgba(255, 255, 255, 0.35); border-radius: 999px;
+      background: rgba(255, 255, 255, 0.08); color: #fff; font-size: 16px; font-weight: 800; line-height: 1;
+    }
+    .tip-table-modal-zoom[disabled] { opacity: 0.35; }
+    .tip-table-modal-close {
+      height: 38px; padding: 0 14px; border: 0; border-radius: 999px;
+      background: var(--accent); color: #111827; font-size: 15px; font-weight: 800; line-height: 1; white-space: nowrap;
+    }
+    .tip-table-modal-body {
+      flex: 1 1 auto; overflow: auto; -webkit-overflow-scrolling: touch; overscroll-behavior: contain;
+      padding: 14px 12px 20px; background: var(--bg);
+    }
+    .tip-table-modal-body table {
+      width: 100%; min-width: 100%; margin: 0 auto; border-collapse: collapse !important; table-layout: auto;
+      background: var(--card);
+    }
+    .tip-table-modal-body table col { width: auto !important; }
+    .tip-table-modal-body table th,
+    .tip-table-modal-body table td {
+      padding: calc(9px * var(--tip-zoom, 1)) 7px !important;
+      border: 1px solid var(--border) !important;
+      font-size: calc(16px * var(--tip-zoom, 1)) !important;
+      line-height: 1.5 !important; letter-spacing: -0.01em;
+      white-space: normal !important; word-break: keep-all; overflow-wrap: break-word;
+      vertical-align: top; text-align: left; background: transparent;
+    }
+    .tip-table-modal-body table th { background: var(--card-soft) !important; color: var(--muted) !important; font-weight: 800 !important; }
+    .tip-table-modal-body table td { color: var(--text) !important; }
+    .tip-table-modal-body table th.num,
+    .tip-table-modal-body table td.num { text-align: right; }
+    .tip-table-modal-body table small { font-size: calc(13px * var(--tip-zoom, 1)); color: var(--muted); font-weight: 600; line-height: 1.45; display: inline-block; }
+    body.tip-table-modal-open { overflow: hidden; }
+
+    @media screen and (max-width: 767px) {
+      .tip-table-modal { padding: 8px; }
+      .tip-table-modal-card { max-height: calc(100vh - 16px); max-height: calc(100dvh - 16px); border-radius: 14px; }
+      .tip-table-modal-head { padding: 9px 10px 9px 12px; }
+      .tip-table-modal-title { font-size: 16px; }
+      .tip-table-modal-body { padding: 12px 8px 18px; }
+    }
+  
   </style>
 </head>
+
 <body>
   <div class="wrap">
-    <div class="brand">🍯 꿀팁저장소 · @honey.tipbox</div>
-    <h1>병원비 많이 썼으면,<br/><span>초과금은 공단이 냅니다</span></h1>
-    <p class="lead">본인부담상한제 — 1년 동안 낸 건강보험 본인부담금이 내 상한액을 넘으면 그 초과금을 건보공단이 돌려줍니다. 신청해야 받습니다.</p>
+    <a class="hub-top" href="https://honeytipbox.github.io/">← 꿀팁저장소 가이드 모음</a>
 
-    <div class="hero-stat">
-      <div class="label">2026년 진료분 최고 상한액</div>
-      <div class="big">843만&nbsp;원</div>
-      <div class="sub">한 병원에서 1년에 이 금액을 넘으면 환자는 여기까지만 부담합니다. 여러 병원 합계 기준 개인별 상한액은 <strong>90만&nbsp;원부터</strong> 시작합니다.</div>
+    <h1>병원비 많이 썼으면,<br/><span>초과금은 공단</span>이 냅니다</h1>
+    <p class="lead">초과금은 <strong>건보공단</strong>이 돌려줍니다</p>
+    <div class="dday-pill"><span class="dot"></span>2026년 상한액 90만~843만 원 · 2025년 진료분 환급 진행 중</div>
+
+    <div class="hero-stat" id="s0">
+      <div class="label">30초 요약</div>
+      <div class="sum-list">
+        <div class="sum-item">
+          <span class="sum-num">①</span>
+          <div class="sum-body">
+            <div class="sum-name">2026년 상한액 <b>90만~843만 원</b> (요양병원 120일 초과 143만~1,096만 원)</div>
+            <div class="sum-meta">한 병원에서 1년 843만 원을 넘으면 환자는 여기까지만 부담(사전급여)</div>
+          </div>
+        </div>
+        <div class="sum-item">
+          <span class="sum-num">②</span>
+          <div class="sum-body">
+            <div class="sum-name">사후환급 — 여러 병원·약국 합산이 내 상한액을 넘으면 초과금 지급</div>
+            <div class="sum-meta">비급여·선별급여 등은 계산에서 제외 · 공단 조회 결과가 기준</div>
+          </div>
+        </div>
+        <div class="sum-item">
+          <span class="sum-num">③</span>
+          <div class="sum-body">
+            <div class="sum-name">2025년 진료분 <b>226만 명</b> · 1인당 평균 <b>136만 원</b> · 총 <b>3조 760억 원</b></div>
+            <div class="sum-meta">안내문 2026년 8월 31일부터 순차 발송 · 권리 소멸 3년</div>
+          </div>
+        </div>
+      </div>
     </div>
 
-    <div class="section">
-      <div class="sec-title"><span class="sec-num">1</span> 내 상한액은 얼마인가요?</div>
+    <!-- 1 · 내 상한액은 얼마인가요? -->
+    <div class="section" id="s1">
+      <h2 class="sec-title"><span class="badge">1</span> 내 상한액은 얼마인가요?</h2>
       <div class="tbl-wrap">
-      <table class="tbl cmp3">
-        <thead>
-          <tr><th>소득분위</th><th>2026년<br/>상한액</th><th>요양병원<br/>120일 초과</th></tr>
-        </thead>
-        <tbody>
-          <tr><td>1분위</td><td class="amt">90만&nbsp;원</td><td>143만&nbsp;원</td></tr>
-          <tr><td>2~3분위</td><td class="amt">112만&nbsp;원</td><td>181만&nbsp;원</td></tr>
-          <tr><td>4~5분위</td><td class="amt">173만&nbsp;원</td><td>245만&nbsp;원</td></tr>
-          <tr><td>6~7분위</td><td class="amt">326만&nbsp;원</td><td>404만&nbsp;원</td></tr>
-          <tr><td>8분위</td><td class="amt">446만&nbsp;원</td><td>580만&nbsp;원</td></tr>
-          <tr><td>9분위</td><td class="amt">536만&nbsp;원</td><td>698만&nbsp;원</td></tr>
-          <tr class="hi"><td>10분위</td><td>843만&nbsp;원</td><td>1,096만&nbsp;원</td></tr>
-        </tbody>
-      </table>
+        <table class="tbl stack oneline">
+          <thead>
+            <tr><th>소득분위</th><th class="num">2026년 상한액</th><th class="num">요양병원 120일 초과</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><b>1분위</b></td><td class="num"><b>90만 원</b></td><td class="num">143만 원</td></tr>
+            <tr><td><b>2~3분위</b></td><td class="num"><b>112만 원</b></td><td class="num">181만 원</td></tr>
+            <tr><td><b>4~5분위</b></td><td class="num"><b>173만 원</b></td><td class="num">245만 원</td></tr>
+            <tr><td><b>6~7분위</b></td><td class="num"><b>326만 원</b></td><td class="num">404만 원</td></tr>
+            <tr><td><b>8분위</b></td><td class="num"><b>446만 원</b></td><td class="num">580만 원</td></tr>
+            <tr><td><b>9분위</b></td><td class="num"><b>536만 원</b></td><td class="num">698만 원</td></tr>
+            <tr><td><b>10분위</b></td><td class="num"><b>843만 원</b></td><td class="num">1,096만 원</td></tr>
+          </tbody>
+        </table>
       </div>
-      <p class="tbl-note">※ 2025년 진료분은 89만~826만&nbsp;원(요양병원 120일 초과 141만~1,074만&nbsp;원)이었고, 2026년 진료분은 위 금액이 적용됩니다.</p>
-      <div class="cal" style="margin-top:12px">
-        <div class="cal-row"><span class="d">분위 기준</span><span class="t">진료연도 건강보험료를 10분위로 나눠 정합니다. 직장가입자는 연말정산으로 확정된 평균 직장보험료, 지역가입자는 세대 지역보험료 평균이 기준입니다.</span></div>
-        <div class="cal-row"><span class="d">확정 시기</span><span class="t">연말정산(4월)·<wbr/>종합소득신고(6월)·<wbr/>성실신고(7월)를 반영해 <strong>매년 8월경</strong> 확정됩니다. 그래서 환급도 그때 시작합니다.</span></div>
-      </div>
+      <p class="tbl-note">※ 2025년 진료분은 89만~826만 원(요양병원 120일 초과 141만~1,074만 원)이었고, 2026년 진료분은 위 금액이 적용됩니다.</p>
+      <ul class="bullets">
+        <li><strong>분위 기준</strong> — 진료연도 건강보험료를 10분위로 나눠 정합니다. 직장가입자는 연말정산으로 확정된 평균 직장보험료, 지역가입자는 세대 지역보험료 평균이 기준입니다.</li>
+        <li><strong>확정 시기</strong> — 연말정산(4월)·종합소득신고(6월)·성실신고(7월)를 반영해 매년 8월경 확정됩니다. 그래서 환급도 그때 시작합니다.</li>
+      </ul>
       <div class="warn-box">
-        <strong>영수증의 ‘비급여’는 계산에 안 들어갑니다.</strong> 도수치료·<wbr/>미용·<wbr/>상급병실 차액처럼 건강보험이 적용되지 않은 돈은 아무리 많이 써도 상한액 계산에서 빠집니다. 아래 제외 항목을 먼저 확인하세요.
+        <strong>영수증의 ‘비급여’는 계산에 안 들어갑니다.</strong> 도수치료·미용·상급병실 차액처럼 건강보험이 적용되지 않은 돈은 아무리 많이 써도 상한액 계산에서 빠집니다.
       </div>
     </div>
 
-    <div class="section">
-      <div class="sec-title"><span class="sec-num">2</span> 계산은 두 갈래 — 사전급여와 사후환급</div>
+    <!-- 2 · 계산은 두 갈래 — 사전급여와 사후환급 -->
+    <div class="section" id="s2">
+      <h2 class="sec-title"><span class="badge">2</span> 계산은 두 갈래 — 사전급여와 사후환급</h2>
       <ul class="bullets">
-        <li><strong>사전급여</strong> — <em>한 병원에서</em> 1년 본인부담금이 최고상한액(2026년 843만&nbsp;원)을 넘으면, 환자는 843만&nbsp;원까지만 내고 초과분은 병원이 공단에 직접 청구해 받습니다. 환자가 신청할 것이 없습니다.</li>
-        <li><strong>사후환급</strong> — <em>여러 병·의원과 약국</em>에서 낸 돈을 다 합쳐 내 상한액을 넘으면, 넘은 금액을 공단이 환자에게 직접 지급합니다. 사전급여로 이미 처리된 금액은 빼고 계산합니다.</li>
-        <li>기준보험료가 확정되기 전이라도 연간 누적액이 <strong>1,096만&nbsp;원</strong>(2026년 요양병원 120일 초과 기준)을 넘으면 공단이 매월 계산해 먼저 지급합니다.</li>
-        <li><strong>2020년 1월&nbsp;1일부터는 요양병원 사전급여가 없습니다.</strong> 요양병원은 사후환급으로만 받습니다.</li>
+        <li><strong>사전급여</strong> — 한 병원에서 1년 본인부담금이 최고상한액(2026년 843만 원)을 넘으면, 환자는 843만 원까지만 내고 초과분은 병원이 공단에 직접 청구해 받습니다. 환자가 신청할 것이 없습니다.</li>
+        <li><strong>사후환급</strong> — 여러 병·의원과 약국에서 낸 돈을 다 합쳐 내 상한액을 넘으면, 넘은 금액을 공단이 환자에게 직접 지급합니다. 사전급여로 이미 처리된 금액은 빼고 계산합니다.</li>
+        <li>기준보험료가 확정되기 전이라도 연간 누적액이 <strong>1,096만 원</strong>(2026년 요양병원 120일 초과 기준)을 넘으면 공단이 매월 계산해 먼저 지급합니다.</li>
+        <li><strong>2020년 1월 1일부터</strong>는 요양병원 사전급여가 없습니다. 요양병원은 사후환급으로만 받습니다.</li>
       </ul>
       <div class="ok-box">
-        <strong>예를 들어</strong> — 4~5분위(상한 173만&nbsp;원)인 사람이 한 해 여러 병원에 건강보험 본인부담금으로 350만&nbsp;원을 냈다면, 초과금 <strong>177만&nbsp;원</strong>을 공단에 신청해 돌려받습니다. 비급여로 낸 돈은 이 350만&nbsp;원에 포함되지 않습니다.
+        <strong>예를 들어</strong> — 4~5분위(상한 173만 원)인 사람이 한 해 여러 병원에 건강보험 본인부담금으로 350만 원을 냈다면, 초과금 <strong>177만 원</strong>을 공단에 신청해 돌려받습니다. 비급여로 낸 돈은 이 350만 원에 포함되지 않습니다.
       </div>
     </div>
 
-    <div class="section">
-      <div class="sec-title"><span class="sec-num">3</span> 계산에서 빠지는 항목</div>
-      <div class="chips">
-        <span class="no">비급여</span>
-        <span class="no">선별급여</span>
-        <span class="no">전액본인부담금</span>
-        <span class="no">임플란트</span>
-        <span class="no">상급병실(2~3인실) 입원료</span>
-        <span class="no">추나요법 본인부담금</span>
-        <span class="no">상급종합병원 외래 경증질환</span>
-      </div>
-      <ul class="bullets" style="margin-top:12px">
-        <li>국가나 지방자치단체에서 <strong>의료비 지원을 받은 금액</strong>도 빼고 계산합니다.</li>
-        <li>경증·비응급 환자가 응급실에서 <strong>본인부담 90%</strong>를 적용받은 진료, 1년 외래 <strong>365회 초과</strong> 과다이용자에게 90%가 적용된 진료도 제외됩니다.</li>
-        <li>병원 영수증의 ‘본인부담금’과 공단이 계산한 금액은 제외 항목·지원금 때문에 다를 수 있습니다. 내가 낸 총액이 아니라 <strong>공단 조회 결과</strong>가 기준입니다.</li>
+    <!-- 3 · 계산에서 빠지는 항목 -->
+    <div class="section" id="s3">
+      <h2 class="sec-title"><span class="badge">3</span> 계산에서 빠지는 항목</h2>
+      <ul class="bullets">
+        <li><strong>제외 항목</strong> — 비급여 · 선별급여 · 전액본인부담금 · 임플란트 · 상급병실(2~3인실) 입원료 · 추나요법 본인부담금 · 상급종합병원 외래 경증질환</li>
+        <li>국가나 지방자치단체에서 의료비 지원을 받은 금액도 빼고 계산합니다.</li>
+        <li>경증·비응급 환자가 응급실에서 본인부담 90%를 적용받은 진료, 1년 외래 365회 초과 과다이용자에게 90%가 적용된 진료도 제외됩니다.</li>
+        <li>병원 영수증의 ‘본인부담금’과 공단이 계산한 금액은 제외 항목·지원금 때문에 다를 수 있습니다. 내가 낸 총액이 아니라 <strong>공단 조회 결과가 기준</strong>입니다.</li>
       </ul>
     </div>
 
-    <div class="section">
-      <div class="sec-title"><span class="sec-num">4</span> 지금 받을 수 있는 돈 (2025년 진료분)</div>
-      <div class="ratio">
-        <span class="num">226만 명</span>
-        <span class="txt">2025년 진료분 환급 대상자<br/>1인당 평균 136만&nbsp;원 · 총 3조 760억&nbsp;원</span>
+    <!-- 4 · 지금 받을 수 있는 돈 (2025년 진료분) -->
+    <div class="section" id="s4">
+      <h2 class="sec-title"><span class="badge">4</span> 지금 받을 수 있는 돈 (2025년 진료분)</h2>
+      <div class="kpi">
+        <div class="num">226만 명<small>2025년 진료분 환급 대상자 · 1인당 평균 136만 원 · 총 3조 760억 원</small></div>
+        <div class="cap">대상자의 <strong>89.1%</strong>가 소득 하위 50% 이하, <strong>57.9%</strong>가 65세 이상입니다. 부모님 병원비가 많았다면 꼭 확인하세요.</div>
       </div>
       <ul class="bullets">
-        <li>2025년 진료분은 <strong>2026년 8월&nbsp;31일부터</strong> 안내문이 순차 발송되고 있습니다. 아직 못 받았다면 조회해 보세요.</li>
-        <li>올해부터 안내문은 <strong>네이버 → KT(PASS 앱) → 카카오톡</strong> 순으로 전자문서를 먼저 보내고, 열람하지 않으면 우편으로 옵니다. 카톡·네이버 알림을 그냥 지우면 놓칩니다.</li>
-        <li><strong>지급동의계좌</strong>를 등록한 131만 2,819명(58%)은 신청 없이 <strong>9월&nbsp;2일부터</strong> 등록 계좌로 자동 입금됐습니다. 나머지는 직접 신청해야 받습니다.</li>
-        <li>대상자의 <strong>89.1%</strong>가 소득 하위 50% 이하, <strong>57.9%</strong>가 65세 이상입니다. 부모님 병원비가 많았다면 꼭 확인하세요.</li>
-        <li>2026년에 낸 병원비는 <strong>2026년 12월&nbsp;31일 진료분까지</strong> 합산해 <strong>2027년 8월경</strong> 안내됩니다.</li>
+        <li>2025년 진료분은 <strong>2026년 8월 31일</strong>부터 안내문이 순차 발송되고 있습니다. 올해부터 안내문은 <strong>네이버 → KT(PASS 앱) → 카카오톡</strong> 순으로 전자문서를 먼저 보내고, 열람하지 않으면 우편으로 옵니다. 카톡·네이버 알림을 그냥 지우면 놓칩니다.</li>
+        <li>지급동의계좌를 등록한 <strong>131만 2,819명(58%)</strong>은 신청 없이 <strong>9월 2일</strong>부터 등록 계좌로 자동 입금됐습니다. 나머지는 직접 신청해야 받습니다.</li>
+        <li>2026년에 낸 병원비는 2026년 12월 31일 진료분까지 합산해 <strong>2027년 8월경</strong> 안내됩니다.</li>
       </ul>
       <div class="warn-box">
         <strong>받을 권리는 3년입니다.</strong> 「국민건강보험법」 제91조에 따라 보험급여를 받을 권리는 3년간 행사하지 않으면 소멸합니다. 안내문을 받았다면 미루지 말고 신청하세요. 오래된 진료분은 공단(1577-1000)에 지급 가능 여부를 먼저 물어보세요.
       </div>
     </div>
 
-    <div class="section">
-      <div class="sec-title"><span class="sec-num">5</span> 조회·신청 방법 6가지</div>
-      <div class="cal">
-        <div class="cal-row"><span class="d">앱</span><span class="t"><strong>건강보험25시</strong>(옛 The건강보험) → 민원여기요 → 환급금(지원금) 조회/신청</span></div>
-        <div class="cal-row"><span class="d">누리집</span><span class="t">nhis.or.kr 로그인 → 민원여기요 → 개인민원 → 환급금 조회/신청</span></div>
-        <div class="cal-row"><span class="d">전화</span><span class="t"><span class="nw">1577-1000</span> (본인 명의 계좌만)</span></div>
-        <div class="cal-row"><span class="d">정부24</span><span class="t">정부24에서도 신청할 수 있습니다</span></div>
-        <div class="cal-row"><span class="d">팩스·우편</span><span class="t">받은 ‘본인부담상한액 초과금 지급신청서’ 작성해 제출</span></div>
-        <div class="cal-row"><span class="d">지사 방문</span><span class="t">가족·제3자 계좌로 받거나 대리 신청할 때는 지사로</span></div>
+    <!-- 5 · 조회·신청 방법 6가지 -->
+    <div class="section" id="s5">
+      <h2 class="sec-title"><span class="badge">5</span> 조회·신청 방법 6가지</h2>
+      <div class="tbl-wrap">
+        <table class="tbl stack oneline">
+          <thead>
+            <tr><th>방법</th><th>이렇게 신청하세요</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><b>앱</b></td><td>건강보험25시(옛 The건강보험) → 민원여기요 → 환급금(지원금) 조회/신청</td></tr>
+            <tr><td><b>누리집</b></td><td>nhis.or.kr 로그인 → 민원여기요 → 개인민원 → 환급금 조회/신청</td></tr>
+            <tr><td><b>전화</b></td><td>1577-1000 (본인 명의 계좌만)</td></tr>
+            <tr><td><b>정부24</b></td><td>정부24에서도 신청할 수 있습니다</td></tr>
+            <tr><td><b>팩스·우편</b></td><td>받은 ‘본인부담상한액 초과금 지급신청서’ 작성해 제출</td></tr>
+            <tr><td><b>지사 방문</b></td><td>가족·제3자 계좌로 받거나 대리 신청할 때는 지사로</td></tr>
+          </tbody>
+        </table>
       </div>
-      <div class="mini-label">가족 계좌로 받으려면 (지사 제출 서류)</div>
-      <div class="doc-item">
-        <div class="who"><strong>배우자·<wbr/>부모·<wbr/>자녀·<wbr/>손·<wbr/>조부모</strong><em>30만&nbsp;원 이하</em></div>
-        <div class="docs">지급신청서 + 가족관계증명서 · 유선·팩스·우편·방문</div>
-      </div>
-      <div class="doc-item">
-        <div class="who"><strong>배우자·<wbr/>부모·<wbr/>자녀·<wbr/>손·<wbr/>조부모</strong><em>30만&nbsp;원 초과</em></div>
-        <div class="docs">지급신청서 + 위임장 + 가족관계증명서(상세) + 수진자·예금주 신분증 사본 · 팩스·우편·방문</div>
-      </div>
-      <div class="doc-item">
-        <div class="who"><strong>제3자 (형제·<wbr/>사위·<wbr/>장인·<wbr/>장모 등)</strong><em>금액 무관</em></div>
-        <div class="docs">지급신청서 + 위임장 원본 + 수진자·예금주 신분증 사본 · 방문·우편</div>
-      </div>
-      <div class="doc-item">
-        <div class="who"><strong>사망한 수진자</strong><em>100만&nbsp;원 초과</em></div>
-        <div class="docs">지급신청서 + 가족관계증명서(상세) + 상속대표선정동의서 · 팩스·우편·방문</div>
+
+      <h3 class="sub-h">가족 계좌로 받으려면 (지사 제출 서류)</h3>
+      <div class="tbl-wrap">
+        <table class="tbl stack">
+          <thead>
+            <tr><th>누가 · 금액</th><th>제출 서류 · 방법</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><b>배우자·부모·자녀·손·조부모</b><br/>30만 원 이하</td><td>지급신청서 + 가족관계증명서 · 유선·팩스·우편·방문</td></tr>
+            <tr><td><b>배우자·부모·자녀·손·조부모</b><br/>30만 원 초과</td><td>지급신청서 + 위임장 + 가족관계증명서(상세) + 수진자·예금주 신분증 사본 · 팩스·우편·방문</td></tr>
+            <tr><td><b>제3자 (형제·사위·장인·장모 등)</b><br/>금액 무관</td><td>지급신청서 + 위임장 원본 + 수진자·예금주 신분증 사본 · 방문·우편</td></tr>
+            <tr><td><b>사망한 수진자</b><br/>100만 원 초과</td><td>지급신청서 + 가족관계증명서(상세) + 상속대표선정동의서 · 팩스·우편·방문</td></tr>
+          </tbody>
+        </table>
       </div>
       <p class="tbl-note">※ 가족관계증명서(상세)는 신청일 기준 3개월 이내 발급분. 지급동의계좌를 함께 등록하면 다음부터는 신청 없이 자동 입금됩니다.</p>
       <div class="ok-box">
-        <strong>2026년 10월&nbsp;8일부터</strong>는 「국민건강보험법」 제44조 제3항 시행으로, 체납 보험료나 징수금이 있으면 <strong>체납액을 뺀 뒤</strong> 지급됩니다. 미납이 있다면 함께 정리해 두세요.
-      </div>
-      <div class="src-list">
-        <a class="src-item" href="https://www.nhis.or.kr/nhis/minwon/wbhapa01000m01.do?mode=view&amp;articleNo=10946900" target="_blank" rel="noopener">🏥 국민건강보험공단 본인부담상한제 안내
-          <em>상한액 표·신청 방법·구비서류 원문</em>
-        </a>
-        <a class="src-item" href="https://www.nhis.or.kr/nhis/minwon/minwonServiceBoard.do?articleNo=10945830&amp;mode=view" target="_blank" rel="noopener">🔎 본인부담상한액 초과금 조회/신청
-          <em>미지급 초과금 조회하고 바로 환급 신청</em>
-        </a>
+        <strong>2026년 10월 8일부터</strong>는 「국민건강보험법」 제44조 제3항 시행으로, 체납 보험료나 징수금이 있으면 체납액을 뺀 뒤 지급됩니다. 미납이 있다면 함께 정리해 두세요.
       </div>
     </div>
 
-    <div class="section">
-      <div class="sec-title"><span class="sec-num">6</span> 오늘 확인할 것</div>
-      <p class="tbl-note" style="margin:-6px 0 12px">눌러서 체크해 보세요 👇</p>
-      <div class="check-item" onclick="toggleCheck(this)">
+    <!-- 체크리스트 -->
+    <div class="section" id="checklist">
+      <h2 class="sec-title"><span class="badge">✓</span> 오늘 확인할 것</h2>
+      <div class="check-item" onclick="toggleCheck(this)" data-key="hospital-refund-chk-v3-1">
         <div class="check-box"></div>
-        <div class="check-text">
-          <strong>① 카톡·네이버 전자문서 확인</strong>
-          <span>2025년 진료분 안내문이 전자문서로 왔을 수 있습니다. 안내문·스팸함까지 보기</span>
-        </div>
+        <div class="check-text"><strong>① 카톡·네이버 전자문서 확인</strong>
+          <span>2025년 진료분 안내문이 전자문서로 왔을 수 있습니다. 안내문·스팸함까지 보기</span></div>
       </div>
-      <div class="check-item" onclick="toggleCheck(this)">
+      <div class="check-item" onclick="toggleCheck(this)" data-key="hospital-refund-chk-v3-2">
         <div class="check-box"></div>
-        <div class="check-text">
-          <strong>② 건강보험25시 앱에서 미지급 환급금 조회</strong>
-          <span>민원여기요 → 환급금(지원금) 조회/신청 → 본인부담상한액 초과금</span>
-        </div>
+        <div class="check-text"><strong>② 건강보험25시 앱에서 미지급 환급금 조회</strong>
+          <span>민원여기요 → 환급금(지원금) 조회/신청 → 본인부담상한액 초과금</span></div>
       </div>
-      <div class="check-item" onclick="toggleCheck(this)">
+      <div class="check-item" onclick="toggleCheck(this)" data-key="hospital-refund-chk-v3-3">
         <div class="check-box"></div>
-        <div class="check-text">
-          <strong>③ 지급동의계좌 등록</strong>
-          <span>한 번 등록하면 다음 진료분부터 신청 없이 자동 입금. <span class="nw">1577-1000</span>으로 신청</span>
-        </div>
+        <div class="check-text"><strong>③ 지급동의계좌 등록</strong>
+          <span>한 번 등록하면 다음 진료분부터 신청 없이 자동 입금. 1577-1000으로 신청</span></div>
       </div>
-      <div class="check-item" onclick="toggleCheck(this)">
+      <div class="check-item" onclick="toggleCheck(this)" data-key="hospital-refund-chk-v3-4">
         <div class="check-box"></div>
-        <div class="check-text">
-          <strong>④ 부모님 진료비도 확인</strong>
-          <span>65세 이상이 대상자의 57.9%. 안내문 주소(세대주 주소)가 맞는지 확인하기</span>
-        </div>
+        <div class="check-text"><strong>④ 부모님 진료비도 확인</strong>
+          <span>65세 이상이 대상자의 57.9%. 안내문 주소(세대주 주소)가 맞는지 확인하기</span></div>
       </div>
-
     </div>
 
     <!-- 공식 사이트·문의처 -->
     <div class="section" id="official-contact">
-      <div class="sec-title"><span class="sec-num">☎</span> 공식 사이트·문의처</div>
-      <div class="src-list">
-        <a class="src-item" href="https://www.nhis.or.kr" target="_blank" rel="noopener">🏥 국민건강보험공단 — nhis.or.kr
-          <em>본인부담상한제·환급금 조회/신청</em></a>
-        <a class="src-item" href="https://www.mohw.go.kr" target="_blank" rel="noopener">🏛️ 보건복지부 — mohw.go.kr
-          <em>본인부담상한제 정책 안내</em></a>
+      <h2 class="sec-title"><span class="badge">☎</span> 공식 사이트·문의처</h2>
+      <p class="sec-sub">조회·신청은 공식 사이트에서, 문의는 공식 문의처로 확인하세요.</p>
+      <h3 class="sub-h">공식 사이트</h3>
+      <div class="site-grid">
+        <a class="site-btn" href="https://www.nhis.or.kr" target="_blank" rel="noopener">
+          <span class="site-ico">🏥</span>
+          <span class="site-name">건강보험공단</span>
+          <span class="site-host">nhis.<wbr/>or.kr</span>
+        </a>
+        <a class="site-btn" href="https://www.mohw.go.kr" target="_blank" rel="noopener">
+          <span class="site-ico">🏛️</span>
+          <span class="site-name">보건복지부</span>
+          <span class="site-host">mohw.<wbr/>go.kr</span>
+        </a>
       </div>
-      <a class="cta-btn" href="https://www.nhis.or.kr" target="_blank" rel="noopener">🏥 국민건강보험공단 바로가기</a>
-      <a class="cta-btn" href="https://www.mohw.go.kr" target="_blank" rel="noopener">🏛️ 보건복지부 바로가기</a>
-      <a class="cta-btn" href="tel:15771000">📞 국민건강보험공단 고객센터 <span class="nw">1577-1000</span> 바로 걸기</a>
-      <a class="cta-btn" href="tel:129">📞 보건복지상담센터 <span class="nw">129</span> 바로 걸기</a>
-      <a class="cta-btn" href="https://www.nhis.or.kr/nhis/minwon/minwonServiceBoard.do?articleNo=10945830&amp;mode=view" target="_blank" rel="noopener">🔎 내 환급금 조회·신청하기</a>
-
-      <div class="tbl-note" style="margin-top:12px">
-        ☎ 국민건강보험공단 고객센터 <b class="nw">1577-1000</b> (평일 09:00~18:00 · ARS·AI 상담 24시간)<br/>
-        ☎ 보건복지상담센터 국번없이 <b class="nw">129</b> (평일 09:00~18:00)
+      <h3 class="sub-h">전화 문의처</h3>
+      <div class="tel-grid">
+        <a class="tel-card" href="tel:15771000">
+          <span class="tel-org">국민건강보험공단 고객센터</span>
+          <span class="tel-num">1577-1000</span>
+        </a>
+        <a class="tel-card" href="tel:129">
+          <span class="tel-org">보건복지상담센터</span>
+          <span class="tel-num">129</span>
+        </a>
       </div>
+      <ul class="bullets">
+        <li><strong>🔎 내 환급금 조회·신청하기</strong> — <a href="https://www.nhis.or.kr/nhis/minwon/minwonServiceBoard.do?articleNo=10945830&mode=view" target="_blank" rel="noopener" style="color:var(--accent);font-weight:800">국민건강보험공단 본인부담상한액 초과금 조회/신청</a></li>
+        <li><strong>국민건강보험공단</strong> nhis.or.kr — 본인부담상한제·환급금 조회/신청</li>
+        <li><strong>보건복지부</strong> mohw.go.kr — 본인부담상한제 정책 안내</li>
+      </ul>
+      <p class="tbl-note">☎ 국민건강보험공단 고객센터 1577-1000 (평일 09:00~18:00 · ARS·AI 상담 24시간) ☎ 보건복지상담센터 국번없이 129 (평일 09:00~18:00)</p>
     </div>
 
     <div class="social-row">
-      <a class="social-btn" href="https://www.instagram.com/honey.tipbox/" target="_blank" rel="noopener">📸 인스타<em>@honey.tipbox</em></a>
-      <a class="social-btn" href="https://www.threads.com/@honey.tipbox" target="_blank" rel="noopener">🧵 스레드<em>@honey.tipbox</em></a>
+      <a class="social-btn" href="https://www.instagram.com/honey.tipbox/" target="_blank" rel="noopener">📸 인스타<em>@honey.<wbr/>tipbox</em></a>
+      <a class="social-btn" href="https://www.threads.com/@honey.tipbox" target="_blank" rel="noopener">🧵 스레드<em>@honey.<wbr/>tipbox</em></a>
       <a class="social-btn" href="https://www.youtube.com/@honey.tipbox" target="_blank" rel="noopener">▶️ 유튜브<em>꿀팁왔숑</em></a>
     </div>
 
+    <a class="cta-sub" href="https://honeytipbox.github.io/">🏠 꿀팁저장소 가이드 모음으로 돌아가기</a>
+
     <p class="footnote">
-      출처: 국민건강보험공단 「본인부담상한제」·<wbr/>「본인부담상한액 초과금 조회/신청」(2026년 상한액 표·제외 항목·구비서류) · 보건복지부·<wbr/>건강보험공단 2025년 진료분 지급 보도자료(2026.8.30) · 「국민건강보험법」 제44조·제91조, 같은 법 시행령 제19조. 상한액과 분위 기준보험료는 진료 다음 해 8월경 확정되므로, 내 금액은 공단 조회 결과로 확인하세요. 이 페이지는 정보 안내이며 의료비 지출을 권하지 않습니다.
+      출처: 국민건강보험공단 「본인부담상한제」·「본인부담상한액 초과금 조회/신청」(2026년 상한액 표·제외 항목·구비서류) · 보건복지부·건강보험공단 2025년 진료분 지급 보도자료(2026.8.30) · 「국민건강보험법」 제44조·제91조, 같은 법 시행령 제19조. 상한액과 분위 기준보험료는 진료 다음 해 8월경 확정되므로, 내 금액은 공단 조회 결과로 확인하세요. 이 페이지는 정보 안내이며 의료비 지출을 권하지 않습니다.
     </p>
   </div>
 
   <script>
-    function toggleCheck(el) {
-      el.classList.toggle('done');
-      const box = el.querySelector('.check-box');
-      box.textContent = el.classList.contains('done') ? '✓' : '';
-    }
+    (function () {
+      // 체크리스트: 이 기기 브라우저에만 저장
+      var items = document.querySelectorAll('.check-item');
+      items.forEach(function (el) {
+        var key = el.getAttribute('data-key');
+        var saved = null;
+        try { saved = localStorage.getItem(key); } catch (e) {}
+        if (saved === '1') {
+          el.classList.add('done');
+          el.querySelector('.check-box').textContent = '✓';
+        }
+      });
+      window.toggleCheck = function (el) {
+        el.classList.toggle('done');
+        var done = el.classList.contains('done');
+        el.querySelector('.check-box').textContent = done ? '✓' : '';
+        try { localStorage.setItem(el.getAttribute('data-key'), done ? '1' : '0'); } catch (e) {}
+      };
+    })();
+  
+  </script>
+  <!-- [v3 공통] 표 돋보기(확대) 모달 — 모바일(≤767px) 전용. 24개 가이드 공통 블록 -->
+  <script>
+    (function () {
+      function initTipTableZoom() {
+        var view = document.querySelector('.wrap');
+        if (!view) return;
+        var tables = view.querySelectorAll('table');
+        if (!tables.length) return;
+
+        var mq = window.matchMedia ? window.matchMedia('(max-width: 767px)') : null;
+        function isMobile() {
+          return mq ? mq.matches : window.innerWidth <= 767;
+        }
+
+        function decorateTables() {
+          var mobile = isMobile();
+          for (var i = 0; i < tables.length; i++) {
+            var tb = tables[i];
+            var prev = tb.previousElementSibling;
+            var hasHint = !!(prev && prev.className === 'tip-table-hint');
+            if (mobile) {
+              if (!tb.hasAttribute('tabindex')) tb.setAttribute('tabindex', '0');
+              tb.setAttribute('role', 'button');
+              tb.setAttribute('aria-label', '표 확대해서 보기');
+              if (!tb.getAttribute('title')) tb.setAttribute('title', '표를 누르면 크게 볼 수 있어요');
+              if (!hasHint) {
+                var hint = document.createElement('div');
+                hint.className = 'tip-table-hint';
+                hint.textContent = '🔍 표를 누르면 크게 볼 수 있어요';
+                tb.parentNode.insertBefore(hint, tb);
+              }
+            } else {
+              tb.removeAttribute('tabindex');
+              tb.removeAttribute('role');
+              tb.removeAttribute('aria-label');
+              if (tb.getAttribute('title') === '표를 누르면 크게 볼 수 있어요') tb.removeAttribute('title');
+              if (hasHint) prev.parentNode.removeChild(prev);
+            }
+          }
+        }
+
+        decorateTables();
+
+        var modal = document.getElementById('tipTableModal');
+        if (!modal) {
+          modal = document.createElement('div');
+          modal.id = 'tipTableModal';
+          modal.className = 'tip-table-modal';
+          modal.setAttribute('role', 'dialog');
+          modal.setAttribute('aria-modal', 'true');
+          modal.setAttribute('aria-labelledby', 'tipTableModalTitle');
+          modal.hidden = true;
+          modal.innerHTML =
+            '<div class="tip-table-modal-card" role="document">' +
+              '<div class="tip-table-modal-head">' +
+                '<strong class="tip-table-modal-title" id="tipTableModalTitle">🔍 표 확대 보기</strong>' +
+                '<div class="tip-table-modal-tools">' +
+                  '<button type="button" class="tip-table-modal-zoom" data-tip-zoom="-1" aria-label="글자 작게">A−</button>' +
+                  '<button type="button" class="tip-table-modal-zoom" data-tip-zoom="1" aria-label="글자 크게">A+</button>' +
+                  '<button type="button" class="tip-table-modal-close" aria-label="확대 보기 닫기">✕ 닫기</button>' +
+                '</div>' +
+              '</div>' +
+              '<div class="tip-table-modal-body" tabindex="0"></div>' +
+            '</div>';
+          document.body.appendChild(modal);
+        }
+
+        var body = modal.querySelector('.tip-table-modal-body');
+        var closeBtn = modal.querySelector('.tip-table-modal-close');
+        var zoomSteps = [1, 1.25, 1.5, 1.8];
+        var zoomIndex = 0;
+        var lastFocus = null;
+
+        function applyZoom() {
+          body.style.setProperty('--tip-zoom', String(zoomSteps[zoomIndex]));
+          var btns = modal.querySelectorAll('.tip-table-modal-zoom');
+          for (var i = 0; i < btns.length; i++) {
+            var dir = parseInt(btns[i].getAttribute('data-tip-zoom'), 10);
+            btns[i].disabled = (dir < 0 && zoomIndex === 0) || (dir > 0 && zoomIndex === zoomSteps.length - 1);
+          }
+        }
+
+        function openModal(srcTable) {
+          if (!isMobile()) return;
+          body.innerHTML = '';
+          body.scrollTop = 0;
+          body.scrollLeft = 0;
+          var clone = srcTable.cloneNode(true);
+          clone.removeAttribute('id');
+          clone.removeAttribute('title');
+          clone.removeAttribute('tabindex');
+          clone.removeAttribute('role');
+          clone.removeAttribute('aria-label');
+          if (clone.classList) clone.classList.remove('stack', 'oneline'); /* 모달 안에서는 카드형이 아닌 원본 표 그대로 */
+          body.appendChild(clone);
+          zoomIndex = 0;
+          applyZoom();
+          lastFocus = document.activeElement;
+          modal.hidden = false;
+          document.body.classList.add('tip-table-modal-open');
+          closeBtn.focus();
+        }
+
+        function closeModal() {
+          if (modal.hidden) return;
+          modal.hidden = true;
+          document.body.classList.remove('tip-table-modal-open');
+          body.innerHTML = '';
+          if (lastFocus && lastFocus.focus) lastFocus.focus();
+        }
+
+        view.addEventListener('click', function (e) {
+          if (!isMobile()) return;
+          var t = e.target;
+          if (e.target && e.target.closest && e.target.closest('a, button, input, select, textarea')) return;
+          while (t && t !== view && t.tagName !== 'TABLE') t = t.parentNode;
+          if (!t || t.tagName !== 'TABLE') return;
+          if (window.getSelection && String(window.getSelection()).length > 0) return;
+          e.preventDefault();
+          openModal(t);
+        });
+
+        view.addEventListener('keydown', function (e) {
+          if (!isMobile()) return;
+          if (e.key !== 'Enter' && e.key !== ' ') return;
+          if (e.target && e.target.tagName === 'TABLE') {
+            e.preventDefault();
+            openModal(e.target);
+          }
+        });
+
+        modal.addEventListener('click', function (e) {
+          if (e.target === modal) { closeModal(); return; }
+          var zb = e.target.closest ? e.target.closest('[data-tip-zoom]') : null;
+          if (zb) {
+            var dir = parseInt(zb.getAttribute('data-tip-zoom'), 10);
+            zoomIndex = Math.max(0, Math.min(zoomSteps.length - 1, zoomIndex + dir));
+            applyZoom();
+            return;
+          }
+          if (e.target.closest && e.target.closest('.tip-table-modal-close')) closeModal();
+        });
+
+        document.addEventListener('keydown', function (e) {
+          if (e.key === 'Escape' && !modal.hidden) {
+            e.preventDefault();
+            closeModal();
+          }
+        });
+
+        function onViewportChange() {
+          if (!isMobile()) closeModal();
+          decorateTables();
+        }
+
+        if (mq) {
+          if (mq.addEventListener) mq.addEventListener('change', onViewportChange);
+          else if (mq.addListener) mq.addListener(onViewportChange);
+        } else {
+          window.addEventListener('resize', onViewportChange);
+        }
+      }
+
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', initTipTableZoom);
+      } else {
+        initTipTableZoom();
+      }
+    })();
+  
   </script>
   <script src="/font-ctrl.js"></script>
 </body>

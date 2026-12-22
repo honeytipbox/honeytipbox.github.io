@@ -14,42 +14,85 @@
   <meta property="og:image" content="https://honeytipbox.github.io/og/og-cover.png" />
   <meta property="og:locale" content="ko_KR" />
   <meta name="twitter:card" content="summary_large_image" />
+  
   <style>
+    /* ════════════════════════════════════════════════════════════════
+       꿀팁저장소 웹가이드 v3 "다이어트" 공통 모듈
+       — hidden-money 시범 적용. 24개 가이드 일괄 적용용으로 모듈화.
+       ▶ 가이드별 교체 항목: :root 색상 토큰(강조색 등)과 본문 콘텐츠뿐.
+       ▶ 목차
+         1) 디자인 토큰 (색 · 타입 · 간격)
+         2) 공통 줄맞춤 (왼쪽 정렬 · word-break:keep-all · 1.65 · pretty/balance)
+         3) 간격 규칙 (섹션 18px · 제목-본문 · 박스)
+         4) 표 규칙 (숫자·금액 열 오른쪽 정렬 = .num)
+         5) 버튼 모듈 (공식 사이트 2×2 그리드 · 전화 카드 2열)
+         6) 본문 컴포넌트 (섹션·박스·스텝·KPI·요약·체크리스트)
+         7) 반응형 (≤400px / ≤480px 표 스택) · font-ctrl 확대 보정
+         8) 표 돋보기(확대) 모달 — 모바일(≤767px) 전용 · 24개 가이드 공통
+       ════════════════════════════════════════════════════════════════ */
     :root {
+      /* ── 1) 색상 토큰 ── */
       --bg: #0f172a;
       --card: #1e293b;
       --card-soft: #26334a;
       --border: #3b4a63;
       --text: #f8fafc;
       --muted: #d5dde7;
-      --accent: #ff8a4c;
+      --accent: #facc15;
       --green: #22c55e;
       --blue: #38bdf8;
       --mint: #72f5b8;
       --red: #fb7185;
+
+      /* ── 1) [v3 공통] 타입 토큰 ── */
+      --fs-body: 21px;        /* 본문 기본 (≤400px: 20px) */
+      --lh-body: 1.65;        /* 본문 행간 — 전 가이드 공통 */
+      --lh-title: 1.38;       /* 제목 행간 */
+      --lh-tight: 1.45;       /* 카드·목록 행간 */
+
+      /* ── 1) [v3 공통] 간격 토큰 ── */
+      --gap-section: 18px;    /* 섹션 사이 간격 (고정) */
+      --gap-title: 12px;      /* 섹션 제목 → 바로 아래 본문 */
+      --gap-sub-top: 22px;    /* 소제목(h3) 위 간격 */
+      --gap-sub-bottom: 10px; /* 소제목(h3) 아래 간격 */
+      --gap-box: 14px;        /* 문단·표·박스 사이 간격 */
+      --gap-item: 10px;       /* 카드·행 목록 사이 간격 */
+      --pad-section: 22px 19px;
+      --radius: 18px;
+      --radius-sm: 13px;
+      --radius-xs: 9px;
     }
+
     * { box-sizing: border-box; margin: 0; padding: 0; }
     html { -webkit-text-size-adjust: 100%; }
     body {
       font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", "Noto Sans KR", sans-serif;
       background: var(--bg);
       color: var(--text);
-      font-size: 21px;
-      line-height: 1.72;
+      font-size: var(--fs-body);
+      line-height: var(--lh-body);
       padding: 26px 16px 60px;
       -webkit-font-smoothing: antialiased;
       word-break: keep-all;
       overflow-wrap: break-word;
     }
-    .wrap { max-width: 560px; margin: 0 auto; }
+    .wrap { max-width: 560px; margin: 0 auto; text-align: left; }
 
-    .brand {
-      display: inline-flex; align-items: center; gap: 8px;
-      background: rgba(255, 138, 76, 0.14);
-      border: 1px solid rgba(255, 138, 76, 0.35);
-      color: var(--accent); font-size: 17px; font-weight: 700;
-      padding: 8px 15px; border-radius: 999px; margin-bottom: 16px;
+    /* ── 2) [v3 공통] 줄맞춤 규칙 ────────────────────────────────────
+       모든 본문 왼쪽 정렬 · 어절 단위 줄바꿈(keep-all) · 행간 1.65
+       문단은 text-wrap:pretty, 제목은 text-wrap:balance */
+    .wrap p, .wrap li, .wrap td, .wrap th, .wrap .sum-meta, .wrap .cap,
+    .wrap .check-text strong, .wrap .check-text span, .wrap .tel-org,
+    .wrap .site-name, .wrap .site-host {
+      word-break: keep-all;
+      line-height: var(--lh-body);
+      text-wrap: pretty;
     }
+    .wrap h1, .wrap h2, .wrap h3, .wrap .sec-title, .wrap .sub-h {
+      text-wrap: balance;
+    }
+
+    /* 상단 링크 */
     .hub-top {
       display: flex; width: fit-content; align-items: center; gap: 6px;
       background: var(--card-soft); border: 1px solid var(--border);
@@ -57,126 +100,126 @@
       padding: 10px 16px; border-radius: 999px; margin-bottom: 16px;
     }
     .hub-top:active { background: #33425c; }
-    h1 { font-size: clamp(32px, 8.8vw, 40px); font-weight: 800; line-height: 1.34; letter-spacing: -0.02em; margin-bottom: 16px; text-wrap: balance; }
+    h1 { font-size: clamp(32px, 8.8vw, 40px); font-weight: 800; line-height: 1.34; letter-spacing: -0.02em; margin-bottom: 14px; }
     h1 span { color: var(--accent); }
-    .lead { font-size: 21px; color: var(--muted); margin-bottom: 20px; }
+    .lead { font-size: 21px; color: var(--muted); margin-bottom: 18px; }
     .lead strong { color: #fff; }
 
     .dday-pill {
       display: inline-flex; align-items: center; gap: 9px;
-      background: rgba(255, 138, 76, 0.13); border: 1px solid rgba(255, 138, 76, 0.5);
-      color: #ffe6d5; font-size: 19px; font-weight: 800; line-height: 1.4;
-      padding: 10px 17px; border-radius: 999px; margin-bottom: 20px;
+      background: rgba(250, 204, 21, 0.13); border: 1px solid rgba(250, 204, 21, 0.5);
+      color: #fef9c3; font-size: 19px; font-weight: 800; line-height: 1.4;
+      padding: 10px 17px; border-radius: 999px; margin-bottom: 18px;
     }
     .dday-pill .dot {
       width: 9px; height: 9px; border-radius: 50%;
-      background: var(--accent); box-shadow: 0 0 0 4px rgba(255, 138, 76, 0.2); flex-shrink: 0;
+      background: var(--accent); box-shadow: 0 0 0 4px rgba(250, 204, 21, 0.2); flex-shrink: 0;
     }
 
+    /* 30초 요약 (hero-stat) */
     .hero-stat {
-      background: linear-gradient(135deg, #1e293b 0%, #3a1c0c 100%);
-      border: 2px solid var(--accent); border-radius: 18px;
-      padding: 22px 20px; margin-bottom: 22px;
+      background: linear-gradient(135deg, #1e293b 0%, #3b2a0e 100%);
+      border: 2px solid var(--accent); border-radius: var(--radius);
+      padding: 20px 18px; margin-bottom: var(--gap-section);
     }
-    .hero-stat .label { font-size: 18px; color: var(--accent); font-weight: 800; margin-bottom: 9px; }
-    .hero-stat .big { font-size: clamp(30px, 9.2vw, 36px); font-weight: 900; color: #fff; margin-bottom: 12px; letter-spacing: -0.02em; line-height: 1.28; text-wrap: balance; }
-    .hero-stat .big em { font-style: normal; color: var(--accent); }
-    .hero-stat .sub { font-size: 20px; color: var(--muted); }
-    .hero-stat .sub strong { color: #ffd3b0; }
+    .hero-stat .label { font-size: 19px; color: var(--accent); font-weight: 900; margin-bottom: 10px; letter-spacing: 0.01em; }
+    .sum-list { display: flex; flex-direction: column; gap: var(--gap-item); }
 
-    .quicknav { display: flex; flex-wrap: wrap; gap: 9px; margin-bottom: 22px; }
-    .quicknav a {
-      display: inline-block; text-decoration: none; font-size: 19px; font-weight: 800;
-      color: var(--text); background: var(--card-soft); border: 1px solid var(--border);
-      border-radius: 999px; padding: 11px 17px;
+    /* ── 3) [v3 공통] 간격 규칙 ──────────────────────────────────── */
+    .section {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: var(--pad-section);
+      margin-bottom: var(--gap-section);
     }
-    .quicknav a:active { background: #33425c; }
-
-    .section { background: var(--card); border: 1px solid var(--border); border-radius: 18px; padding: 22px 19px; margin-bottom: 18px; }
-    h2.sec-title { font-size: 25px; font-weight: 800; margin-bottom: 15px; display: flex; align-items: flex-start; gap: 10px; line-height: 1.38; text-wrap: balance; }
+    h2.sec-title {
+      font-size: 25px; font-weight: 800; line-height: var(--lh-title);
+      margin: 0 0 var(--gap-title); display: flex; align-items: flex-start; gap: 10px;
+    }
+    h2.sec-title + p.sec-sub { margin-top: 0; }
     .sec-title .badge {
       display: inline-flex; align-items: center; justify-content: center; min-width: 35px; height: 35px;
-      border-radius: 9px; background: var(--accent); color: #0f172a; font-size: 19px; font-weight: 900; flex-shrink: 0; margin-top: 3px;
+      border-radius: var(--radius-xs); background: var(--accent); color: #0f172a; font-size: 19px; font-weight: 900; flex-shrink: 0; margin-top: 3px;
     }
-    .sec-sub { font-size: 20px; color: var(--muted); margin: -2px 0 16px; }
+    .sec-sub { font-size: 20px; color: var(--muted); margin: 0 0 var(--gap-box); }
     .sec-sub strong { color: #fff; }
+    p { font-size: inherit; }
 
-    h3.sub-h { font-size: 22px; font-weight: 800; color: #fff; margin: 24px 0 12px; line-height: 1.45; display: flex; align-items: flex-start; gap: 9px; text-wrap: balance; }
+    h3.sub-h {
+      font-size: 22px; font-weight: 800; color: #fff;
+      margin: var(--gap-sub-top) 0 var(--gap-sub-bottom);
+      line-height: var(--lh-title); display: flex; align-items: flex-start; gap: 9px;
+    }
     .sub-h::before { content: ""; width: 5px; height: 21px; border-radius: 2px; background: var(--accent); flex-shrink: 0; margin-top: 8px; }
 
-    ul.bullets { list-style: none; display: flex; flex-direction: column; gap: 12px; }
-    ul.bullets li { font-size: 21px; line-height: 1.7; padding-left: 20px; position: relative; }
+    /* ── 6) 본문 컴포넌트 ── */
+    .sum-item {
+      background: var(--card-soft); border: 1px solid var(--border);
+      border-radius: var(--radius-sm); padding: 14px 14px;
+      display: flex; align-items: flex-start; gap: 10px;
+    }
+    .sum-num {
+      font-size: 19px; font-weight: 900; color: #0f172a; background: var(--accent);
+      border-radius: 7px; padding: 2px 9px; flex-shrink: 0; margin-top: 2px; line-height: 1.4;
+    }
+    .sum-body { min-width: 0; }
+    .sum-name { font-size: 21px; font-weight: 800; color: #fff; line-height: var(--lh-tight); margin-bottom: 3px; }
+    .sum-money { font-size: 24px; font-weight: 900; color: var(--accent); line-height: 1.35; }
+    .sum-meta { font-size: 19px; color: var(--muted); }
+    .sum-meta b { color: #fff; }
+
+    ul.bullets { list-style: none; display: flex; flex-direction: column; gap: 9px; }
+    ul.bullets li { font-size: 20px; padding-left: 20px; position: relative; }
     ul.bullets li::before { content: "•"; color: var(--accent); font-weight: 900; position: absolute; left: 0; top: 0; }
     ul.bullets strong { color: #fff; }
 
-    ol.steps { list-style: none; counter-reset: st; display: flex; flex-direction: column; gap: 11px; }
-    ol.steps li { counter-increment: st; position: relative; padding-left: 43px; font-size: 20px; line-height: 1.65; }
+    ol.steps { list-style: none; counter-reset: st; display: flex; flex-direction: column; gap: 9px; margin-bottom: var(--gap-box); }
+    ol.steps li { counter-increment: st; position: relative; padding-left: 43px; font-size: 20px; }
     ol.steps li::before {
       content: counter(st); position: absolute; left: 0; top: 2px;
       width: 30px; height: 30px; border-radius: 8px;
-      background: rgba(255, 138, 76, 0.16); border: 1px solid rgba(255, 138, 76, 0.5);
+      background: rgba(250, 204, 21, 0.16); border: 1px solid rgba(250, 204, 21, 0.5);
       color: var(--accent); font-size: 17px; font-weight: 900;
       display: flex; align-items: center; justify-content: center;
+      line-height: 1;
     }
     ol.steps li strong { color: #fff; }
 
-    .kpi { background: var(--card-soft); border: 1px solid var(--border); border-radius: 14px; padding: 18px 16px; margin-bottom: 16px; }
-    .kpi .num { font-size: 34px; font-weight: 900; color: var(--accent); line-height: 1.3; letter-spacing: -0.02em; margin-bottom: 9px; }
-    .kpi .num small { display: block; font-size: 22px; font-weight: 800; color: var(--text); margin: 5px 0 0 0; letter-spacing: 0; line-height: 1.4; }
-    .kpi .cap { font-size: 20px; color: var(--muted); font-weight: 700; line-height: 1.68; }
+    .kpi { background: var(--card-soft); border: 1px solid var(--border); border-radius: 14px; padding: 16px 15px; margin-bottom: var(--gap-box); }
+    .kpi .num { font-size: 31px; font-weight: 900; color: var(--accent); line-height: 1.3; letter-spacing: -0.02em; margin-bottom: 8px; text-wrap: balance; }
+    .kpi .num small { display: block; font-size: 21px; font-weight: 800; color: var(--text); margin: 4px 0 0 0; letter-spacing: 0; line-height: 1.4; }
+    .kpi .cap { font-size: 20px; color: var(--muted); font-weight: 600; }
     .kpi .cap strong { color: #fff; }
 
-    .sum-list { display: flex; flex-direction: column; gap: 10px; }
-    .sum-item { background: var(--card-soft); border: 1px solid var(--border); border-radius: 14px; padding: 16px; }
-    .sum-top { display: flex; align-items: flex-start; gap: 9px; margin-bottom: 6px; }
-    .sum-num { font-size: 19px; font-weight: 900; color: #0f172a; background: var(--accent); border-radius: 7px; padding: 2px 10px; flex-shrink: 0; margin-top: 2px; }
-    .sum-name { font-size: 22px; font-weight: 800; color: #fff; line-height: 1.4; }
-    .sum-money { font-size: 24px; font-weight: 900; color: var(--accent); margin-bottom: 5px; line-height: 1.35; }
-    .sum-meta { font-size: 19px; color: var(--muted); line-height: 1.65; }
-    .sum-meta b { color: #fff; }
-
-    .cond { display: flex; gap: 13px; padding: 16px; border-radius: 13px; background: var(--card-soft); border: 1px solid var(--border); margin-bottom: 10px; }
-    .cond:last-of-type { margin-bottom: 0; }
-    .cond-badge {
-      flex-shrink: 0; width: 33px; height: 33px; border-radius: 9px;
-      background: var(--accent); color: #0f172a; font-size: 19px; font-weight: 900;
-      display: flex; align-items: center; justify-content: center; margin-top: 2px;
-    }
-    .cond-text { min-width: 0; }
-    .cond-text strong { display: block; font-size: 21px; font-weight: 800; margin-bottom: 4px; line-height: 1.45; }
-    .cond-text span { display: block; font-size: 20px; color: var(--muted); line-height: 1.65; }
-    .cond-text span b { color: #fff; }
-
-    .tbl-wrap { overflow-x: auto; margin: 0 -4px 4px; }
+    /* ── 4) [v3 공통] 표 규칙 ───────────────────────────────────────
+       · 표 숫자·금액·시간 열은 th.num / td.num 으로 오른쪽 정렬(모바일 스택 시 왼쪽)
+       · 모바일(≤480px)에서는 .stack 표가 제목 위·내용 아래 카드형 행으로 쌓임 */
+    .tbl-wrap { overflow-x: auto; margin: 0 -4px var(--gap-box); }
     table.tbl { width: 100%; border-collapse: collapse; font-size: 19px; }
-    table.tbl th, table.tbl td { padding: 14px 7px; border-bottom: 1px solid var(--border); text-align: left; vertical-align: top; line-height: 1.62; }
+    table.tbl th, table.tbl td { padding: 12px 7px; border-bottom: 1px solid var(--border); text-align: left; vertical-align: top; }
     table.tbl th { font-size: 18.5px; font-weight: 800; color: var(--muted); background: var(--card-soft); }
     table.tbl td:first-child, table.tbl th:first-child { padding-left: 9px; padding-right: 4px; }
+    table.tbl th.num, table.tbl td.num { text-align: right; font-variant-numeric: tabular-nums; }
     table.tbl td b { color: #fff; }
     table.tbl td .gold { color: var(--accent); font-weight: 800; }
     table.tbl td .cy { color: var(--blue); font-weight: 800; }
     table.tbl td .kill { color: #fecdd3; font-weight: 800; }
     table.tbl td .live { color: #86efac; font-weight: 800; }
     table.tbl small { font-size: 17px; color: var(--muted); font-weight: 600; line-height: 1.5; display: inline-block; }
-    table.tbl.cmp3 { table-layout: fixed; font-size: 19.5px; }
-    table.tbl.cmp3 th { font-size: 18.5px; }
-    table.tbl.cmp3 th:nth-child(2), table.tbl.cmp3 td:nth-child(2),
-    table.tbl.cmp3 th:nth-child(3), table.tbl.cmp3 td:nth-child(3) { text-align: center; }
-    table.tbl.cmp3 td { vertical-align: middle; }
-    table.tbl.cmp3 td:first-child { padding-left: 9px; padding-right: 5px; }
-    table.tbl.cmp3 tr:last-child td { border-bottom: none; }
+    table.tbl tr:last-child td { border-bottom: none; }
     .nw { white-space: nowrap; }
-    .tbl-note { font-size: 18px; color: #b9c5d4; line-height: 1.65; margin-top: 12px; }
+    .tbl-note { font-size: 18px; color: #b9c5d4; margin-top: 10px; }
 
-    .warn-box { margin-top: 18px; background: rgba(251, 113, 133, 0.12); border: 1px solid rgba(251, 113, 133, 0.5); border-radius: 14px; padding: 18px 17px; font-size: 20px; line-height: 1.7; }
+    .warn-box { margin-top: var(--gap-box); background: rgba(251, 113, 133, 0.12); border: 1px solid rgba(251, 113, 133, 0.5); border-radius: 14px; padding: 16px 16px; font-size: 20px; }
     .warn-box strong { color: #fecdd3; }
-    .ok-box { margin-top: 18px; background: rgba(56, 189, 248, 0.1); border: 1px solid rgba(56, 189, 248, 0.5); border-radius: 14px; padding: 18px 17px; font-size: 20px; line-height: 1.7; }
+    .amber-box { margin-top: var(--gap-box); background: rgba(250, 204, 21, 0.1); border: 1px solid rgba(250, 204, 21, 0.55); border-radius: 14px; padding: 16px 16px; font-size: 20px; }
+    .amber-box strong { color: #fef08a; }
+    .ok-box { margin-top: var(--gap-box); background: rgba(56, 189, 248, 0.1); border: 1px solid rgba(56, 189, 248, 0.5); border-radius: 14px; padding: 16px 16px; font-size: 20px; }
     .ok-box strong { color: #bae6fd; }
 
     .tag-unknown {
       display: inline-block; font-size: 17px; font-weight: 800; line-height: 1.4;
-      color: #ffd3b0; background: rgba(255, 138, 76, 0.14);
-      border: 1px dashed rgba(255, 138, 76, 0.7); border-radius: 7px;
+      color: #fde68a; background: rgba(250, 204, 21, 0.14);
+      border: 1px dashed rgba(250, 204, 21, 0.7); border-radius: 7px;
       padding: 0 8px; white-space: nowrap; vertical-align: baseline;
       margin-right: 4px;
     }
@@ -189,8 +232,8 @@
     }
 
     .check-item {
-      display: flex; align-items: flex-start; gap: 14px; padding: 16px; border-radius: 13px;
-      background: var(--card-soft); border: 1px solid var(--border); margin-bottom: 10px; cursor: pointer;
+      display: flex; align-items: flex-start; gap: 14px; padding: 15px; border-radius: var(--radius-sm);
+      background: var(--card-soft); border: 1px solid var(--border); margin-bottom: var(--gap-item); cursor: pointer;
       transition: all 0.15s ease; -webkit-tap-highlight-color: transparent;
     }
     .check-item:last-of-type { margin-bottom: 0; }
@@ -202,8 +245,8 @@
     }
     .check-item.done .check-box { background: var(--green); border-color: var(--green); color: #052e16; }
     .check-text { min-width: 0; }
-    .check-text strong { display: block; font-size: 21px; margin-bottom: 4px; line-height: 1.5; }
-    .check-text span { font-size: 19px; color: var(--muted); line-height: 1.6; display: block; }
+    .check-text strong { display: block; font-size: 20px; margin-bottom: 3px; }
+    .check-text span { font-size: 18.5px; color: var(--muted); display: block; }
     .check-text span b { color: var(--text); }
 
     .cta-btn {
@@ -217,13 +260,75 @@
     .cta-btn:active { filter: brightness(0.94); }
     .cta-sub:active { background: #33425c; }
 
-    .src-list { display: flex; flex-direction: column; gap: 10px; }
-    .src-item {
-      display: block; text-decoration: none; background: var(--card-soft); border: 1px solid var(--border);
-      border-radius: 13px; padding: 16px 17px; color: var(--text); font-size: 20px; font-weight: 800; line-height: 1.5;
+    /* ── 5) [v3 공통] 버튼 모듈 ─────────────────────────────────────
+       5-a) 공식 사이트 버튼 : 2열 그리드(2×2) · 진한 노란(#facc15) 버튼
+       5-b) 전화 문의처      : 2열 카드 (기관명 작게 위 · 번호 크게 아래) · 연노랑 재질(rgba(250,204,21,.12) 배경) 전화 카드
+       → 24개 가이드 공통. 가이드마다 항목만 교체해 그대로 재사용한다. */
+    .site-grid {
+      display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px; margin-bottom: var(--gap-box);
     }
-    .src-item:active { background: #33425c; }
-    .src-item em { display: block; font-style: normal; font-size: 18px; color: var(--muted); font-weight: 500; margin-top: 5px; line-height: 1.6; }
+    .site-btn {
+      box-sizing: border-box; word-break: keep-all; min-width: 0;
+      display: flex; flex-direction: column; align-items: flex-start; gap: 2px;
+      text-decoration: none; text-align: left;
+      background: var(--accent); color: #0f172a;
+      border: 1px solid var(--accent); border-radius: var(--radius-sm);
+      padding: 12px 13px;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .site-btn .site-ico { font-size: 20px; line-height: 1.25; }
+    .site-btn .site-name { font-size: var(--site-name-size, 19px); font-weight: 900; line-height: var(--lh-tight); }
+    .site-btn .site-host { font-size: var(--site-host-size, 15px); font-weight: 700; line-height: 1.35; color: #3f3206; overflow-wrap: anywhere; }
+    .site-btn:active { filter: brightness(0.94); }
+
+    .tel-grid {
+      display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px; margin-bottom: var(--gap-box);
+    }
+    .tel-card {
+      box-sizing: border-box; word-break: keep-all; min-width: 0;
+      display: flex; flex-direction: column; justify-content: center; gap: 3px;
+      text-decoration: none; text-align: left;
+      background: rgba(250, 204, 21, 0.12); border: 1px solid rgba(250, 204, 21, 0.4);
+      border-radius: var(--radius-sm); padding: 12px 13px;
+      -webkit-tap-highlight-color: transparent;
+      transition: background-color 0.15s ease, border-color 0.15s ease, filter 0.1s ease;
+    }
+    @media (hover: hover) {
+      .tel-card:hover { background: rgba(250,204,21,.18); border-color: rgba(250,204,21,.55); }
+    }
+    .tel-card:active { background: rgba(250,204,21,.24); border-color: var(--accent); }
+    .tel-card:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+    .tel-org { font-size: var(--tel-org-size, 16px); font-weight: 700; color: var(--muted); line-height: 1.35; }
+    .tel-num {
+      font-size: var(--tel-num-size, 22px); font-weight: 900; color: var(--accent);
+      line-height: 1.25; letter-spacing: -0.01em; white-space: nowrap; font-variant-numeric: tabular-nums;
+    }
+
+    /* 버튼 모듈 크기 변수: 기본(390~400px) → font-ctrl 모드별 보정 */
+    .wrap {
+      --site-name-size: 18.5px;
+      --site-host-size: 14.5px;
+      --tel-org-size: 15.5px;
+      --tel-num-size: 21px;
+    }
+    html[data-htb-font="md"] .wrap {
+      --site-name-size: 17.5px;
+      --site-host-size: 14px;
+      --tel-org-size: 15px;
+      --tel-num-size: 19px;
+    }
+    html[data-htb-font="lg"] .wrap {
+      --site-name-size: 15.5px;
+      --site-host-size: 13px;
+      --tel-org-size: 14px;
+      --tel-num-size: 16.5px;
+    }
+    html[data-htb-font="md"] .wrap .site-btn,
+    html[data-htb-font="lg"] .wrap .site-btn,
+    html[data-htb-font="md"] .wrap .tel-card,
+    html[data-htb-font="lg"] .wrap .tel-card { padding: 11px 10px; }
 
     .social-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 14px; }
     .social-btn {
@@ -232,25 +337,43 @@
       min-width: 0;
     }
     .social-btn em { display: block; font-style: normal; font-size: 17px; letter-spacing: -0.01em; color: #b9c5d4; font-weight: 500; margin-top: 3px; overflow-wrap: normal; }
-    .footnote { margin-top: 24px; font-size: 17.5px; color: #b9c5d4; line-height: 1.7; }
+    .footnote { margin-top: 24px; font-size: 17.5px; color: #b9c5d4; }
 
+    /* ── 7) 반응형 ── */
     @media (max-width: 400px) {
       body { padding: 22px 13px 52px; font-size: 20px; }
       .lead { font-size: 20px; }
-      .hero-stat { padding: 20px 16px; }
-      .kpi { padding: 17px 14px; }
-      .kpi .num { font-size: 31px; }
+      .hero-stat { padding: 18px 15px; }
+      .kpi { padding: 15px 14px; }
+      .kpi .num { font-size: 29px; }
       .section { padding: 20px 15px; }
       h2.sec-title { font-size: 24px; }
       h3.sub-h { font-size: 21px; }
-      .sum-name { font-size: 21px; }
-      .sum-money { font-size: 23px; }
+      .sum-name { font-size: 20px; }
       .sum-meta { font-size: 18.5px; }
       table.tbl { font-size: 18.5px; }
       table.tbl th { font-size: 18px; }
+      .wrap {
+        --site-name-size: 18px;
+        --site-host-size: 14px;
+        --tel-org-size: 15px;
+        --tel-num-size: 20px;
+      }
+      html[data-htb-font="md"] .wrap {
+        --site-name-size: 17px;
+        --site-host-size: 13.5px;
+        --tel-org-size: 14.5px;
+        --tel-num-size: 18.5px;
+      }
+      html[data-htb-font="lg"] .wrap {
+        --site-name-size: 15.5px;
+        --site-host-size: 13px;
+        --tel-org-size: 13.5px;
+        --tel-num-size: 16.5px;
+      }
     }
 
-    /* ── 모바일(≤480px): 설명이 긴 2열 표는 제목 위·설명 아래 카드형 행으로 쌓는다 ── */
+    /* ── 모바일(≤480px): 설명이 긴 표는 제목 위·내용 아래 카드형 행으로 쌓는다 ── */
     @media (max-width: 480px) {
       table.tbl.stack, table.tbl.stack tbody, table.tbl.stack tr, table.tbl.stack td { display: block; width: 100%; }
       table.tbl.stack thead { display: none; }
@@ -260,7 +383,8 @@
         padding: 13px 15px 14px; margin-bottom: 10px;
       }
       table.tbl.stack tr:last-child { margin-bottom: 0; }
-      table.tbl.stack td { border: 0; padding: 0; min-width: 0; line-height: 1.58; font-size: 20px; }
+      table.tbl.stack td { border: 0; padding: 0; min-width: 0; font-size: 20px; text-align: left; }
+      table.tbl.stack td.num { text-align: left; }
       table.tbl.stack td:first-child { font-size: 20px; font-weight: 800; line-height: 1.42; margin-bottom: 3px; padding-left: 0; }
       table.tbl.stack td:first-child b { color: var(--accent); }
       table.tbl.stack td:last-child { color: var(--muted); }
@@ -270,276 +394,296 @@
       table.tbl.stack td .live { color: #86efac; }
       table.tbl.stack td .kill { color: #fecdd3; }
 
-      /* 3열 숫자 비교표는 3열 그대로 두고 글자만 맞춘다 */
-      table.tbl.cmp3 { font-size: 18.5px; }
-      table.tbl.cmp3 th { font-size: 18px; }
-      table.tbl.cmp3 td { padding-left: 4px; padding-right: 4px; }
-      table.tbl.cmp3 td:first-child { padding-left: 8px; }
+      /* 짧은 2열 표(.stack.oneline): 카드 안에서 '항목 — 값'을 한 줄에 이어 붙인다.
+         긴 설명·복수 열 비교표·전화 문의처 6행 표는 기존 stack 카드형 그대로 둔다. */
+      table.tbl.stack.oneline tr { display: block; }
+      table.tbl.stack.oneline td { display: inline; width: auto; margin-bottom: 0; }
+      table.tbl.stack.oneline td:first-child { margin-bottom: 0; }
+      table.tbl.stack.oneline td:last-child::before {
+        content: " —\00a0"; color: #94a3b8; font-weight: 500;
+        /* 앞 공백에서만 줄바꿈 — 줄 끝에 '—'가 홀로 남지 않고 값과 붙어 다음 줄로 간다 */
+      }
+      table.tbl.stack.oneline td br { display: none; }
+      table.tbl.stack.oneline td:last-child b { white-space: nowrap; } /* 값("다음 영업일 입금" 등)은 중간에서 쪼개지지 않게 */
+      table.tbl.stack.oneline td small { display: block; margin-top: 2px; }
+      /* 크게(lg=1.30)에서도 '항목 — 값'이 한 줄에 들어오도록 좁은 폭만큼 글자를 완만하게 줄이고 좌우 여백을 줄인다 */
+      html[data-htb-font="lg"] .wrap table.tbl.stack.oneline tr { padding-left: 11px; padding-right: 11px; }
+      html[data-htb-font="lg"] .wrap table.tbl.stack.oneline td { font-size: 17px; }
+      html[data-htb-font="lg"] .wrap table.tbl.stack.oneline td small { font-size: 15.5px; }
     }
+
+    /* font-ctrl 확대(lg)에서 nowrap 해제 · 리드 2줄 유지 보정 */
+    html[data-htb-font="lg"] .wrap .nw { white-space: normal; }
+    html[data-htb-font="lg"] .wrap .lead { font-size: 19px; }
+
+    /* ── 8) [v3 공통] 표 돋보기(확대) 모달 ─────────────────────────────
+       · 모바일(≤767px): 표 위에 힌트가 보이고, 표를 누르면 원본 표를 모달로 크게 본다.
+       · 클래스: .tip-table-hint / .tip-table-modal / .tip-table-modal-card /
+         -head / -title / -tools / -zoom / -close / -body
+       · 배율: A− / A+ 로 1 → 1.25 → 1.5 → 1.8배 (body 의 --tip-zoom 변수)
+       · 24개 가이드 공통 블록 — 그대로 복사해 쓰고, 색은 :root 토큰을 따른다. */
+    .tip-table-hint { display: none; }
+    @media screen and (max-width: 767px) {
+      .tip-table-hint {
+        display: block; margin: 0 0 8px; padding-left: 2px;
+        color: #cbd5e1; font-size: 16px; font-weight: 700; line-height: 1.4; letter-spacing: -0.01em;
+      }
+      .wrap table.tbl { cursor: zoom-in; }
+      .wrap table.tbl:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+    }
+
+    .tip-table-modal {
+      position: fixed; inset: 0; z-index: 100000;
+      display: flex; align-items: center; justify-content: center;
+      box-sizing: border-box; padding: 12px;
+      background: rgba(2, 6, 23, 0.86);
+      -webkit-backdrop-filter: blur(3px); backdrop-filter: blur(3px);
+      font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", "Noto Sans KR", sans-serif;
+    }
+    .tip-table-modal[hidden] { display: none; }
+    .tip-table-modal *, .tip-table-modal *::before, .tip-table-modal *::after { box-sizing: border-box; }
+    .tip-table-modal-card {
+      display: flex; flex-direction: column; width: 100%; max-width: 920px;
+      max-height: calc(100vh - 24px); max-height: calc(100dvh - 24px);
+      overflow: hidden; background: var(--card);
+      border: 1px solid var(--border); border-radius: 16px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+    }
+    .tip-table-modal-head {
+      display: flex; align-items: center; justify-content: space-between; flex: 0 0 auto; gap: 8px;
+      padding: 10px 12px 10px 14px; background: #0f172a; color: #fff; border-bottom: 1px solid var(--border);
+    }
+    .tip-table-modal-title { font-size: 17px; font-weight: 800; line-height: 1.3; letter-spacing: -0.01em; white-space: nowrap; }
+    .tip-table-modal-tools { display: flex; align-items: center; gap: 6px; }
+    .tip-table-modal-tools button { font-family: inherit; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+    .tip-table-modal-zoom {
+      min-width: 44px; height: 38px; padding: 0 10px;
+      border: 1px solid rgba(255, 255, 255, 0.35); border-radius: 999px;
+      background: rgba(255, 255, 255, 0.08); color: #fff; font-size: 16px; font-weight: 800; line-height: 1;
+    }
+    .tip-table-modal-zoom[disabled] { opacity: 0.35; }
+    .tip-table-modal-close {
+      height: 38px; padding: 0 14px; border: 0; border-radius: 999px;
+      background: var(--accent); color: #111827; font-size: 15px; font-weight: 800; line-height: 1; white-space: nowrap;
+    }
+    .tip-table-modal-body {
+      flex: 1 1 auto; overflow: auto; -webkit-overflow-scrolling: touch; overscroll-behavior: contain;
+      padding: 14px 12px 20px; background: var(--bg);
+    }
+    .tip-table-modal-body table {
+      width: 100%; min-width: 100%; margin: 0 auto; border-collapse: collapse !important; table-layout: auto;
+      background: var(--card);
+    }
+    .tip-table-modal-body table col { width: auto !important; }
+    .tip-table-modal-body table th,
+    .tip-table-modal-body table td {
+      padding: calc(9px * var(--tip-zoom, 1)) 7px !important;
+      border: 1px solid var(--border) !important;
+      font-size: calc(16px * var(--tip-zoom, 1)) !important;
+      line-height: 1.5 !important; letter-spacing: -0.01em;
+      white-space: normal !important; word-break: keep-all; overflow-wrap: break-word;
+      vertical-align: top; text-align: left; background: transparent;
+    }
+    .tip-table-modal-body table th { background: var(--card-soft) !important; color: var(--muted) !important; font-weight: 800 !important; }
+    .tip-table-modal-body table td { color: var(--text) !important; }
+    .tip-table-modal-body table th.num,
+    .tip-table-modal-body table td.num { text-align: right; }
+    .tip-table-modal-body table small { font-size: calc(13px * var(--tip-zoom, 1)); color: var(--muted); font-weight: 600; line-height: 1.45; display: inline-block; }
+    body.tip-table-modal-open { overflow: hidden; }
+
+    @media screen and (max-width: 767px) {
+      .tip-table-modal { padding: 8px; }
+      .tip-table-modal-card { max-height: calc(100vh - 16px); max-height: calc(100dvh - 16px); border-radius: 14px; }
+      .tip-table-modal-head { padding: 9px 10px 9px 12px; }
+      .tip-table-modal-title { font-size: 16px; }
+      .tip-table-modal-body { padding: 12px 8px 18px; }
+    }
+  
   </style>
 </head>
 
 <body>
   <div class="wrap">
-    <div class="brand">🍯 꿀팁저장소&nbsp;· @honey.tipbox</div>
     <a class="hub-top" href="https://honeytipbox.github.io/">← 꿀팁저장소 가이드 모음</a>
 
-    <h1>청년미래적금<br/>2027 3차 모집<br/><span>달라지는 혜택 4가지</span></h1>
-    <p class="lead">
-      <strong>2026년 1·2차 모집</strong>은 끝났습니다.
-      <strong>금융위원회가 2026년 12월&nbsp;3일</strong> 내놓은 보도자료 기준으로,
-      <strong>2027년 1분기 3차 모집</strong>부터 <strong>일반형 소득요건이 전면 폐지</strong>되고
-      <strong>우대형 기여금은 15%</strong>로 오르며, <strong>지방 중소기업 25% 우대트랙</strong>이 새로 생깁니다.
-      이미 가입한 청년도 상향분을 <strong>소급</strong>해서 받습니다.
-      좋아진 제도인 줄 알았는데 요건을 놓쳐 못 받거나, 도약계좌를 먼저 해지해 혜택을 날리는
-      빈틈까지 한 장에 정리했습니다.
-    </p>
-
+    <h1>청년미래적금<br/>2027 <span>3차 모집</span><br/>달라지는 혜택 4가지</h1>
+    <p class="lead">2027년 3차부터 일반형 소득요건 폐지·우대형 <strong>15%</strong></p>
     <div class="dday-pill"><span class="dot"></span>2027년 1분기 3차 모집 예정 · 세부 기준은 3차 공고에서 확정</div>
 
-    <div class="hero-stat">
-      <div class="label">한 줄 요약</div>
-      <div class="big">
-        일반형 <em>소득요건 폐지</em><br/>
-        우대형 <em>15%</em> · 지방 <em>25%</em><br/>
-        월 최대 12만 5천&nbsp;원
-      </div>
-      <div class="sub">
-        <strong>①</strong> 일반형 <strong>6%</strong> 소득요건 전면 폐지&nbsp;· 모든 청년&nbsp;·
-        <strong>②</strong> 우대형 <strong>12% → 15%</strong>, 기존 가입자 소급&nbsp;·
-        <strong>③</strong> 지방 중소기업 <strong>25%</strong> 신설&nbsp;·
-        <strong>④</strong> 3년 원금 <strong>1,800만&nbsp;원</strong>·이자 전액 비과세.<br/>
-        2026.12.3 금융위원회 보도자료 확인 기준입니다.
-      </div>
-    </div>
-
-
-    <!-- 0 -->
-    <div class="section" id="s0">
-      <h2 class="sec-title"><span class="badge">✓</span> 30초 요약 — 3차부터 달라지는 네 가지</h2>
+    <div class="hero-stat" id="s0">
+      <div class="label">30초 요약</div>
       <div class="sum-list">
         <div class="sum-item">
-          <div class="sum-top"><span class="sum-num">①</span><span class="sum-name">일반형 6% — 소득요건 전면 폐지</span></div>
-          <div class="sum-money">월 최대 3만&nbsp;원 · 3년 108만&nbsp;원</div>
-          <div class="sum-meta">기존 총급여 7,500만&nbsp;원·가구 중위소득 200% 이하 → <b>만 19~34세 모든 청년</b> 가입 가능&nbsp;· 단 <b>직전 3개년도 중 1회 이상 금융소득종합과세 대상자</b>는 2027년에도 제외</div>
+          <span class="sum-num">①</span>
+          <div class="sum-body">
+            <div class="sum-name">일반형 <b>6%</b> — 소득요건 전면 폐지 · 월 최대 3만 원 · 3년 108만 원</div>
+            <div class="sum-meta">만 19~34세 모든 청년 가입 가능 · 직전 3개년도 중 1회 이상 금융소득종합과세 대상자(금융소득 연 2,000만 원 초과)는 2027년에도 제외</div>
+          </div>
         </div>
         <div class="sum-item">
-          <div class="sum-top"><span class="sum-num">②</span><span class="sum-name">우대형 15% — 기존 가입자도 소급</span></div>
-          <div class="sum-money">12% → 15% · 3년 270만&nbsp;원</div>
-          <div class="sum-meta">월 최대 6만 → <b>7만 5천&nbsp;원</b>&nbsp;· 금리 8% 가정 만기 최대 <b>2,313만&nbsp;원</b>&nbsp;· 기존 가입자 상향분은 <b>2027년 1분기 중 소급 지급</b>&nbsp;· 우대형 소득·재직 요건은 유지</div>
+          <span class="sum-num">②</span>
+          <div class="sum-body">
+            <div class="sum-name">우대형 <b>15%</b> — 12% → 15% · 3년 270만 원 · 기존 가입자 소급</div>
+            <div class="sum-meta">월 최대 6만 → 7만 5천 원 · 금리 8% 가정 만기 최대 2,313만 원 · 기존 가입자 상향분은 2027년 1분기 중 소급 지급 · 우대형 소득·재직 요건은 유지</div>
+          </div>
         </div>
         <div class="sum-item">
-          <div class="sum-top"><span class="sum-num">③</span><span class="sum-name">지방 중소기업 25% — 신설 우대트랙</span></div>
-          <div class="sum-money">월 최대 12.5만&nbsp;원 · 3년 450만&nbsp;원</div>
-          <div class="sum-meta">기존 우대형 12%의 두 배가 넘는 <b>25%</b>&nbsp;· 금리 8% 가정 만기 최대 <b>2,507만&nbsp;원</b>&nbsp;· <b>지방 범위·기존 가입자 소급 여부 등은 3차 공고에서 확정 예정</b></div>
+          <span class="sum-num">③</span>
+          <div class="sum-body">
+            <div class="sum-name">지방 중소기업 <b>25%</b> — 신설 우대트랙 · 월 최대 12.5만 원 · 3년 450만 원</div>
+            <div class="sum-meta">금리 8% 가정 만기 최대 2,507만 원 · 지방 범위·기존 가입자 소급 여부 등은 3차 공고에서 확정 예정</div>
+          </div>
         </div>
         <div class="sum-item">
-          <div class="sum-top"><span class="sum-num">④</span><span class="sum-name">이자 비과세 + 갈아타기 주의</span></div>
-          <div class="sum-money">3년 원금 1,800만&nbsp;원 · 이자 전액 비과세</div>
-          <div class="sum-meta">월 1천&nbsp;원~최대 50만&nbsp;원, 36개월 납입&nbsp;· 이자소득 비과세&nbsp;· <b>청년도약계좌 선 해지 절대 금지</b> — 미래적금 계좌 개설 확정 후 특별중도해지</div>
+          <span class="sum-num">④</span>
+          <div class="sum-body">
+            <div class="sum-name"><b>3년 원금 1,800만 원</b> · 이자 전액 비과세 · 갈아타기 주의</div>
+            <div class="sum-meta">월 1천 원~최대 50만 원, 36개월 납입 · 청년도약계좌 선 해지 절대 금지 — 미래적금 계좌 개설 확정 후 특별중도해지</div>
+          </div>
         </div>
-      </div>
-      <div class="warn-box">
-        <strong>⚠ 가장 많이 놓치는 빈틈 — 도약계좌 선 해지 금지 &amp; 지방 트랙 미확정</strong><br/>
-        청년도약계좌에서 갈아타려면 <strong>미래적금 계좌 개설이 확정된 다음</strong> 특별중도해지를 해야 기여금과 비과세를 지킵니다.
-        먼저 해지하면 갈아타기 자격과 혜택이 날아갑니다. 또 <strong>지방 범위·기존 가입자 소급 여부</strong>는 아직 정해지지 않아 3차 공고를 확인해야 합니다.
-        <a href="#s4" style="color:#fecdd3;font-weight:800">자세히 →</a>
       </div>
     </div>
 
-    <!-- 1 -->
+    <!-- 1 · ① 일반형 6% — 소득요건 전면 폐지 -->
     <div class="section" id="s1">
       <h2 class="sec-title"><span class="badge">1</span> ① 일반형 6% — 소득요건 전면 폐지</h2>
-      <p class="sec-sub">기존에는 <strong>총급여 7,500만&nbsp;원 이하 또는 연매출 3억&nbsp;원 이하 소상공인</strong>이면서 <strong>가구 중위소득 200% 이하</strong>여야 했습니다. 2027년 3차 모집부터는 이 소득 문턱이 사라집니다.</p>
-
+      <p class="sec-sub">기존에는 총급여 7,500만 원 이하 또는 연매출 3억 원 이하 소상공인이면서 가구 중위소득 200% 이하여야 했습니다. 2027년 3차 모집부터는 이 소득 문턱이 사라집니다.</p>
       <div class="kpi">
-        <div class="num">6%<small>월 최대 3만&nbsp;원 · 3년 108만&nbsp;원</small></div>
-        <div class="cap">
-          월 50만&nbsp;원씩 3년간 넣으면 납입액의 <strong>6%</strong>를 정부 기여금으로 받아 <strong>월 최대 3만&nbsp;원</strong>,
-          3년 합계 <strong>108만&nbsp;원</strong>이 더해집니다. 본인이 넣는 원금은 최대 <strong>1,800만&nbsp;원</strong>이고,
-          이자소득은 비과세입니다.
-        </div>
+        <div class="num">6%<small>월 최대 3만 원 · 3년 108만 원</small></div>
+        <div class="cap">월 50만 원씩 3년간 넣으면 납입액의 6%를 정부 기여금으로 받아 월 최대 3만 원, 3년 합계 108만 원이 더해집니다. 본인이 넣는 원금은 최대 1,800만 원이고, 이자소득은 비과세입니다.</div>
       </div>
-
       <div class="tbl-wrap">
         <table class="tbl stack">
           <thead>
             <tr><th>항목</th><th>내용</th></tr>
           </thead>
           <tbody>
-            <tr><td><b>가입 대상</b></td><td><b class="gold">만 19~34세 모든 청년</b> — 2027년 3차부터 일반형 소득요건 전면 폐지</td></tr>
-            <tr><td><b>기존 소득요건 (폐지)</b></td><td>총급여 7,500만&nbsp;원(종합소득 6,300만&nbsp;원) 이하 또는 연매출 3억&nbsp;원 이하 소상공인 + 가구 중위소득 200% 이하 → <b class="kill">폐지</b></td></tr>
-            <tr><td><b>제외 대상 (유지)</b></td><td>직전 3개년도 중 1회 이상 <b class="kill">금융소득종합과세 대상자</b>(이자·배당 등 금융소득 연 2,000만&nbsp;원 초과)는 2027년에도 제외</td></tr>
-            <tr><td><b>기여금 비율</b></td><td><b class="gold">납입액의 6%</b></td></tr>
-            <tr><td><b>기여금 한도</b></td><td>월 최대 <b>3만&nbsp;원</b> · 3년 <b>108만&nbsp;원</b> (월 50만&nbsp;원 납입 기준)</td></tr>
-            <tr><td><b>납입 조건</b></td><td>월 1천&nbsp;원~최대 50만&nbsp;원 자유 납입 · 3년(36개월) 만기 · 이자소득 비과세</td></tr>
+            <tr><td><b>가입 대상</b></td><td>만 19~34세 모든 청년 — 2027년 3차부터 일반형 소득요건 전면 폐지</td></tr>
+            <tr><td><b>기존 소득요건 (폐지)</b></td><td>총급여 7,500만 원(종합소득 6,300만 원) 이하 또는 연매출 3억 원 이하 소상공인 + 가구 중위소득 200% 이하 → 폐지</td></tr>
+            <tr><td><b>제외 대상 (유지)</b></td><td>직전 3개년도 중 1회 이상 금융소득종합과세 대상자(이자·배당 등 금융소득 연 2,000만 원 초과)는 2027년에도 제외</td></tr>
+            <tr><td><b>기여금 비율</b></td><td>납입액의 6%</td></tr>
+            <tr><td><b>기여금 한도</b></td><td>월 최대 3만 원 · 3년 108만 원 (월 50만 원 납입 기준)</td></tr>
+            <tr><td><b>납입 조건</b></td><td>월 1천 원~최대 50만 원 자유 납입 · 3년(36개월) 만기 · 이자소득 비과세</td></tr>
           </tbody>
         </table>
       </div>
-
       <ul class="bullets">
-        <li><strong>소득이 높아도 지원됩니다</strong> — 총급여·가구 중위소득 요건이 없어져, 그동안 소득 초과로 일반형에 가입하지 못했던 청년도 신청할 수 있습니다.</li>
-        <li><strong>단, 금융소득종합과세 대상자는 제외</strong> — 이자·배당 등 금융소득이 연 2,000만&nbsp;원을 넘어 종합과세 대상이 된 적이 있는지(직전 3개년도 중 1회 이상) 확인하세요.</li>
-        <li><strong>기여금은 납입액에 비례</strong> — 매달 넣는 금액이 줄면 기여금도 줄어듭니다. 월 50만&nbsp;원을 꾸준히 납입하는 것이 전제입니다.</li>
-        <li><strong>이자 비과세는 기본</strong> — 납입금과 기여금에 붙는 이자소득은 비과세입니다.</li>
+        <li><strong>소득이 높아도 지원됩니다</strong> — 총급여·가구 중위소득 요건이 없어져, 그동안 소득 초과로 가입하지 못했던 청년도 신청할 수 있습니다.</li>
+        <li><strong>기여금은 납입액에 비례</strong> — 매달 넣는 금액이 줄면 기여금도 줄어듭니다. 월 50만 원을 꾸준히 납입하는 것이 전제입니다.</li>
       </ul>
       <div class="warn-box">
-        <strong>“소득요건 폐지” = 아무나 다 받는 건 아닙니다</strong><br/>
-        <strong>금융소득종합과세 대상자</strong>는 일반형에서 빠지고, <strong>만 19~34세</strong> 연령 요건과 <strong>본인 명의 계좌·가입심사</strong>는 그대로입니다.
-        병역을 다녀왔으면 최대 6년을 차감한 나이로 봅니다.
+        <strong>“소득요건 폐지” = 아무나 다 받는 건 아닙니다.</strong> 금융소득종합과세 대상자는 일반형에서 빠지고, 만 19~34세 연령 요건과 본인 명의 계좌·가입심사는 그대로입니다. 병역을 다녀왔으면 최대 6년을 차감한 나이로 봅니다(예: 현재 35세라도 병역 2년을 이행했으면 33세로 봅니다).
       </div>
     </div>
 
-    <!-- 2 -->
+    <!-- 2 · ② 우대형 15% — 기존 가입자도 소급 -->
     <div class="section" id="s2">
       <h2 class="sec-title"><span class="badge">2</span> ② 우대형 15% — 기존 가입자도 소급</h2>
-      <p class="sec-sub">중소기업 재직자·신규 취업자·소상공인 등 <strong>우대형</strong> 대상자의 기여금이 <strong>12% → 15%</strong>로 오릅니다. 기존 가입자도 상향분을 <strong>소급</strong>해서 받습니다.</p>
-
+      <p class="sec-sub">중소기업 재직자·신규 취업자·소상공인 등 우대형 대상자의 기여금이 12% → 15%로 오릅니다. 기존 가입자도 상향분을 소급해서 받습니다.</p>
       <div class="kpi">
-        <div class="num">15%<small>월 최대 7.5만&nbsp;원 · 3년 270만&nbsp;원</small></div>
-        <div class="cap">
-          월 50만&nbsp;원씩 넣으면 기여금이 월 6만&nbsp;원 → <strong>7만 5천&nbsp;원</strong>, 3년이면 216만&nbsp;원 → <strong>270만&nbsp;원</strong>(+54만&nbsp;원)입니다.
-          금리 8%를 가정하면 만기 수령액은 최대 <strong>2,313만&nbsp;원</strong>입니다.
-        </div>
+        <div class="num">15%<small>월 최대 7만 5천 원 · 3년 270만 원</small></div>
+        <div class="cap">월 50만 원씩 넣으면 기여금이 월 6만 원 → 7만 5천 원, 3년이면 216만 원 → 270만 원(+54만 원)입니다. 금리 8%를 가정하면 만기 수령액은 최대 2,313만 원입니다.</div>
       </div>
-
       <div class="tbl-wrap">
-        <table class="tbl cmp3">
-          <colgroup><col style="width:34%" /><col style="width:30%" /><col style="width:36%" /></colgroup>
+        <table class="tbl stack oneline">
           <thead>
-            <tr><th>구분</th><th>기존 우대형</th><th>2027년 3차</th></tr>
+            <tr><th>구분</th><th class="num">기존 우대형</th><th class="num">2027년 3차</th></tr>
           </thead>
           <tbody>
-            <tr><td><b>기여금 비율</b></td><td>12%</td><td><span class="gold">15%</span></td></tr>
-            <tr><td><b>월 최대 기여금</b></td><td>6만&nbsp;원</td><td><span class="gold">7만 5천&nbsp;원</span></td></tr>
-            <tr><td><b>3년 기여금</b></td><td>216만&nbsp;원</td><td><span class="gold">270만&nbsp;원</span><br/><small>+54만&nbsp;원</small></td></tr>
-            <tr><td><b>만기 수령액</b><br/><small>금리 8% 가정</small></td><td>—</td><td><b>최대 2,313만&nbsp;원</b></td></tr>
+            <tr><td><b>기여금 비율</b></td><td class="num">12%</td><td class="num"><b class="gold">15%</b></td></tr>
+            <tr><td><b>월 최대 기여금</b></td><td class="num">6만 원</td><td class="num"><b>7만 5천 원</b></td></tr>
+            <tr><td><b>3년 기여금</b></td><td class="num">216만 원</td><td class="num"><b>270만 원 (+54만 원)</b></td></tr>
+            <tr><td><b>만기 수령액 (금리 8% 가정)</b></td><td class="num">—</td><td class="num"><b>최대 2,313만 원</b></td></tr>
           </tbody>
         </table>
       </div>
-      <p class="tbl-note">※ 월 50만&nbsp;원 × 36개월 납입, 금리 8% 가정 계산 예시입니다. 실제 만기 수령액은 취급기관 금리와 납입액에 따라 달라집니다.</p>
-
-      <h3 class="sub-h">기존 가입자 소급 — 2027년 1분기 중 지급</h3>
+      <p class="tbl-note">※ 월 50만 원 × 36개월 납입, 금리 8% 가정 계산 예시입니다. 실제 만기 수령액은 취급기관 금리와 납입액에 따라 달라집니다.</p>
       <ul class="bullets">
-        <li>금융위원회는 <strong>기존 청년미래적금 가입자</strong>에게도 제도개선에 따른 <strong>기여금 상향분을 2027년 1분기 중 소급 지급</strong>하겠다고 밝혔습니다.</li>
-        <li>지급 일정·방식 등 세부 내용은 <span class="tag-unknown">추후 안내</span> — 3차 공고와 서민금융진흥원 안내를 확인하세요.</li>
+        <li><strong>기존 가입자 소급 — 2027년 1분기 중 지급</strong> — 금융위원회는 기존 청년미래적금 가입자에게도 제도개선에 따른 기여금 상향분을 2027년 1분기 중 소급 지급하겠다고 밝혔습니다. 지급 일정·방식 등 세부 내용은 추후 안내(3차 공고와 서민금융진흥원 안내)를 확인하세요.</li>
       </ul>
-
       <h3 class="sub-h">우대형은 소득·재직 요건이 그대로입니다</h3>
-      <p class="sec-sub">소득요건이 없어진 건 <strong>일반형</strong>뿐입니다. 우대형 15%는 아래 요건을 충족해야 받을 수 있습니다.</p>
       <div class="tbl-wrap">
         <table class="tbl stack">
           <thead>
             <tr><th>유형</th><th>소득·재직 요건</th></tr>
           </thead>
           <tbody>
-            <tr><td><b>중소기업 재직자</b></td><td>총급여 <b class="gold">3,600만&nbsp;원</b> 이하(종합소득 2,600만&nbsp;원) + 가구 중위소득 <b class="gold">150%</b> 이하</td></tr>
-            <tr><td><b>중소기업 신규 취업자</b></td><td>총급여 <b class="gold">6,000만&nbsp;원</b> 이하(종합소득 4,800만&nbsp;원) + 가구 중위소득 <b class="gold">200%</b> 이하</td></tr>
-            <tr><td><b>소상공인</b></td><td>연매출 <b class="gold">1억&nbsp;원</b> 이하 + 가구 중위소득 <b class="gold">150%</b> 이하</td></tr>
-            <tr><td><b>맞벌이 2인 가구</b></td><td>가구 중위소득 기준 <b>완화</b> 적용(본인·배우자 모두 소득금액 확인 가능한 경우)</td></tr>
-            <tr><td><b>공통</b></td><td>가입 신청일 기준 <b>중소기업 재직 중</b>이어야 하고, 만기 한 달 전까지 중소기업 근속 요건(2026년 2차 기준 29개월 이상·이직 2회 이하)을 충족해야 합니다</td></tr>
+            <tr><td><b>중소기업 재직자</b></td><td>총급여 3,600만 원 이하(종합소득 2,600만 원) + 가구 중위소득 150% 이하</td></tr>
+            <tr><td><b>중소기업 신규 취업자</b></td><td>총급여 6,000만 원 이하(종합소득 4,800만 원) + 가구 중위소득 200% 이하</td></tr>
+            <tr><td><b>소상공인</b></td><td>연매출 1억 원 이하 + 가구 중위소득 150% 이하</td></tr>
+            <tr><td><b>맞벌이 2인 가구</b></td><td>가구 중위소득 기준 완화 적용 (본인·배우자 모두 소득금액 확인 가능한 경우)</td></tr>
+            <tr><td><b>공통</b></td><td>가입 신청일 기준 중소기업 재직 중이어야 하고, 만기 한 달 전까지 중소기업 근속 요건(2026년 2차 기준 29개월 이상·이직 2회 이하)을 충족해야 합니다</td></tr>
           </tbody>
         </table>
       </div>
       <div class="warn-box">
-        <strong>우대형은 “소득요건 폐지” 대상이 아닙니다</strong><br/>
-        일반형 소득요건 폐지는 <strong>일반형(6%)</strong>에만 적용됩니다. 우대형(15%)을 노린다면 위 소득·재직 요건을 <strong>3차 공고 기준</strong>으로 다시 확인하세요.
+        <strong>우대형은 “소득요건 폐지” 대상이 아닙니다.</strong> 일반형 소득요건 폐지는 일반형(6%)에만 적용됩니다. 우대형(15%)을 노린다면 위 소득·재직 요건을 3차 공고 기준으로 다시 확인하세요.
       </div>
     </div>
 
-    <!-- 3 -->
+    <!-- 3 · ③ 지방 중소기업 25% — 신설 우대트랙 -->
     <div class="section" id="s3">
       <h2 class="sec-title"><span class="badge">3</span> ③ 지방 중소기업 25% — 신설 우대트랙</h2>
-      <p class="sec-sub">지방 중소기업에 다니는 청년에게 <strong>납입액의 25%</strong>를 기여금으로 얹어 주는 <strong>우대트랙</strong>이 새로 생깁니다.</p>
-
+      <p class="sec-sub">지방 중소기업에 다니는 청년에게 납입액의 25%를 기여금으로 얹어 주는 우대트랙이 새로 생깁니다.</p>
       <div class="kpi">
-        <div class="num">25%<small>월 최대 12.5만&nbsp;원 · 3년 450만&nbsp;원</small></div>
-        <div class="cap">
-          월 50만&nbsp;원씩 넣으면 기여금이 <strong>월 최대 12만 5천&nbsp;원</strong>, 3년이면 <strong>450만&nbsp;원</strong>입니다.
-          금리 8%를 가정하면 만기 수령액은 최대 <strong>2,507만&nbsp;원</strong>입니다.
-        </div>
+        <div class="num">25%<small>월 최대 12.5만 원 · 3년 450만 원</small></div>
+        <div class="cap">월 50만 원씩 넣으면 기여금이 월 최대 12만 5천 원, 3년이면 450만 원입니다. 금리 8%를 가정하면 만기 수령액은 최대 2,507만 원입니다.</div>
       </div>
-
       <div class="tbl-wrap">
-        <table class="tbl cmp3">
-          <colgroup><col style="width:34%" /><col style="width:32%" /><col style="width:34%" /></colgroup>
+        <table class="tbl stack oneline">
           <thead>
-            <tr><th>구분</th><th>우대형</th><th>지방 중소기업</th></tr>
+            <tr><th>구분</th><th class="num">우대형</th><th class="num">지방 중소기업</th></tr>
           </thead>
           <tbody>
-            <tr><td><b>기여금 비율</b></td><td>15%</td><td><span class="gold">25%</span></td></tr>
-            <tr><td><b>월 최대 기여금</b></td><td>7만 5천&nbsp;원</td><td><span class="gold">12만 5천&nbsp;원</span></td></tr>
-            <tr><td><b>3년 기여금</b></td><td>270만&nbsp;원</td><td><span class="gold">450만&nbsp;원</span></td></tr>
-            <tr><td><b>만기 수령액</b><br/><small>금리 8% 가정</small></td><td>최대 2,313만&nbsp;원</td><td><b>최대 2,507만&nbsp;원</b></td></tr>
+            <tr><td><b>기여금 비율</b></td><td class="num">15%</td><td class="num"><b class="gold">25%</b></td></tr>
+            <tr><td><b>월 최대 기여금</b></td><td class="num">7만 5천 원</td><td class="num"><b>12만 5천 원</b></td></tr>
+            <tr><td><b>3년 기여금</b></td><td class="num">270만 원</td><td class="num"><b>450만 원</b></td></tr>
+            <tr><td><b>만기 수령액 (금리 8% 가정)</b></td><td class="num">최대 2,313만 원</td><td class="num"><b>최대 2,507만 원</b></td></tr>
           </tbody>
         </table>
       </div>
-      <p class="tbl-note">※ 월 50만&nbsp;원 × 36개월 납입, 금리 8% 가정 계산 예시입니다. 지방 중소기업 우대트랙은 2027년 3차부터 신설됩니다.</p>
-
       <div class="ok-box">
-        <strong>아직 안 정해진 것 — 3차 공고를 기다려야 합니다</strong><br/>
-        <span class="tag-unknown">미확정</span> <strong>지방 범위</strong>(어느 지역까지가 지방인지) · <strong>중소기업 판단 기준</strong> · <strong>기존 가입자에게도 25%를 소급 적용할지</strong>는 아직 발표되지 않았습니다.
-        금융위원회는 3차 모집 공고에서 확정할 예정입니다. 확정 전에는 “지방이면 무조건 25%”로 단정하지 마세요.
+        <strong>아직 안 정해진 것 — 3차 공고를 기다려야 합니다.</strong> 지방 범위(어느 지역까지가 지방인지) · 중소기업 판단 기준 · 기존 가입자에게도 25%를 소급 적용할지는 아직 발표되지 않았습니다. 금융위원회는 3차 모집 공고에서 확정할 예정입니다. 확정 전에는 “지방이면 무조건 25%”로 단정하지 마세요.
       </div>
     </div>
 
-    <!-- 4 -->
+    <!-- 4 · ④ 이자 비과세 + 갈아타기 주의 -->
     <div class="section" id="s4">
       <h2 class="sec-title"><span class="badge">4</span> ④ 이자 비과세 + 갈아타기 주의</h2>
-      <p class="sec-sub">청년미래적금은 3년 만기 자유적립식 상품입니다. 월 최대 50만&nbsp;원씩 36개월이면 <strong>원금 1,800만&nbsp;원</strong>, 납입금과 기여금에 붙는 <strong>이자소득은 전액 비과세</strong>입니다.</p>
-
-      <div class="kpi">
-        <div class="num">1,800만&nbsp;원<small>3년 최대 원금 · 이자 전액 비과세</small></div>
-        <div class="cap">
-          월 1천&nbsp;원부터 <strong>최대 50만&nbsp;원</strong>까지 자유롭게 납입하고, 만기는 <strong>3년(36개월)</strong>입니다.
-          이자소득 비과세는 우대형·일반형 모두 기본으로 주어집니다.
-        </div>
-      </div>
-
-      <h3 class="sub-h">청년미래적금 vs 청년도약계좌</h3>
+      <p class="sec-sub">청년미래적금은 3년 만기 자유적립식 상품입니다. 월 최대 50만 원씩 36개월이면 원금 1,800만 원, 납입금과 기여금에 붙는 이자소득은 전액 비과세입니다.</p>
       <div class="tbl-wrap">
-        <table class="tbl cmp3">
-          <colgroup><col style="width:27%" /><col style="width:34%" /><col style="width:39%" /></colgroup>
+        <table class="tbl stack oneline">
           <thead>
             <tr><th>구분</th><th>청년미래적금</th><th>청년도약계좌</th></tr>
           </thead>
           <tbody>
             <tr><td><b>만기</b></td><td>3년</td><td>5년</td></tr>
-            <tr><td><b>월 납입한도</b></td><td>최대 50만&nbsp;원</td><td>최대 70만&nbsp;원</td></tr>
-            <tr><td><b>최대 원금</b></td><td>1,800만&nbsp;원</td><td>4,200만&nbsp;원</td></tr>
+            <tr><td><b>월 납입한도</b></td><td>최대 50만 원</td><td>최대 70만 원</td></tr>
+            <tr><td><b>최대 원금</b></td><td>1,800만 원</td><td>4,200만 원</td></tr>
             <tr><td><b>정부 기여금</b></td><td>6% · 15% · 25%</td><td>소득구간별 3~6%</td></tr>
           </tbody>
         </table>
       </div>
       <p class="tbl-note">※ 금융위원회 2026-09-16 보도자료 비교표 기준. 청년도약계좌의 상세 조건은 별도 상품 안내를 확인하세요.</p>
-
       <h3 class="sub-h">도약계좌에서 갈아타기 — 선 해지 절대 금지!</h3>
       <ol class="steps">
-        <li><strong>청년미래적금 가입 신청 → 가입 대상 통보 확인</strong> 먼저 3차 모집에서 신청하고 가입 가능 안내를 받습니다.</li>
-        <li><strong>청년미래적금 계좌 개설</strong> 가입 가능 통보를 받은 뒤 미래적금 계좌를 먼저 엽니다(이 단계까지는 도약계좌를 건드리지 않습니다).</li>
-        <li><strong>청년도약계좌 특별중도해지</strong> 미래적금 계좌 개설이 확정된 다음에 청년도약계좌를 “가입 목적 특별중도해지”합니다. 기존 도약계좌의 정부기여금과 이자소득 비과세 혜택이 유지됩니다.</li>
-        <li><strong>청년미래적금 납입 시작</strong> 해지환급금을 한 번에 넣는 일시납입은 안 되고, 매월 나눠 납입합니다.</li>
+        <li><strong>청년미래적금 가입 신청 → 가입 대상 통보 확인</strong> — 먼저 3차 모집에서 신청하고 가입 가능 안내를 받습니다.</li>
+        <li><strong>청년미래적금 계좌 개설</strong> — 가입 가능 통보를 받은 뒤 미래적금 계좌를 먼저 엽니다(이 단계까지는 도약계좌를 건드리지 않습니다).</li>
+        <li><strong>청년도약계좌 특별중도해지</strong> — 미래적금 계좌 개설이 확정된 다음에 청년도약계좌를 “가입 목적 특별중도해지”합니다. 기존 도약계좌의 정부기여금과 이자소득 비과세 혜택이 유지됩니다.</li>
+        <li><strong>청년미래적금 납입 시작</strong> — 해지환급금을 한 번에 넣는 일시납입은 안 되고, 매월 나눠 납입합니다.</li>
       </ol>
-
       <div class="warn-box">
-        <strong>⚠ 순서를 바꾸면 혜택이 날아갑니다</strong><br/>
-        도약계좌를 일반 해지로 먼저 해지하면 <strong>갈아타기 자격 자체가 사라지고</strong> 기존 기여금·비과세 혜택도 잃습니다.
-        <span class="tag-unknown">공고 확인</span> 12월 현재는 2차 모집이 끝난 상태라, <strong>3차 모집에서 도약계좌 갈아타기를 다시 허용할지</strong>는 3차 공고를 확인해야 합니다.
-        또 청년도약계좌와 청년미래적금은 <strong>중복가입이 불가</strong>하며, <strong>도약계좌 만기 후에도</strong> 청년미래적금에 가입할 수 없습니다.
+        <strong>⚠ 순서를 바꾸면 혜택이 날아갑니다.</strong> 도약계좌를 일반 해지로 먼저 해지하면 갈아타기 자격 자체가 사라지고 기존 기여금·비과세 혜택도 잃습니다. 12월 현재는 2차 모집이 끝난 상태라, 3차 모집에서 도약계좌 갈아타기를 다시 허용할지는 3차 공고를 확인해야 합니다. 또 청년도약계좌와 청년미래적금은 중복가입이 불가하며, 도약계좌 만기 후에도 청년미래적금에 가입할 수 없습니다.
       </div>
-
       <div class="ok-box">
-        <strong>타부처·지자체 상품은 원칙적으로 동시 가입 가능</strong><br/>
-        청년내일저축계좌 같은 타부처·지자체 지원 상품에 가입 중이어도 <strong>원칙적으로 청년미래적금과 동시 가입</strong>이 가능합니다.
-        단, 해당 기관에서 중복가입을 허용하지 않으면 예외입니다.
+        <strong>타부처·지자체 상품은 원칙적으로 동시 가입 가능</strong> — 청년내일저축계좌 같은 타부처·지자체 지원 상품에 가입 중이어도 원칙적으로 청년미래적금과 동시 가입이 가능합니다. 단, 해당 기관에서 중복가입을 허용하지 않으면 예외입니다.
       </div>
     </div>
 
-    <!-- 5 -->
+    <!-- 5 · 기본 조건 · 2026년 2차 결과 · 3차 일정 -->
     <div class="section" id="s5">
       <h2 class="sec-title"><span class="badge">5</span> 기본 조건 · 2026년 2차 결과 · 3차 일정</h2>
-      <p class="sec-sub">2026년 1·2차 모집은 끝났습니다. <strong>3차 모집은 2027년 1분기 중</strong> 진행됩니다.</p>
-
+      <p class="sec-sub">2026년 1·2차 모집은 끝났습니다(2차 가입 신청은 10월 7일부터). 3차 모집은 2027년 1분기 중 진행됩니다.</p>
       <div class="tbl-wrap">
         <table class="tbl stack">
           <thead>
@@ -547,143 +691,95 @@
           </thead>
           <tbody>
             <tr><td><b>가입 연령</b></td><td>만 19~34세 (병역 이행 기간은 최대 6년 차감)</td></tr>
-            <tr><td><b>납입</b></td><td>매월 1천&nbsp;원~최대 50만&nbsp;원 자유 납입</td></tr>
-            <tr><td><b>만기·원금</b></td><td>3년(36개월) 만기 · 최대 원금 1,800만&nbsp;원</td></tr>
+            <tr><td><b>납입</b></td><td>매월 1천 원~최대 50만 원 자유 납입</td></tr>
+            <tr><td><b>만기·원금</b></td><td>3년(36개월) 만기 · 최대 원금 1,800만 원</td></tr>
             <tr><td><b>기여금</b></td><td>일반형 6% · 우대형 15% · 지방 중소기업 우대트랙 25%</td></tr>
             <tr><td><b>세제 혜택</b></td><td>이자소득 전액 비과세</td></tr>
             <tr><td><b>신청 방법</b></td><td>취급기관 모바일 앱에서 비대면 신청 (2026년 2차 기준 14개사: 농협·신한·우리·하나·기업·국민·iM·부산·경남·광주·전북·수협·카카오뱅크·우정사업본부)</td></tr>
           </tbody>
         </table>
       </div>
-
       <h3 class="sub-h">2026년 2차 모집 결과 (2026.12.3 금융위원회)</h3>
       <ul class="bullets">
-        <li><strong>신청 68.8만 명 → 가입심사 통과 45.9만 명(66.8%) → 최종 계좌 개설 41.4만 명</strong>(11.16~27일)</li>
-        <li>유형별로는 일반형 <strong>30.4만 명(73.3%)</strong>, 우대형 <strong>10.4만 명(25.2%)</strong>, 연령별로는 25~29세가 14.5만 명(34.9%)으로 가장 많았습니다.</li>
+        <li>신청 <strong>68.8만 명</strong> → 가입심사 통과 <strong>45.9만 명(66.8%)</strong> → 최종 계좌 개설 <strong>41.4만 명</strong>(11.16~27일)</li>
+        <li>유형별 일반형 30.4만 명(73.3%), 우대형 10.4만 명(25.2%) · 연령별 25~29세가 14.5만 명(34.9%)으로 가장 많았습니다.</li>
         <li>계좌 개설 기간 중 청년도약계좌 기존 가입자 약 <strong>6.1만 명</strong>이 청년미래적금으로 갈아타기를 마쳤습니다.</li>
       </ul>
-
       <h3 class="sub-h">3차 모집 일정 — 2027년 1분기 중</h3>
       <ul class="bullets">
-        <li>금융위원회는 2027년 예산안이 국회 심사를 통과함에 따라 <strong>가입심사 체계·심사 시스템 구축</strong>과 <strong>조세특례제한법 시행령 개정</strong> 등 제도 정비를 거쳐 <strong>2027년 1분기 중 3차 모집</strong>을 진행한다고 밝혔습니다.</li>
-        <li><span class="tag-unknown">미확정</span> 정확한 <strong>신청 기간·취급기관·신청 방법</strong>은 아직 발표되지 않았습니다. 12월 현재는 신청할 수 없으니 3차 공고를 기다리세요.</li>
-        <li>기존 가입자의 <strong>우대형 기여금 상향분</strong>도 2027년 1분기 중 지급될 예정입니다.</li>
+        <li>2027년 예산안이 국회 심사를 통과함에 따라 가입심사 체계·심사 시스템 구축과 조세특례제한법 시행령 개정 등 제도 정비를 거쳐 2027년 1분기 중 3차 모집을 진행한다고 밝혔습니다.</li>
+        <li><strong>미확정</strong> — 정확한 신청 기간·취급기관·신청 방법은 아직 발표되지 않았습니다. 12월 현재는 신청할 수 없으니 3차 공고를 기다리세요. 기존 가입자의 우대형 기여금 상향분도 2027년 1분기 중 지급될 예정입니다.</li>
       </ul>
     </div>
 
-    <!-- 6 -->
-    <div class="section" id="s6">
-      <h2 class="sec-title"><span class="badge">?</span> 자주 묻는 질문</h2>
-      <ul class="bullets">
-        <li><strong>소득이 높아도 청년미래적금 일반형에 가입할 수 있나요?</strong><br/>2027년 3차부터 일반형 소득요건(총급여 7,500만&nbsp;원·가구 중위소득 200% 이하)이 전면 폐지되어 <b>만 19~34세 청년</b>이면 가입할 수 있습니다. 단, <b>직전 3개년도 중 1회 이상 금융소득종합과세 대상자</b>는 제외됩니다.</li>
-        <li><strong>금융소득종합과세 대상자는 기준이 어떻게 되나요?</strong><br/>이자·배당 등 금융소득이 <b>연 2,000만&nbsp;원을 초과</b>해 종합과세 대상이 된 경우입니다. 직전 3개년도 중 1회 이상 해당되면 2027년에도 일반형에서 제외됩니다.</li>
-        <li><strong>우대형 15%도 소득요건이 없어지나요?</strong><br/>아닙니다. 소득요건 폐지는 <b>일반형에만</b> 적용됩니다. 우대형은 중소기업 재직자(총급여 3,600만&nbsp;원·중위 150%), 중소기업 신규 취업자(총급여 6,000만&nbsp;원·중위 200%), 소상공인(연매출 1억&nbsp;원·중위 150%) 등 기존 요건을 충족해야 합니다.</li>
-        <li><strong>2027년 3차는 언제, 어떻게 신청하나요?</strong><br/><b>2027년 1분기 중</b> 진행 예정으로만 발표됐습니다. 조세특례제한법 시행령 개정과 심사 시스템 구축 후 3차 공고가 나와야 정확한 신청 기간·방법을 알 수 있습니다. <b>12월 현재는 신청이 불가</b>합니다.</li>
-        <li><strong>기존 가입자인데 15% 상향분은 언제 받나요?</strong><br/>금융위원회는 기존 가입자에게도 상향분을 <b>2027년 1분기 중 소급 지급</b>하겠다고 밝혔습니다. 지급 일정·방식은 추후 안내를 확인하세요.</li>
-        <li><strong>지방 중소기업 25%는 기존 가입자도 소급되나요?</strong><br/>아직 발표되지 않았습니다. 지방 범위·중소기업 판단 기준과 함께 <b>3차 공고에서 확정</b>될 예정입니다.</li>
-        <li><strong>도약계좌에서 갈아타려면 어떻게 해야 하나요?</strong><br/>청년도약계좌를 먼저 해지하면 안 됩니다. ① 미래적금 가입 신청·심사 → ② 가입 가능 통보 확인 → ③ 미래적금 계좌 개설 → ④ 도약계좌 특별중도해지 → ⑤ 미래적금 납입 순서입니다. 3차에서 갈아타기를 다시 허용할지는 3차 공고를 확인하세요.</li>
-        <li><strong>도약계좌가 만기되면 미래적금에 가입할 수 있나요?</strong><br/>아니요. 두 상품은 <b>중복가입이 불가</b>하고, <b>청년도약계좌 만기 후에도</b> 청년미래적금에 가입할 수 없습니다.</li>
-        <li><strong>청년내일저축계좌 등과 중복 가입되나요?</strong><br/><b>원칙적으로 타부처·지자체 상품과 동시 가입이 가능</b>합니다. 단, 해당 기관에서 청년미래적금 중복가입을 허용하지 않으면 예외입니다.</li>
-        <li><strong>병역을 다녀왔는데 나이가 초과되나요?</strong><br/>병역 이행 기간을 <b>최대 6년까지 차감</b>합니다. 예를 들어 현재 35세라도 병역을 2년 이행했다면 33세로 보고 심사합니다.</li>
-        <li><strong>매달 50만&nbsp;원을 못 넣으면 기여금은 어떻게 되나요?</strong><br/>기여금은 <b>실제 납입액에 비례</b>합니다. 월 납입액이 줄면 기여금도 줄어들며, 1천&nbsp;원부터 자유롭게 낼 수 있습니다.</li>
-      </ul>
-    </div>
-
-    <!-- 7 -->
-    <div class="section" id="s7">
+    <!-- 체크리스트 -->
+    <div class="section" id="checklist">
       <h2 class="sec-title"><span class="badge">✓</span> 2027년 3차 청년미래적금 체크리스트</h2>
-      <div class="check-item" onclick="toggleCheck(this)" data-key="youthfuture-chk-1">
+      <div class="check-item" onclick="toggleCheck(this)" data-key="youthfuture-chk-v3-1">
         <div class="check-box"></div>
         <div class="check-text"><strong>① 3차 공고 확인 — 2027년 1분기 중</strong>
-          <span>정확한 신청 기간·취급기관·신청 방법은 아직 미발표&nbsp;· 시행령 개정·심사 시스템 구축 후 공고&nbsp;· 12월 현재 신청 불가</span></div>
+          <span>정확한 신청 기간·취급기관·신청 방법은 아직 미발표 · 시행령 개정·심사 시스템 구축 후 공고 · 12월 현재 신청 불가</span></div>
       </div>
-      <div class="check-item" onclick="toggleCheck(this)" data-key="youthfuture-chk-2">
+      <div class="check-item" onclick="toggleCheck(this)" data-key="youthfuture-chk-v3-2">
         <div class="check-box"></div>
         <div class="check-text"><strong>② 가입 연령 만 19~34세 확인 (병역 이행 최대 6년 차감)</strong>
-          <span>병역 이행 기간은 연령 계산에서 최대 6년 제외</span></div>
+          <span>일반형 — 직전 3개년도 금융소득종합과세 대상 여부 확인(금융소득 연 2,000만 원 초과면 제외 · 소득요건은 폐지)</span></div>
       </div>
-      <div class="check-item" onclick="toggleCheck(this)" data-key="youthfuture-chk-3">
+      <div class="check-item" onclick="toggleCheck(this)" data-key="youthfuture-chk-v3-3">
         <div class="check-box"></div>
-        <div class="check-text"><strong>③ 일반형 — 직전 3개년도 금융소득종합과세 대상 여부 확인</strong>
-          <span>이자·배당 등 금융소득 연 2,000만&nbsp;원 초과로 종합과세 대상이었던 적이 있으면 제외&nbsp;· 소득요건은 폐지</span></div>
+        <div class="check-text"><strong>③ 우대형 — 중소기업 재직·신규 취업·소상공인 요건 확인</strong>
+          <span>재직 총급여 3,600만·중위 150% · 신규 취업 6,000만·중위 200% · 소상공인 연매출 1억·중위 150% · 맞벌이 2인 가구 완화</span></div>
       </div>
-      <div class="check-item" onclick="toggleCheck(this)" data-key="youthfuture-chk-4">
+      <div class="check-item" onclick="toggleCheck(this)" data-key="youthfuture-chk-v3-4">
         <div class="check-box"></div>
-        <div class="check-text"><strong>④ 우대형 — 중소기업 재직·신규 취업·소상공인 요건 확인</strong>
-          <span>재직 총급여 3,600만·중위 150%&nbsp;· 신규 취업 6,000만·중위 200%&nbsp;· 소상공인 연매출 1억·중위 150%&nbsp;· 맞벌이 2인 가구 완화</span></div>
+        <div class="check-text"><strong>④ 지방 중소기업 25% 트랙 — 3차 공고에서 지방 범위·기준 확인</strong>
+          <span>지방 범위·중소기업 판단 기준·기존 가입자 소급 여부는 3차 공고에서 확정 예정 · 기존 가입자 우대형 15% 상향분은 2027년 1분기 중 소급 지급 예정</span></div>
       </div>
-      <div class="check-item" onclick="toggleCheck(this)" data-key="youthfuture-chk-5">
+      <div class="check-item" onclick="toggleCheck(this)" data-key="youthfuture-chk-v3-5">
         <div class="check-box"></div>
-        <div class="check-text"><strong>⑤ 지방 중소기업 25% 트랙 — 3차 공고에서 지방 범위·기준 확인</strong>
-          <span>지방 범위·중소기업 판단 기준·기존 가입자 소급 여부는 3차 공고에서 확정 예정</span></div>
-      </div>
-      <div class="check-item" onclick="toggleCheck(this)" data-key="youthfuture-chk-6">
-        <div class="check-box"></div>
-        <div class="check-text"><strong>⑥ 기존 가입자 — 우대형 15% 상향분 소급 지급 일정 확인</strong>
-          <span>2027년 1분기 중 소급 지급 예정&nbsp;· 지급 방식·일정은 추후 안내</span></div>
-      </div>
-      <div class="check-item" onclick="toggleCheck(this)" data-key="youthfuture-chk-7">
-        <div class="check-box"></div>
-        <div class="check-text"><strong>⑦ 도약계좌 가입자 — 선 해지 절대 금지, 특별중도해지 순서 지키기</strong>
-          <span>가입 신청·심사 → 가입 가능 통보 → 미래적금 계좌 개설 → 도약계좌 특별중도해지 → 납입 시작&nbsp;· 3차 갈아타기 허용 여부는 공고 확인</span></div>
-      </div>
-      <div class="check-item" onclick="toggleCheck(this)" data-key="youthfuture-chk-8">
-        <div class="check-box"></div>
-        <div class="check-text"><strong>⑧ 월 납입 계획 — 1천&nbsp;원~최대 50만&nbsp;원, 3년 원금 1,800만&nbsp;원</strong>
-          <span>기여금은 납입액에 비례&nbsp;· 월 50만&nbsp;원 꾸준히 납입 시 일반형 108만·우대형 270만·지방 450만&nbsp;원&nbsp;· 이자 전액 비과세</span></div>
-      </div>
-
-    </div>
-
-    <!-- 8 -->
-    <div class="section" id="s8">
-      <h2 class="sec-title"><span class="badge">↗</span> 공식 자료 바로가기</h2>
-      <p class="sec-sub">제도는 공고로 확정됩니다. <strong>금융위원회 공식 안내와 3차 모집 공고</strong>가 마지막 기준입니다.</p>
-      <div class="src-list">
-        <a class="src-item" href="https://www.fsc.go.kr/no010101/88309" target="_blank" rel="noopener">📋 금융위원회 — 청년미래적금 2차 가입기간 운영 결과 (2026.12.3 보도참고자료)
-          <em>2차 신청 68.8만 명 → 계좌 개설 41.4만 명&nbsp;· 3차 모집 2027년 1분기&nbsp;· 일반형 소득요건 폐지, 우대형 15%·지방 25%</em></a>
-        <a class="src-item" href="https://www.fsc.go.kr/no010101/87726" target="_blank" rel="noopener">📋 금융위원회 — 10월 7일부터 청년미래적금 2차 가입 신청을 받습니다 (2026.9.16 보도자료)
-          <em>우대형 소득기준표&nbsp;· 청년도약계좌 갈아타기 절차&nbsp;· 청년미래적금-청년도약계좌 비교표</em></a>
-        <a class="src-item" href="https://www.fsc.go.kr/po010104/87820" target="_blank" rel="noopener">📄 금융위원회 — 10월 7일부터 2차 가입신청 시작! 달라진 절차와 주요일정 (2026.9.30)
-          <em>가입·심사 일정&nbsp;· 취급기관 14개사&nbsp;· 중소기업·소상공인 유형별 절차</em></a>
-        <a class="src-item" href="https://m.blog.naver.com/blogfsc/224316391062" target="_blank" rel="noopener">❓ 금융위원회 공식블로그 — [Q&amp;A] 청년미래적금 궁금한 점 알려드립니다! (2026.6.15)
-          <em>도약계좌 중복가입 불가·만기 후 가입 불가&nbsp;· 갈아타기 5단계&nbsp;· 타부처·지자체 동시 가입</em></a>
-        <a class="src-item" href="https://www.fsc.go.kr/edu/cardnews?cnId=3277&amp;curPage=1&amp;pastPage=" target="_blank" rel="noopener">🃏 금융위원회 카드뉴스 — 청년미래적금, 청년도약계좌에서 갈아타려면 절대 미리 해지 마세요 (2026.6.18)
-          <em>선 해지 금지&nbsp;· 가입 신청·개설부터 하라는 공식 안내</em></a>
-        <a class="src-item" href="https://www.fsc.go.kr/no040101?cnId=3479&amp;curPage=&amp;pastPage=" target="_blank" rel="noopener">🃏 금융위원회 카드뉴스 — 청년미래적금 2차 가입 시작 (2026.10.7)
-          <em>대상 연령·소득기준&nbsp;· 청년도약계좌 갈아타기 추가 허용</em></a>
-        <a class="src-item" href="https://www.law.go.kr/법령/조세특례제한법" target="_blank" rel="noopener">⚖️ 국가법령정보센터 — 조세특례제한법
-          <em>청년미래적금 이자소득 비과세 근거&nbsp;· 3차 모집 전 시행령 개정 예정</em></a>
-        <a class="src-item" href="https://www.law.go.kr/법령/조세특례제한법시행령" target="_blank" rel="noopener">⚖️ 국가법령정보센터 — 조세특례제한법 시행령
-          <em>가입 연령·납입 한도·기여금 기준&nbsp;· 조세특례제한법령 개정 후 3차 모집</em></a>
-        <a class="src-item" href="https://portal.kfb.or.kr" target="_blank" rel="noopener">🏦 은행연합회 소비자포털 — 청년미래적금 금리 비교공시
-          <em>금리/수수료 비교공시 → 예금상품금리비교 → 청년미래적금금리&nbsp;· 취급기관별 우대금리 비교</em></a>
+        <div class="check-text"><strong>⑤ 도약계좌 가입자 — 선 해지 절대 금지, 월 납입 계획 세우기</strong>
+          <span>가입 신청·심사 → 가입 가능 통보 → 미래적금 계좌 개설 → 도약계좌 특별중도해지 → 납입 시작 · 월 1천 원~최대 50만 원, 3년 원금 1,800만 원 · 월 50만 원 납입 시 일반형 108만·우대형 270만·지방 450만 원 · 이자 전액 비과세</span></div>
       </div>
     </div>
 
     <!-- 공식 사이트·문의처 -->
     <div class="section" id="official-contact">
       <h2 class="sec-title"><span class="badge">☎</span> 공식 사이트·문의처</h2>
-      <p class="sec-sub">신청·조회는 공식 사이트에서, 궁금한 점은 아래 공식 문의처로 확인하세요.</p>
-      <div class="src-list">
-        <a class="src-item" href="https://www.kinfa.or.kr" target="_blank" rel="noopener">🏦 서민금융진흥원 — kinfa.or.kr
-          <em>청년미래적금 사업 안내·서민금융 잇다</em></a>
-        <a class="src-item" href="https://www.fsc.go.kr" target="_blank" rel="noopener">🏛️ 금융위원회 — fsc.go.kr
-          <em>청년미래적금 보도참고자료·제도 안내</em></a>
-        <a class="src-item" href="https://portal.kfb.or.kr" target="_blank" rel="noopener">🏦 은행연합회 소비자포털 — portal.kfb.or.kr
-          <em>청년미래적금 금리 비교공시</em></a>
+      <p class="sec-sub">제도 안내는 공식 사이트에서, 문의는 공식 문의처로 확인하세요.</p>
+      <h3 class="sub-h">공식 사이트</h3>
+      <div class="site-grid">
+        <a class="site-btn" href="https://www.kinfa.or.kr" target="_blank" rel="noopener">
+          <span class="site-ico">🏦</span>
+          <span class="site-name">서민금융진흥원 — 청년미래적금</span>
+          <span class="site-host">kinfa.<wbr/>or.kr</span>
+        </a>
+        <a class="site-btn" href="https://www.fsc.go.kr" target="_blank" rel="noopener">
+          <span class="site-ico">🏛️</span>
+          <span class="site-name">금융위원회</span>
+          <span class="site-host">fsc.<wbr/>go.kr</span>
+        </a>
+        <a class="site-btn" href="https://portal.kfb.or.kr" target="_blank" rel="noopener">
+          <span class="site-ico">🏦</span>
+          <span class="site-name">은행연합회 소비자포털 — 금리 비교공시</span>
+          <span class="site-host">portal.<wbr/>kfb.<wbr/>or.kr</span>
+        </a>
       </div>
-      <a class="cta-btn" href="https://www.kinfa.or.kr" target="_blank" rel="noopener">🏦 서민금융진흥원 바로가기</a>
-      <a class="cta-btn" href="https://www.fsc.go.kr" target="_blank" rel="noopener">🏛️ 금융위원회 바로가기</a>
-      <a class="cta-btn" href="https://portal.kfb.or.kr" target="_blank" rel="noopener">🏦 은행연합회 소비자포털 바로가기</a>
-      <a class="cta-btn" href="tel:1397">📞 서민금융콜센터 <span class="nw">1397</span> 바로 걸기</a>
-      <a class="cta-btn" href="tel:1332">📞 금융감독원 콜센터 <span class="nw">1332</span> 바로 걸기</a>
-      <a class="cta-btn" href="https://www.fsc.go.kr/no010101/88309" target="_blank" rel="noopener">📋 금융위원회 <span class="nw">2026-12-3</span> 보도자료 보기</a>
-
-      <div class="tbl-note" style="margin-top:12px">
-        ☎ 서민금융콜센터 국번없이 <b class="nw">1397</b> (평일 09:00~18:00 · 야간 18:00~20:00, 무료 — 청년금융콜센터 1397 → 3번)<br/>
-        ☎ 금융감독원 콜센터 국번없이 <b class="nw">1332</b> (평일 09:00~18:00)
+      <h3 class="sub-h">전화 문의처</h3>
+      <div class="tel-grid">
+        <a class="tel-card" href="tel:1397">
+          <span class="tel-org">서민금융콜센터 (청년금융콜센터 → 3번)</span>
+          <span class="tel-num">1397</span>
+        </a>
+        <a class="tel-card" href="tel:1332">
+          <span class="tel-org">금융감독원 콜센터</span>
+          <span class="tel-num">1332</span>
+        </a>
       </div>
+      <ul class="bullets">
+        <li><strong>서민금융진흥원</strong> kinfa.or.kr — 청년미래적금 사업 안내·서민금융 잇다 · <strong>은행연합회 소비자포털</strong> portal.kfb.or.kr — 청년미래적금 금리 비교공시</li>
+        <li><strong>금융위원회</strong> fsc.go.kr — <a href="https://www.fsc.go.kr/no010101/88309" target="_blank" rel="noopener" style="color:var(--accent);font-weight:800">2026-12-3 보도자료(2차 운영 결과)</a> · <a href="https://www.fsc.go.kr/no010101/87726" target="_blank" rel="noopener" style="color:var(--accent);font-weight:800">2026-09-16 보도자료(2차 가입 신청)</a> · <a href="https://www.fsc.go.kr/po010104/87820" target="_blank" rel="noopener" style="color:var(--accent);font-weight:800">2026-09-30 안내(10월 7일 2차 신청)</a> · <a href="https://m.blog.naver.com/blogfsc/224316391062" target="_blank" rel="noopener" style="color:var(--accent);font-weight:800">공식블로그 Q&amp;A(2026-06-15)</a> · <a href="https://www.fsc.go.kr/edu/cardnews?cnId=3277&curPage=1&pastPage=" target="_blank" rel="noopener" style="color:var(--accent);font-weight:800">카드뉴스(2026.10.7)</a> · <a href="https://www.fsc.go.kr/no040101?cnId=3479&curPage=&pastPage=" target="_blank" rel="noopener" style="color:var(--accent);font-weight:800">카드뉴스(2026.6.18)</a> · <a href="https://www.law.go.kr/법령/조세특례제한법" target="_blank" rel="noopener" style="color:var(--accent);font-weight:800">조세특례제한법</a> · <a href="https://www.law.go.kr/법령/조세특례제한법시행령" target="_blank" rel="noopener" style="color:var(--accent);font-weight:800">시행령</a></li>
+      </ul>
+      <p class="tbl-note">☎ 서민금융콜센터 국번없이 1397 (평일 09:00~18:00 · 야간 18:00~20:00, 무료 — 청년금융콜센터 1397 → 3번) ☎ 금융감독원 콜센터 국번없이 1332 (평일 09:00~18:00)</p>
     </div>
 
     <div class="social-row">
@@ -695,12 +791,7 @@
     <a class="cta-sub" href="https://honeytipbox.github.io/">🏠 꿀팁저장소 가이드 모음으로 돌아가기</a>
 
     <p class="footnote">
-      출처: 금융위원회 2026-12-03 보도참고자료(청년정책과, <span class="nw">no010101/88309</span>)&nbsp;· 2026-09-16 보도자료(no010101/87726)&nbsp;·
-      2026-09-30 안내(po010104/87820)&nbsp;· 금융위원회 공식블로그 Q&amp;A(2026-06-15)&nbsp;· 금융위원회 카드뉴스&nbsp;·
-      국가법령정보센터 조세특례제한법·시행령 — 2026.12.21 확인 기준, 2027년 1분기 3차 모집 예정 내용입니다.
-      3차 모집 시기·지방 범위·우대형 세부 기준·기존 가입자 지급 방식은 금융위원회 공고와 서민금융진흥원 안내를 마지막 기준으로 확인하세요.
-      상담: 서민금융진흥원 청년금융콜센터 <span class="nw">1397(→ 3번)</span>.
-      이 페이지는 정보 안내이며 개별 금융 자문이 아닙니다.
+      출처: 금융위원회 2026-12-03 보도참고자료(청년정책과, no010101/88309) · 2026-09-16 보도자료(no010101/87726) · 2026-09-30 안내(po010104/87820) · 금융위원회 공식블로그 Q&A(2026-06-15) · 금융위원회 카드뉴스 · 국가법령정보센터 조세특례제한법·시행령 — 2026.12.21 확인 기준, 2027년 1분기 3차 모집 예정 내용입니다. 3차 모집 시기·지방 범위·우대형 세부 기준·기존 가입자 지급 방식은 금융위원회 공고와 서민금융진흥원 안내를 마지막 기준으로 확인하세요. 상담: 서민금융진흥원 청년금융콜센터 1397(→ 3번). 이 페이지는 정보 안내이며 개별 금융 자문이 아닙니다.
     </p>
   </div>
 
@@ -724,6 +815,178 @@
         try { localStorage.setItem(el.getAttribute('data-key'), done ? '1' : '0'); } catch (e) {}
       };
     })();
+  
+  </script>
+  <!-- [v3 공통] 표 돋보기(확대) 모달 — 모바일(≤767px) 전용. 24개 가이드 공통 블록 -->
+  <script>
+    (function () {
+      function initTipTableZoom() {
+        var view = document.querySelector('.wrap');
+        if (!view) return;
+        var tables = view.querySelectorAll('table');
+        if (!tables.length) return;
+
+        var mq = window.matchMedia ? window.matchMedia('(max-width: 767px)') : null;
+        function isMobile() {
+          return mq ? mq.matches : window.innerWidth <= 767;
+        }
+
+        function decorateTables() {
+          var mobile = isMobile();
+          for (var i = 0; i < tables.length; i++) {
+            var tb = tables[i];
+            var prev = tb.previousElementSibling;
+            var hasHint = !!(prev && prev.className === 'tip-table-hint');
+            if (mobile) {
+              if (!tb.hasAttribute('tabindex')) tb.setAttribute('tabindex', '0');
+              tb.setAttribute('role', 'button');
+              tb.setAttribute('aria-label', '표 확대해서 보기');
+              if (!tb.getAttribute('title')) tb.setAttribute('title', '표를 누르면 크게 볼 수 있어요');
+              if (!hasHint) {
+                var hint = document.createElement('div');
+                hint.className = 'tip-table-hint';
+                hint.textContent = '🔍 표를 누르면 크게 볼 수 있어요';
+                tb.parentNode.insertBefore(hint, tb);
+              }
+            } else {
+              tb.removeAttribute('tabindex');
+              tb.removeAttribute('role');
+              tb.removeAttribute('aria-label');
+              if (tb.getAttribute('title') === '표를 누르면 크게 볼 수 있어요') tb.removeAttribute('title');
+              if (hasHint) prev.parentNode.removeChild(prev);
+            }
+          }
+        }
+
+        decorateTables();
+
+        var modal = document.getElementById('tipTableModal');
+        if (!modal) {
+          modal = document.createElement('div');
+          modal.id = 'tipTableModal';
+          modal.className = 'tip-table-modal';
+          modal.setAttribute('role', 'dialog');
+          modal.setAttribute('aria-modal', 'true');
+          modal.setAttribute('aria-labelledby', 'tipTableModalTitle');
+          modal.hidden = true;
+          modal.innerHTML =
+            '<div class="tip-table-modal-card" role="document">' +
+              '<div class="tip-table-modal-head">' +
+                '<strong class="tip-table-modal-title" id="tipTableModalTitle">🔍 표 확대 보기</strong>' +
+                '<div class="tip-table-modal-tools">' +
+                  '<button type="button" class="tip-table-modal-zoom" data-tip-zoom="-1" aria-label="글자 작게">A−</button>' +
+                  '<button type="button" class="tip-table-modal-zoom" data-tip-zoom="1" aria-label="글자 크게">A+</button>' +
+                  '<button type="button" class="tip-table-modal-close" aria-label="확대 보기 닫기">✕ 닫기</button>' +
+                '</div>' +
+              '</div>' +
+              '<div class="tip-table-modal-body" tabindex="0"></div>' +
+            '</div>';
+          document.body.appendChild(modal);
+        }
+
+        var body = modal.querySelector('.tip-table-modal-body');
+        var closeBtn = modal.querySelector('.tip-table-modal-close');
+        var zoomSteps = [1, 1.25, 1.5, 1.8];
+        var zoomIndex = 0;
+        var lastFocus = null;
+
+        function applyZoom() {
+          body.style.setProperty('--tip-zoom', String(zoomSteps[zoomIndex]));
+          var btns = modal.querySelectorAll('.tip-table-modal-zoom');
+          for (var i = 0; i < btns.length; i++) {
+            var dir = parseInt(btns[i].getAttribute('data-tip-zoom'), 10);
+            btns[i].disabled = (dir < 0 && zoomIndex === 0) || (dir > 0 && zoomIndex === zoomSteps.length - 1);
+          }
+        }
+
+        function openModal(srcTable) {
+          if (!isMobile()) return;
+          body.innerHTML = '';
+          body.scrollTop = 0;
+          body.scrollLeft = 0;
+          var clone = srcTable.cloneNode(true);
+          clone.removeAttribute('id');
+          clone.removeAttribute('title');
+          clone.removeAttribute('tabindex');
+          clone.removeAttribute('role');
+          clone.removeAttribute('aria-label');
+          if (clone.classList) clone.classList.remove('stack', 'oneline'); /* 모달 안에서는 카드형이 아닌 원본 표 그대로 */
+          body.appendChild(clone);
+          zoomIndex = 0;
+          applyZoom();
+          lastFocus = document.activeElement;
+          modal.hidden = false;
+          document.body.classList.add('tip-table-modal-open');
+          closeBtn.focus();
+        }
+
+        function closeModal() {
+          if (modal.hidden) return;
+          modal.hidden = true;
+          document.body.classList.remove('tip-table-modal-open');
+          body.innerHTML = '';
+          if (lastFocus && lastFocus.focus) lastFocus.focus();
+        }
+
+        view.addEventListener('click', function (e) {
+          if (!isMobile()) return;
+          var t = e.target;
+          if (e.target && e.target.closest && e.target.closest('a, button, input, select, textarea')) return;
+          while (t && t !== view && t.tagName !== 'TABLE') t = t.parentNode;
+          if (!t || t.tagName !== 'TABLE') return;
+          if (window.getSelection && String(window.getSelection()).length > 0) return;
+          e.preventDefault();
+          openModal(t);
+        });
+
+        view.addEventListener('keydown', function (e) {
+          if (!isMobile()) return;
+          if (e.key !== 'Enter' && e.key !== ' ') return;
+          if (e.target && e.target.tagName === 'TABLE') {
+            e.preventDefault();
+            openModal(e.target);
+          }
+        });
+
+        modal.addEventListener('click', function (e) {
+          if (e.target === modal) { closeModal(); return; }
+          var zb = e.target.closest ? e.target.closest('[data-tip-zoom]') : null;
+          if (zb) {
+            var dir = parseInt(zb.getAttribute('data-tip-zoom'), 10);
+            zoomIndex = Math.max(0, Math.min(zoomSteps.length - 1, zoomIndex + dir));
+            applyZoom();
+            return;
+          }
+          if (e.target.closest && e.target.closest('.tip-table-modal-close')) closeModal();
+        });
+
+        document.addEventListener('keydown', function (e) {
+          if (e.key === 'Escape' && !modal.hidden) {
+            e.preventDefault();
+            closeModal();
+          }
+        });
+
+        function onViewportChange() {
+          if (!isMobile()) closeModal();
+          decorateTables();
+        }
+
+        if (mq) {
+          if (mq.addEventListener) mq.addEventListener('change', onViewportChange);
+          else if (mq.addListener) mq.addListener(onViewportChange);
+        } else {
+          window.addEventListener('resize', onViewportChange);
+        }
+      }
+
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', initTipTableZoom);
+      } else {
+        initTipTableZoom();
+      }
+    })();
+  
   </script>
   <script src="/font-ctrl.js"></script>
 </body>

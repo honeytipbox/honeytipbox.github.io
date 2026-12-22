@@ -14,147 +14,227 @@
   <meta property="og:image" content="https://honeytipbox.github.io/og/og-cover.png" />
   <meta property="og:locale" content="ko_KR" />
   <meta name="twitter:card" content="summary_large_image" />
+  
   <style>
+    /* ════════════════════════════════════════════════════════════════
+       꿀팁저장소 웹가이드 v3 "다이어트" 공통 모듈
+       — hidden-money 시범 적용. 24개 가이드 일괄 적용용으로 모듈화.
+       ▶ 가이드별 교체 항목: :root 색상 토큰(강조색 등)과 본문 콘텐츠뿐.
+       ▶ 목차
+         1) 디자인 토큰 (색 · 타입 · 간격)
+         2) 공통 줄맞춤 (왼쪽 정렬 · word-break:keep-all · 1.65 · pretty/balance)
+         3) 간격 규칙 (섹션 18px · 제목-본문 · 박스)
+         4) 표 규칙 (숫자·금액 열 오른쪽 정렬 = .num)
+         5) 버튼 모듈 (공식 사이트 2×2 그리드 · 전화 카드 2열)
+         6) 본문 컴포넌트 (섹션·박스·스텝·KPI·요약·체크리스트)
+         7) 반응형 (≤400px / ≤480px 표 스택) · font-ctrl 확대 보정
+         8) 표 돋보기(확대) 모달 — 모바일(≤767px) 전용 · 24개 가이드 공통
+       ════════════════════════════════════════════════════════════════ */
     :root {
+      /* ── 1) 색상 토큰 ── */
       --bg: #0f172a;
       --card: #1e293b;
       --card-soft: #26334a;
-      --border: #334155;
+      --border: #3b4a63;
       --text: #f8fafc;
-      --muted: #cbd5e1;
+      --muted: #d5dde7;
       --accent: #facc15;
       --green: #22c55e;
       --blue: #38bdf8;
       --mint: #72f5b8;
+      --red: #fb7185;
+
+      /* ── 1) [v3 공통] 타입 토큰 ── */
+      --fs-body: 21px;        /* 본문 기본 (≤400px: 20px) */
+      --lh-body: 1.65;        /* 본문 행간 — 전 가이드 공통 */
+      --lh-title: 1.38;       /* 제목 행간 */
+      --lh-tight: 1.45;       /* 카드·목록 행간 */
+
+      /* ── 1) [v3 공통] 간격 토큰 ── */
+      --gap-section: 18px;    /* 섹션 사이 간격 (고정) */
+      --gap-title: 12px;      /* 섹션 제목 → 바로 아래 본문 */
+      --gap-sub-top: 22px;    /* 소제목(h3) 위 간격 */
+      --gap-sub-bottom: 10px; /* 소제목(h3) 아래 간격 */
+      --gap-box: 14px;        /* 문단·표·박스 사이 간격 */
+      --gap-item: 10px;       /* 카드·행 목록 사이 간격 */
+      --pad-section: 22px 19px;
+      --radius: 18px;
+      --radius-sm: 13px;
+      --radius-xs: 9px;
     }
+
     * { box-sizing: border-box; margin: 0; padding: 0; }
     html { -webkit-text-size-adjust: 100%; }
     body {
       font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", "Noto Sans KR", sans-serif;
       background: var(--bg);
       color: var(--text);
-      font-size: 21.5px;
-      line-height: 1.72;
+      font-size: var(--fs-body);
+      line-height: var(--lh-body);
       padding: 26px 16px 60px;
       -webkit-font-smoothing: antialiased;
       word-break: keep-all;
       overflow-wrap: break-word;
     }
-    .wrap { max-width: 560px; margin: 0 auto; }
+    .wrap { max-width: 560px; margin: 0 auto; text-align: left; }
 
-    .brand {
-      display: inline-flex; align-items: center; gap: 8px;
-      background: rgba(250, 204, 21, 0.14);
-      border: 1px solid rgba(250, 204, 21, 0.35);
-      color: var(--accent); font-size: 17px; font-weight: 700;
-      padding: 8px 15px; border-radius: 999px; margin-bottom: 16px;
+    /* ── 2) [v3 공통] 줄맞춤 규칙 ────────────────────────────────────
+       모든 본문 왼쪽 정렬 · 어절 단위 줄바꿈(keep-all) · 행간 1.65
+       문단은 text-wrap:pretty, 제목은 text-wrap:balance */
+    .wrap p, .wrap li, .wrap td, .wrap th, .wrap .sum-meta, .wrap .cap,
+    .wrap .check-text strong, .wrap .check-text span, .wrap .tel-org,
+    .wrap .site-name, .wrap .site-host {
+      word-break: keep-all;
+      line-height: var(--lh-body);
+      text-wrap: pretty;
     }
-    h1 { font-size: clamp(30px, 9.2vw, 36px); font-weight: 800; line-height: 1.34; letter-spacing: -0.02em; margin-bottom: 16px; text-wrap: balance; }
+    .wrap h1, .wrap h2, .wrap h3, .wrap .sec-title, .wrap .sub-h {
+      text-wrap: balance;
+    }
+
+    /* 상단 링크 */
+    .hub-top {
+      display: flex; width: fit-content; align-items: center; gap: 6px;
+      background: var(--card-soft); border: 1px solid var(--border);
+      color: var(--muted); font-size: 18px; font-weight: 800; text-decoration: none;
+      padding: 10px 16px; border-radius: 999px; margin-bottom: 16px;
+    }
+    .hub-top:active { background: #33425c; }
+    h1 { font-size: clamp(32px, 8.8vw, 40px); font-weight: 800; line-height: 1.34; letter-spacing: -0.02em; margin-bottom: 14px; }
     h1 span { color: var(--accent); }
-    .lead { font-size: 21px; color: var(--muted); margin-bottom: 20px; }
+    .lead { font-size: 21px; color: var(--muted); margin-bottom: 18px; }
     .lead strong { color: #fff; }
 
+    .dday-pill {
+      display: inline-flex; align-items: center; gap: 9px;
+      background: rgba(250, 204, 21, 0.13); border: 1px solid rgba(250, 204, 21, 0.5);
+      color: #fef9c3; font-size: 19px; font-weight: 800; line-height: 1.4;
+      padding: 10px 17px; border-radius: 999px; margin-bottom: 18px;
+    }
+    .dday-pill .dot {
+      width: 9px; height: 9px; border-radius: 50%;
+      background: var(--accent); box-shadow: 0 0 0 4px rgba(250, 204, 21, 0.2); flex-shrink: 0;
+    }
+
+    /* 30초 요약 (hero-stat) */
     .hero-stat {
-      background: linear-gradient(135deg, #1e293b 0%, #0e3346 100%);
-      border: 1px solid var(--accent); border-radius: 18px;
-      padding: 22px 20px; margin-bottom: 22px;
+      background: linear-gradient(135deg, #1e293b 0%, #3b2a0e 100%);
+      border: 2px solid var(--accent); border-radius: var(--radius);
+      padding: 20px 18px; margin-bottom: var(--gap-section);
     }
-    .hero-stat .label { font-size: 18px; color: var(--accent); font-weight: 800; margin-bottom: 9px; }
-    .hero-stat .big { font-size: clamp(31px, 9.4vw, 37px); font-weight: 900; color: #fff; margin-bottom: 12px; letter-spacing: -0.02em; line-height: 1.26; }
-    .hero-stat .sub { font-size: 20px; color: var(--muted); }
-    .hero-stat .sub strong { color: #bae6fd; }
+    .hero-stat .label { font-size: 19px; color: var(--accent); font-weight: 900; margin-bottom: 10px; letter-spacing: 0.01em; }
+    .sum-list { display: flex; flex-direction: column; gap: var(--gap-item); }
 
-    .quicknav { display: flex; flex-wrap: wrap; gap: 9px; margin-bottom: 22px; }
-    .quicknav a {
-      display: inline-block; text-decoration: none; font-size: 19px; font-weight: 800;
-      color: var(--text); background: var(--card-soft); border: 1px solid var(--border);
-      border-radius: 999px; padding: 11px 17px;
+    /* ── 3) [v3 공통] 간격 규칙 ──────────────────────────────────── */
+    .section {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: var(--pad-section);
+      margin-bottom: var(--gap-section);
     }
-    .quicknav a:active { background: #33425c; }
-
-    .section { background: var(--card); border: 1px solid var(--border); border-radius: 18px; padding: 22px 19px; margin-bottom: 18px; }
-    .sec-title { font-size: 27px; font-weight: 800; margin-bottom: 15px; display: flex; align-items: flex-start; gap: 10px; line-height: 1.38; text-wrap: balance; }
+    h2.sec-title {
+      font-size: 25px; font-weight: 800; line-height: var(--lh-title);
+      margin: 0 0 var(--gap-title); display: flex; align-items: flex-start; gap: 10px;
+    }
+    h2.sec-title + p.sec-sub { margin-top: 0; }
     .sec-title .badge {
       display: inline-flex; align-items: center; justify-content: center; min-width: 35px; height: 35px;
-      border-radius: 9px; background: var(--accent); color: #0f172a; font-size: 19px; font-weight: 900; flex-shrink: 0;
-      margin-top: 3px;
+      border-radius: var(--radius-xs); background: var(--accent); color: #0f172a; font-size: 19px; font-weight: 900; flex-shrink: 0; margin-top: 3px;
     }
-    .sec-sub { font-size: 20px; color: var(--muted); margin: -2px 0 16px; }
+    .sec-sub { font-size: 20px; color: var(--muted); margin: 0 0 var(--gap-box); }
+    .sec-sub strong { color: #fff; }
+    p { font-size: inherit; }
 
-    ul.bullets { list-style: none; display: flex; flex-direction: column; gap: 12px; }
-    ul.bullets li { font-size: 21px; line-height: 1.7; padding-left: 20px; position: relative; }
+    h3.sub-h {
+      font-size: 22px; font-weight: 800; color: #fff;
+      margin: var(--gap-sub-top) 0 var(--gap-sub-bottom);
+      line-height: var(--lh-title); display: flex; align-items: flex-start; gap: 9px;
+    }
+    .sub-h::before { content: ""; width: 5px; height: 21px; border-radius: 2px; background: var(--accent); flex-shrink: 0; margin-top: 8px; }
+
+    /* ── 6) 본문 컴포넌트 ── */
+    .sum-item {
+      background: var(--card-soft); border: 1px solid var(--border);
+      border-radius: var(--radius-sm); padding: 14px 14px;
+      display: flex; align-items: flex-start; gap: 10px;
+    }
+    .sum-num {
+      font-size: 19px; font-weight: 900; color: #0f172a; background: var(--accent);
+      border-radius: 7px; padding: 2px 9px; flex-shrink: 0; margin-top: 2px; line-height: 1.4;
+    }
+    .sum-body { min-width: 0; }
+    .sum-name { font-size: 21px; font-weight: 800; color: #fff; line-height: var(--lh-tight); margin-bottom: 3px; }
+    .sum-money { font-size: 24px; font-weight: 900; color: var(--accent); line-height: 1.35; }
+    .sum-meta { font-size: 19px; color: var(--muted); }
+    .sum-meta b { color: #fff; }
+
+    ul.bullets { list-style: none; display: flex; flex-direction: column; gap: 9px; }
+    ul.bullets li { font-size: 20px; padding-left: 20px; position: relative; }
     ul.bullets li::before { content: "•"; color: var(--accent); font-weight: 900; position: absolute; left: 0; top: 0; }
     ul.bullets strong { color: #fff; }
 
-    /* 표 */
-    .tbl-wrap { overflow-x: auto; margin: 0 -4px 4px; }
+    ol.steps { list-style: none; counter-reset: st; display: flex; flex-direction: column; gap: 9px; margin-bottom: var(--gap-box); }
+    ol.steps li { counter-increment: st; position: relative; padding-left: 43px; font-size: 20px; }
+    ol.steps li::before {
+      content: counter(st); position: absolute; left: 0; top: 2px;
+      width: 30px; height: 30px; border-radius: 8px;
+      background: rgba(250, 204, 21, 0.16); border: 1px solid rgba(250, 204, 21, 0.5);
+      color: var(--accent); font-size: 17px; font-weight: 900;
+      display: flex; align-items: center; justify-content: center;
+      line-height: 1;
+    }
+    ol.steps li strong { color: #fff; }
+
+    .kpi { background: var(--card-soft); border: 1px solid var(--border); border-radius: 14px; padding: 16px 15px; margin-bottom: var(--gap-box); }
+    .kpi .num { font-size: 31px; font-weight: 900; color: var(--accent); line-height: 1.3; letter-spacing: -0.02em; margin-bottom: 8px; text-wrap: balance; }
+    .kpi .num small { display: block; font-size: 21px; font-weight: 800; color: var(--text); margin: 4px 0 0 0; letter-spacing: 0; line-height: 1.4; }
+    .kpi .cap { font-size: 20px; color: var(--muted); font-weight: 600; }
+    .kpi .cap strong { color: #fff; }
+
+    /* ── 4) [v3 공통] 표 규칙 ───────────────────────────────────────
+       · 표 숫자·금액·시간 열은 th.num / td.num 으로 오른쪽 정렬(모바일 스택 시 왼쪽)
+       · 모바일(≤480px)에서는 .stack 표가 제목 위·내용 아래 카드형 행으로 쌓임 */
+    .tbl-wrap { overflow-x: auto; margin: 0 -4px var(--gap-box); }
     table.tbl { width: 100%; border-collapse: collapse; font-size: 19px; }
-    table.tbl th, table.tbl td { padding: 14px 7px; border-bottom: 1px solid var(--border); text-align: left; vertical-align: top; line-height: 1.62; }
+    table.tbl th, table.tbl td { padding: 12px 7px; border-bottom: 1px solid var(--border); text-align: left; vertical-align: top; }
     table.tbl th { font-size: 18.5px; font-weight: 800; color: var(--muted); background: var(--card-soft); }
-    table.tbl td:first-child, table.tbl th:first-child { padding-left: 9px; padding-right: 4px; min-width: 5.4em; }
+    table.tbl td:first-child, table.tbl th:first-child { padding-left: 9px; padding-right: 4px; }
+    table.tbl th.num, table.tbl td.num { text-align: right; font-variant-numeric: tabular-nums; }
     table.tbl td b { color: #fff; }
     table.tbl td .gold { color: var(--accent); font-weight: 800; }
     table.tbl td .cy { color: var(--blue); font-weight: 800; }
-    table.tbl td .mt { color: var(--mint); font-weight: 800; }
-    .tbl-note { font-size: 18px; color: #b9c5d4; line-height: 1.65; margin-top: 12px; }
+    table.tbl td .kill { color: #fecdd3; font-weight: 800; }
+    table.tbl td .live { color: #86efac; font-weight: 800; }
+    table.tbl small { font-size: 17px; color: var(--muted); font-weight: 600; line-height: 1.5; display: inline-block; }
+    table.tbl tr:last-child td { border-bottom: none; }
+    .nw { white-space: nowrap; }
+    .tbl-note { font-size: 18px; color: #b9c5d4; margin-top: 10px; }
 
-    /* 단계 */
-    ol.steps { list-style: none; display: flex; flex-direction: column; gap: 12px; counter-reset: st; }
-    ol.steps > li {
-      position: relative; padding: 16px 16px 16px 62px; border-radius: 14px;
-      background: var(--card-soft); border: 1px solid var(--border); font-size: 20px; line-height: 1.65;
-    }
-    ol.steps > li::before {
-      counter-increment: st; content: counter(st);
-      position: absolute; left: 14px; top: 16px;
-      width: 35px; height: 35px; border-radius: 50%;
-      background: var(--accent); color: #0f172a; font-weight: 900; font-size: 18px;
-      display: flex; align-items: center; justify-content: center;
-    }
-    ol.steps > li b { color: #fff; }
-    ol.steps > li em { font-style: normal; color: var(--blue); font-weight: 800; }
-    ol.steps > li .hint { display: block; font-size: 18px; color: var(--muted); margin-top: 5px; }
-
-    .warn-box { margin-top: 18px; background: rgba(251, 113, 133, 0.1); border: 1px solid rgba(251, 113, 133, 0.45); border-radius: 14px; padding: 18px 17px; font-size: 20px; line-height: 1.7; }
+    .warn-box { margin-top: var(--gap-box); background: rgba(251, 113, 133, 0.12); border: 1px solid rgba(251, 113, 133, 0.5); border-radius: 14px; padding: 16px 16px; font-size: 20px; }
     .warn-box strong { color: #fecdd3; }
-    .ok-box { margin-top: 18px; background: rgba(56, 189, 248, 0.1); border: 1px solid rgba(56, 189, 248, 0.45); border-radius: 14px; padding: 18px 17px; font-size: 20px; line-height: 1.7; }
+    .amber-box { margin-top: var(--gap-box); background: rgba(250, 204, 21, 0.1); border: 1px solid rgba(250, 204, 21, 0.55); border-radius: 14px; padding: 16px 16px; font-size: 20px; }
+    .amber-box strong { color: #fef08a; }
+    .ok-box { margin-top: var(--gap-box); background: rgba(56, 189, 248, 0.1); border: 1px solid rgba(56, 189, 248, 0.5); border-radius: 14px; padding: 16px 16px; font-size: 20px; }
     .ok-box strong { color: #bae6fd; }
 
-    /* 채널 카드 */
-    .chan { border: 1px solid var(--border); border-radius: 16px; padding: 18px 17px; background: var(--card-soft); margin-bottom: 14px; }
-    .chan:last-child { margin-bottom: 0; }
-    .chan .who { font-size: 18px; font-weight: 800; color: var(--blue); margin-bottom: 6px; }
-    .chan .name { font-size: 25px; font-weight: 900; color: #fff; margin-bottom: 6px; letter-spacing: -0.01em; }
-    .chan .how { font-size: 20px; color: var(--accent); font-weight: 800; margin-bottom: 9px; }
-    .chan .desc { font-size: 20px; color: var(--muted); line-height: 1.65; }
-
-    /* 복사용 질문 */
-    .qlist { display: flex; flex-direction: column; gap: 12px; }
-    .q {
-      display: flex; align-items: flex-start; gap: 10px; width: 100%; text-align: left;
-      background: var(--card-soft); border: 1px solid var(--border); border-radius: 13px;
-      padding: 16px 15px; color: var(--text); font-size: 20px; font-weight: 700; line-height: 1.6;
-      font-family: inherit; cursor: pointer;
+    .tag-unknown {
+      display: inline-block; font-size: 17px; font-weight: 800; line-height: 1.4;
+      color: #fde68a; background: rgba(250, 204, 21, 0.14);
+      border: 1px dashed rgba(250, 204, 21, 0.7); border-radius: 7px;
+      padding: 0 8px; white-space: nowrap; vertical-align: baseline;
+      margin-right: 4px;
     }
-    .q:active { background: #33425c; }
-    .q .txt { flex: 1; min-width: 0; }
-    .q .txt em { display: block; font-style: normal; font-size: 18px; font-weight: 600; color: #b9c5d4; margin-top: 5px; }
-    .q .cp { flex-shrink: 0; font-size: 16px; font-weight: 800; color: #0f172a; background: var(--accent); border-radius: 8px; padding: 7px 10px; margin-top: 2px; }
-    .q.copied .cp { background: var(--green); }
+    .tag-confirmed {
+      display: inline-block; font-size: 17px; font-weight: 800; line-height: 1.4;
+      color: #bbf7d0; background: rgba(34, 197, 94, 0.14);
+      border: 1px solid rgba(34, 197, 94, 0.55); border-radius: 7px;
+      padding: 0 8px; white-space: nowrap; vertical-align: baseline;
+      margin-right: 4px;
+    }
 
-    /* 이벤트 */
-    .event { background: linear-gradient(135deg, #2a2110 0%, #1e293b 70%); border: 1px solid rgba(250, 204, 21, 0.6); border-radius: 18px; padding: 22px 20px; margin-bottom: 18px; }
-    .event .tag { display: inline-block; font-size: 17px; font-weight: 900; color: #0f172a; background: var(--accent); border-radius: 999px; padding: 5px 12px; margin-bottom: 10px; }
-    .event h3 { font-size: 27px; font-weight: 900; margin-bottom: 6px; }
-    .event .term { font-size: 20px; color: var(--accent); font-weight: 800; margin-bottom: 10px; }
-    .event .prize { font-size: 22px; font-weight: 800; color: #fff; margin-bottom: 4px; }
-    .event .prize small { display: block; font-size: 18px; font-weight: 600; color: var(--muted); margin-top: 4px; }
-
-    /* 체크리스트 */
     .check-item {
-      display: flex; align-items: flex-start; gap: 14px; padding: 16px; border-radius: 13px;
-      background: var(--card-soft); border: 1px solid var(--border); margin-bottom: 10px; cursor: pointer;
-      transition: all 0.15s ease;
+      display: flex; align-items: flex-start; gap: 14px; padding: 15px; border-radius: var(--radius-sm);
+      background: var(--card-soft); border: 1px solid var(--border); margin-bottom: var(--gap-item); cursor: pointer;
+      transition: all 0.15s ease; -webkit-tap-highlight-color: transparent;
     }
     .check-item:last-of-type { margin-bottom: 0; }
     .check-item.done { border-color: var(--green); background: rgba(34, 197, 94, 0.12); }
@@ -165,8 +245,9 @@
     }
     .check-item.done .check-box { background: var(--green); border-color: var(--green); color: #052e16; }
     .check-text { min-width: 0; }
-    .check-text strong { display: block; font-size: 21px; margin-bottom: 4px; line-height: 1.5; }
-    .check-text span { font-size: 19px; color: var(--muted); display: block; line-height: 1.6; }
+    .check-text strong { display: block; font-size: 20px; margin-bottom: 3px; }
+    .check-text span { font-size: 18.5px; color: var(--muted); display: block; }
+    .check-text span b { color: var(--text); }
 
     .cta-btn {
       display: block; width: 100%; text-align: center; background: var(--accent); color: #0f172a;
@@ -177,26 +258,122 @@
       text-decoration: none; padding: 16px 18px; border-radius: 15px; margin-top: 10px; border: 1px solid var(--border);
     }
     .cta-btn:active { filter: brightness(0.94); }
+    .cta-sub:active { background: #33425c; }
 
-    .src-list { display: flex; flex-direction: column; gap: 10px; }
-    .src-item {
-      display: block; text-decoration: none; background: var(--card-soft); border: 1px solid var(--border);
-      border-radius: 13px; padding: 16px 17px; color: var(--text); font-size: 20px; font-weight: 800; line-height: 1.5;
+    /* ── 5) [v3 공통] 버튼 모듈 ─────────────────────────────────────
+       5-a) 공식 사이트 버튼 : 2열 그리드(2×2) · 진한 노란(#facc15) 버튼
+       5-b) 전화 문의처      : 2열 카드 (기관명 작게 위 · 번호 크게 아래) · 연노랑 재질(rgba(250,204,21,.12) 배경) 전화 카드
+       → 24개 가이드 공통. 가이드마다 항목만 교체해 그대로 재사용한다. */
+    .site-grid {
+      display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px; margin-bottom: var(--gap-box);
     }
-    .src-item:active { background: #33425c; }
-    .src-item em { display: block; font-style: normal; font-size: 18px; color: var(--muted); font-weight: 500; margin-top: 5px; line-height: 1.6; }
+    .site-btn {
+      box-sizing: border-box; word-break: keep-all; min-width: 0;
+      display: flex; flex-direction: column; align-items: flex-start; gap: 2px;
+      text-decoration: none; text-align: left;
+      background: var(--accent); color: #0f172a;
+      border: 1px solid var(--accent); border-radius: var(--radius-sm);
+      padding: 12px 13px;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .site-btn .site-ico { font-size: 20px; line-height: 1.25; }
+    .site-btn .site-name { font-size: var(--site-name-size, 19px); font-weight: 900; line-height: var(--lh-tight); }
+    .site-btn .site-host { font-size: var(--site-host-size, 15px); font-weight: 700; line-height: 1.35; color: #3f3206; overflow-wrap: anywhere; }
+    .site-btn:active { filter: brightness(0.94); }
+
+    .tel-grid {
+      display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px; margin-bottom: var(--gap-box);
+    }
+    .tel-card {
+      box-sizing: border-box; word-break: keep-all; min-width: 0;
+      display: flex; flex-direction: column; justify-content: center; gap: 3px;
+      text-decoration: none; text-align: left;
+      background: rgba(250, 204, 21, 0.12); border: 1px solid rgba(250, 204, 21, 0.4);
+      border-radius: var(--radius-sm); padding: 12px 13px;
+      -webkit-tap-highlight-color: transparent;
+      transition: background-color 0.15s ease, border-color 0.15s ease, filter 0.1s ease;
+    }
+    @media (hover: hover) {
+      .tel-card:hover { background: rgba(250,204,21,.18); border-color: rgba(250,204,21,.55); }
+    }
+    .tel-card:active { background: rgba(250,204,21,.24); border-color: var(--accent); }
+    .tel-card:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+    .tel-org { font-size: var(--tel-org-size, 16px); font-weight: 700; color: var(--muted); line-height: 1.35; }
+    .tel-num {
+      font-size: var(--tel-num-size, 22px); font-weight: 900; color: var(--accent);
+      line-height: 1.25; letter-spacing: -0.01em; white-space: nowrap; font-variant-numeric: tabular-nums;
+    }
+
+    /* 버튼 모듈 크기 변수: 기본(390~400px) → font-ctrl 모드별 보정 */
+    .wrap {
+      --site-name-size: 18.5px;
+      --site-host-size: 14.5px;
+      --tel-org-size: 15.5px;
+      --tel-num-size: 21px;
+    }
+    html[data-htb-font="md"] .wrap {
+      --site-name-size: 17.5px;
+      --site-host-size: 14px;
+      --tel-org-size: 15px;
+      --tel-num-size: 19px;
+    }
+    html[data-htb-font="lg"] .wrap {
+      --site-name-size: 15.5px;
+      --site-host-size: 13px;
+      --tel-org-size: 14px;
+      --tel-num-size: 16.5px;
+    }
+    html[data-htb-font="md"] .wrap .site-btn,
+    html[data-htb-font="lg"] .wrap .site-btn,
+    html[data-htb-font="md"] .wrap .tel-card,
+    html[data-htb-font="lg"] .wrap .tel-card { padding: 11px 10px; }
 
     .social-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 14px; }
     .social-btn {
-      display: block; text-align: center; padding: 13px 6px; border-radius: 13px; background: var(--card);
+      display: block; text-align: center; padding: 13px 4px; border-radius: 13px; background: var(--card);
       border: 1px solid var(--border); color: var(--text); font-size: 17px; font-weight: 800; text-decoration: none; line-height: 1.35;
       min-width: 0;
     }
-    .social-btn em { display: block; font-style: normal; font-size: 15px; color: #b9c5d4; font-weight: 500; margin-top: 3px; overflow-wrap: anywhere; }
-    .nw { white-space: nowrap; }
-    .footnote { margin-top: 24px; font-size: 17.5px; color: #b9c5d4; line-height: 1.7; }
+    .social-btn em { display: block; font-style: normal; font-size: 17px; letter-spacing: -0.01em; color: #b9c5d4; font-weight: 500; margin-top: 3px; overflow-wrap: normal; }
+    .footnote { margin-top: 24px; font-size: 17.5px; color: #b9c5d4; }
 
-    /* ── 모바일(≤480px): 설명이 긴 2열 표는 제목 위·설명 아래 카드형 행으로 쌓는다 ── */
+    /* ── 7) 반응형 ── */
+    @media (max-width: 400px) {
+      body { padding: 22px 13px 52px; font-size: 20px; }
+      .lead { font-size: 20px; }
+      .hero-stat { padding: 18px 15px; }
+      .kpi { padding: 15px 14px; }
+      .kpi .num { font-size: 29px; }
+      .section { padding: 20px 15px; }
+      h2.sec-title { font-size: 24px; }
+      h3.sub-h { font-size: 21px; }
+      .sum-name { font-size: 20px; }
+      .sum-meta { font-size: 18.5px; }
+      table.tbl { font-size: 18.5px; }
+      table.tbl th { font-size: 18px; }
+      .wrap {
+        --site-name-size: 18px;
+        --site-host-size: 14px;
+        --tel-org-size: 15px;
+        --tel-num-size: 20px;
+      }
+      html[data-htb-font="md"] .wrap {
+        --site-name-size: 17px;
+        --site-host-size: 13.5px;
+        --tel-org-size: 14.5px;
+        --tel-num-size: 18.5px;
+      }
+      html[data-htb-font="lg"] .wrap {
+        --site-name-size: 15.5px;
+        --site-host-size: 13px;
+        --tel-org-size: 13.5px;
+        --tel-num-size: 16.5px;
+      }
+    }
+
+    /* ── 모바일(≤480px): 설명이 긴 표는 제목 위·내용 아래 카드형 행으로 쌓는다 ── */
     @media (max-width: 480px) {
       table.tbl.stack, table.tbl.stack tbody, table.tbl.stack tr, table.tbl.stack td { display: block; width: 100%; }
       table.tbl.stack thead { display: none; }
@@ -206,206 +383,233 @@
         padding: 13px 15px 14px; margin-bottom: 10px;
       }
       table.tbl.stack tr:last-child { margin-bottom: 0; }
-      table.tbl.stack td { border: 0; padding: 0; min-width: 0; line-height: 1.58; }
-      table.tbl.stack td:first-child { font-size: 20px; font-weight: 800; line-height: 1.42; margin-bottom: 3px; }
+      table.tbl.stack td { border: 0; padding: 0; min-width: 0; font-size: 20px; text-align: left; }
+      table.tbl.stack td.num { text-align: left; }
+      table.tbl.stack td:first-child { font-size: 20px; font-weight: 800; line-height: 1.42; margin-bottom: 3px; padding-left: 0; }
       table.tbl.stack td:first-child b { color: var(--accent); }
       table.tbl.stack td:last-child { color: var(--muted); }
       table.tbl.stack td b { color: #fff; }
       table.tbl.stack td .gold { color: var(--accent); }
       table.tbl.stack td .cy { color: var(--blue); }
       table.tbl.stack td .live { color: #86efac; }
-      table.tbl.stack td[data-label]::before { content: attr(data-label) " "; color: var(--muted); font-weight: 700; }
+      table.tbl.stack td .kill { color: #fecdd3; }
 
-      /* 3~4열 숫자 비교표는 열을 유지하고 글자 크기만 맞춘다 */
-      table.tbl.cmp3 { font-size: 19.5px; }
-      table.tbl.cmp3 th { font-size: 18.5px; }
-      table.tbl.cmp4 { font-size: 19px; }
-      table.tbl.cmp4 th { font-size: 18.5px; }
-      table.tbl.cmp3 td, table.tbl.cmp3 th, table.tbl.cmp4 td, table.tbl.cmp4 th { padding-left: 4px; padding-right: 4px; }
-      table.tbl.cmp3 td:first-child, table.tbl.cmp3 th:first-child,
-      table.tbl.cmp4 td:first-child, table.tbl.cmp4 th:first-child { min-width: 0; padding-left: 4px; }
-
-      /* 카드형 비교(되는 일 / 안 되는 일) 모바일 본문 20px */
-      .cmp-body li { font-size: 20px; }
+      /* 짧은 2열 표(.stack.oneline): 카드 안에서 '항목 — 값'을 한 줄에 이어 붙인다.
+         긴 설명·복수 열 비교표·전화 문의처 6행 표는 기존 stack 카드형 그대로 둔다. */
+      table.tbl.stack.oneline tr { display: block; }
+      table.tbl.stack.oneline td { display: inline; width: auto; margin-bottom: 0; }
+      table.tbl.stack.oneline td:first-child { margin-bottom: 0; }
+      table.tbl.stack.oneline td:last-child::before {
+        content: " —\00a0"; color: #94a3b8; font-weight: 500;
+        /* 앞 공백에서만 줄바꿈 — 줄 끝에 '—'가 홀로 남지 않고 값과 붙어 다음 줄로 간다 */
+      }
+      table.tbl.stack.oneline td br { display: none; }
+      table.tbl.stack.oneline td:last-child b { white-space: nowrap; } /* 값("다음 영업일 입금" 등)은 중간에서 쪼개지지 않게 */
+      table.tbl.stack.oneline td small { display: block; margin-top: 2px; }
+      /* 크게(lg=1.30)에서도 '항목 — 값'이 한 줄에 들어오도록 좁은 폭만큼 글자를 완만하게 줄이고 좌우 여백을 줄인다 */
+      html[data-htb-font="lg"] .wrap table.tbl.stack.oneline tr { padding-left: 11px; padding-right: 11px; }
+      html[data-htb-font="lg"] .wrap table.tbl.stack.oneline td { font-size: 17px; }
+      html[data-htb-font="lg"] .wrap table.tbl.stack.oneline td small { font-size: 15.5px; }
     }
 
-    /* 좁은 화면에서도 글자 크기는 줄이지 않는다 (여백만 조정) */
-    @media (max-width: 400px) {
-      body { padding: 22px 13px 52px; }
-      .hero-stat { padding: 20px 16px; }
-      .kpi { padding: 17px 14px; }
-      .section { padding: 20px 15px; }
+    /* font-ctrl 확대(lg)에서 nowrap 해제 · 리드 2줄 유지 보정 */
+    html[data-htb-font="lg"] .wrap .nw { white-space: normal; }
+    html[data-htb-font="lg"] .wrap .lead { font-size: 19px; }
+
+    /* ── 8) [v3 공통] 표 돋보기(확대) 모달 ─────────────────────────────
+       · 모바일(≤767px): 표 위에 힌트가 보이고, 표를 누르면 원본 표를 모달로 크게 본다.
+       · 클래스: .tip-table-hint / .tip-table-modal / .tip-table-modal-card /
+         -head / -title / -tools / -zoom / -close / -body
+       · 배율: A− / A+ 로 1 → 1.25 → 1.5 → 1.8배 (body 의 --tip-zoom 변수)
+       · 24개 가이드 공통 블록 — 그대로 복사해 쓰고, 색은 :root 토큰을 따른다. */
+    .tip-table-hint { display: none; }
+    @media screen and (max-width: 767px) {
+      .tip-table-hint {
+        display: block; margin: 0 0 8px; padding-left: 2px;
+        color: #cbd5e1; font-size: 16px; font-weight: 700; line-height: 1.4; letter-spacing: -0.01em;
+      }
+      .wrap table.tbl { cursor: zoom-in; }
+      .wrap table.tbl:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
     }
+
+    .tip-table-modal {
+      position: fixed; inset: 0; z-index: 100000;
+      display: flex; align-items: center; justify-content: center;
+      box-sizing: border-box; padding: 12px;
+      background: rgba(2, 6, 23, 0.86);
+      -webkit-backdrop-filter: blur(3px); backdrop-filter: blur(3px);
+      font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", "Noto Sans KR", sans-serif;
+    }
+    .tip-table-modal[hidden] { display: none; }
+    .tip-table-modal *, .tip-table-modal *::before, .tip-table-modal *::after { box-sizing: border-box; }
+    .tip-table-modal-card {
+      display: flex; flex-direction: column; width: 100%; max-width: 920px;
+      max-height: calc(100vh - 24px); max-height: calc(100dvh - 24px);
+      overflow: hidden; background: var(--card);
+      border: 1px solid var(--border); border-radius: 16px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+    }
+    .tip-table-modal-head {
+      display: flex; align-items: center; justify-content: space-between; flex: 0 0 auto; gap: 8px;
+      padding: 10px 12px 10px 14px; background: #0f172a; color: #fff; border-bottom: 1px solid var(--border);
+    }
+    .tip-table-modal-title { font-size: 17px; font-weight: 800; line-height: 1.3; letter-spacing: -0.01em; white-space: nowrap; }
+    .tip-table-modal-tools { display: flex; align-items: center; gap: 6px; }
+    .tip-table-modal-tools button { font-family: inherit; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+    .tip-table-modal-zoom {
+      min-width: 44px; height: 38px; padding: 0 10px;
+      border: 1px solid rgba(255, 255, 255, 0.35); border-radius: 999px;
+      background: rgba(255, 255, 255, 0.08); color: #fff; font-size: 16px; font-weight: 800; line-height: 1;
+    }
+    .tip-table-modal-zoom[disabled] { opacity: 0.35; }
+    .tip-table-modal-close {
+      height: 38px; padding: 0 14px; border: 0; border-radius: 999px;
+      background: var(--accent); color: #111827; font-size: 15px; font-weight: 800; line-height: 1; white-space: nowrap;
+    }
+    .tip-table-modal-body {
+      flex: 1 1 auto; overflow: auto; -webkit-overflow-scrolling: touch; overscroll-behavior: contain;
+      padding: 14px 12px 20px; background: var(--bg);
+    }
+    .tip-table-modal-body table {
+      width: 100%; min-width: 100%; margin: 0 auto; border-collapse: collapse !important; table-layout: auto;
+      background: var(--card);
+    }
+    .tip-table-modal-body table col { width: auto !important; }
+    .tip-table-modal-body table th,
+    .tip-table-modal-body table td {
+      padding: calc(9px * var(--tip-zoom, 1)) 7px !important;
+      border: 1px solid var(--border) !important;
+      font-size: calc(16px * var(--tip-zoom, 1)) !important;
+      line-height: 1.5 !important; letter-spacing: -0.01em;
+      white-space: normal !important; word-break: keep-all; overflow-wrap: break-word;
+      vertical-align: top; text-align: left; background: transparent;
+    }
+    .tip-table-modal-body table th { background: var(--card-soft) !important; color: var(--muted) !important; font-weight: 800 !important; }
+    .tip-table-modal-body table td { color: var(--text) !important; }
+    .tip-table-modal-body table th.num,
+    .tip-table-modal-body table td.num { text-align: right; }
+    .tip-table-modal-body table small { font-size: calc(13px * var(--tip-zoom, 1)); color: var(--muted); font-weight: 600; line-height: 1.45; display: inline-block; }
+    body.tip-table-modal-open { overflow: hidden; }
+
+    @media screen and (max-width: 767px) {
+      .tip-table-modal { padding: 8px; }
+      .tip-table-modal-card { max-height: calc(100vh - 16px); max-height: calc(100dvh - 16px); border-radius: 14px; }
+      .tip-table-modal-head { padding: 9px 10px 9px 12px; }
+      .tip-table-modal-title { font-size: 16px; }
+      .tip-table-modal-body { padding: 12px 8px 18px; }
+    }
+  
   </style>
 </head>
+
 <body>
   <div class="wrap">
-    <div class="brand">🍯 꿀팁저장소 · @honey.tipbox</div>
-    <h1>나라가 <span>공짜</span>로 주는 AI<br/>“모두의 AI” 쓰는 법</h1>
-    <p class="lead">
-      2026년 <strong>12월&nbsp;15일(화) 오전 10시</strong>부터 이용할 수 있습니다. SKT·카카오·KT가 함께 만든 AI를
-      <strong>전 국민이 무료</strong>로 씁니다. 앱을 깔지 않아도 <strong>카카오톡, 전화·문자, TV</strong>로 바로 쓸 수 있어요.
-    </p>
+    <a class="hub-top" href="https://honeytipbox.github.io/">← 꿀팁저장소 가이드 모음</a>
 
-    <div class="hero-stat">
-      <div class="label">유료 AI 구독료, 이제 그만</div>
-      <div class="big">전 국민 0원</div>
-      <div class="sub">
-        한 달 3만&nbsp;원짜리 유료 AI를 쓰고 있었다면 <strong>1년 36만&nbsp;원</strong>이 그대로 남습니다.
-        가입비·월 구독료 없이 본인 인증만 하면 끝.
+    <h1>나라가 공짜로 주는 AI<br/><span>“모두의 AI”</span> 쓰는 법</h1>
+    <p class="lead"><strong>12월 15일 오전 10시</strong>부터, 전 국민 무료</p>
+    <div class="dday-pill"><span class="dot"></span>전 국민 0원 · 월 3만 원 → 1년 36만 원 (유료 AI 구독료 대비 체감 절감액)</div>
+
+    <div class="hero-stat" id="s0">
+      <div class="label">30초 요약</div>
+      <div class="sum-list">
+        <div class="sum-item">
+          <span class="sum-num">①</span>
+          <div class="sum-body">
+            <div class="sum-name">3사가 각자 다른 방식 — 카카오 <b>톡톡박사</b> · SKT <b>에이닷올</b> · KT <b>이음큐브</b></div>
+            <div class="sum-meta">평소 쓰는 방식 하나만 고르면 됩니다 · 통신사를 바꾸지 않아도, SKT·KT 고객이 아니어도 3사 모두 무료</div>
+          </div>
+        </div>
+        <div class="sum-item">
+          <span class="sum-num">②</span>
+          <div class="sum-body">
+            <div class="sum-name">앱 없이 — 카카오톡, 전화·문자 <b>1532-1000</b>, 전화 <b>100번</b>·지니TV 리모컨</div>
+            <div class="sum-meta">가입비·월 구독료 없이 본인 인증만 하면 끝 · 애칭은 ‘모두 아이’</div>
+          </div>
+        </div>
+        <div class="sum-item">
+          <span class="sum-num">③</span>
+          <div class="sum-body">
+            <div class="sum-name">질문 답변을 넘어 KTX 예매 · 증명서 발급 · 복지 신청 · 공공시설 예약까지 처리</div>
+            <div class="sum-meta">실시간 정보·내 위치 기반 생활 정보도 안내 · 국민체험단 ‘칭찬왕’ 12월 30일까지</div>
+          </div>
+        </div>
       </div>
     </div>
 
-
-    <!-- 1 -->
+    <!-- 1 · 3사가 각자 다른 방식 — 평소 쓰는 것 하나만 고르면 됩니다 -->
     <div class="section" id="s1">
-      <div class="sec-title"><span class="badge">1</span> 30초 요약 — 3사가 각자 다른 방식</div>
-      <p class="sec-sub">서비스 이름은 달라도 모두 ‘모두의 AI’예요. 평소 쓰는 방식 하나만 고르면 됩니다.</p>
+      <h2 class="sec-title"><span class="badge">1</span> 3사가 각자 다른 방식 — 평소 쓰는 것 하나만 고르면 됩니다</h2>
+      <p class="sec-sub">서비스 이름은 달라도 모두 ‘모두의 AI’예요.</p>
       <div class="tbl-wrap">
         <table class="tbl stack">
           <thead>
             <tr><th>회사</th><th>서비스</th><th>부르는 방법</th></tr>
           </thead>
           <tbody>
-            <tr>
-              <td><b>카카오</b></td>
-              <td><b>톡톡박사</b></td>
-              <td>카카오톡에서 <span class="gold">‘톡톡박사’</span> 검색 → 채널 추가<br><span class="hint" style="display:inline-block;margin-top:4px">웹: ai4all.kakao.com</span></td>
-            </tr>
-            <tr>
-              <td><b>SKT</b></td>
-              <td><b>에이닷올</b></td>
-              <td><span class="cy">전화·문자 1532-1000</span> (앱 없이)<br><span class="hint" style="display:inline-block;margin-top:4px">웹: all.adot.ai</span></td>
-            </tr>
-            <tr>
-              <td><b>KT</b></td>
-              <td><b>이음큐브</b></td>
-              <td><span class="mt">전화 100번</span> · 지니TV 리모컨 · 앱<br><span class="hint" style="display:inline-block;margin-top:4px">웹: eeumcube.daum.net</span></td>
-            </tr>
+            <tr><td><b>카카오</b></td><td><b>톡톡박사</b></td><td>카카오톡에서 ‘톡톡박사’ 검색 → 채널 추가<br/>웹: ai4all.kakao.com</td></tr>
+            <tr><td><b>SKT</b></td><td><b>에이닷올</b></td><td>전화·문자 <b class="gold">1532-1000</b> (앱 없이)<br/>웹: all.adot.ai</td></tr>
+            <tr><td><b>KT</b></td><td><b>이음큐브</b></td><td>전화 <b class="gold">100번</b> · 지니TV 리모컨 · 앱<br/>웹: eeumcube.daum.net</td></tr>
           </tbody>
         </table>
       </div>
-      <ul class="bullets" style="margin-top:14px">
+      <ul class="bullets">
         <li><strong>전 국민 무료</strong>입니다. 통신사를 바꾸지 않아도, SKT·KT 고객이 아니어도 3사 서비스를 모두 쓸 수 있어요.</li>
-        <li>질문에 답하는 데서 끝나지 않고 <strong>KTX 예매, 증명서 발급, 복지 신청, 공공시설 예약</strong>까지 대신 처리합니다.</li>
-        <li>주식 시황 같은 실시간 정보와 내 위치 기반 생활 정보도 알려 줍니다.</li>
-        <li>부르는 이름은 <strong>‘모두의 AI’</strong>, 애칭은 <strong>‘모두 아이’</strong>예요.</li>
+        <li>주식 시황 같은 실시간 정보와 내 위치 기반 생활 정보도 알려 줍니다. 애칭은 <strong>‘모두 아이’</strong>.</li>
       </ul>
-    </div>
 
-    <!-- 2 -->
-    <div class="section" id="s2">
-      <div class="sec-title"><span class="badge">2</span> ① 카카오톡 — 톡톡박사</div>
-      <p class="sec-sub">앱을 새로 깔 필요 없이, 매일 쓰는 카카오톡 안에서 대화하듯 씁니다. 복심이 캐릭터가 안내해요.</p>
+      <h3 class="sub-h">① 카카오톡 — 톡톡박사</h3>
       <ol class="steps">
-        <li><b>카카오톡을 엽니다.</b> 상단 돋보기(검색)를 누르고 <em>톡톡박사</em>를 입력합니다.
-          <span class="hint">‘톡톡박사’가 보이지 않으면 친구 탭 → 채널 검색에서도 찾을 수 있어요.</span></li>
-        <li><b>공식 채널을 확인하고 [채널 추가]</b>를 누릅니다.
-          <span class="hint">이름이 비슷한 다른 채널이 많아요. 공식 표시(파란 체크·정식 채널명)를 꼭 확인하세요.</span></li>
-        <li><b>대화창에 그냥 말하듯 질문합니다.</b> “청년 월세 지원 받을 수 있는지 알려 줘”처럼 편하게 쓰면 됩니다.</li>
-        <li><b>처음 한 번은 본인 인증</b>을 거칩니다.
-          <span class="hint">내 이름·휴대폰 번호 확인 절차예요. 인증을 마치면 신청·예약까지 대화로 이어집니다.</span></li>
+        <li>카카오톡을 엽니다. 상단 돋보기(검색)를 누르고 <strong>톡톡박사</strong>를 입력합니다. ‘톡톡박사’가 보이지 않으면 친구 탭 → 채널 검색에서도 찾을 수 있어요.</li>
+        <li>공식 채널을 확인하고 <strong>[채널 추가]</strong>를 누릅니다. 이름이 비슷한 다른 채널이 많아요. 공식 표시(파란 체크·정식 채널명)를 꼭 확인하세요.</li>
+        <li>대화창에 그냥 말하듯 질문합니다. “청년 월세 지원 받을 수 있는지 알려 줘”처럼 편하게 쓰면 됩니다.</li>
+        <li>처음 한 번은 <strong>본인 인증</strong>을 거칩니다(이름·휴대폰 번호 확인). 인증을 마치면 신청·예약까지 대화로 이어집니다.</li>
       </ol>
       <div class="ok-box">
-        <strong>이런 게 됩니다</strong> — 혜택 알림, KTX 조회·예매, 국민연금 안내, 한글 문서 편집, 증명서 발급, 공공시설 예약, 건강·세무 상담.
-        놓치기 쉬운 혜택은 카카오톡 <strong>‘선톡’</strong>으로 먼저 알려 줍니다.
+        <strong>이런 게 됩니다</strong> — 혜택 알림, KTX 조회·예매, 국민연금 안내, 한글 문서 편집, 증명서 발급, 공공시설 예약, 건강·세무 상담. 놓치기 쉬운 혜택은 카카오톡 ‘선톡’으로 먼저 알려 줍니다.
       </div>
       <div class="warn-box">
-        <strong>사칭 주의</strong> — 카카오톡 검색 결과 위쪽의 <b>오픈채팅 방</b>은 이름만 비슷한 사칭 방이에요. 꼭 <b>‘채널’ 탭</b>에서 공식 톡톡박사를 고르세요. 채널 추가 전에 ‘모두의 AI’ 공식 안내(ai4all.go.kr)에서 링크를 확인하세요. AI가 돈을 보내 달라고 하거나 비밀번호·인증번호를 물으면 절대 알려 주지 마세요.
+        <strong>사칭 주의</strong> — 카카오톡 검색 결과 위쪽의 오픈채팅 방은 이름만 비슷한 사칭 방이에요. 꼭 ‘채널’ 탭에서 공식 톡톡박사를 고르세요. 채널 추가 전에 ‘모두의 AI’ 공식 안내(ai4all.go.kr)에서 링크를 확인하세요. AI가 돈을 보내 달라고 하거나 비밀번호·인증번호를 물으면 절대 알려 주지 마세요.
+      </div>
+
+      <h3 class="sub-h">② 전화·문자 — 1532-1000 (SKT 에이닷올)</h3>
+      <ul class="bullets">
+        <li>전화 앱에서 <strong>1532-1000</strong>을 누르고 통화합니다. 지역번호 없이 그대로 누르면 됩니다. 하고 싶은 일을 그대로 말하세요 — “단골 식당에 토요일 저녁 6시, 4명 예약해 줘”처럼 구체적으로 말할수록 정확합니다.</li>
+        <li>예약이 끝나면 확정 내용을 문자로 받습니다. <strong>문자로도 똑같이</strong> 됩니다 — 1532-1000으로 문자를 보내면 AI가 답장으로 처리 결과를 보내 줘요. 문자는 SKT 고객이면 되며 다른 통신사는 RCS 문자를 지원하는 폰에서 됩니다.</li>
+        <li><strong>안심하고 쓰는 이유</strong> — 돈이 나가거나 예약이 확정되는 일은 이용자 승인과 본인 인증을 거칩니다. ‘전화 대신 걸기’로 식당·병원 예약을 대신 걸어 주는 기능도 있습니다.</li>
+      </ul>
+
+      <h3 class="sub-h">③ KT — 100번 · 지니TV · 이음큐브</h3>
+      <ul class="bullets">
+        <li><strong>전화</strong> — 휴대폰·집전화에서 <strong>100번</strong> → “이음에게 물어봐 줘”라고 하거나 안내에 따라 AI 상담으로 연결합니다.</li>
+        <li><strong>TV</strong> — 지니TV 리모컨의 음성 버튼을 누르고 “이음아”라고 말하면 검색·생활정보·교통 정보를 화면으로 정리해 보여 줍니다.</li>
+        <li><strong>앱·웹</strong> — 앱스토어·플레이스토어에서 ‘이음큐브’ 설치 → 검색창에서 ‘이음’을 호출해 질문하면 실시간 정보로 정리한 답변을 받습니다. 부동산·금융·교육·복지·공공행정 등 7대 생활영역을 연결해요.</li>
+      </ul>
+      <p class="tbl-note">※ 정확한 접속 경로(전화번호·채널·링크)는 12월 15일 정식 출시와 함께 공식 누리집에서 최종 안내됩니다. 웹 버전은 서비스별로 열리는 시점이 다를 수 있습니다(12월 15일 현재 카카오 웹(AI 다음)은 로그인 후 이용 안내가 뜨고, SKT 웹 주소는 준비 중 화면). 출시 직후 화면이 다르면 공식 안내를 먼저 확인하세요.</p>
+    </div>
+
+    <!-- 2 · 바로 따라 말해 보세요 — 실전 질문 예시 -->
+    <div class="section" id="s2">
+      <h2 class="sec-title"><span class="badge">2</span> 바로 따라 말해 보세요 — 실전 질문 예시</h2>
+      <p class="sec-sub">아래 문장을 카카오톡·문자·전화에 그대로 붙여 넣으면 됩니다.</p>
+      <ul class="bullets">
+        <li>“이번 주말 서울 가는 KTX 표, 토요일 오전 걸로 조회하고 예매해 줘.” — 기차표 조회·예매</li>
+        <li>“주민등록등본 발급받고 싶어. 온라인으로 받는 방법 알려 줘.” — 증명서 발급</li>
+        <li>“나이 오십 대, 월 소득 200만 원인데 받을 수 있는 복지 혜택 찾아 줘.” — 복지 혜택 조회·신청</li>
+        <li>“올해 종합소득세 신고, 뭐부터 준비해야 하는지 알려 줘.” — 국세 상담</li>
+        <li>“김포시 체육관 이번 주 빈 시간 있는지 확인하고 예약해 줘.” — 공공시설 예약</li>
+        <li>“오늘 코스피 시황이랑 내가 가진 종목 뉴스 요약해 줘.” — 실시간 정보</li>
+      </ul>
+      <div class="ok-box">
+        <strong>말 잘하는 팁</strong> — ① 누가(나이·지역·소득) ② 무엇을(신청·예매·발급) ③ 언제(이번 주·오늘)를 넣어 말하면 한 번에 끝납니다.
       </div>
     </div>
 
-    <!-- 3 -->
+    <!-- 3 · 되는 일 · 안 되는 일 -->
     <div class="section" id="s3">
-      <div class="sec-title"><span class="badge">3</span> ② 전화·문자 — 1532-1000 (SKT 에이닷올)</div>
-      <p class="sec-sub">스마트폰이 익숙하지 않아도 됩니다. 전화를 걸거나 문자를 보내면 AI가 일을 처리해요.</p>
-      <ol class="steps">
-        <li><b>전화 앱에서 <em>1532-1000</em>을 누르고 통화</b>합니다.
-          <span class="hint">지역번호 없이 그대로 누르면 됩니다. “말로 시키는 AI”라서 안내에 따라 말하면 돼요.</span></li>
-        <li><b>하고 싶은 일을 그대로 말합니다.</b> “단골 식당에 토요일 저녁 6시, 4명 예약해 줘”처럼 구체적으로 말할수록 정확합니다.</li>
-        <li><b>AI가 처리한 뒤 결과를 알려 줍니다.</b> 예약이 끝나면 확정 내용을 문자로 받습니다.</li>
-        <li><b>문자로도 똑같이 됩니다.</b> <em>1532-1000</em>으로 문자를 보내면 AI가 답장으로 처리 결과를 보내 줘요.
-          <span class="hint">전화가 부담스러우면 문자부터 시작하세요. 같은 번호이고, 문자는 SKT 고객이면 되며 다른 통신사는 RCS 문자를 지원하는 폰에서 됩니다.</span></li>
-      </ol>
-      <div class="ok-box">
-        <strong>안심하고 쓰는 이유</strong> — 돈이 나가거나 예약이 확정되는 일은 <strong>이용자 승인과 본인 인증</strong>을 거칩니다.
-        AI가 마음대로 결제하지 않아요. ‘전화 대신 걸기’로 식당·병원 예약을 대신 걸어 주는 기능도 있습니다.
-      </div>
-    </div>
-
-    <!-- 4 -->
-    <div class="section" id="s4">
-      <div class="sec-title"><span class="badge">4</span> ③ KT — 100번 · 지니TV · 이음큐브</div>
-      <p class="sec-sub">KT는 전화·TV·앱 어디서든 ‘이음’을 부를 수 있습니다. 부동산·<wbr/>금융·<wbr/>교육·<wbr/>복지·<wbr/>공공행정 등 7대 생활영역을 연결해요.</p>
-      <div class="chan">
-        <div class="who">전화로 부를 때</div>
-        <div class="name">100번</div>
-        <div class="how">휴대폰·집전화에서 100번 → 이음 안내</div>
-        <div class="desc">KT 고객센터 번호 100번으로 전화해 “이음에게 물어봐 줘”라고 하거나, 안내에 따라 AI 상담으로 연결합니다.</div>
-      </div>
-      <div class="chan">
-        <div class="who">TV로 부를 때</div>
-        <div class="name">지니TV 리모컨</div>
-        <div class="how">리모컨 음성 버튼 → “이음아”</div>
-        <div class="desc">TV를 보다가 리모컨의 음성 버튼을 누르고 말하면, 검색·생활정보·교통 정보를 화면으로 정리해 보여 줍니다.</div>
-      </div>
-      <div class="chan">
-        <div class="who">앱·웹으로 부를 때</div>
-        <div class="name">이음큐브 앱</div>
-        <div class="how">앱스토어·<wbr/>플레이스토어에서 ‘이음큐브’ 설치</div>
-        <div class="desc">검색창에서 ‘이음’을 호출해 질문하면 실시간 정보로 정리한 답변을 받습니다. 화면을 보며 쓰고 싶을 때 편해요.</div>
-      </div>
-      <div class="tbl-note" style="margin-top:12px">
-        ※ 정확한 접속 경로(전화번호·<wbr/>채널·<wbr/>링크)는 12월&nbsp;15일 정식 출시와 함께 공식 누리집에서 최종 안내됩니다. 출시 직후 화면이 다르면 공식 안내를 먼저 확인하세요.
-      </div>
-    </div>
-
-    <!-- 5 -->
-    <div class="section" id="s5">
-      <div class="sec-title"><span class="badge">5</span> 바로 따라 말해 보세요 — 실전 질문 예시</div>
-      <p class="sec-sub">아래 문장을 눌러 복사한 뒤, 카카오톡·문자·전화에 그대로 붙여 넣으면 됩니다.</p>
-      <div class="qlist">
-        <button class="q" onclick="copyQ(this)">
-          <span class="txt">“이번 주말 서울 가는 KTX 표, 토요일 오전 걸로 조회하고 예매해 줘.”
-            <em>기차표 조회·예매</em></span>
-          <span class="cp">복사</span>
-        </button>
-        <button class="q" onclick="copyQ(this)">
-          <span class="txt">“주민등록등본 발급받고 싶어. 온라인으로 받는 방법 알려 줘.”
-            <em>증명서 발급</em></span>
-          <span class="cp">복사</span>
-        </button>
-        <button class="q" onclick="copyQ(this)">
-          <span class="txt">“나이 오십 대, 월 소득 200만&nbsp;원인데 받을 수 있는 복지 혜택 찾아 줘.”
-            <em>복지 혜택 조회·신청</em></span>
-          <span class="cp">복사</span>
-        </button>
-        <button class="q" onclick="copyQ(this)">
-          <span class="txt">“올해 종합소득세 신고, 뭐부터 준비해야 하는지 알려 줘.”
-            <em>국세 상담</em></span>
-          <span class="cp">복사</span>
-        </button>
-        <button class="q" onclick="copyQ(this)">
-          <span class="txt">“김포시 체육관 이번 주 빈 시간 있는지 확인하고 예약해 줘.”
-            <em>공공시설 예약</em></span>
-          <span class="cp">복사</span>
-        </button>
-        <button class="q" onclick="copyQ(this)">
-          <span class="txt">“오늘 코스피 시황이랑 내가 가진 종목 뉴스 요약해 줘.”
-            <em>실시간 정보</em></span>
-          <span class="cp">복사</span>
-        </button>
-      </div>
-      <div class="ok-box">
-        <strong>말 잘하는 팁</strong> — ① 누가(나이·<wbr/>지역·<wbr/>소득) ② 무엇을(신청·<wbr/>예매·<wbr/>발급) ③ 언제(이번 주·오늘)를 넣어 말하면 한 번에 끝납니다.
-      </div>
-    </div>
-
-    <!-- 6 -->
-    <div class="section" id="s6">
-      <div class="sec-title"><span class="badge">6</span> 되는 일 · 안 되는 일</div>
+      <h2 class="sec-title"><span class="badge">3</span> 되는 일 · 안 되는 일</h2>
       <div class="tbl-wrap">
-        <table class="tbl stack">
+        <table class="tbl stack oneline">
           <thead>
             <tr><th>하고 싶은 일</th><th>어디에 말하나</th></tr>
           </thead>
@@ -423,137 +627,295 @@
       </div>
       <p class="tbl-note">※ 서비스별 기능은 출시 후 순차 확대될 수 있습니다. 출시 당일 화면에 없는 기능은 다음 업데이트에서 열릴 수 있어요.</p>
       <div class="warn-box">
-        <strong>이건 조심하세요</strong> — AI 답변도 틀릴 수 있습니다. 돈이 오가는 결제·송금, 법적 효력이 있는 신고는 <strong>결과를 한 번 더 확인</strong>하고 진행하세요. 공공기관 안내는 공식 누리집에서 최종 확인이 안전합니다.
+        <strong>이건 조심하세요</strong> — AI 답변도 틀릴 수 있습니다. 돈이 오가는 결제·송금, 법적 효력이 있는 신고는 결과를 한 번 더 확인하고 진행하세요. 공공기관 안내는 공식 누리집에서 최종 확인이 안전합니다.
       </div>
     </div>
 
-    <!-- 7 -->
-    <div class="event" id="s7">
-      <div class="tag">국민체험단 · 무료 이벤트</div>
-      <h3>🏆 모두의 AI 칭찬왕</h3>
-      <div class="term">2026. 12. 15.(화) ~ 12. 30.(수) · 16일간</div>
-      <div class="prize">3만&nbsp;원 상품권 · 총 150명
-        <small>SKT·카카오·KT가 각 50건씩, 총 150건을 선정해 건당 3만&nbsp;원 상품권을 줍니다. 관심 있는 국민 누구나 응모할 수 있어요.</small>
-      </div>
-      <ol class="steps" style="margin-top:14px">
-        <li><b>3개 서비스 중 하나를 써 봅니다.</b> 톡톡박사·<wbr/>에이닷올·<wbr/>이음큐브 중 편한 것 <em>1개만</em> 써도 응모할 수 있어요.</li>
-        <li><b>좋았던 점을 정리합니다.</b> 우리말을 잘 알아듣는 점, 한국 상황을 잘 아는 점, 답변 품질, 일상 활용 사례 등.</li>
-        <li><b>공식 누리집에서 [신청하기]</b>를 눌러 내용을 제출합니다. 응모할 때는 <em>사진을 첨부하지 않습니다.</em></li>
-        <li><b>선정되면 이용 화면 인증 사진</b>을 요청받습니다. 기한 안에 제출해야 하며, 없으면 선정이 취소될 수 있어요.</li>
-        <li><b>1월 중 선정 결과</b>를 문자로 개별 안내받고 상품권을 받습니다.</li>
-      </ol>
-      <p class="tbl-note" style="margin-top:12px">
-        ※ ‘모두의 AI 감정사’는 사전 등록된 AI안전지킴이 80명만 참여하며, 1인 5만&nbsp;원 상품권을 받는 별도 트랙입니다.
-        다른 사람 사례를 옮기거나 사실과 다른 응모는 선정에서 제외됩니다.
-      </p>
+    <!-- 4 · 국민체험단 — 무료 이벤트 ‘모두의 AI 칭찬왕’ -->
+    <div class="section" id="s4">
+      <h2 class="sec-title"><span class="badge">4</span> 국민체험단 — 무료 이벤트 ‘모두의 AI 칭찬왕’</h2>
+      <p class="sec-sub">2026. 12. 15.(화) ~ 12. 30.(수) · 16일간 · 3만 원 상품권 총 150명</p>
+      <ul class="bullets">
+        <li>SKT·카카오·KT가 각 50건씩, 총 150건을 선정해 건당 <strong>3만 원 상품권</strong>을 줍니다. 관심 있는 국민 누구나 응모할 수 있어요.</li>
+        <li>3개 서비스 중 하나를 써 봅니다(톡톡박사·에이닷올·이음큐브 중 편한 것 1개만 써도 응모 가능). 좋았던 점을 정리해 공식 누리집에서 <strong>[신청하기]</strong>를 눌러 제출합니다. 응모할 때는 사진을 첨부하지 않습니다.</li>
+        <li>선정되면 이용 화면 인증 사진을 요청받습니다. 기한 안에 제출해야 하며, 없으면 선정이 취소될 수 있어요. 1월 중 선정 결과를 문자로 개별 안내받고 상품권을 받습니다.</li>
+        <li><strong>‘모두의 AI 감정사’</strong>는 사전 등록된 AI안전지킴이 <strong>80명</strong>만 참여하며, 1인 <strong>5만 원 상품권</strong>을 받는 별도 트랙입니다. 다른 사람 사례를 옮기거나 사실과 다른 응모는 선정에서 제외됩니다.</li>
+      </ul>
     </div>
 
-    <!-- 8 -->
-    <div class="section" id="s8">
-      <div class="sec-title"><span class="badge">7</span> 오늘 확인할 것</div>
-      <p class="sec-sub">눌러서 체크해 보세요 👇</p>
-      <div class="check-item" onclick="toggleCheck(this)">
+    <!-- 체크리스트 -->
+    <div class="section" id="checklist">
+      <h2 class="sec-title"><span class="badge">✓</span> 오늘 확인할 것</h2>
+      <div class="check-item" onclick="toggleCheck(this)" data-key="ai4all-chk-v3-1">
         <div class="check-box"></div>
         <div class="check-text"><strong>① 15일 오전 10시, 카카오톡에서 ‘톡톡박사’ 검색해 두기</strong>
           <span>출시 전에 미리 찾아 두면 10시 정각에 바로 시작할 수 있어요</span></div>
       </div>
-      <div class="check-item" onclick="toggleCheck(this)">
+      <div class="check-item" onclick="toggleCheck(this)" data-key="ai4all-chk-v3-2">
         <div class="check-box"></div>
         <div class="check-text"><strong>② 전화 앱에 1532-1000 저장해 두기</strong>
           <span>부모님 휴대폰에도 같이 저장해 드리면 좋아요</span></div>
       </div>
-      <div class="check-item" onclick="toggleCheck(this)">
+      <div class="check-item" onclick="toggleCheck(this)" data-key="ai4all-chk-v3-3">
         <div class="check-box"></div>
         <div class="check-text"><strong>③ 내가 쓰던 유료 AI 구독, 이번 달 결제일 확인</strong>
-          <span>연 36만&nbsp;원. 모두의 AI로 옮기면 그대로 아낄 수 있어요</span></div>
+          <span>연 36만 원. 모두의 AI로 옮기면 그대로 아낄 수 있어요</span></div>
       </div>
-      <div class="check-item" onclick="toggleCheck(this)">
+      <div class="check-item" onclick="toggleCheck(this)" data-key="ai4all-chk-v3-4">
         <div class="check-box"></div>
-        <div class="check-text"><strong>④ 칭찬왕 응모는 12월&nbsp;30일까지</strong>
-          <span>써 보고 좋았던 점 한 줄이면 3만&nbsp;원 상품권 응모 끝</span></div>
+        <div class="check-text"><strong>④ 칭찬왕 응모는 12월 30일까지</strong>
+          <span>써 보고 좋았던 점 한 줄이면 3만 원 상품권 응모 끝</span></div>
       </div>
-    </div>
-
-    <!-- 9 -->
-    <div class="section" id="s9">
-      <div class="sec-title"><span class="badge">8</span> 공식 안내 바로가기</div>
-      <div class="src-list">
-        <a class="src-item" href="https://ai4all.go.kr/" target="_blank" rel="noopener">🏛️ 모두의 AI 공식 누리집 ai4all.go.kr
-          <em>서비스 소개·이용 안내·국민체험단 신청·앱 내려받기 (정상 접속 확인)</em></a>
-        <a class="src-item" href="https://ai4all.go.kr/page/service" target="_blank" rel="noopener">📱 3사 서비스 자세히 보기
-          <em>톡톡박사 · 에이닷올 · 이음큐브 기능과 이용 방법</em></a>
-        <a class="src-item" href="https://ai4all.go.kr/page/press/experience" target="_blank" rel="noopener">🏆 국민체험단(감정사·<wbr/>칭찬왕) 안내
-          <em>기간·대상·경품·응모 방법 원문</em></a>
-        <a class="src-item" href="https://www.msit.go.kr/bbs/view.do?sCode=user&amp;bbsSeqNo=94&amp;nttSeqNo=3188092" target="_blank" rel="noopener">📰 과기정통부 보도자료 (2026.12.14)
-          <em>「국민과 함께 만들어 가는 ‘모두의 AI’가 여러분의 일상에 찾아옵니다」</em></a>
-      </div>
-      <p class="tbl-note" style="margin-top:12px">
-        ※ 웹 버전은 서비스별로 열리는 시점이 다를 수 있습니다. 12월&nbsp;15일 현재 카카오 웹(AI 다음)은 로그인 후 이용 안내가 뜨고,
-        SKT 웹 주소는 준비 중 화면입니다. 출시 안내는 공식 누리집에서 확인하세요.
-      </p>
     </div>
 
     <!-- 공식 사이트·문의처 -->
     <div class="section" id="official-contact">
-      <div class="sec-title"><span class="badge">☎</span> 공식 사이트·문의처</div>
-      <p class="sec-sub">신청·조회는 공식 사이트에서, 궁금한 점은 아래 공식 문의처로 확인하세요.</p>
-      <div class="src-list">
-        <a class="src-item" href="https://ai4all.go.kr/" target="_blank" rel="noopener">🏛️ 모두의 AI 공식 누리집 — ai4all.go.kr
-          <em>서비스 소개·국민체험단 신청·이용 안내</em></a>
-        <a class="src-item" href="https://www.msit.go.kr" target="_blank" rel="noopener">📰 과학기술정보통신부 — msit.go.kr
-          <em>모두의 AI 보도자료·정책 안내</em></a>
+      <h2 class="sec-title"><span class="badge">☎</span> 공식 사이트·문의처</h2>
+      <p class="sec-sub">이용 안내는 공식 사이트에서, 문의는 공식 문의처로 확인하세요.</p>
+      <h3 class="sub-h">공식 사이트</h3>
+      <div class="site-grid">
+        <a class="site-btn" href="https://ai4all.go.kr/" target="_blank" rel="noopener">
+          <span class="site-ico">🏛️</span>
+          <span class="site-name">모두의 AI</span>
+          <span class="site-host">ai4all.<wbr/>go.kr</span>
+        </a>
+        <a class="site-btn" href="https://www.msit.go.kr" target="_blank" rel="noopener">
+          <span class="site-ico">📰</span>
+          <span class="site-name">과기정통부</span>
+          <span class="site-host">msit.<wbr/>go.kr</span>
+        </a>
       </div>
-      <a class="cta-btn" href="https://ai4all.go.kr/" target="_blank" rel="noopener">🏛️ 모두의 AI 공식 누리집 바로가기</a>
-      <a class="cta-btn" href="https://www.msit.go.kr" target="_blank" rel="noopener">📰 과학기술정보통신부 바로가기</a>
-      <a class="cta-btn" href="tel:1335">📞 과학기술정보통신부 대표전화 <span class="nw">1335</span> 바로 걸기</a>
-      <a class="cta-btn" href="tel:110">📞 국민콜 <span class="nw">110</span> 바로 걸기</a>
-      <a class="cta-btn" href="tel:100">📞 KT 이음큐브 <span class="nw">100</span> 바로 걸기</a>
-      <a class="cta-btn" href="tel:15321000">📞 <span class="nw">1532-1000</span> 바로 걸기</a>
-
-      <div class="tbl-note" style="margin-top:12px">
-        ☎ 과학기술정보통신부 대표전화 국번없이 <b class="nw">1335</b> (정부민원 <b class="nw">110</b> 연결 · 국민콜 110은 365일 24시간 무료)<br/>
-        ☎ 서비스 이용·오류 문의는 각 서비스 고객센터(카카오톡 톡톡박사 · SKT 에이닷올 <b class="nw">1532-1000</b> · KT 이음큐브 <b class="nw">100</b>)로 확인하세요
+      <h3 class="sub-h">전화 문의처</h3>
+      <div class="tel-grid">
+        <a class="tel-card" href="tel:1335">
+          <span class="tel-org">과학기술정보통신부 대표전화</span>
+          <span class="tel-num">1335</span>
+        </a>
+        <a class="tel-card" href="tel:110">
+          <span class="tel-org">국민콜 (365일 24시간 무료)</span>
+          <span class="tel-num">110</span>
+        </a>
+        <a class="tel-card" href="tel:100">
+          <span class="tel-org">KT 이음큐브</span>
+          <span class="tel-num">100</span>
+        </a>
+        <a class="tel-card" href="tel:15321000">
+          <span class="tel-org">SKT 에이닷올 (전화·문자)</span>
+          <span class="tel-num">1532-1000</span>
+        </a>
       </div>
+      <ul class="bullets">
+        <li><strong>모두의 AI 공식 누리집</strong> ai4all.go.kr — 서비스 소개·이용 안내·국민체험단 신청·앱 내려받기 · <a href="https://ai4all.go.kr/page/service" target="_blank" rel="noopener" style="color:var(--accent);font-weight:800">3사 서비스 자세히 보기</a> · <a href="https://ai4all.go.kr/page/press/experience" target="_blank" rel="noopener" style="color:var(--accent);font-weight:800">국민체험단(감정사·칭찬왕) 안내</a></li>
+        <li><strong>과학기술정보통신부</strong> msit.go.kr — 모두의 AI 보도자료·정책 안내 · <a href="https://www.msit.go.kr/bbs/view.do?sCode=user&bbsSeqNo=94&nttSeqNo=3188092" target="_blank" rel="noopener" style="color:var(--accent);font-weight:800">보도자료(2026.12.14)</a></li>
+      </ul>
+      <p class="tbl-note">☎ 과학기술정보통신부 대표전화 국번없이 1335 (정부민원 110 연결 · 국민콜 110은 365일 24시간 무료) ☎ 서비스 이용·오류 문의는 각 서비스 고객센터(카카오톡 톡톡박사 · SKT 에이닷올 1532-1000 · KT 이음큐브 100)로 확인하세요</p>
     </div>
 
     <div class="social-row">
-      <a class="social-btn" href="https://www.instagram.com/honey.tipbox/" target="_blank" rel="noopener">📸 인스타<em>@honey.tipbox</em></a>
-      <a class="social-btn" href="https://www.threads.com/@honey.tipbox" target="_blank" rel="noopener">🧵 스레드<em>@honey.tipbox</em></a>
+      <a class="social-btn" href="https://www.instagram.com/honey.tipbox/" target="_blank" rel="noopener">📸 인스타<em>@honey.<wbr/>tipbox</em></a>
+      <a class="social-btn" href="https://www.threads.com/@honey.tipbox" target="_blank" rel="noopener">🧵 스레드<em>@honey.<wbr/>tipbox</em></a>
       <a class="social-btn" href="https://www.youtube.com/@honey.tipbox" target="_blank" rel="noopener">▶️ 유튜브<em>꿀팁왔숑</em></a>
     </div>
 
+    <a class="cta-sub" href="https://honeytipbox.github.io/">🏠 꿀팁저장소 가이드 모음으로 돌아가기</a>
+
     <p class="footnote">
-      출처: 과학기술정보통신부 보도자료 「국민과 함께 만들어 가는 ‘모두의 AI’(약칭 “모두 아이”)가 여러분의 일상에 찾아옵니다」(2026.12.14. 배포, 2026.12.15. 조간) ·
-      모두의 AI 공식 누리집 ai4all.go.kr(서비스·<wbr/>국민체험단 안내) · 정책브리핑 「전화·<wbr/>문자·<wbr/>메신저·<wbr/>TV로 AI 쓴다…‘모두의 AI’ 15일 첫 선」(2026.12.14.).
-      서비스 이용 채널은 앱·웹, 전화·<wbr/>문자(SKT·<wbr/>KT), 메신저(카카오톡), TV(KT)이며 2026.12.15. 오전 10시부터 이용할 수 있습니다.
-      ‘월 3만&nbsp;원 → 1년 36만&nbsp;원’은 유료 AI 구독료와 비교한 체감 절감액으로, 공식 금액이 아닙니다.
-      접속 번호·채널명은 출시 시점 기준이며 이후 바뀔 수 있으니 공식 누리집 안내를 함께 확인하세요. 이 페이지는 정보 안내입니다.
+      출처: 과학기술정보통신부 보도자료 「국민과 함께 만들어 가는 ‘모두의 AI’(약칭 “모두 아이”)가 여러분의 일상에 찾아옵니다」(2026.12.14. 배포, 2026.12.15. 조간) · 모두의 AI 공식 누리집 ai4all.go.kr(서비스·국민체험단 안내) · 정책브리핑 「전화·문자·메신저·TV로 AI 쓴다…‘모두의 AI’ 15일 첫 선」(2026.12.14.). 서비스 이용 채널은 앱·웹, 전화·문자(SKT·KT), 메신저(카카오톡), TV(KT)이며 2026.12.15. 오전 10시부터 이용할 수 있습니다. ‘월 3만 원 → 1년 36만 원’은 유료 AI 구독료와 비교한 체감 절감액으로, 공식 금액이 아닙니다. 접속 번호·채널명은 출시 시점 기준이며 이후 바뀔 수 있으니 공식 누리집 안내를 함께 확인하세요. 이 페이지는 정보 안내입니다.
     </p>
   </div>
 
   <script>
-    function toggleCheck(el) {
-      el.classList.toggle('done');
-      el.querySelector('.check-box').textContent = el.classList.contains('done') ? '✓' : '';
-    }
-    function copyQ(btn) {
-      var t = btn.querySelector('.txt').childNodes[0].textContent.trim();
-      var done = function () {
-        btn.classList.add('copied');
-        btn.querySelector('.cp').textContent = '복사됨';
-        setTimeout(function () { btn.classList.remove('copied'); btn.querySelector('.cp').textContent = '복사'; }, 1600);
+    (function () {
+      // 체크리스트: 이 기기 브라우저에만 저장
+      var items = document.querySelectorAll('.check-item');
+      items.forEach(function (el) {
+        var key = el.getAttribute('data-key');
+        var saved = null;
+        try { saved = localStorage.getItem(key); } catch (e) {}
+        if (saved === '1') {
+          el.classList.add('done');
+          el.querySelector('.check-box').textContent = '✓';
+        }
+      });
+      window.toggleCheck = function (el) {
+        el.classList.toggle('done');
+        var done = el.classList.contains('done');
+        el.querySelector('.check-box').textContent = done ? '✓' : '';
+        try { localStorage.setItem(el.getAttribute('data-key'), done ? '1' : '0'); } catch (e) {}
       };
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(t).then(done, function () { fallback(t, done); });
-      } else { fallback(t, done); }
-    }
-    function fallback(text, cb) {
-      var ta = document.createElement('textarea');
-      ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
-      document.body.appendChild(ta); ta.select();
-      try { document.execCommand('copy'); cb(); } catch (e) {}
-      document.body.removeChild(ta);
-    }
+    })();
+  
+  </script>
+  <!-- [v3 공통] 표 돋보기(확대) 모달 — 모바일(≤767px) 전용. 24개 가이드 공통 블록 -->
+  <script>
+    (function () {
+      function initTipTableZoom() {
+        var view = document.querySelector('.wrap');
+        if (!view) return;
+        var tables = view.querySelectorAll('table');
+        if (!tables.length) return;
+
+        var mq = window.matchMedia ? window.matchMedia('(max-width: 767px)') : null;
+        function isMobile() {
+          return mq ? mq.matches : window.innerWidth <= 767;
+        }
+
+        function decorateTables() {
+          var mobile = isMobile();
+          for (var i = 0; i < tables.length; i++) {
+            var tb = tables[i];
+            var prev = tb.previousElementSibling;
+            var hasHint = !!(prev && prev.className === 'tip-table-hint');
+            if (mobile) {
+              if (!tb.hasAttribute('tabindex')) tb.setAttribute('tabindex', '0');
+              tb.setAttribute('role', 'button');
+              tb.setAttribute('aria-label', '표 확대해서 보기');
+              if (!tb.getAttribute('title')) tb.setAttribute('title', '표를 누르면 크게 볼 수 있어요');
+              if (!hasHint) {
+                var hint = document.createElement('div');
+                hint.className = 'tip-table-hint';
+                hint.textContent = '🔍 표를 누르면 크게 볼 수 있어요';
+                tb.parentNode.insertBefore(hint, tb);
+              }
+            } else {
+              tb.removeAttribute('tabindex');
+              tb.removeAttribute('role');
+              tb.removeAttribute('aria-label');
+              if (tb.getAttribute('title') === '표를 누르면 크게 볼 수 있어요') tb.removeAttribute('title');
+              if (hasHint) prev.parentNode.removeChild(prev);
+            }
+          }
+        }
+
+        decorateTables();
+
+        var modal = document.getElementById('tipTableModal');
+        if (!modal) {
+          modal = document.createElement('div');
+          modal.id = 'tipTableModal';
+          modal.className = 'tip-table-modal';
+          modal.setAttribute('role', 'dialog');
+          modal.setAttribute('aria-modal', 'true');
+          modal.setAttribute('aria-labelledby', 'tipTableModalTitle');
+          modal.hidden = true;
+          modal.innerHTML =
+            '<div class="tip-table-modal-card" role="document">' +
+              '<div class="tip-table-modal-head">' +
+                '<strong class="tip-table-modal-title" id="tipTableModalTitle">🔍 표 확대 보기</strong>' +
+                '<div class="tip-table-modal-tools">' +
+                  '<button type="button" class="tip-table-modal-zoom" data-tip-zoom="-1" aria-label="글자 작게">A−</button>' +
+                  '<button type="button" class="tip-table-modal-zoom" data-tip-zoom="1" aria-label="글자 크게">A+</button>' +
+                  '<button type="button" class="tip-table-modal-close" aria-label="확대 보기 닫기">✕ 닫기</button>' +
+                '</div>' +
+              '</div>' +
+              '<div class="tip-table-modal-body" tabindex="0"></div>' +
+            '</div>';
+          document.body.appendChild(modal);
+        }
+
+        var body = modal.querySelector('.tip-table-modal-body');
+        var closeBtn = modal.querySelector('.tip-table-modal-close');
+        var zoomSteps = [1, 1.25, 1.5, 1.8];
+        var zoomIndex = 0;
+        var lastFocus = null;
+
+        function applyZoom() {
+          body.style.setProperty('--tip-zoom', String(zoomSteps[zoomIndex]));
+          var btns = modal.querySelectorAll('.tip-table-modal-zoom');
+          for (var i = 0; i < btns.length; i++) {
+            var dir = parseInt(btns[i].getAttribute('data-tip-zoom'), 10);
+            btns[i].disabled = (dir < 0 && zoomIndex === 0) || (dir > 0 && zoomIndex === zoomSteps.length - 1);
+          }
+        }
+
+        function openModal(srcTable) {
+          if (!isMobile()) return;
+          body.innerHTML = '';
+          body.scrollTop = 0;
+          body.scrollLeft = 0;
+          var clone = srcTable.cloneNode(true);
+          clone.removeAttribute('id');
+          clone.removeAttribute('title');
+          clone.removeAttribute('tabindex');
+          clone.removeAttribute('role');
+          clone.removeAttribute('aria-label');
+          if (clone.classList) clone.classList.remove('stack', 'oneline'); /* 모달 안에서는 카드형이 아닌 원본 표 그대로 */
+          body.appendChild(clone);
+          zoomIndex = 0;
+          applyZoom();
+          lastFocus = document.activeElement;
+          modal.hidden = false;
+          document.body.classList.add('tip-table-modal-open');
+          closeBtn.focus();
+        }
+
+        function closeModal() {
+          if (modal.hidden) return;
+          modal.hidden = true;
+          document.body.classList.remove('tip-table-modal-open');
+          body.innerHTML = '';
+          if (lastFocus && lastFocus.focus) lastFocus.focus();
+        }
+
+        view.addEventListener('click', function (e) {
+          if (!isMobile()) return;
+          var t = e.target;
+          if (e.target && e.target.closest && e.target.closest('a, button, input, select, textarea')) return;
+          while (t && t !== view && t.tagName !== 'TABLE') t = t.parentNode;
+          if (!t || t.tagName !== 'TABLE') return;
+          if (window.getSelection && String(window.getSelection()).length > 0) return;
+          e.preventDefault();
+          openModal(t);
+        });
+
+        view.addEventListener('keydown', function (e) {
+          if (!isMobile()) return;
+          if (e.key !== 'Enter' && e.key !== ' ') return;
+          if (e.target && e.target.tagName === 'TABLE') {
+            e.preventDefault();
+            openModal(e.target);
+          }
+        });
+
+        modal.addEventListener('click', function (e) {
+          if (e.target === modal) { closeModal(); return; }
+          var zb = e.target.closest ? e.target.closest('[data-tip-zoom]') : null;
+          if (zb) {
+            var dir = parseInt(zb.getAttribute('data-tip-zoom'), 10);
+            zoomIndex = Math.max(0, Math.min(zoomSteps.length - 1, zoomIndex + dir));
+            applyZoom();
+            return;
+          }
+          if (e.target.closest && e.target.closest('.tip-table-modal-close')) closeModal();
+        });
+
+        document.addEventListener('keydown', function (e) {
+          if (e.key === 'Escape' && !modal.hidden) {
+            e.preventDefault();
+            closeModal();
+          }
+        });
+
+        function onViewportChange() {
+          if (!isMobile()) closeModal();
+          decorateTables();
+        }
+
+        if (mq) {
+          if (mq.addEventListener) mq.addEventListener('change', onViewportChange);
+          else if (mq.addListener) mq.addListener(onViewportChange);
+        } else {
+          window.addEventListener('resize', onViewportChange);
+        }
+      }
+
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', initTipTableZoom);
+      } else {
+        initTipTableZoom();
+      }
+    })();
+  
   </script>
   <script src="/font-ctrl.js"></script>
 </body>

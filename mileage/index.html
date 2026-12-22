@@ -21,721 +21,826 @@
   <meta name="twitter:title" content="아시아나·대한항공 마일리지 12/16 마감 체크리스트" />
   <meta name="twitter:description" content="12월 17일 통합, 마일리지는 사라지지 않습니다. 12월 16일(수)에 진짜 닫히는 5가지와 전환 비율(탑승 1:1·제휴 0.82)." />
   <meta name="twitter:image" content="https://honeytipbox.github.io/og/og-mileage.png" />
+  
   <style>
+    /* ════════════════════════════════════════════════════════════════
+       꿀팁저장소 웹가이드 v3 "다이어트" 공통 모듈
+       — hidden-money 시범 적용. 24개 가이드 일괄 적용용으로 모듈화.
+       ▶ 가이드별 교체 항목: :root 색상 토큰(강조색 등)과 본문 콘텐츠뿐.
+       ▶ 목차
+         1) 디자인 토큰 (색 · 타입 · 간격)
+         2) 공통 줄맞춤 (왼쪽 정렬 · word-break:keep-all · 1.65 · pretty/balance)
+         3) 간격 규칙 (섹션 18px · 제목-본문 · 박스)
+         4) 표 규칙 (숫자·금액 열 오른쪽 정렬 = .num)
+         5) 버튼 모듈 (공식 사이트 2×2 그리드 · 전화 카드 2열)
+         6) 본문 컴포넌트 (섹션·박스·스텝·KPI·요약·체크리스트)
+         7) 반응형 (≤400px / ≤480px 표 스택) · font-ctrl 확대 보정
+         8) 표 돋보기(확대) 모달 — 모바일(≤767px) 전용 · 24개 가이드 공통
+       ════════════════════════════════════════════════════════════════ */
     :root {
+      /* ── 1) 색상 토큰 ── */
       --bg: #0f172a;
       --card: #1e293b;
       --card-soft: #26334a;
-      --border: #334155;
+      --border: #3b4a63;
       --text: #f8fafc;
-      --muted: #cbd5e1;
+      --muted: #d5dde7;
       --accent: #facc15;
       --green: #22c55e;
-      --red: #fb7185;
       --blue: #38bdf8;
+      --mint: #72f5b8;
+      --red: #fb7185;
+
+      /* ── 1) [v3 공통] 타입 토큰 ── */
+      --fs-body: 21px;        /* 본문 기본 (≤400px: 20px) */
+      --lh-body: 1.65;        /* 본문 행간 — 전 가이드 공통 */
+      --lh-title: 1.38;       /* 제목 행간 */
+      --lh-tight: 1.45;       /* 카드·목록 행간 */
+
+      /* ── 1) [v3 공통] 간격 토큰 ── */
+      --gap-section: 18px;    /* 섹션 사이 간격 (고정) */
+      --gap-title: 12px;      /* 섹션 제목 → 바로 아래 본문 */
+      --gap-sub-top: 22px;    /* 소제목(h3) 위 간격 */
+      --gap-sub-bottom: 10px; /* 소제목(h3) 아래 간격 */
+      --gap-box: 14px;        /* 문단·표·박스 사이 간격 */
+      --gap-item: 10px;       /* 카드·행 목록 사이 간격 */
+      --pad-section: 22px 19px;
+      --radius: 18px;
+      --radius-sm: 13px;
+      --radius-xs: 9px;
     }
+
     * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { -webkit-text-size-adjust: 100%; }
     body {
       font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", "Noto Sans KR", sans-serif;
       background: var(--bg);
       color: var(--text);
-      line-height: 1.72;
+      font-size: var(--fs-body);
+      line-height: var(--lh-body);
       padding: 26px 16px 60px;
       -webkit-font-smoothing: antialiased;
-      font-size: 21px;
       word-break: keep-all;
       overflow-wrap: break-word;
     }
-    .wrap { max-width: 560px; margin: 0 auto; }
+    .wrap { max-width: 560px; margin: 0 auto; text-align: left; }
 
-    .top-bar {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      margin-bottom: 14px;
-      flex-wrap: wrap;
-      row-gap: 8px;
-    }
-    .brand {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      background: rgba(250, 204, 21, 0.14);
-      border: 1px solid rgba(250, 204, 21, 0.35);
-      color: var(--accent);
-      font-size: 17px;
-      font-weight: 700;
-      padding: 8px 15px;
-      border-radius: 999px;
-    }
-    .back-link {
-      font-size: 17px;
-      font-weight: 700;
-      color: var(--muted);
-      text-decoration: none;
-      white-space: nowrap;
-      border: 1px solid var(--border);
-      border-radius: 999px;
-      padding: 8px 15px;
-    }
-    .back-link:active { background: var(--card-soft); }
-
-    h1 {
-      font-size: clamp(30px, 7.5vw, 36px);
-      font-weight: 800;
-      line-height: 1.34;
-      letter-spacing: -0.02em;
-      margin-bottom: 16px;
-    }
-    h1 span { color: var(--accent); }
-    .lead {
-      font-size: 21px;
-      color: var(--muted);
-      margin-bottom: 20px;
-      line-height: 1.72;
+    /* ── 2) [v3 공통] 줄맞춤 규칙 ────────────────────────────────────
+       모든 본문 왼쪽 정렬 · 어절 단위 줄바꿈(keep-all) · 행간 1.65
+       문단은 text-wrap:pretty, 제목은 text-wrap:balance */
+    .wrap p, .wrap li, .wrap td, .wrap th, .wrap .sum-meta, .wrap .cap,
+    .wrap .check-text strong, .wrap .check-text span, .wrap .tel-org,
+    .wrap .site-name, .wrap .site-host {
       word-break: keep-all;
+      line-height: var(--lh-body);
+      text-wrap: pretty;
     }
-    .lead b { color: var(--text); }
-
-    /* 핵심 요약 배너 */
-    .hero-stat {
-      background: linear-gradient(135deg, #1e293b 0%, #172554 100%);
-      border: 1px solid #3b82f6;
-      border-radius: 18px;
-      padding: 22px 20px;
-      margin-bottom: 22px;
-    }
-    .hero-stat .label {
-      font-size: 18px;
-      color: var(--blue);
-      font-weight: 800;
-      margin-bottom: 9px;
-      letter-spacing: 0.01em;
-    }
-    .hero-stat .big {
-      font-size: clamp(26px, 7.6vw, 32px);
-      font-weight: 800;
-      color: #fff;
-      line-height: 1.42;
-      margin-bottom: 12px;
-      word-break: keep-all;
-    }
-    .hero-stat .big em { font-style: normal; color: var(--accent); }
-    .hero-stat .sub {
-      font-size: 20px;
-      color: var(--muted);
-      line-height: 1.7;
-    }
-    .hero-stat .sub b { color: #fff; }
-
-    .rate-box {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px;
-      margin-top: 16px;
-    }
-    .rate-cell {
-      background: rgba(15, 23, 42, 0.55);
-      border: 1px solid #2f4a72;
-      border-radius: 13px;
-      padding: 16px 16px;
-    }
-    .rate-cell .who {
-      font-size: 17px;
-      font-weight: 800;
-      color: var(--blue);
-      margin-bottom: 4px;
-    }
-    .rate-cell .val {
-      font-size: 28px;
-      font-weight: 900;
-      line-height: 1.2;
-      color: #fff;
-      letter-spacing: -0.01em;
-    }
-    .rate-cell .val.down { color: var(--accent); }
-    .rate-cell .note {
-      font-size: 18px;
-      color: var(--muted);
-      margin-top: 6px;
-      word-break: keep-all;
-      line-height: 1.55;
-    }
-
-    .section {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 18px;
-      padding: 22px 19px;
-      margin-bottom: 18px;
-    }
-    .sec-title {
-      font-size: 26px;
-      font-weight: 800;
-      margin-bottom: 12px;
-      display: flex;
-      align-items: flex-start;
-      gap: 10px;
-      line-height: 1.38;
-    }
-    .sec-num {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      width: 34px;
-      height: 34px;
-      border-radius: 9px;
-      background: var(--accent);
-      color: #0f172a;
-      font-size: 19px;
-      font-weight: 900;
-      flex-shrink: 0;
-      margin-top: 3px;
-    }
-    .sec-sub {
-      font-size: 20px;
-      color: var(--muted);
-      margin-bottom: 16px;
-      line-height: 1.68;
-    }
-
-    /* 체크리스트 */
-    .check-item {
-      display: flex;
-      align-items: flex-start;
-      gap: 14px;
-      padding: 16px;
-      border-radius: 13px;
-      background: var(--card-soft);
-      border: 1px solid var(--border);
-      margin-bottom: 10px;
-      cursor: pointer;
-      transition: all 0.15s ease;
-    }
-    .check-item:last-child { margin-bottom: 0; }
-    .check-item.done {
-      border-color: var(--green);
-      background: rgba(34, 197, 94, 0.12);
-    }
-    .check-box {
-      width: 30px;
-      height: 30px;
-      border-radius: 8px;
-      border: 2px solid var(--accent);
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      font-weight: 900;
-      font-size: 18px;
-      color: #0f172a;
-      flex-shrink: 0;
-      margin-top: 3px;
-    }
-    .check-item.done .check-box {
-      background: var(--green);
-      border-color: var(--green);
-      color: #052e16;
-    }
-    .check-text strong {
-      display: block;
-      font-size: 21px;
-      font-weight: 800;
-      margin-bottom: 4px;
-      line-height: 1.5;
-      word-break: keep-all;
-    }
-    .check-text span {
-      display: block;
-      font-size: 20px;
-      color: var(--muted);
-      line-height: 1.62;
-      word-break: keep-all;
-    }
-    .check-text span b { color: var(--text); }
-    .check-text span i {
-      font-style: normal;
-      color: var(--accent);
-      font-weight: 800;
-    }
-
-    .tip-note {
-      margin-top: 14px;
-      font-size: 20px;
-      color: var(--text);
-      line-height: 1.7;
-      background: rgba(56, 189, 248, 0.09);
-      border: 1px solid rgba(56, 189, 248, 0.42);
-      border-radius: 14px;
-      padding: 16px 16px;
-      word-break: keep-all;
-    }
-    .tip-note strong { color: var(--blue); }
-
-    /* 유지 / 바뀜 비교 */
-    .compare {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 10px;
-      margin-top: 4px;
-    }
-    .cmp-box {
-      border-radius: 13px;
-      padding: 16px;
-      border: 1px solid var(--border);
-      background: var(--card-soft);
-    }
-    .cmp-box.ok { border-color: rgba(34, 197, 94, 0.55); }
-    .cmp-box.warn { border-color: rgba(250, 204, 21, 0.55); }
-    .cmp-tag {
-      font-size: 20px;
-      font-weight: 900;
-      margin-bottom: 10px;
-      line-height: 1.4;
-    }
-    .cmp-box.ok .cmp-tag { color: var(--green); }
-    .cmp-box.warn .cmp-tag { color: var(--accent); }
-    .cmp-box ul { list-style: none; display: flex; flex-direction: column; gap: 10px; }
-    .cmp-box li {
-      font-size: 19.5px;
-      color: var(--text);
-      line-height: 1.62;
-      padding-left: 17px;
-      position: relative;
-      word-break: keep-all;
-    }
-    .cmp-box li::before {
-      content: "•";
-      position: absolute;
-      left: 0;
-      color: var(--muted);
-      font-weight: 900;
-    }
-    .cmp-box li b { color: #fff; }
-
-    /* 전환 표 */
-    .conv-table {
-      width: 100%;
-      border-collapse: collapse;
-      margin-top: 6px;
-    }
-    .conv-table th {
-      font-size: 18.5px;
-      font-weight: 800;
-      color: var(--blue);
-      text-align: left;
-      padding: 12px 8px;
-      border-bottom: 1px solid var(--border);
-      background: var(--card-soft);
-      word-break: keep-all;
-    }
-    .conv-table td {
-      font-size: 19.5px;
-      padding: 14px 8px;
-      border-bottom: 1px solid var(--border);
-      vertical-align: middle;
-      line-height: 1.55;
-      word-break: keep-all;
-    }
-    .conv-table tr:last-child td { border-bottom: none; }
-    .conv-table .route { font-weight: 800; }
-    .conv-table .ratio {
-      font-weight: 900;
-      color: var(--accent);
-      white-space: nowrap;
-      font-size: 19.5px;
-    }
-    .conv-table .won {
-      font-weight: 800;
-      color: #fff;
-      white-space: nowrap;
-      text-align: right;
-      font-size: 19.5px;
-    }
-    .conv-table th:last-child { text-align: right; }
-
-    .warn-note {
-      margin-top: 14px;
-      font-size: 20px;
-      color: var(--text);
-      line-height: 1.7;
-      background: rgba(251, 113, 133, 0.10);
-      border: 1px solid rgba(251, 113, 133, 0.45);
-      border-radius: 14px;
-      padding: 16px 16px;
-      word-break: keep-all;
-    }
-    .warn-note strong { color: var(--red); }
-
-    /* 링크 */
-    .cta-btn {
-      display: block;
-      width: 100%;
-      text-align: center;
-      background: var(--accent);
-      color: #0f172a;
-      font-size: 19px;
-      font-weight: 800;
-      text-decoration: none;
-      padding: 13px 15px;
-      border-radius: 12px;
-      margin-top: 10px;
-      box-shadow: 0 8px 20px rgba(250, 204, 21, 0.22);
-      line-height: 1.4;
-    }
-    .cta-btn:active { transform: scale(0.99); }
-    .cta-sub {
-      margin-top: 12px;
-      font-size: 18px;
-      color: #94a3b8;
-      text-align: center;
-      line-height: 1.65;
-    }
-
-    .link-list { display: flex; flex-direction: column; gap: 10px; margin-top: 16px; }
-    .link-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      text-decoration: none;
-      color: var(--text);
-      background: var(--card-soft);
-      border: 1px solid var(--border);
-      border-radius: 13px;
-      padding: 16px 17px;
-    }
-    .link-row:active { background: #2d3c55; }
-    .link-row .lt { font-size: 20px; font-weight: 800; line-height: 1.5; }
-    .link-row .lt small { display: block; font-size: 17px; color: #94a3b8; font-weight: 600; margin-top: 2px; }
-    .link-row .arrow { color: var(--accent); font-weight: 900; font-size: 20px; flex-shrink: 0; }
-
-    .social-row {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px;
-      margin-top: 22px;
-    }
-    .social-btn {
-      display: block;
-      text-align: center;
-      padding: 16px 10px;
-      border-radius: 13px;
-      background: var(--card);
-      border: 1px solid var(--border);
-      color: var(--text);
-      font-size: 17px;
-      font-weight: 700;
-      text-decoration: none;
-    }
-    .social-btn:active { background: var(--card-soft); }
-
-    .footnote {
-      margin-top: 24px;
-      font-size: 17.5px;
-      color: #b9c5d4;
-      line-height: 1.7;
-    }
-  
-    /* 제목·버튼이 한 낱말만 다음 줄로 떨어지지 않게 줄을 고르게 나눔 */
-    h1, .hero-stat .big, .hero .big, .stat-big .num, .stat-big .desc, .cond-text strong,
-    .range-item strong, .time-text strong, .check-text strong, .step-t strong, .cta-btn,
-    .cta-card .cta-title, .info-pill, .dday-pill, .prompt-label, .use-item .nm, .rate-cell .val,
-    .site-name, .fix-txt b, .ex-cell .chg, .guide-card h2, .result .rvalue, .cmp-tag {
+    .wrap h1, .wrap h2, .wrap h3, .wrap .sec-title, .wrap .sub-h {
       text-wrap: balance;
-      word-break: keep-all;
     }
 
-    /* 좁은 화면: 전환 비율 카드를 한 줄에 하나씩, 표 칸 여백 축소 */
-    html { -webkit-text-size-adjust: 100%; }
-    /* 좁은 화면: 전환 비율 카드를 한 줄에 하나씩, 표 칸 여백만 조정 (글자 크기는 그대로) */
-    @media (max-width: 430px) {
-      .rate-box { grid-template-columns: 1fr; }
-      .conv-table th, .conv-table td { padding-left: 4px; padding-right: 4px; }
+    /* 상단 링크 */
+    .hub-top {
+      display: flex; width: fit-content; align-items: center; gap: 6px;
+      background: var(--card-soft); border: 1px solid var(--border);
+      color: var(--muted); font-size: 18px; font-weight: 800; text-decoration: none;
+      padding: 10px 16px; border-radius: 999px; margin-bottom: 16px;
+    }
+    .hub-top:active { background: #33425c; }
+    h1 { font-size: clamp(32px, 8.8vw, 40px); font-weight: 800; line-height: 1.34; letter-spacing: -0.02em; margin-bottom: 14px; }
+    h1 span { color: var(--accent); }
+    .lead { font-size: 21px; color: var(--muted); margin-bottom: 18px; }
+    .lead strong { color: #fff; }
+
+    .dday-pill {
+      display: inline-flex; align-items: center; gap: 9px;
+      background: rgba(250, 204, 21, 0.13); border: 1px solid rgba(250, 204, 21, 0.5);
+      color: #fef9c3; font-size: 19px; font-weight: 800; line-height: 1.4;
+      padding: 10px 17px; border-radius: 999px; margin-bottom: 18px;
+    }
+    .dday-pill .dot {
+      width: 9px; height: 9px; border-radius: 50%;
+      background: var(--accent); box-shadow: 0 0 0 4px rgba(250, 204, 21, 0.2); flex-shrink: 0;
     }
 
+    /* 30초 요약 (hero-stat) */
+    .hero-stat {
+      background: linear-gradient(135deg, #1e293b 0%, #3b2a0e 100%);
+      border: 2px solid var(--accent); border-radius: var(--radius);
+      padding: 20px 18px; margin-bottom: var(--gap-section);
+    }
+    .hero-stat .label { font-size: 19px; color: var(--accent); font-weight: 900; margin-bottom: 10px; letter-spacing: 0.01em; }
+    .sum-list { display: flex; flex-direction: column; gap: var(--gap-item); }
 
+    /* ── 3) [v3 공통] 간격 규칙 ──────────────────────────────────── */
+    .section {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: var(--pad-section);
+      margin-bottom: var(--gap-section);
+    }
+    h2.sec-title {
+      font-size: 25px; font-weight: 800; line-height: var(--lh-title);
+      margin: 0 0 var(--gap-title); display: flex; align-items: flex-start; gap: 10px;
+    }
+    h2.sec-title + p.sec-sub { margin-top: 0; }
+    .sec-title .badge {
+      display: inline-flex; align-items: center; justify-content: center; min-width: 35px; height: 35px;
+      border-radius: var(--radius-xs); background: var(--accent); color: #0f172a; font-size: 19px; font-weight: 900; flex-shrink: 0; margin-top: 3px;
+    }
+    .sec-sub { font-size: 20px; color: var(--muted); margin: 0 0 var(--gap-box); }
+    .sec-sub strong { color: #fff; }
+    p { font-size: inherit; }
+
+    h3.sub-h {
+      font-size: 22px; font-weight: 800; color: #fff;
+      margin: var(--gap-sub-top) 0 var(--gap-sub-bottom);
+      line-height: var(--lh-title); display: flex; align-items: flex-start; gap: 9px;
+    }
+    .sub-h::before { content: ""; width: 5px; height: 21px; border-radius: 2px; background: var(--accent); flex-shrink: 0; margin-top: 8px; }
+
+    /* ── 6) 본문 컴포넌트 ── */
+    .sum-item {
+      background: var(--card-soft); border: 1px solid var(--border);
+      border-radius: var(--radius-sm); padding: 14px 14px;
+      display: flex; align-items: flex-start; gap: 10px;
+    }
+    .sum-num {
+      font-size: 19px; font-weight: 900; color: #0f172a; background: var(--accent);
+      border-radius: 7px; padding: 2px 9px; flex-shrink: 0; margin-top: 2px; line-height: 1.4;
+    }
+    .sum-body { min-width: 0; }
+    .sum-name { font-size: 21px; font-weight: 800; color: #fff; line-height: var(--lh-tight); margin-bottom: 3px; }
+    .sum-money { font-size: 24px; font-weight: 900; color: var(--accent); line-height: 1.35; }
+    .sum-meta { font-size: 19px; color: var(--muted); }
+    .sum-meta b { color: #fff; }
+
+    ul.bullets { list-style: none; display: flex; flex-direction: column; gap: 9px; }
+    ul.bullets li { font-size: 20px; padding-left: 20px; position: relative; }
+    ul.bullets li::before { content: "•"; color: var(--accent); font-weight: 900; position: absolute; left: 0; top: 0; }
+    ul.bullets strong { color: #fff; }
+
+    ol.steps { list-style: none; counter-reset: st; display: flex; flex-direction: column; gap: 9px; margin-bottom: var(--gap-box); }
+    ol.steps li { counter-increment: st; position: relative; padding-left: 43px; font-size: 20px; }
+    ol.steps li::before {
+      content: counter(st); position: absolute; left: 0; top: 2px;
+      width: 30px; height: 30px; border-radius: 8px;
+      background: rgba(250, 204, 21, 0.16); border: 1px solid rgba(250, 204, 21, 0.5);
+      color: var(--accent); font-size: 17px; font-weight: 900;
+      display: flex; align-items: center; justify-content: center;
+      line-height: 1;
+    }
+    ol.steps li strong { color: #fff; }
+
+    .kpi { background: var(--card-soft); border: 1px solid var(--border); border-radius: 14px; padding: 16px 15px; margin-bottom: var(--gap-box); }
+    .kpi .num { font-size: 31px; font-weight: 900; color: var(--accent); line-height: 1.3; letter-spacing: -0.02em; margin-bottom: 8px; text-wrap: balance; }
+    .kpi .num small { display: block; font-size: 21px; font-weight: 800; color: var(--text); margin: 4px 0 0 0; letter-spacing: 0; line-height: 1.4; }
+    .kpi .cap { font-size: 20px; color: var(--muted); font-weight: 600; }
+    .kpi .cap strong { color: #fff; }
+
+    /* ── 4) [v3 공통] 표 규칙 ───────────────────────────────────────
+       · 표 숫자·금액·시간 열은 th.num / td.num 으로 오른쪽 정렬(모바일 스택 시 왼쪽)
+       · 모바일(≤480px)에서는 .stack 표가 제목 위·내용 아래 카드형 행으로 쌓임 */
+    .tbl-wrap { overflow-x: auto; margin: 0 -4px var(--gap-box); }
+    table.tbl { width: 100%; border-collapse: collapse; font-size: 19px; }
+    table.tbl th, table.tbl td { padding: 12px 7px; border-bottom: 1px solid var(--border); text-align: left; vertical-align: top; }
+    table.tbl th { font-size: 18.5px; font-weight: 800; color: var(--muted); background: var(--card-soft); }
+    table.tbl td:first-child, table.tbl th:first-child { padding-left: 9px; padding-right: 4px; }
+    table.tbl th.num, table.tbl td.num { text-align: right; font-variant-numeric: tabular-nums; }
+    table.tbl td b { color: #fff; }
+    table.tbl td .gold { color: var(--accent); font-weight: 800; }
+    table.tbl td .cy { color: var(--blue); font-weight: 800; }
+    table.tbl td .kill { color: #fecdd3; font-weight: 800; }
+    table.tbl td .live { color: #86efac; font-weight: 800; }
+    table.tbl small { font-size: 17px; color: var(--muted); font-weight: 600; line-height: 1.5; display: inline-block; }
+    table.tbl tr:last-child td { border-bottom: none; }
     .nw { white-space: nowrap; }
+    .tbl-note { font-size: 18px; color: #b9c5d4; margin-top: 10px; }
 
-    /* ── 모바일(≤480px): 설명이 긴 2열 표는 제목 위·설명 아래 카드형 행으로 쌓는다 ── */
+    .warn-box { margin-top: var(--gap-box); background: rgba(251, 113, 133, 0.12); border: 1px solid rgba(251, 113, 133, 0.5); border-radius: 14px; padding: 16px 16px; font-size: 20px; }
+    .warn-box strong { color: #fecdd3; }
+    .amber-box { margin-top: var(--gap-box); background: rgba(250, 204, 21, 0.1); border: 1px solid rgba(250, 204, 21, 0.55); border-radius: 14px; padding: 16px 16px; font-size: 20px; }
+    .amber-box strong { color: #fef08a; }
+    .ok-box { margin-top: var(--gap-box); background: rgba(56, 189, 248, 0.1); border: 1px solid rgba(56, 189, 248, 0.5); border-radius: 14px; padding: 16px 16px; font-size: 20px; }
+    .ok-box strong { color: #bae6fd; }
+
+    .tag-unknown {
+      display: inline-block; font-size: 17px; font-weight: 800; line-height: 1.4;
+      color: #fde68a; background: rgba(250, 204, 21, 0.14);
+      border: 1px dashed rgba(250, 204, 21, 0.7); border-radius: 7px;
+      padding: 0 8px; white-space: nowrap; vertical-align: baseline;
+      margin-right: 4px;
+    }
+    .tag-confirmed {
+      display: inline-block; font-size: 17px; font-weight: 800; line-height: 1.4;
+      color: #bbf7d0; background: rgba(34, 197, 94, 0.14);
+      border: 1px solid rgba(34, 197, 94, 0.55); border-radius: 7px;
+      padding: 0 8px; white-space: nowrap; vertical-align: baseline;
+      margin-right: 4px;
+    }
+
+    .check-item {
+      display: flex; align-items: flex-start; gap: 14px; padding: 15px; border-radius: var(--radius-sm);
+      background: var(--card-soft); border: 1px solid var(--border); margin-bottom: var(--gap-item); cursor: pointer;
+      transition: all 0.15s ease; -webkit-tap-highlight-color: transparent;
+    }
+    .check-item:last-of-type { margin-bottom: 0; }
+    .check-item.done { border-color: var(--green); background: rgba(34, 197, 94, 0.12); }
+    .check-box {
+      width: 30px; height: 30px; border-radius: 8px; border: 2px solid var(--accent);
+      display: inline-flex; align-items: center; justify-content: center; font-weight: 900;
+      font-size: 18px; color: #0f172a; flex-shrink: 0; margin-top: 3px;
+    }
+    .check-item.done .check-box { background: var(--green); border-color: var(--green); color: #052e16; }
+    .check-text { min-width: 0; }
+    .check-text strong { display: block; font-size: 20px; margin-bottom: 3px; }
+    .check-text span { font-size: 18.5px; color: var(--muted); display: block; }
+    .check-text span b { color: var(--text); }
+
+    .cta-btn {
+      display: block; width: 100%; text-align: center; background: var(--accent); color: #0f172a;
+      font-size: 19px; font-weight: 900; text-decoration: none; padding: 13px 15px; border-radius: 12px; margin-top: 10px;
+    }
+    .cta-sub {
+      display: block; width: 100%; text-align: center; color: var(--text); font-size: 20px; font-weight: 800;
+      text-decoration: none; padding: 16px 18px; border-radius: 15px; margin-top: 10px; border: 1px solid var(--border);
+    }
+    .cta-btn:active { filter: brightness(0.94); }
+    .cta-sub:active { background: #33425c; }
+
+    /* ── 5) [v3 공통] 버튼 모듈 ─────────────────────────────────────
+       5-a) 공식 사이트 버튼 : 2열 그리드(2×2) · 진한 노란(#facc15) 버튼
+       5-b) 전화 문의처      : 2열 카드 (기관명 작게 위 · 번호 크게 아래) · 연노랑 재질(rgba(250,204,21,.12) 배경) 전화 카드
+       → 24개 가이드 공통. 가이드마다 항목만 교체해 그대로 재사용한다. */
+    .site-grid {
+      display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px; margin-bottom: var(--gap-box);
+    }
+    .site-btn {
+      box-sizing: border-box; word-break: keep-all; min-width: 0;
+      display: flex; flex-direction: column; align-items: flex-start; gap: 2px;
+      text-decoration: none; text-align: left;
+      background: var(--accent); color: #0f172a;
+      border: 1px solid var(--accent); border-radius: var(--radius-sm);
+      padding: 12px 13px;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .site-btn .site-ico { font-size: 20px; line-height: 1.25; }
+    .site-btn .site-name { font-size: var(--site-name-size, 19px); font-weight: 900; line-height: var(--lh-tight); }
+    .site-btn .site-host { font-size: var(--site-host-size, 15px); font-weight: 700; line-height: 1.35; color: #3f3206; overflow-wrap: anywhere; }
+    .site-btn:active { filter: brightness(0.94); }
+
+    .tel-grid {
+      display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px; margin-bottom: var(--gap-box);
+    }
+    .tel-card {
+      box-sizing: border-box; word-break: keep-all; min-width: 0;
+      display: flex; flex-direction: column; justify-content: center; gap: 3px;
+      text-decoration: none; text-align: left;
+      background: rgba(250, 204, 21, 0.12); border: 1px solid rgba(250, 204, 21, 0.4);
+      border-radius: var(--radius-sm); padding: 12px 13px;
+      -webkit-tap-highlight-color: transparent;
+      transition: background-color 0.15s ease, border-color 0.15s ease, filter 0.1s ease;
+    }
+    @media (hover: hover) {
+      .tel-card:hover { background: rgba(250,204,21,.18); border-color: rgba(250,204,21,.55); }
+    }
+    .tel-card:active { background: rgba(250,204,21,.24); border-color: var(--accent); }
+    .tel-card:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+    .tel-org { font-size: var(--tel-org-size, 16px); font-weight: 700; color: var(--muted); line-height: 1.35; }
+    .tel-num {
+      font-size: var(--tel-num-size, 22px); font-weight: 900; color: var(--accent);
+      line-height: 1.25; letter-spacing: -0.01em; white-space: nowrap; font-variant-numeric: tabular-nums;
+    }
+
+    /* 버튼 모듈 크기 변수: 기본(390~400px) → font-ctrl 모드별 보정 */
+    .wrap {
+      --site-name-size: 18.5px;
+      --site-host-size: 14.5px;
+      --tel-org-size: 15.5px;
+      --tel-num-size: 21px;
+    }
+    html[data-htb-font="md"] .wrap {
+      --site-name-size: 17.5px;
+      --site-host-size: 14px;
+      --tel-org-size: 15px;
+      --tel-num-size: 19px;
+    }
+    html[data-htb-font="lg"] .wrap {
+      --site-name-size: 15.5px;
+      --site-host-size: 13px;
+      --tel-org-size: 14px;
+      --tel-num-size: 16.5px;
+    }
+    html[data-htb-font="md"] .wrap .site-btn,
+    html[data-htb-font="lg"] .wrap .site-btn,
+    html[data-htb-font="md"] .wrap .tel-card,
+    html[data-htb-font="lg"] .wrap .tel-card { padding: 11px 10px; }
+
+    .social-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 14px; }
+    .social-btn {
+      display: block; text-align: center; padding: 13px 4px; border-radius: 13px; background: var(--card);
+      border: 1px solid var(--border); color: var(--text); font-size: 17px; font-weight: 800; text-decoration: none; line-height: 1.35;
+      min-width: 0;
+    }
+    .social-btn em { display: block; font-style: normal; font-size: 17px; letter-spacing: -0.01em; color: #b9c5d4; font-weight: 500; margin-top: 3px; overflow-wrap: normal; }
+    .footnote { margin-top: 24px; font-size: 17.5px; color: #b9c5d4; }
+
+    /* ── 7) 반응형 ── */
+    @media (max-width: 400px) {
+      body { padding: 22px 13px 52px; font-size: 20px; }
+      .lead { font-size: 20px; }
+      .hero-stat { padding: 18px 15px; }
+      .kpi { padding: 15px 14px; }
+      .kpi .num { font-size: 29px; }
+      .section { padding: 20px 15px; }
+      h2.sec-title { font-size: 24px; }
+      h3.sub-h { font-size: 21px; }
+      .sum-name { font-size: 20px; }
+      .sum-meta { font-size: 18.5px; }
+      table.tbl { font-size: 18.5px; }
+      table.tbl th { font-size: 18px; }
+      .wrap {
+        --site-name-size: 18px;
+        --site-host-size: 14px;
+        --tel-org-size: 15px;
+        --tel-num-size: 20px;
+      }
+      html[data-htb-font="md"] .wrap {
+        --site-name-size: 17px;
+        --site-host-size: 13.5px;
+        --tel-org-size: 14.5px;
+        --tel-num-size: 18.5px;
+      }
+      html[data-htb-font="lg"] .wrap {
+        --site-name-size: 15.5px;
+        --site-host-size: 13px;
+        --tel-org-size: 13.5px;
+        --tel-num-size: 16.5px;
+      }
+    }
+
+    /* ── 모바일(≤480px): 설명이 긴 표는 제목 위·내용 아래 카드형 행으로 쌓는다 ── */
     @media (max-width: 480px) {
       table.tbl.stack, table.tbl.stack tbody, table.tbl.stack tr, table.tbl.stack td { display: block; width: 100%; }
       table.tbl.stack thead { display: none; }
-      table.tbl.stack { border-collapse: separate; font-size: 20px; margin-bottom: 4px; }
+      table.tbl.stack { border-collapse: separate; font-size: 20px; }
       table.tbl.stack tr {
         background: var(--card-soft); border: 1px solid var(--border); border-radius: 13px;
-        padding: 14px 15px 15px; margin-bottom: 10px;
+        padding: 13px 15px 14px; margin-bottom: 10px;
       }
       table.tbl.stack tr:last-child { margin-bottom: 0; }
-      table.tbl.stack td { border: 0; padding: 0; min-width: 0; text-align: left; line-height: 1.6; }
-      table.tbl.stack td:first-child { font-size: 20px; font-weight: 800; line-height: 1.42; margin-bottom: 4px; color: var(--accent); }
+      table.tbl.stack td { border: 0; padding: 0; min-width: 0; font-size: 20px; text-align: left; }
+      table.tbl.stack td.num { text-align: left; }
+      table.tbl.stack td:first-child { font-size: 20px; font-weight: 800; line-height: 1.42; margin-bottom: 3px; padding-left: 0; }
       table.tbl.stack td:first-child b { color: var(--accent); }
       table.tbl.stack td:last-child { color: var(--muted); }
       table.tbl.stack td b { color: #fff; }
-      table.tbl.stack td.gold { color: var(--accent); font-weight: 800; }
-      table.tbl.stack td.cy { color: var(--blue); font-weight: 800; }
-      table.tbl.stack tr.hi td { color: var(--accent); font-weight: 800; }
-      table.tbl.stack td.amt { color: var(--accent); }
+      table.tbl.stack td .gold { color: var(--accent); }
+      table.tbl.stack td .cy { color: var(--blue); }
+      table.tbl.stack td .live { color: #86efac; }
+      table.tbl.stack td .kill { color: #fecdd3; }
+
+      /* 짧은 2열 표(.stack.oneline): 카드 안에서 '항목 — 값'을 한 줄에 이어 붙인다.
+         긴 설명·복수 열 비교표·전화 문의처 6행 표는 기존 stack 카드형 그대로 둔다. */
+      table.tbl.stack.oneline tr { display: block; }
+      table.tbl.stack.oneline td { display: inline; width: auto; margin-bottom: 0; }
+      table.tbl.stack.oneline td:first-child { margin-bottom: 0; }
+      table.tbl.stack.oneline td:last-child::before {
+        content: " —\00a0"; color: #94a3b8; font-weight: 500;
+        /* 앞 공백에서만 줄바꿈 — 줄 끝에 '—'가 홀로 남지 않고 값과 붙어 다음 줄로 간다 */
+      }
+      table.tbl.stack.oneline td br { display: none; }
+      table.tbl.stack.oneline td:last-child b { white-space: nowrap; } /* 값("다음 영업일 입금" 등)은 중간에서 쪼개지지 않게 */
+      table.tbl.stack.oneline td small { display: block; margin-top: 2px; }
+      /* 크게(lg=1.30)에서도 '항목 — 값'이 한 줄에 들어오도록 좁은 폭만큼 글자를 완만하게 줄이고 좌우 여백을 줄인다 */
+      html[data-htb-font="lg"] .wrap table.tbl.stack.oneline tr { padding-left: 11px; padding-right: 11px; }
+      html[data-htb-font="lg"] .wrap table.tbl.stack.oneline td { font-size: 17px; }
+      html[data-htb-font="lg"] .wrap table.tbl.stack.oneline td small { font-size: 15.5px; }
     }
 
-    /* 아주 좁은 화면(≤340px): 좌우 여백만 줄여 본문 폭을 확보한다 (글자 크기는 그대로) */
-    @media (max-width: 340px) {
-      body { padding-left: 12px; padding-right: 12px; }
+    /* font-ctrl 확대(lg)에서 nowrap 해제 · 리드 2줄 유지 보정 */
+    html[data-htb-font="lg"] .wrap .nw { white-space: normal; }
+    html[data-htb-font="lg"] .wrap .lead { font-size: 19px; }
 
+    /* ── 8) [v3 공통] 표 돋보기(확대) 모달 ─────────────────────────────
+       · 모바일(≤767px): 표 위에 힌트가 보이고, 표를 누르면 원본 표를 모달로 크게 본다.
+       · 클래스: .tip-table-hint / .tip-table-modal / .tip-table-modal-card /
+         -head / -title / -tools / -zoom / -close / -body
+       · 배율: A− / A+ 로 1 → 1.25 → 1.5 → 1.8배 (body 의 --tip-zoom 변수)
+       · 24개 가이드 공통 블록 — 그대로 복사해 쓰고, 색은 :root 토큰을 따른다. */
+    .tip-table-hint { display: none; }
+    @media screen and (max-width: 767px) {
+      .tip-table-hint {
+        display: block; margin: 0 0 8px; padding-left: 2px;
+        color: #cbd5e1; font-size: 16px; font-weight: 700; line-height: 1.4; letter-spacing: -0.01em;
+      }
+      .wrap table.tbl { cursor: zoom-in; }
+      .wrap table.tbl:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
     }
 
-</style>
+    .tip-table-modal {
+      position: fixed; inset: 0; z-index: 100000;
+      display: flex; align-items: center; justify-content: center;
+      box-sizing: border-box; padding: 12px;
+      background: rgba(2, 6, 23, 0.86);
+      -webkit-backdrop-filter: blur(3px); backdrop-filter: blur(3px);
+      font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", "Noto Sans KR", sans-serif;
+    }
+    .tip-table-modal[hidden] { display: none; }
+    .tip-table-modal *, .tip-table-modal *::before, .tip-table-modal *::after { box-sizing: border-box; }
+    .tip-table-modal-card {
+      display: flex; flex-direction: column; width: 100%; max-width: 920px;
+      max-height: calc(100vh - 24px); max-height: calc(100dvh - 24px);
+      overflow: hidden; background: var(--card);
+      border: 1px solid var(--border); border-radius: 16px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+    }
+    .tip-table-modal-head {
+      display: flex; align-items: center; justify-content: space-between; flex: 0 0 auto; gap: 8px;
+      padding: 10px 12px 10px 14px; background: #0f172a; color: #fff; border-bottom: 1px solid var(--border);
+    }
+    .tip-table-modal-title { font-size: 17px; font-weight: 800; line-height: 1.3; letter-spacing: -0.01em; white-space: nowrap; }
+    .tip-table-modal-tools { display: flex; align-items: center; gap: 6px; }
+    .tip-table-modal-tools button { font-family: inherit; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+    .tip-table-modal-zoom {
+      min-width: 44px; height: 38px; padding: 0 10px;
+      border: 1px solid rgba(255, 255, 255, 0.35); border-radius: 999px;
+      background: rgba(255, 255, 255, 0.08); color: #fff; font-size: 16px; font-weight: 800; line-height: 1;
+    }
+    .tip-table-modal-zoom[disabled] { opacity: 0.35; }
+    .tip-table-modal-close {
+      height: 38px; padding: 0 14px; border: 0; border-radius: 999px;
+      background: var(--accent); color: #111827; font-size: 15px; font-weight: 800; line-height: 1; white-space: nowrap;
+    }
+    .tip-table-modal-body {
+      flex: 1 1 auto; overflow: auto; -webkit-overflow-scrolling: touch; overscroll-behavior: contain;
+      padding: 14px 12px 20px; background: var(--bg);
+    }
+    .tip-table-modal-body table {
+      width: 100%; min-width: 100%; margin: 0 auto; border-collapse: collapse !important; table-layout: auto;
+      background: var(--card);
+    }
+    .tip-table-modal-body table col { width: auto !important; }
+    .tip-table-modal-body table th,
+    .tip-table-modal-body table td {
+      padding: calc(9px * var(--tip-zoom, 1)) 7px !important;
+      border: 1px solid var(--border) !important;
+      font-size: calc(16px * var(--tip-zoom, 1)) !important;
+      line-height: 1.5 !important; letter-spacing: -0.01em;
+      white-space: normal !important; word-break: keep-all; overflow-wrap: break-word;
+      vertical-align: top; text-align: left; background: transparent;
+    }
+    .tip-table-modal-body table th { background: var(--card-soft) !important; color: var(--muted) !important; font-weight: 800 !important; }
+    .tip-table-modal-body table td { color: var(--text) !important; }
+    .tip-table-modal-body table th.num,
+    .tip-table-modal-body table td.num { text-align: right; }
+    .tip-table-modal-body table small { font-size: calc(13px * var(--tip-zoom, 1)); color: var(--muted); font-weight: 600; line-height: 1.45; display: inline-block; }
+    body.tip-table-modal-open { overflow: hidden; }
+
+    @media screen and (max-width: 767px) {
+      .tip-table-modal { padding: 8px; }
+      .tip-table-modal-card { max-height: calc(100vh - 16px); max-height: calc(100dvh - 16px); border-radius: 14px; }
+      .tip-table-modal-head { padding: 9px 10px 9px 12px; }
+      .tip-table-modal-title { font-size: 16px; }
+      .tip-table-modal-body { padding: 12px 8px 18px; }
+    }
+  
+  </style>
 </head>
+
 <body>
   <div class="wrap">
-    <div class="top-bar">
-      <div class="brand">🍯 꿀팁저장소 · @honey.tipbox</div>
-      <a class="back-link" href="../">← 전체 가이드</a>
-    </div>
+    <a class="hub-top" href="https://honeytipbox.github.io/">← 꿀팁저장소 가이드 모음</a>
 
-    <h1>아시아나·대한항공<br/><span>마일리지 통합</span> 핵심 가이드</h1>
-    <p class="lead">
-      12월&nbsp;17일 통합인데, <b>마일리지가 사라지는 건 아닙니다.</b><br/>
-      진짜로 닫히는 건 <b>12월&nbsp;16일(수)</b>까지, 딱 5가지예요.
-    </p>
+    <h1>아시아나·대한항공<br/><span>마일리지 통합</span><br/>핵심 가이드</h1>
+    <p class="lead">진짜 마감은 <strong>12월 16일(수)</strong>, 딱 5가지</p>
+    <div class="dday-pill"><span class="dot"></span>12월 17일 통합 · 전환 신청은 12월 17일부터 10년간 (12월 16일 마감도, 강제 전환도 아닙니다)</div>
 
-    <!-- 핵심 요약 배너 -->
-    <div class="hero-stat">
-      <div class="label">✔ 먼저 이것만 아시면 됩니다</div>
-      <div class="big">
-        전환 신청은 <em>12월&nbsp;17일부터 10년간</em><br/>
-        12월&nbsp;16일 마감도, <em>강제 전환도 아닙니다</em>
-      </div>
-      <div class="sub">
-        이미 쌓아 둔 아시아나 마일리지는 17일 통합 때 <b>스카이패스 계정 안 별도 계좌로 자동 이관</b>되어
-        <b>10년간 잔액·유효기간 그대로</b> 보관됩니다. 그대로 두고 쓰셔도 됩니다. 바꾸고 싶을 때만 신청하세요.
-      </div>
-
-      <div class="rate-box">
-        <div class="rate-cell">
-          <div class="who">비행기 탑승 적립</div>
-          <div class="val">1 : 1</div>
-          <div class="note">1만 마일 → 1만 마일</div>
+    <div class="hero-stat" id="s0">
+      <div class="label">30초 요약</div>
+      <div class="sum-list">
+        <div class="sum-item">
+          <span class="sum-num">①</span>
+          <div class="sum-body">
+            <div class="sum-name">기존 아시아나 마일리지 — 스카이패스 계정 안 <b>별도 계좌</b>로 자동 이관</div>
+            <div class="sum-meta">잔액·유효기간 10년간 그대로 · 그대로 두고 써도 됩니다 · 전환은 바꾸고 싶을 때만 신청</div>
+          </div>
         </div>
-        <div class="rate-cell">
-          <div class="who">카드·제휴 적립</div>
-          <div class="val down">1 : 0.82</div>
-          <div class="note">1만 마일 → 8,200마일<br/>(18% 감소)</div>
+        <div class="sum-item">
+          <span class="sum-num">②</span>
+          <div class="sum-body">
+            <div class="sum-name">전환 비율 — 비행기 탑승 <b>1 : 1</b> · 카드·제휴 <b>1 : 0.82</b></div>
+            <div class="sum-meta">1만 마일 → 1만 마일 / 카드·제휴는 1만 마일 → 8,200마일(18% 감소)</div>
+          </div>
+        </div>
+        <div class="sum-item">
+          <span class="sum-num">③</span>
+          <div class="sum-body">
+            <div class="sum-name">진짜 마감은 12월 16일(수) — 사후·누락 적립·가족 합산, 카드 전환, 마일리지몰, 스타얼라이언스, 동의·계정 연결</div>
+            <div class="sum-meta">17일 이후 탑승·제휴카드 결제는 모두 스카이패스로 적립 (아시아나 제휴카드는 0.82배)</div>
+          </div>
         </div>
       </div>
     </div>
 
-    <!-- 섹션 1 -->
-    <div class="section">
-      <div class="sec-title"><span class="sec-num">1</span> 12월&nbsp;16일(수) 진짜 마감 5가지</div>
-      <div class="sec-sub">마감이 이른 순서대로 놓았습니다. 한 번 누르면 체크됩니다.</div>
+    <!-- 1 · 12월 16일(수) 진짜 마감 5가지 -->
+    <div class="section" id="s1">
+      <h2 class="sec-title"><span class="badge">1</span> 12월 16일(수) 진짜 마감 5가지</h2>
+      <p class="sec-sub">마감이 이른 순서대로 놓았습니다.</p>
+      <ol class="steps">
+        <li><strong>사후 적립 · 누락 적립 · 가족 합산 신청 — 12월 16일(수) 18:00</strong><br/>10월 16일~12월 16일 탑승분의 외항사 마일리지는 자동 적립이 안 돼서, 12월 16일(수) 18:00까지 사후 적립을 신청해야 받을 수 있습니다(탑승권·전자항공권 제출). 빠진 누락 적립과 가족 마일리지 합산 신청도 같은 시각에 끝나고, 온라인·오프라인 모두 해당됩니다. 12월 17일 이후 가족 합산은 대한항공 규정으로 다시 등록해야 합니다. 아시아나 공지에 17시로 적힌 곳도 있으니 오후 5시까지 끝내 두면 안전합니다.</li>
+        <li><strong>롯데·우리카드 포인트 → 아시아나 마일리지 전환 종료 — 12월 16일</strong><br/>롯데카드 에어마일은 <strong>12월 16일 18:00</strong>, 우리카드 우리WON꿀머니는 <strong>12월 16일</strong>에 아시아나 마일리지 전환을 끝냅니다. 같은 포인트를 대한항공(스카이패스)으로 바꾸는 건 계속 됩니다.</li>
+        <li><strong>아시아나 마일리지몰 — 12월 16일 23:00 마감</strong><br/>기프트샵·로고샵, OZ마일샵, 기내면세 마일리지몰이 12월 16일 23:00에 문을 닫습니다. 기준은 장바구니가 아니라 <strong>결제 완료 시점</strong>이에요. 기내면세는 그보다 하루 빠른 <strong>12월 15일(화) 11:00</strong> 주문 마감입니다.</li>
+        <li><strong>스타얼라이언스(외항사) 보너스 항공권 — 12월 16일까지 발권</strong><br/>아시아나 마일리지로 외항사 표를 새로 발권할 수 있는 마지막 날이 12월 16일입니다. 이날 23시 59분부로 스타얼라이언스를 탈퇴합니다. 탑승도 항공사별 일정 안에서만 가능하고, 이미 발권한 표도 탑승이 거절될 수 있어요. 첫 여정 출발 3일 전까지 발권을 마쳐야 합니다.</li>
+        <li><strong>개인정보 동의·거부 확인 + 사전 계정 연결</strong><br/>아시아나클럽에만 가입한 분은 스카이팀 개인정보 제3자 제공·국외 이전에 직접 동의해야 17일부터 마일리지를 적립·사용하고 우수회원 혜택을 받을 수 있습니다(미동의 시 제한). 반대로 이전을 거부하려면 <strong>12월 16일까지</strong> 아시아나클럽 서비스센터(1588-8180)에 알려야 하고, 이 경우 탈퇴 처리되며 남은 마일리지는 소멸합니다. 사전 계정 연결을 해 두면 통합일에 내 스카이패스 계정으로 아시아나 계정이 합쳐집니다.</li>
+      </ol>
+      <p class="tbl-note">※ 이미 스카이패스 회원이라면 ⑤의 제3자 제공 동의는 따로 하지 않아도 됩니다. 다만 계정이 제대로 연결됐는지는 한 번 확인해 두세요.</p>
+    </div>
 
-      <div class="check-item" onclick="toggleCheck(this)">
-        <div class="check-box"></div>
-        <div class="check-text">
-          <strong>① 사후 적립 · 누락 적립 · 가족 합산 신청</strong>
-          <span><b>10월&nbsp;16일~12월&nbsp;16일 탑승분</b>의 외항사 마일리지는 자동 적립이 안 돼서,
-          <i>12월&nbsp;16일(수) 18:00</i>까지 <b>사후 적립</b>을 신청해야 받을 수 있습니다(탑승권·전자항공권 제출).
-          빠진 <b>누락 적립</b>과 <b>가족 마일리지 합산</b> 신청도 같은 시각에 끝나고, 온라인·오프라인 모두 해당됩니다.<br/>
-          12월&nbsp;17일 이후 가족 합산은 대한항공 규정으로 다시 등록해야 합니다.
-          아시아나 공지에 17시로 적힌 곳도 있으니 오후 5시까지 끝내 두면 안전합니다.</span>
-        </div>
-      </div>
-
-      <div class="check-item" onclick="toggleCheck(this)">
-        <div class="check-box"></div>
-        <div class="check-text">
-          <strong>② 롯데·우리카드 포인트 → 아시아나 마일리지 전환 종료</strong>
-          <span>롯데카드 <b>에어마일</b>은 <i>12월&nbsp;16일 18:00</i>, 우리카드 <b>우리WON꿀머니</b>는 <i>12월&nbsp;16일</i>에
-          아시아나 마일리지 전환을 끝냅니다.<br/>
-          쌓아 둔 포인트를 아시아나 마일리지로 옮길 계획이라면 <b>16일 전에</b> 처리하세요.
-          같은 포인트를 대한항공(스카이패스)으로 바꾸는 건 계속 됩니다.</span>
-        </div>
-      </div>
-
-      <div class="check-item" onclick="toggleCheck(this)">
-        <div class="check-box"></div>
-        <div class="check-text">
-          <strong>③ 아시아나 마일리지몰 이용 마감</strong>
-          <span>기프트샵·로고샵, <b>OZ마일샵</b>, 기내면세 마일리지몰이 <i>12월&nbsp;16일 23:00</i>에 문을 닫습니다.
-          기준은 장바구니가 아니라 <b>결제 완료 시점</b>이에요.<br/>
-          기내면세는 그보다 하루 빠른 <b>12월&nbsp;15일(화) 11:00</b> 주문 마감입니다.</span>
-        </div>
-      </div>
-
-      <div class="check-item" onclick="toggleCheck(this)">
-        <div class="check-box"></div>
-        <div class="check-text">
-          <strong>④ 스타얼라이언스(외항사) 보너스 항공권</strong>
-          <span>아시아나 마일리지로 <b>외항사 표를 새로 발권</b>할 수 있는 마지막 날이 <i>12월&nbsp;16일</i>입니다.
-          이날 23시 59분부로 스타얼라이언스를 탈퇴합니다.<br/>
-          <b>탑승</b>도 항공사별 일정 안에서만 가능하고, 이미 발권한 표도 탑승이 거절될 수 있어요.
-          첫 여정 출발 <b>3일 전까지 발권</b>을 마쳐야 합니다.</span>
-        </div>
-      </div>
-
-      <div class="check-item" onclick="toggleCheck(this)">
-        <div class="check-box"></div>
-        <div class="check-text">
-          <strong>⑤ 개인정보 동의·거부 확인 + 사전 계정 연결</strong>
-          <span>아시아나클럽에만 가입한 분은 <b>스카이팀 개인정보 제3자 제공·국외 이전에 직접 동의</b>해야
-          17일부터 마일리지를 적립·사용하고 우수회원 혜택을 받을 수 있습니다(미동의 시 제한).<br/>
-          반대로 이전을 <b>거부</b>하려면 <i>12월&nbsp;16일까지</i> 아시아나클럽 서비스센터(<span class="nw">1588-8180</span>)에 알려야 하고,
-          이 경우 탈퇴 처리되며 남은 마일리지는 소멸합니다.<br/>
-          그리고 <b>사전 계정 연결</b>을 해 두면 통합일에 내 스카이패스 계정으로 아시아나 계정이 합쳐집니다.</span>
-        </div>
-      </div>
-
-      <div class="tip-note">
-        <strong>이미 스카이패스 회원이라면</strong> ⑤의 제3자 제공 동의는 따로 하지 않아도 됩니다.
-        다만 계정이 제대로 연결됐는지는 한 번 확인해 두세요.
+    <!-- 2 · 12월 17일 이후, 뭐가 달라지나 -->
+    <div class="section" id="s2">
+      <h2 class="sec-title"><span class="badge">2</span> 12월 17일 이후, 뭐가 달라지나</h2>
+      <p class="sec-sub">바뀌는 것보다 안 바뀌는 것이 많습니다.</p>
+      <ul class="bullets">
+        <li><strong>✅ 그대로 유지</strong> — 기존 아시아나 마일리지는 스카이패스 계정 안 별도 계좌로 자동 이관(잔액·유효기간은 10년간 그대로) · 공제(차감) 기준도 지금 그대로 · 그 마일리지로 대한항공 운항 전 노선 보너스 항공권·좌석 승급·캐시앤마일즈 사용 · 전환은 내가 신청할 때만(10년 안에 언제든)</li>
+        <li><strong>⚠️ 17일부터 달라지는 것</strong> — 12월 17일 이후 탑승·제휴카드 결제 건은 모두 스카이패스로 적립 · 아시아나 제휴카드로 결제해도 <strong>0.82배</strong>만 적립 · 스타얼라이언스 보너스 항공권은 새로 발권 불가(유효기간 내 환불만) · 아시아나 마일리지로는 대한항공 운항편에만 사용(다른 제휴 항공사 표는 불가)</li>
+      </ul>
+      <div class="ok-box">
+        <strong>정리하면</strong> — 12월 17일에 마일리지를 다 써야 하는 게 아닙니다. 외항사 표와 마일리지몰을 쓸 계획일 때만 16일이 마감이고, 나머지는 10년 동안 천천히 정하시면 됩니다.
       </div>
     </div>
 
-    <!-- 섹션 2 -->
-    <div class="section">
-      <div class="sec-title"><span class="sec-num">2</span> 12월&nbsp;17일 이후, 뭐가 달라지나</div>
-      <div class="sec-sub">바뀌는 것보다 <b>안 바뀌는 것</b>이 많습니다.</div>
-
-      <div class="compare">
-        <div class="cmp-box ok">
-          <div class="cmp-tag">✅ 그대로 유지되는 것</div>
-          <ul>
-            <li>기존 아시아나 마일리지는 스카이패스 계정 안 <b>별도 계좌</b>로 자동 이관 — <b>잔액·유효기간</b>은 <b>10년간</b> 그대로</li>
-            <li>공제(차감) 기준도 지금 그대로</li>
-            <li>그 마일리지로 <b>대한항공 운항 전 노선</b> 보너스 항공권·좌석 승급·캐시앤마일즈 사용</li>
-            <li>전환은 <b>내가 신청할 때만</b> (10년 안에 언제든)</li>
-          </ul>
-        </div>
-        <div class="cmp-box warn">
-          <div class="cmp-tag">⚠️ 17일부터 달라지는 것</div>
-          <ul>
-            <li><b>12월&nbsp;17일 이후</b> 탑승·제휴카드 결제 건은 <b>모두 스카이패스</b>로 적립</li>
-            <li>아시아나 제휴카드로 결제해도 <b>0.82배</b>만 적립</li>
-            <li>스타얼라이언스 보너스 항공권은 <b>새로 발권 불가</b>(유효기간 내 환불만)</li>
-            <li>아시아나 마일리지로는 <b>대한항공 운항편</b>에만 사용 (다른 제휴 항공사 표는 불가)</li>
-          </ul>
-        </div>
+    <!-- 3 · 전환할까, 그냥 둘까? -->
+    <div class="section" id="s3">
+      <h2 class="sec-title"><span class="badge">3</span> 전환할까, 그냥 둘까?</h2>
+      <p class="sec-sub">비율은 마일리지를 어떻게 모았는지로 갈립니다.</p>
+      <div class="tbl-wrap">
+        <table class="tbl stack oneline">
+          <thead>
+            <tr><th>적립 경로</th><th class="num">전환 비율</th><th class="num">1만 마일이면</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><b>비행기 탑승</b></td><td class="num"><b>1 : 1</b></td><td class="num">10,000</td></tr>
+            <tr><td><b>카드·제휴</b></td><td class="num"><b>1 : 0.82</b></td><td class="num">8,200</td></tr>
+          </tbody>
+        </table>
       </div>
-
-      <div class="tip-note">
-        <strong>정리하면</strong> — 12월&nbsp;17일에 마일리지를 다 써야 하는 게 아닙니다.
-        외항사 표와 마일리지몰을 쓸 계획일 때만 16일이 마감이고, 나머지는 10년 동안 천천히 정하시면 됩니다.
+      <div class="warn-box">
+        <strong>전환은 신중하게!</strong> 신청하면 보유한 아시아나 마일리지 전량이 한 번에 바뀌고, 일부만 전환하거나 취소할 수 없습니다. 전환한 마일리지의 유효기간은 기존 아시아나 마일리지를 따릅니다.
       </div>
+      <ul class="bullets">
+        <li><strong>이럴 때 전환이 유리해요</strong> — 아시아나 마일리지와 스카이패스 마일리지를 합쳐서 항공권 한 장을 사고 싶을 때. 두 잔액은 합산해서 쓸 수 없어서, 합치려면 전환이 필요합니다.</li>
+        <li><strong>카드·제휴로 모은 비중이 크다면 그냥 두세요</strong> — 제휴 적립분은 전환하면 18%가 깎입니다(1 : 0.82). 서두르지 말고 10년간 별도로 그대로 둔 뒤 아시아나 마일리지로만 쓰는 편이 낫습니다(대한항공 운항 전 노선 사용 가능). 대한항공 마일리지와 합쳐 장거리·비즈니스 보너스 항공권을 발권해야 할 때만 전환을 검토하세요.</li>
+      </ul>
     </div>
 
-    <!-- 섹션 3 -->
-    <div class="section">
-      <div class="sec-title"><span class="sec-num">3</span> 전환할까, 그냥 둘까?</div>
-      <div class="sec-sub">비율은 마일리지를 <b>어떻게 모았는지</b>로 갈립니다.</div>
-
-      <table class="conv-table">
-        <tr>
-          <th>적립 경로</th>
-          <th>전환 비율</th>
-          <th>1만 마일이면</th>
-        </tr>
-        <tr>
-          <td class="route">비행기 탑승</td>
-          <td class="ratio">1 : 1</td>
-          <td class="won">10,000</td>
-        </tr>
-        <tr>
-          <td class="route">카드·제휴</td>
-          <td class="ratio">1 : 0.82</td>
-          <td class="won">8,200</td>
-        </tr>
-      </table>
-
-      <div class="warn-note">
-        <strong>전환은 신중하게!</strong> 신청하면 <b>보유한 아시아나 마일리지 전량</b>이 한 번에 바뀌고,
-        <b>일부만 전환하거나 취소할 수 없습니다.</b> 전환한 마일리지의 유효기간은 기존 아시아나 마일리지를 따릅니다.
-      </div>
-
-      <div class="tip-note">
-        <strong>이럴 때 전환이 유리해요</strong> — 아시아나 마일리지와 스카이패스 마일리지를
-        <b>합쳐서 항공권 한 장</b>을 사고 싶을 때. 두 잔액은 합산해서 쓸 수 없어서, 합치려면 전환이 필요합니다.
-      </div>
-
-      <div class="tip-note">
-        <strong>반대로, 카드·제휴로 모은 비중이 크다면 그냥 두세요</strong> — 제휴 적립분은 전환하면
-        <b>18%가 깎입니다(1 : 0.82)</b>. 서두르지 말고 <b>10년간 별도로 그대로 둔 뒤</b> 아시아나 마일리지로만
-        쓰는 편이 낫습니다(대한항공 운항 전 노선 사용 가능). 대한항공 마일리지와 합쳐
-        <b>장거리·비즈니스 보너스 항공권</b>을 발권해야 할 때만 전환을 검토하세요.
-      </div>
-    </div>
-
-    <!-- 섹션 4 -->
-    <div class="section">
-      <div class="sec-title"><span class="sec-num">4</span> 공식 확인 바로가기</div>
-      <div class="sec-sub">신청·동의는 반드시 공식 사이트에서 하세요.</div>
-
-      <a class="cta-btn" href="https://oneskypass.koreanair.com/" target="_blank" rel="noopener">🔗 대한항공·아시아나 통합 안내 열기</a>
-      <div class="cta-sub">계정 연결은 이 안내 페이지 안의 <b>'계정 연결'</b> 배너에서 진행합니다.</div>
-
-      <div class="link-list">
-        <a class="link-row" href="https://linkaccount.koreanair.com/" target="_blank" rel="noopener">
-          <span class="lt">계정 연결 바로가기<small>스카이패스 ↔ 아시아나클럽 사전 연결</small></span>
-          <span class="arrow">→</span>
-        </a>
-        <a class="link-row" href="https://flyasiana.com/C/KR/KO/customer/notice/detail?id=CM202609040002530347" target="_blank" rel="noopener">
-          <span class="lt">아시아나 · 마일리지 제도 통합 안내<small>개인정보 이전·동의 안내 포함</small></span>
-          <span class="arrow">→</span>
-        </a>
-        <a class="link-row" href="https://flyasiana.com/C/KR/KO/club/use-mileage-mall" target="_blank" rel="noopener">
-          <span class="lt">아시아나 마일리지 사용몰<small>OZ마일샵 · 로고샵 · 기내면세</small></span>
-          <span class="arrow">→</span>
-        </a>
-      </div>
-
-      <div class="cta-sub" style="margin-top:12px;">문의 · 아시아나클럽 서비스센터 <b class="nw">1588-8180</b> (평일 09:00~18:00)</div>
-    </div>
 
     <!-- 공식 사이트·문의처 -->
     <div class="section" id="official-contact">
-      <div class="sec-title"><span class="sec-num">☎</span> 공식 사이트·문의처</div>
-      <p class="sec-sub">신청·조회는 공식 사이트에서, 궁금한 점은 아래 공식 문의처로 확인하세요.</p>
-      <div class="link-list">
-        <a class="link-row" href="https://oneskypass.koreanair.com/" target="_blank" rel="noopener">
-          <span class="lt">대한항공·아시아나 통합 안내<small>스카이패스·아시아나클럽 통합 안내</small></span>
-          <span class="arrow">→</span>
+      <h2 class="sec-title"><span class="badge">☎</span> 공식 사이트·문의처</h2>
+      <p class="sec-sub">신청·동의는 반드시 공식 사이트에서 하세요.</p>
+      <h3 class="sub-h">공식 사이트</h3>
+      <div class="site-grid">
+        <a class="site-btn" href="https://oneskypass.koreanair.com/" target="_blank" rel="noopener">
+          <span class="site-ico">🔗</span>
+          <span class="site-name">대한항공·아시아나 통합 안내</span>
+          <span class="site-host">oneskypass.<wbr/>koreanair.<wbr/>com</span>
         </a>
-        <a class="link-row" href="https://www.koreanair.com" target="_blank" rel="noopener">
-          <span class="lt">대한항공<small>마일리지·항공권 예약·변경</small></span>
-          <span class="arrow">→</span>
+        <a class="site-btn" href="https://www.koreanair.com" target="_blank" rel="noopener">
+          <span class="site-ico">✈️</span>
+          <span class="site-name">대한항공</span>
+          <span class="site-host">koreanair.<wbr/>com</span>
         </a>
-        <a class="link-row" href="https://flyasiana.com" target="_blank" rel="noopener">
-          <span class="lt">아시아나항공<small>마일리지 제도 통합 안내</small></span>
-          <span class="arrow">→</span>
+        <a class="site-btn" href="https://flyasiana.com" target="_blank" rel="noopener">
+          <span class="site-ico">✈️</span>
+          <span class="site-name">아시아나항공 — 마일리지 제도 통합 안내</span>
+          <span class="site-host">flyasiana.<wbr/>com</span>
         </a>
       </div>
-      <a class="cta-btn" href="tel:15882001">📞 대한항공 서비스센터 <span class="nw">1588-2001</span> 바로 걸기</a>
-      <a class="cta-btn" href="tel:15888180">📞 아시아나클럽 서비스센터 <span class="nw">1588-8180</span> 바로 걸기</a>
-      <div class="cta-sub" style="margin-top:14px">
-        ☎ 대한항공 서비스센터 <b class="nw">1588-2001</b> — 국내선 매일 07:00~19:00 · 국제선 한국어 매일 07:00~22:00 (영어 24시간)<br/>
-        ☎ 아시아나클럽 서비스센터 <b class="nw">1588-8180</b> — 평일 09:00~18:00 (2026.12.16 운영 종료, 12.17부터 대한항공으로 통합)
+      <h3 class="sub-h">전화 문의처</h3>
+      <div class="tel-grid">
+        <a class="tel-card" href="tel:15882001">
+          <span class="tel-org">대한항공 서비스센터</span>
+          <span class="tel-num">1588-2001</span>
+        </a>
+        <a class="tel-card" href="tel:15888180">
+          <span class="tel-org">아시아나클럽 서비스센터</span>
+          <span class="tel-num">1588-8180</span>
+        </a>
       </div>
+      <ul class="bullets">
+        <li><strong>계정 연결</strong> — <a href="https://linkaccount.koreanair.com/" target="_blank" rel="noopener" style="color:var(--accent);font-weight:800">스카이패스 ↔ 아시아나클럽 사전 연결</a> (통합 안내 페이지 안의 ‘계정 연결’ 배너에서 진행)</li>
+        <li><strong>아시아나 통합 안내·마일리지몰</strong> — <a href="https://flyasiana.com/C/KR/KO/customer/notice/detail?id=CM202609040002530347" target="_blank" rel="noopener" style="color:var(--accent);font-weight:800">개인정보 이전·동의 안내</a> · <a href="https://flyasiana.com/C/KR/KO/club/use-mileage-mall" target="_blank" rel="noopener" style="color:var(--accent);font-weight:800">OZ마일샵·로고샵·기내면세</a></li>
+      </ul>
+      <p class="tbl-note">☎ 대한항공 서비스센터 1588-2001 — 국내선 매일 07:00~19:00 · 국제선 한국어 매일 07:00~22:00 (영어 24시간) ☎ 아시아나클럽 서비스센터 1588-8180 — 평일 09:00~18:00 (2026.12.16 운영 종료, 12.17부터 대한항공으로 통합)</p>
     </div>
 
     <div class="social-row">
-      <a class="social-btn" href="https://www.instagram.com/honey.tipbox/" target="_blank" rel="noopener">📸 @honey.tipbox 인스타</a>
-      <a class="social-btn" href="https://www.youtube.com/@honey.tipbox" target="_blank" rel="noopener">▶️ 꿀팁왔숑 유튜브</a>
+      <a class="social-btn" href="https://www.instagram.com/honey.tipbox/" target="_blank" rel="noopener">📸 인스타<em>@honey.<wbr/>tipbox</em></a>
+      <a class="social-btn" href="https://www.threads.com/@honey.tipbox" target="_blank" rel="noopener">🧵 스레드<em>@honey.<wbr/>tipbox</em></a>
+      <a class="social-btn" href="https://www.youtube.com/@honey.tipbox" target="_blank" rel="noopener">▶️ 유튜브<em>꿀팁왔숑</em></a>
     </div>
 
+    <a class="cta-sub" href="https://honeytipbox.github.io/">🏠 꿀팁저장소 가이드 모음으로 돌아가기</a>
+
     <p class="footnote">
-      출처: 아시아나항공 공지(마일리지 제도 통합 안내 · 스타얼라이언스 탈퇴 안내 · 개인정보 제3자 제공 및 국외 이전 동의 · 아시아나클럽 서비스센터 운영 종료 안내),
-      대한항공 통합 안내, 카드사 공지(롯데카드·우리카드). 2026년&nbsp;12월&nbsp;12일 기준 정리.<br/>
-      스타얼라이언스 항공사별 발권·탑승 마감일과 카드사 일정은 달라질 수 있으니, 실제 발권·전환 전에 운항 항공사와 카드사에서
-      한 번 더 확인하세요.
+      출처: 아시아나항공 공지(마일리지 제도 통합 안내 · 스타얼라이언스 탈퇴 안내 · 개인정보 제3자 제공 및 국외 이전 동의 · 아시아나클럽 서비스센터 운영 종료 안내), 대한항공 통합 안내, 카드사 공지(롯데카드·우리카드). 2026년 12월 12일 기준 정리. 스타얼라이언스 항공사별 발권·탑승 마감일과 카드사 일정은 달라질 수 있으니, 실제 발권·전환 전에 운항 항공사와 카드사에서 한 번 더 확인하세요.
     </p>
   </div>
 
   <script>
-    function toggleCheck(el) {
-      el.classList.toggle('done');
-      const box = el.querySelector('.check-box');
-      box.textContent = el.classList.contains('done') ? '✓' : '';
-    }
+    (function () {
+      // 체크리스트: 이 기기 브라우저에만 저장
+      var items = document.querySelectorAll('.check-item');
+      items.forEach(function (el) {
+        var key = el.getAttribute('data-key');
+        var saved = null;
+        try { saved = localStorage.getItem(key); } catch (e) {}
+        if (saved === '1') {
+          el.classList.add('done');
+          el.querySelector('.check-box').textContent = '✓';
+        }
+      });
+      window.toggleCheck = function (el) {
+        el.classList.toggle('done');
+        var done = el.classList.contains('done');
+        el.querySelector('.check-box').textContent = done ? '✓' : '';
+        try { localStorage.setItem(el.getAttribute('data-key'), done ? '1' : '0'); } catch (e) {}
+      };
+    })();
+  
+  </script>
+  <!-- [v3 공통] 표 돋보기(확대) 모달 — 모바일(≤767px) 전용. 24개 가이드 공통 블록 -->
+  <script>
+    (function () {
+      function initTipTableZoom() {
+        var view = document.querySelector('.wrap');
+        if (!view) return;
+        var tables = view.querySelectorAll('table');
+        if (!tables.length) return;
+
+        var mq = window.matchMedia ? window.matchMedia('(max-width: 767px)') : null;
+        function isMobile() {
+          return mq ? mq.matches : window.innerWidth <= 767;
+        }
+
+        function decorateTables() {
+          var mobile = isMobile();
+          for (var i = 0; i < tables.length; i++) {
+            var tb = tables[i];
+            var prev = tb.previousElementSibling;
+            var hasHint = !!(prev && prev.className === 'tip-table-hint');
+            if (mobile) {
+              if (!tb.hasAttribute('tabindex')) tb.setAttribute('tabindex', '0');
+              tb.setAttribute('role', 'button');
+              tb.setAttribute('aria-label', '표 확대해서 보기');
+              if (!tb.getAttribute('title')) tb.setAttribute('title', '표를 누르면 크게 볼 수 있어요');
+              if (!hasHint) {
+                var hint = document.createElement('div');
+                hint.className = 'tip-table-hint';
+                hint.textContent = '🔍 표를 누르면 크게 볼 수 있어요';
+                tb.parentNode.insertBefore(hint, tb);
+              }
+            } else {
+              tb.removeAttribute('tabindex');
+              tb.removeAttribute('role');
+              tb.removeAttribute('aria-label');
+              if (tb.getAttribute('title') === '표를 누르면 크게 볼 수 있어요') tb.removeAttribute('title');
+              if (hasHint) prev.parentNode.removeChild(prev);
+            }
+          }
+        }
+
+        decorateTables();
+
+        var modal = document.getElementById('tipTableModal');
+        if (!modal) {
+          modal = document.createElement('div');
+          modal.id = 'tipTableModal';
+          modal.className = 'tip-table-modal';
+          modal.setAttribute('role', 'dialog');
+          modal.setAttribute('aria-modal', 'true');
+          modal.setAttribute('aria-labelledby', 'tipTableModalTitle');
+          modal.hidden = true;
+          modal.innerHTML =
+            '<div class="tip-table-modal-card" role="document">' +
+              '<div class="tip-table-modal-head">' +
+                '<strong class="tip-table-modal-title" id="tipTableModalTitle">🔍 표 확대 보기</strong>' +
+                '<div class="tip-table-modal-tools">' +
+                  '<button type="button" class="tip-table-modal-zoom" data-tip-zoom="-1" aria-label="글자 작게">A−</button>' +
+                  '<button type="button" class="tip-table-modal-zoom" data-tip-zoom="1" aria-label="글자 크게">A+</button>' +
+                  '<button type="button" class="tip-table-modal-close" aria-label="확대 보기 닫기">✕ 닫기</button>' +
+                '</div>' +
+              '</div>' +
+              '<div class="tip-table-modal-body" tabindex="0"></div>' +
+            '</div>';
+          document.body.appendChild(modal);
+        }
+
+        var body = modal.querySelector('.tip-table-modal-body');
+        var closeBtn = modal.querySelector('.tip-table-modal-close');
+        var zoomSteps = [1, 1.25, 1.5, 1.8];
+        var zoomIndex = 0;
+        var lastFocus = null;
+
+        function applyZoom() {
+          body.style.setProperty('--tip-zoom', String(zoomSteps[zoomIndex]));
+          var btns = modal.querySelectorAll('.tip-table-modal-zoom');
+          for (var i = 0; i < btns.length; i++) {
+            var dir = parseInt(btns[i].getAttribute('data-tip-zoom'), 10);
+            btns[i].disabled = (dir < 0 && zoomIndex === 0) || (dir > 0 && zoomIndex === zoomSteps.length - 1);
+          }
+        }
+
+        function openModal(srcTable) {
+          if (!isMobile()) return;
+          body.innerHTML = '';
+          body.scrollTop = 0;
+          body.scrollLeft = 0;
+          var clone = srcTable.cloneNode(true);
+          clone.removeAttribute('id');
+          clone.removeAttribute('title');
+          clone.removeAttribute('tabindex');
+          clone.removeAttribute('role');
+          clone.removeAttribute('aria-label');
+          if (clone.classList) clone.classList.remove('stack', 'oneline'); /* 모달 안에서는 카드형이 아닌 원본 표 그대로 */
+          body.appendChild(clone);
+          zoomIndex = 0;
+          applyZoom();
+          lastFocus = document.activeElement;
+          modal.hidden = false;
+          document.body.classList.add('tip-table-modal-open');
+          closeBtn.focus();
+        }
+
+        function closeModal() {
+          if (modal.hidden) return;
+          modal.hidden = true;
+          document.body.classList.remove('tip-table-modal-open');
+          body.innerHTML = '';
+          if (lastFocus && lastFocus.focus) lastFocus.focus();
+        }
+
+        view.addEventListener('click', function (e) {
+          if (!isMobile()) return;
+          var t = e.target;
+          if (e.target && e.target.closest && e.target.closest('a, button, input, select, textarea')) return;
+          while (t && t !== view && t.tagName !== 'TABLE') t = t.parentNode;
+          if (!t || t.tagName !== 'TABLE') return;
+          if (window.getSelection && String(window.getSelection()).length > 0) return;
+          e.preventDefault();
+          openModal(t);
+        });
+
+        view.addEventListener('keydown', function (e) {
+          if (!isMobile()) return;
+          if (e.key !== 'Enter' && e.key !== ' ') return;
+          if (e.target && e.target.tagName === 'TABLE') {
+            e.preventDefault();
+            openModal(e.target);
+          }
+        });
+
+        modal.addEventListener('click', function (e) {
+          if (e.target === modal) { closeModal(); return; }
+          var zb = e.target.closest ? e.target.closest('[data-tip-zoom]') : null;
+          if (zb) {
+            var dir = parseInt(zb.getAttribute('data-tip-zoom'), 10);
+            zoomIndex = Math.max(0, Math.min(zoomSteps.length - 1, zoomIndex + dir));
+            applyZoom();
+            return;
+          }
+          if (e.target.closest && e.target.closest('.tip-table-modal-close')) closeModal();
+        });
+
+        document.addEventListener('keydown', function (e) {
+          if (e.key === 'Escape' && !modal.hidden) {
+            e.preventDefault();
+            closeModal();
+          }
+        });
+
+        function onViewportChange() {
+          if (!isMobile()) closeModal();
+          decorateTables();
+        }
+
+        if (mq) {
+          if (mq.addEventListener) mq.addEventListener('change', onViewportChange);
+          else if (mq.addListener) mq.addListener(onViewportChange);
+        } else {
+          window.addEventListener('resize', onViewportChange);
+        }
+      }
+
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', initTipTableZoom);
+      } else {
+        initTipTableZoom();
+      }
+    })();
+  
   </script>
   <script src="/font-ctrl.js"></script>
 </body>

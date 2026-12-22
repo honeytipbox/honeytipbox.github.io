@@ -22,1019 +22,695 @@
   <meta name="twitter:title" content="소상공인 25만 원 바우처 총정리 (12/18 마감)" />
   <meta name="twitter:description" content="신청 12월 18일(금) 18시, 사용 12월 31일(목). 연매출 1억 400만 원 미만 소상공인에 사업체당 25만 원, 사용처 9곳까지." />
   <meta name="twitter:image" content="https://honeytipbox.github.io/og/og-voucher25.png" />
+  
   <style>
+    /* ════════════════════════════════════════════════════════════════
+       꿀팁저장소 웹가이드 v3 "다이어트" 공통 모듈
+       — hidden-money 시범 적용. 24개 가이드 일괄 적용용으로 모듈화.
+       ▶ 가이드별 교체 항목: :root 색상 토큰(강조색 등)과 본문 콘텐츠뿐.
+       ▶ 목차
+         1) 디자인 토큰 (색 · 타입 · 간격)
+         2) 공통 줄맞춤 (왼쪽 정렬 · word-break:keep-all · 1.65 · pretty/balance)
+         3) 간격 규칙 (섹션 18px · 제목-본문 · 박스)
+         4) 표 규칙 (숫자·금액 열 오른쪽 정렬 = .num)
+         5) 버튼 모듈 (공식 사이트 2×2 그리드 · 전화 카드 2열)
+         6) 본문 컴포넌트 (섹션·박스·스텝·KPI·요약·체크리스트)
+         7) 반응형 (≤400px / ≤480px 표 스택) · font-ctrl 확대 보정
+         8) 표 돋보기(확대) 모달 — 모바일(≤767px) 전용 · 24개 가이드 공통
+       ════════════════════════════════════════════════════════════════ */
     :root {
+      /* ── 1) 색상 토큰 ── */
       --bg: #0f172a;
       --card: #1e293b;
       --card-soft: #26334a;
-      --border: #334155;
+      --border: #3b4a63;
       --text: #f8fafc;
-      --muted: #cbd5e1;
+      --muted: #d5dde7;
       --accent: #facc15;
-      --green: #34d399;
-      --red: #fb7185;
+      --green: #22c55e;
       --blue: #38bdf8;
+      --mint: #72f5b8;
+      --red: #fb7185;
+
+      /* ── 1) [v3 공통] 타입 토큰 ── */
+      --fs-body: 21px;        /* 본문 기본 (≤400px: 20px) */
+      --lh-body: 1.65;        /* 본문 행간 — 전 가이드 공통 */
+      --lh-title: 1.38;       /* 제목 행간 */
+      --lh-tight: 1.45;       /* 카드·목록 행간 */
+
+      /* ── 1) [v3 공통] 간격 토큰 ── */
+      --gap-section: 18px;    /* 섹션 사이 간격 (고정) */
+      --gap-title: 12px;      /* 섹션 제목 → 바로 아래 본문 */
+      --gap-sub-top: 22px;    /* 소제목(h3) 위 간격 */
+      --gap-sub-bottom: 10px; /* 소제목(h3) 아래 간격 */
+      --gap-box: 14px;        /* 문단·표·박스 사이 간격 */
+      --gap-item: 10px;       /* 카드·행 목록 사이 간격 */
+      --pad-section: 22px 19px;
+      --radius: 18px;
+      --radius-sm: 13px;
+      --radius-xs: 9px;
     }
+
     * { box-sizing: border-box; margin: 0; padding: 0; }
     html { -webkit-text-size-adjust: 100%; }
     body {
       font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", "Noto Sans KR", sans-serif;
       background: var(--bg);
       color: var(--text);
-      line-height: 1.72;
-      padding: 26px 16px calc(118px + env(safe-area-inset-bottom));
+      font-size: var(--fs-body);
+      line-height: var(--lh-body);
+      padding: 26px 16px 60px;
       -webkit-font-smoothing: antialiased;
-      font-size: 21px;
       word-break: keep-all;
       overflow-wrap: break-word;
     }
-    .wrap { max-width: 560px; margin: 0 auto; }
+    .wrap { max-width: 560px; margin: 0 auto; text-align: left; }
 
-    .top-bar {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      margin-bottom: 16px;
-      flex-wrap: wrap;
-      row-gap: 8px;
-    }
-    .brand {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      background: rgba(250, 204, 21, 0.14);
-      border: 1px solid rgba(250, 204, 21, 0.35);
-      color: var(--accent);
-      font-size: 17px;
-      font-weight: 700;
-      padding: 8px 15px;
-      border-radius: 999px;
-    }
-    .back-link {
-      font-size: 17px;
-      font-weight: 700;
-      color: var(--muted);
-      text-decoration: none;
-      white-space: nowrap;
-      border: 1px solid var(--border);
-      border-radius: 999px;
-      padding: 8px 15px;
-    }
-    .back-link:active { background: var(--card-soft); }
-
-    h1 {
-      font-size: clamp(30px, 7.5vw, 36px);
-      font-weight: 800;
-      line-height: 1.34;
-      letter-spacing: -0.02em;
-      margin-bottom: 16px;
+    /* ── 2) [v3 공통] 줄맞춤 규칙 ────────────────────────────────────
+       모든 본문 왼쪽 정렬 · 어절 단위 줄바꿈(keep-all) · 행간 1.65
+       문단은 text-wrap:pretty, 제목은 text-wrap:balance */
+    .wrap p, .wrap li, .wrap td, .wrap th, .wrap .sum-meta, .wrap .cap,
+    .wrap .check-text strong, .wrap .check-text span, .wrap .tel-org,
+    .wrap .site-name, .wrap .site-host {
       word-break: keep-all;
+      line-height: var(--lh-body);
+      text-wrap: pretty;
     }
+    .wrap h1, .wrap h2, .wrap h3, .wrap .sec-title, .wrap .sub-h {
+      text-wrap: balance;
+    }
+
+    /* 상단 링크 */
+    .hub-top {
+      display: flex; width: fit-content; align-items: center; gap: 6px;
+      background: var(--card-soft); border: 1px solid var(--border);
+      color: var(--muted); font-size: 18px; font-weight: 800; text-decoration: none;
+      padding: 10px 16px; border-radius: 999px; margin-bottom: 16px;
+    }
+    .hub-top:active { background: #33425c; }
+    h1 { font-size: clamp(32px, 8.8vw, 40px); font-weight: 800; line-height: 1.34; letter-spacing: -0.02em; margin-bottom: 14px; }
     h1 span { color: var(--accent); }
-    .lead {
-      font-size: 21px;
-      color: var(--muted);
-      margin-bottom: 20px;
-      line-height: 1.72;
-      word-break: keep-all;
-    }
-    .lead b { color: #fff; }
+    .lead { font-size: 21px; color: var(--muted); margin-bottom: 18px; }
+    .lead strong { color: #fff; }
 
-    /* D-day */
     .dday-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      background: rgba(251, 113, 133, 0.14);
-      border: 1px solid rgba(251, 113, 133, 0.55);
-      color: #ffe4e6;
-      font-size: 18px;
-      font-weight: 800;
-      padding: 10px 16px;
-      border-radius: 999px;
-      margin-bottom: 20px;
+      display: inline-flex; align-items: center; gap: 9px;
+      background: rgba(250, 204, 21, 0.13); border: 1px solid rgba(250, 204, 21, 0.5);
+      color: #fef9c3; font-size: 19px; font-weight: 800; line-height: 1.4;
+      padding: 10px 17px; border-radius: 999px; margin-bottom: 18px;
     }
     .dday-pill .dot {
-      width: 8px; height: 8px; border-radius: 50%;
-      background: var(--red);
-      box-shadow: 0 0 0 4px rgba(251, 113, 133, 0.2);
-      flex-shrink: 0;
+      width: 9px; height: 9px; border-radius: 50%;
+      background: var(--accent); box-shadow: 0 0 0 4px rgba(250, 204, 21, 0.2); flex-shrink: 0;
     }
 
-    /* 핵심 요약 */
+    /* 30초 요약 (hero-stat) */
     .hero-stat {
-      background: linear-gradient(135deg, #1e293b 0%, #172554 100%);
-      border: 1px solid #3b82f6;
-      border-radius: 18px;
-      padding: 22px 20px;
-      margin-bottom: 18px;
+      background: linear-gradient(135deg, #1e293b 0%, #3b2a0e 100%);
+      border: 2px solid var(--accent); border-radius: var(--radius);
+      padding: 20px 18px; margin-bottom: var(--gap-section);
     }
-    .hero-stat .label {
-      font-size: 18px;
-      color: var(--blue);
-      font-weight: 800;
-      margin-bottom: 9px;
-      letter-spacing: 0.01em;
-    }
-    .hero-stat .big {
-      font-size: clamp(26px, 7.6vw, 32px);
-      font-weight: 800;
-      color: #fff;
-      line-height: 1.42;
-      margin-bottom: 12px;
-      word-break: keep-all;
-    }
-    .hero-stat .big em { font-style: normal; color: var(--accent); }
-    .hero-stat .sub {
-      font-size: 20px;
-      color: var(--muted);
-      line-height: 1.7;
-      word-break: keep-all;
-    }
-    .hero-stat .sub b { color: #fff; }
+    .hero-stat .label { font-size: 19px; color: var(--accent); font-weight: 900; margin-bottom: 10px; letter-spacing: 0.01em; }
+    .sum-list { display: flex; flex-direction: column; gap: var(--gap-item); }
 
-    .rate-box {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 10px;
-      margin-top: 16px;
-    }
-    .rate-cell {
-      background: rgba(15, 23, 42, 0.6);
-      border: 1px solid #2f4a72;
-      border-radius: 13px;
-      padding: 16px 16px;
-    }
-    .rate-cell .who {
-      font-size: 17px;
-      font-weight: 800;
-      color: var(--blue);
-      margin-bottom: 4px;
-    }
-    .rate-cell .val {
-      font-size: 27px;
-      font-weight: 900;
-      line-height: 1.2;
-      color: #fff;
-      letter-spacing: -0.01em;
-    }
-    .rate-cell .val.down { color: var(--accent); }
-    .rate-cell .note {
-      font-size: 18px;
-      color: var(--muted);
-      margin-top: 6px;
-      word-break: keep-all;
-      line-height: 1.55;
-    }
-
+    /* ── 3) [v3 공통] 간격 규칙 ──────────────────────────────────── */
     .section {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 18px;
-      padding: 22px 19px;
-      margin-bottom: 18px;
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: var(--pad-section);
+      margin-bottom: var(--gap-section);
     }
-    .sec-title {
-      font-size: 26px;
-      font-weight: 800;
-      margin-bottom: 12px;
-      display: flex;
-      align-items: flex-start;
-      gap: 10px;
-      line-height: 1.38;
-      word-break: keep-all;
+    h2.sec-title {
+      font-size: 25px; font-weight: 800; line-height: var(--lh-title);
+      margin: 0 0 var(--gap-title); display: flex; align-items: flex-start; gap: 10px;
     }
-    .sec-num {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      width: 34px;
-      height: 34px;
-      border-radius: 9px;
-      background: var(--accent);
-      color: #0f172a;
-      font-size: 19px;
-      font-weight: 900;
-      flex-shrink: 0;
-      margin-top: 3px;
+    h2.sec-title + p.sec-sub { margin-top: 0; }
+    .sec-title .badge {
+      display: inline-flex; align-items: center; justify-content: center; min-width: 35px; height: 35px;
+      border-radius: var(--radius-xs); background: var(--accent); color: #0f172a; font-size: 19px; font-weight: 900; flex-shrink: 0; margin-top: 3px;
     }
-    .sec-sub {
-      font-size: 20px;
-      color: var(--muted);
-      margin-bottom: 16px;
-      line-height: 1.68;
-      word-break: keep-all;
-    }
-    .sec-sub b { color: var(--text); }
+    .sec-sub { font-size: 20px; color: var(--muted); margin: 0 0 var(--gap-box); }
+    .sec-sub strong { color: #fff; }
+    p { font-size: inherit; }
 
-    /* 조건 행 */
-    .cond {
-      display: flex;
-      gap: 13px;
-      padding: 16px;
-      border-radius: 13px;
-      background: var(--card-soft);
-      border: 1px solid var(--border);
-      margin-bottom: 10px;
+    h3.sub-h {
+      font-size: 22px; font-weight: 800; color: #fff;
+      margin: var(--gap-sub-top) 0 var(--gap-sub-bottom);
+      line-height: var(--lh-title); display: flex; align-items: flex-start; gap: 9px;
     }
-    .cond:last-of-type { margin-bottom: 0; }
-    .cond-badge {
-      flex-shrink: 0;
-      width: 32px;
-      height: 32px;
-      border-radius: 9px;
-      background: var(--accent);
-      color: #0f172a;
-      font-size: 18px;
-      font-weight: 900;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      margin-top: 2px;
-    }
-    .cond-text strong {
-      display: block;
-      font-size: 21px;
-      font-weight: 800;
-      margin-bottom: 4px;
-      line-height: 1.45;
-      word-break: keep-all;
-    }
-    .cond-text span {
-      display: block;
-      font-size: 20px;
-      color: var(--muted);
-      line-height: 1.65;
-      word-break: keep-all;
-    }
-    .cond-text span b { color: #fff; }
-    .cond-text span i { font-style: normal; color: var(--accent); font-weight: 800; }
+    .sub-h::before { content: ""; width: 5px; height: 21px; border-radius: 2px; background: var(--accent); flex-shrink: 0; margin-top: 8px; }
 
-    /* 사용처 그리드 */
-    .use-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px;
-      margin-bottom: 4px;
+    /* ── 6) 본문 컴포넌트 ── */
+    .sum-item {
+      background: var(--card-soft); border: 1px solid var(--border);
+      border-radius: var(--radius-sm); padding: 14px 14px;
+      display: flex; align-items: flex-start; gap: 10px;
     }
-    .use-item {
-      background: var(--card-soft);
-      border: 1px solid rgba(52, 211, 153, 0.45);
-      border-radius: 13px;
-      padding: 14px 14px 15px;
+    .sum-num {
+      font-size: 19px; font-weight: 900; color: #0f172a; background: var(--accent);
+      border-radius: 7px; padding: 2px 9px; flex-shrink: 0; margin-top: 2px; line-height: 1.4;
     }
-    .use-item .ic { font-size: 24px; line-height: 1; display: block; margin-bottom: 8px; }
-    .use-item .nm {
-      display: block;
-      font-size: 20px;
-      font-weight: 800;
-      line-height: 1.4;
-      word-break: keep-all;
-    }
-    .use-item .sm {
-      display: block;
-      font-size: 17px;
-      color: var(--muted);
-      line-height: 1.5;
-      margin-top: 4px;
-      word-break: keep-all;
-    }
-    .use-item.wide { grid-column: 1 / -1; }
+    .sum-body { min-width: 0; }
+    .sum-name { font-size: 21px; font-weight: 800; color: #fff; line-height: var(--lh-tight); margin-bottom: 3px; }
+    .sum-money { font-size: 24px; font-weight: 900; color: var(--accent); line-height: 1.35; }
+    .sum-meta { font-size: 19px; color: var(--muted); }
+    .sum-meta b { color: #fff; }
 
-    .tip-note {
-      margin-top: 14px;
-      font-size: 20px;
-      color: var(--text);
-      line-height: 1.7;
-      background: rgba(56, 189, 248, 0.09);
-      border: 1px solid rgba(56, 189, 248, 0.42);
-      border-radius: 14px;
-      padding: 16px 16px;
-      word-break: keep-all;
-    }
-    .tip-note strong { color: var(--blue); }
-    .tip-note b { color: #fff; }
+    ul.bullets { list-style: none; display: flex; flex-direction: column; gap: 9px; }
+    ul.bullets li { font-size: 20px; padding-left: 20px; position: relative; }
+    ul.bullets li::before { content: "•"; color: var(--accent); font-weight: 900; position: absolute; left: 0; top: 0; }
+    ul.bullets strong { color: #fff; }
 
-    .warn-note {
-      margin-top: 14px;
-      font-size: 20px;
-      color: var(--text);
-      line-height: 1.7;
-      background: rgba(251, 113, 133, 0.10);
-      border: 1px solid rgba(251, 113, 133, 0.45);
-      border-radius: 14px;
-      padding: 16px 16px;
-      word-break: keep-all;
+    ol.steps { list-style: none; counter-reset: st; display: flex; flex-direction: column; gap: 9px; margin-bottom: var(--gap-box); }
+    ol.steps li { counter-increment: st; position: relative; padding-left: 43px; font-size: 20px; }
+    ol.steps li::before {
+      content: counter(st); position: absolute; left: 0; top: 2px;
+      width: 30px; height: 30px; border-radius: 8px;
+      background: rgba(250, 204, 21, 0.16); border: 1px solid rgba(250, 204, 21, 0.5);
+      color: var(--accent); font-size: 17px; font-weight: 900;
+      display: flex; align-items: center; justify-content: center;
+      line-height: 1;
     }
-    .warn-note strong { color: var(--red); }
-    .warn-note b { color: #fff; }
+    ol.steps li strong { color: #fff; }
 
-    /* 카드사 */
-    .issuer-list {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 7px;
-      margin-top: 4px;
+    .kpi { background: var(--card-soft); border: 1px solid var(--border); border-radius: 14px; padding: 16px 15px; margin-bottom: var(--gap-box); }
+    .kpi .num { font-size: 31px; font-weight: 900; color: var(--accent); line-height: 1.3; letter-spacing: -0.02em; margin-bottom: 8px; text-wrap: balance; }
+    .kpi .num small { display: block; font-size: 21px; font-weight: 800; color: var(--text); margin: 4px 0 0 0; letter-spacing: 0; line-height: 1.4; }
+    .kpi .cap { font-size: 20px; color: var(--muted); font-weight: 600; }
+    .kpi .cap strong { color: #fff; }
+
+    /* ── 4) [v3 공통] 표 규칙 ───────────────────────────────────────
+       · 표 숫자·금액·시간 열은 th.num / td.num 으로 오른쪽 정렬(모바일 스택 시 왼쪽)
+       · 모바일(≤480px)에서는 .stack 표가 제목 위·내용 아래 카드형 행으로 쌓임 */
+    .tbl-wrap { overflow-x: auto; margin: 0 -4px var(--gap-box); }
+    table.tbl { width: 100%; border-collapse: collapse; font-size: 19px; }
+    table.tbl th, table.tbl td { padding: 12px 7px; border-bottom: 1px solid var(--border); text-align: left; vertical-align: top; }
+    table.tbl th { font-size: 18.5px; font-weight: 800; color: var(--muted); background: var(--card-soft); }
+    table.tbl td:first-child, table.tbl th:first-child { padding-left: 9px; padding-right: 4px; }
+    table.tbl th.num, table.tbl td.num { text-align: right; font-variant-numeric: tabular-nums; }
+    table.tbl td b { color: #fff; }
+    table.tbl td .gold { color: var(--accent); font-weight: 800; }
+    table.tbl td .cy { color: var(--blue); font-weight: 800; }
+    table.tbl td .kill { color: #fecdd3; font-weight: 800; }
+    table.tbl td .live { color: #86efac; font-weight: 800; }
+    table.tbl small { font-size: 17px; color: var(--muted); font-weight: 600; line-height: 1.5; display: inline-block; }
+    table.tbl tr:last-child td { border-bottom: none; }
+    .nw { white-space: nowrap; }
+    .tbl-note { font-size: 18px; color: #b9c5d4; margin-top: 10px; }
+
+    .warn-box { margin-top: var(--gap-box); background: rgba(251, 113, 133, 0.12); border: 1px solid rgba(251, 113, 133, 0.5); border-radius: 14px; padding: 16px 16px; font-size: 20px; }
+    .warn-box strong { color: #fecdd3; }
+    .amber-box { margin-top: var(--gap-box); background: rgba(250, 204, 21, 0.1); border: 1px solid rgba(250, 204, 21, 0.55); border-radius: 14px; padding: 16px 16px; font-size: 20px; }
+    .amber-box strong { color: #fef08a; }
+    .ok-box { margin-top: var(--gap-box); background: rgba(56, 189, 248, 0.1); border: 1px solid rgba(56, 189, 248, 0.5); border-radius: 14px; padding: 16px 16px; font-size: 20px; }
+    .ok-box strong { color: #bae6fd; }
+
+    .tag-unknown {
+      display: inline-block; font-size: 17px; font-weight: 800; line-height: 1.4;
+      color: #fde68a; background: rgba(250, 204, 21, 0.14);
+      border: 1px dashed rgba(250, 204, 21, 0.7); border-radius: 7px;
+      padding: 0 8px; white-space: nowrap; vertical-align: baseline;
+      margin-right: 4px;
     }
-    .issuer {
-      font-size: 18px;
-      font-weight: 700;
-      color: #fff;
-      background: rgba(250, 204, 21, 0.13);
-      border: 1px solid rgba(250, 204, 21, 0.4);
-      border-radius: 999px;
-      padding: 7px 14px;
+    .tag-confirmed {
+      display: inline-block; font-size: 17px; font-weight: 800; line-height: 1.4;
+      color: #bbf7d0; background: rgba(34, 197, 94, 0.14);
+      border: 1px solid rgba(34, 197, 94, 0.55); border-radius: 7px;
+      padding: 0 8px; white-space: nowrap; vertical-align: baseline;
+      margin-right: 4px;
     }
 
-    /* 신청 단계 */
-    .step {
-      display: flex;
-      gap: 13px;
-      align-items: flex-start;
-      padding: 16px 0;
-      border-bottom: 1px dashed #3b4a63;
-    }
-    .step:last-of-type { border-bottom: none; padding-bottom: 2px; }
-    .step-n {
-      flex-shrink: 0;
-      width: 32px; height: 32px;
-      border-radius: 50%;
-      background: rgba(56, 189, 248, 0.16);
-      border: 1px solid rgba(56, 189, 248, 0.6);
-      color: var(--blue);
-      font-size: 18px;
-      font-weight: 900;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      margin-top: 2px;
-    }
-    .step-t strong {
-      display: block;
-      font-size: 21px;
-      font-weight: 800;
-      margin-bottom: 4px;
-      word-break: keep-all;
-      line-height: 1.45;
-    }
-    .step-t span {
-      display: block;
-      font-size: 20px;
-      color: var(--muted);
-      line-height: 1.65;
-      word-break: keep-all;
-    }
-    .step-t span b { color: #fff; }
-
-    /* 체크리스트 */
     .check-item {
-      display: flex;
-      align-items: flex-start;
-      gap: 14px;
-      padding: 16px;
-      border-radius: 13px;
-      background: var(--card-soft);
-      border: 1px solid var(--border);
-      margin-bottom: 10px;
-      cursor: pointer;
-      transition: border-color 0.15s ease, background 0.15s ease;
+      display: flex; align-items: flex-start; gap: 14px; padding: 15px; border-radius: var(--radius-sm);
+      background: var(--card-soft); border: 1px solid var(--border); margin-bottom: var(--gap-item); cursor: pointer;
+      transition: all 0.15s ease; -webkit-tap-highlight-color: transparent;
+    }
+    .check-item:last-of-type { margin-bottom: 0; }
+    .check-item.done { border-color: var(--green); background: rgba(34, 197, 94, 0.12); }
+    .check-box {
+      width: 30px; height: 30px; border-radius: 8px; border: 2px solid var(--accent);
+      display: inline-flex; align-items: center; justify-content: center; font-weight: 900;
+      font-size: 18px; color: #0f172a; flex-shrink: 0; margin-top: 3px;
+    }
+    .check-item.done .check-box { background: var(--green); border-color: var(--green); color: #052e16; }
+    .check-text { min-width: 0; }
+    .check-text strong { display: block; font-size: 20px; margin-bottom: 3px; }
+    .check-text span { font-size: 18.5px; color: var(--muted); display: block; }
+    .check-text span b { color: var(--text); }
+
+    .cta-btn {
+      display: block; width: 100%; text-align: center; background: var(--accent); color: #0f172a;
+      font-size: 19px; font-weight: 900; text-decoration: none; padding: 13px 15px; border-radius: 12px; margin-top: 10px;
+    }
+    .cta-sub {
+      display: block; width: 100%; text-align: center; color: var(--text); font-size: 20px; font-weight: 800;
+      text-decoration: none; padding: 16px 18px; border-radius: 15px; margin-top: 10px; border: 1px solid var(--border);
+    }
+    .cta-btn:active { filter: brightness(0.94); }
+    .cta-sub:active { background: #33425c; }
+
+    /* ── 5) [v3 공통] 버튼 모듈 ─────────────────────────────────────
+       5-a) 공식 사이트 버튼 : 2열 그리드(2×2) · 진한 노란(#facc15) 버튼
+       5-b) 전화 문의처      : 2열 카드 (기관명 작게 위 · 번호 크게 아래) · 연노랑 재질(rgba(250,204,21,.12) 배경) 전화 카드
+       → 24개 가이드 공통. 가이드마다 항목만 교체해 그대로 재사용한다. */
+    .site-grid {
+      display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px; margin-bottom: var(--gap-box);
+    }
+    .site-btn {
+      box-sizing: border-box; word-break: keep-all; min-width: 0;
+      display: flex; flex-direction: column; align-items: flex-start; gap: 2px;
+      text-decoration: none; text-align: left;
+      background: var(--accent); color: #0f172a;
+      border: 1px solid var(--accent); border-radius: var(--radius-sm);
+      padding: 12px 13px;
       -webkit-tap-highlight-color: transparent;
     }
-    .check-item:last-child { margin-bottom: 0; }
-    .check-item.done {
-      border-color: var(--green);
-      background: rgba(52, 211, 153, 0.12);
-    }
-    .check-box {
-      width: 30px;
-      height: 30px;
-      border-radius: 8px;
-      border: 2px solid var(--accent);
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      font-weight: 900;
-      font-size: 18px;
-      color: #0f172a;
-      flex-shrink: 0;
-      margin-top: 3px;
-    }
-    .check-item.done .check-box {
-      background: var(--green);
-      border-color: var(--green);
-      color: #052e16;
-    }
-    .check-text strong {
-      display: block;
-      font-size: 21px;
-      font-weight: 800;
-      margin-bottom: 4px;
-      line-height: 1.5;
-      word-break: keep-all;
-    }
-    .check-text span {
-      display: block;
-      font-size: 20px;
-      color: var(--muted);
-      line-height: 1.6;
-      word-break: keep-all;
-    }
-    .check-text span b { color: var(--text); }
-    .check-text span i { font-style: normal; color: var(--accent); font-weight: 800; }
+    .site-btn .site-ico { font-size: 20px; line-height: 1.25; }
+    .site-btn .site-name { font-size: var(--site-name-size, 19px); font-weight: 900; line-height: var(--lh-tight); }
+    .site-btn .site-host { font-size: var(--site-host-size, 15px); font-weight: 700; line-height: 1.35; color: #3f3206; overflow-wrap: anywhere; }
+    .site-btn:active { filter: brightness(0.94); }
 
-    /* 링크 */
-    .cta-btn {
-      display: block;
-      width: 100%;
-      text-align: center;
-      background: var(--accent);
-      color: #0f172a;
-      font-size: 19px;
-      font-weight: 800;
-      text-decoration: none;
-      padding: 13px 15px;
-      border-radius: 12px;
-      margin-top: 10px;
-      box-shadow: 0 8px 20px rgba(250, 204, 21, 0.22);
-      line-height: 1.4;
+    .tel-grid {
+      display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px; margin-bottom: var(--gap-box);
     }
-    .cta-btn + .cta-btn { margin-top: 10px; }
-    .cta-btn.second {
-      background: var(--card-soft);
-      color: var(--text);
-      border: 1px solid var(--border);
-      box-shadow: none;
+    .tel-card {
+      box-sizing: border-box; word-break: keep-all; min-width: 0;
+      display: flex; flex-direction: column; justify-content: center; gap: 3px;
+      text-decoration: none; text-align: left;
+      background: rgba(250, 204, 21, 0.12); border: 1px solid rgba(250, 204, 21, 0.4);
+      border-radius: var(--radius-sm); padding: 12px 13px;
+      -webkit-tap-highlight-color: transparent;
+      transition: background-color 0.15s ease, border-color 0.15s ease, filter 0.1s ease;
     }
-    .cta-btn:active { transform: scale(0.99); }
-    .cta-sub {
-      margin-top: 12px;
-      font-size: 18px;
-      color: #94a3b8;
-      text-align: center;
-      line-height: 1.65;
-      word-break: keep-all;
+    @media (hover: hover) {
+      .tel-card:hover { background: rgba(250,204,21,.18); border-color: rgba(250,204,21,.55); }
     }
-    .cta-sub b { color: var(--muted); }
+    .tel-card:active { background: rgba(250,204,21,.24); border-color: var(--accent); }
+    .tel-card:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+    .tel-org { font-size: var(--tel-org-size, 16px); font-weight: 700; color: var(--muted); line-height: 1.35; }
+    .tel-num {
+      font-size: var(--tel-num-size, 22px); font-weight: 900; color: var(--accent);
+      line-height: 1.25; letter-spacing: -0.01em; white-space: nowrap; font-variant-numeric: tabular-nums;
+    }
 
-    .link-list { display: flex; flex-direction: column; gap: 10px; margin-top: 16px; }
-    .link-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      text-decoration: none;
-      color: var(--text);
-      background: var(--card-soft);
-      border: 1px solid var(--border);
-      border-radius: 13px;
-      padding: 16px 17px;
+    /* 버튼 모듈 크기 변수: 기본(390~400px) → font-ctrl 모드별 보정 */
+    .wrap {
+      --site-name-size: 18.5px;
+      --site-host-size: 14.5px;
+      --tel-org-size: 15.5px;
+      --tel-num-size: 21px;
     }
-    .link-row:active { background: #2d3c55; }
-    .link-row .lt { font-size: 20px; font-weight: 800; line-height: 1.5; word-break: keep-all; }
-    .link-row .lt small { display: block; font-size: 17px; color: #94a3b8; font-weight: 600; margin-top: 3px; }
-    .link-row .arrow { color: var(--accent); font-weight: 900; font-size: 20px; flex-shrink: 0; }
+    html[data-htb-font="md"] .wrap {
+      --site-name-size: 17.5px;
+      --site-host-size: 14px;
+      --tel-org-size: 15px;
+      --tel-num-size: 19px;
+    }
+    html[data-htb-font="lg"] .wrap {
+      --site-name-size: 15.5px;
+      --site-host-size: 13px;
+      --tel-org-size: 14px;
+      --tel-num-size: 16.5px;
+    }
+    html[data-htb-font="md"] .wrap .site-btn,
+    html[data-htb-font="lg"] .wrap .site-btn,
+    html[data-htb-font="md"] .wrap .tel-card,
+    html[data-htb-font="lg"] .wrap .tel-card { padding: 11px 10px; }
 
-    .social-row {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px;
-      margin-top: 22px;
-    }
+    .social-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 14px; }
     .social-btn {
-      display: block;
-      text-align: center;
-      padding: 16px 10px;
-      border-radius: 13px;
-      background: var(--card);
-      border: 1px solid var(--border);
-      color: var(--text);
-      font-size: 17px;
-      font-weight: 700;
-      text-decoration: none;
+      display: block; text-align: center; padding: 13px 4px; border-radius: 13px; background: var(--card);
+      border: 1px solid var(--border); color: var(--text); font-size: 17px; font-weight: 800; text-decoration: none; line-height: 1.35;
+      min-width: 0;
     }
-    .social-btn:active { background: var(--card-soft); }
+    .social-btn em { display: block; font-style: normal; font-size: 17px; letter-spacing: -0.01em; color: #b9c5d4; font-weight: 500; margin-top: 3px; overflow-wrap: normal; }
+    .footnote { margin-top: 24px; font-size: 17.5px; color: #b9c5d4; }
 
-    .footnote {
-      margin-top: 24px;
-      font-size: 17.5px;
-      color: #b9c5d4;
-      line-height: 1.7;
-      word-break: keep-all;
-    }
-    .footnote strong { color: var(--muted); }
-
-    /* 하단 고정 신청 바 */
-    .fixbar {
-      position: fixed;
-      left: 0; right: 0; bottom: 0;
-      background: rgba(15, 23, 42, 0.97);
-      border-top: 1px solid #334155;
-      padding: 10px 16px calc(10px + env(safe-area-inset-bottom));
-      z-index: 40;
-      -webkit-backdrop-filter: blur(8px);
-      backdrop-filter: blur(8px);
-    }
-    .fixbar-in {
-      max-width: 560px;
-      margin: 0 auto;
-      display: flex;
-      align-items: center;
-      gap: 12px;
-    }
-    .fix-txt { flex: 1; min-width: 0; }
-    .fix-txt b {
-      display: block;
-      font-size: 17px;
-      font-weight: 900;
-      color: var(--accent);
-      line-height: 1.3;
-    }
-    .fix-txt span {
-      display: block;
-      font-size: 15px;
-      color: var(--muted);
-      line-height: 1.3;
-      margin-top: 2px;
-    }
-    .fix-btn {
-      flex-shrink: 0;
-      background: var(--accent);
-      color: #0f172a;
-      text-decoration: none;
-      font-size: 18px;
-      font-weight: 900;
-      padding: 14px 20px;
-      border-radius: 12px;
-      white-space: nowrap;
-    }
-    .fix-btn:active { transform: scale(0.98); }
-  
-    /* 제목·버튼이 한 낱말만 다음 줄로 떨어지지 않게 줄을 고르게 나눔 */
-    h1, .hero-stat .big, .hero .big, .stat-big .num, .stat-big .desc, .cond-text strong,
-    .range-item strong, .time-text strong, .check-text strong, .step-t strong, .cta-btn,
-    .cta-card .cta-title, .info-pill, .dday-pill, .prompt-label, .use-item .nm, .rate-cell .val,
-    .site-name, .fix-txt b, .ex-cell .chg, .guide-card h2, .result .rvalue, .cmp-tag {
-      text-wrap: balance;
-      word-break: keep-all;
+    /* ── 7) 반응형 ── */
+    @media (max-width: 400px) {
+      body { padding: 22px 13px 52px; font-size: 20px; }
+      .lead { font-size: 20px; }
+      .hero-stat { padding: 18px 15px; }
+      .kpi { padding: 15px 14px; }
+      .kpi .num { font-size: 29px; }
+      .section { padding: 20px 15px; }
+      h2.sec-title { font-size: 24px; }
+      h3.sub-h { font-size: 21px; }
+      .sum-name { font-size: 20px; }
+      .sum-meta { font-size: 18.5px; }
+      table.tbl { font-size: 18.5px; }
+      table.tbl th { font-size: 18px; }
+      .wrap {
+        --site-name-size: 18px;
+        --site-host-size: 14px;
+        --tel-org-size: 15px;
+        --tel-num-size: 20px;
+      }
+      html[data-htb-font="md"] .wrap {
+        --site-name-size: 17px;
+        --site-host-size: 13.5px;
+        --tel-org-size: 14.5px;
+        --tel-num-size: 18.5px;
+      }
+      html[data-htb-font="lg"] .wrap {
+        --site-name-size: 15.5px;
+        --site-host-size: 13px;
+        --tel-org-size: 13.5px;
+        --tel-num-size: 16.5px;
+      }
     }
 
-    .fix-txt b, .fix-txt span { word-break: keep-all; }
-    /* 좁은 화면: 하단 신청 바 여백만 조정 (글자 크기는 줄이지 않는다) */
-    @media (max-width: 430px) {
-      .fix-btn { padding: 14px 14px; }
-      body { padding-bottom: calc(124px + env(safe-area-inset-bottom)); }
-    }
-
-
-    .nw { white-space: nowrap; }
-
-    /* ── 모바일(≤480px): 설명이 긴 2열 표는 제목 위·설명 아래 카드형 행으로 쌓는다 ── */
+    /* ── 모바일(≤480px): 설명이 긴 표는 제목 위·내용 아래 카드형 행으로 쌓는다 ── */
     @media (max-width: 480px) {
       table.tbl.stack, table.tbl.stack tbody, table.tbl.stack tr, table.tbl.stack td { display: block; width: 100%; }
       table.tbl.stack thead { display: none; }
-      table.tbl.stack { border-collapse: separate; font-size: 20px; margin-bottom: 4px; }
+      table.tbl.stack { border-collapse: separate; font-size: 20px; }
       table.tbl.stack tr {
         background: var(--card-soft); border: 1px solid var(--border); border-radius: 13px;
-        padding: 14px 15px 15px; margin-bottom: 10px;
+        padding: 13px 15px 14px; margin-bottom: 10px;
       }
       table.tbl.stack tr:last-child { margin-bottom: 0; }
-      table.tbl.stack td { border: 0; padding: 0; min-width: 0; text-align: left; line-height: 1.6; }
-      table.tbl.stack td:first-child { font-size: 20px; font-weight: 800; line-height: 1.42; margin-bottom: 4px; color: var(--accent); }
+      table.tbl.stack td { border: 0; padding: 0; min-width: 0; font-size: 20px; text-align: left; }
+      table.tbl.stack td.num { text-align: left; }
+      table.tbl.stack td:first-child { font-size: 20px; font-weight: 800; line-height: 1.42; margin-bottom: 3px; padding-left: 0; }
       table.tbl.stack td:first-child b { color: var(--accent); }
       table.tbl.stack td:last-child { color: var(--muted); }
       table.tbl.stack td b { color: #fff; }
-      table.tbl.stack td.gold { color: var(--accent); font-weight: 800; }
-      table.tbl.stack td.cy { color: var(--blue); font-weight: 800; }
-      table.tbl.stack tr.hi td { color: var(--accent); font-weight: 800; }
-      table.tbl.stack td.amt { color: var(--accent); }
+      table.tbl.stack td .gold { color: var(--accent); }
+      table.tbl.stack td .cy { color: var(--blue); }
+      table.tbl.stack td .live { color: #86efac; }
+      table.tbl.stack td .kill { color: #fecdd3; }
+
+      /* 짧은 2열 표(.stack.oneline): 카드 안에서 '항목 — 값'을 한 줄에 이어 붙인다.
+         긴 설명·복수 열 비교표·전화 문의처 6행 표는 기존 stack 카드형 그대로 둔다. */
+      table.tbl.stack.oneline tr { display: block; }
+      table.tbl.stack.oneline td { display: inline; width: auto; margin-bottom: 0; }
+      table.tbl.stack.oneline td:first-child { margin-bottom: 0; }
+      table.tbl.stack.oneline td:last-child::before {
+        content: " —\00a0"; color: #94a3b8; font-weight: 500;
+        /* 앞 공백에서만 줄바꿈 — 줄 끝에 '—'가 홀로 남지 않고 값과 붙어 다음 줄로 간다 */
+      }
+      table.tbl.stack.oneline td br { display: none; }
+      table.tbl.stack.oneline td:last-child b { white-space: nowrap; } /* 값("다음 영업일 입금" 등)은 중간에서 쪼개지지 않게 */
+      table.tbl.stack.oneline td small { display: block; margin-top: 2px; }
+      /* 크게(lg=1.30)에서도 '항목 — 값'이 한 줄에 들어오도록 좁은 폭만큼 글자를 완만하게 줄이고 좌우 여백을 줄인다 */
+      html[data-htb-font="lg"] .wrap table.tbl.stack.oneline tr { padding-left: 11px; padding-right: 11px; }
+      html[data-htb-font="lg"] .wrap table.tbl.stack.oneline td { font-size: 17px; }
+      html[data-htb-font="lg"] .wrap table.tbl.stack.oneline td small { font-size: 15.5px; }
     }
 
-    /* 아주 좁은 화면(≤340px): 좌우 여백만 줄여 본문 폭을 확보한다 (글자 크기는 그대로) */
-    @media (max-width: 340px) {
-      body { padding-left: 12px; padding-right: 12px; }
-      .use-grid { grid-template-columns: 1fr; }
+    /* font-ctrl 확대(lg)에서 nowrap 해제 · 리드 2줄 유지 보정 */
+    html[data-htb-font="lg"] .wrap .nw { white-space: normal; }
+    html[data-htb-font="lg"] .wrap .lead { font-size: 19px; }
+
+    /* ── 8) [v3 공통] 표 돋보기(확대) 모달 ─────────────────────────────
+       · 모바일(≤767px): 표 위에 힌트가 보이고, 표를 누르면 원본 표를 모달로 크게 본다.
+       · 클래스: .tip-table-hint / .tip-table-modal / .tip-table-modal-card /
+         -head / -title / -tools / -zoom / -close / -body
+       · 배율: A− / A+ 로 1 → 1.25 → 1.5 → 1.8배 (body 의 --tip-zoom 변수)
+       · 24개 가이드 공통 블록 — 그대로 복사해 쓰고, 색은 :root 토큰을 따른다. */
+    .tip-table-hint { display: none; }
+    @media screen and (max-width: 767px) {
+      .tip-table-hint {
+        display: block; margin: 0 0 8px; padding-left: 2px;
+        color: #cbd5e1; font-size: 16px; font-weight: 700; line-height: 1.4; letter-spacing: -0.01em;
+      }
+      .wrap table.tbl { cursor: zoom-in; }
+      .wrap table.tbl:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
     }
 
-</style>
+    .tip-table-modal {
+      position: fixed; inset: 0; z-index: 100000;
+      display: flex; align-items: center; justify-content: center;
+      box-sizing: border-box; padding: 12px;
+      background: rgba(2, 6, 23, 0.86);
+      -webkit-backdrop-filter: blur(3px); backdrop-filter: blur(3px);
+      font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", "Noto Sans KR", sans-serif;
+    }
+    .tip-table-modal[hidden] { display: none; }
+    .tip-table-modal *, .tip-table-modal *::before, .tip-table-modal *::after { box-sizing: border-box; }
+    .tip-table-modal-card {
+      display: flex; flex-direction: column; width: 100%; max-width: 920px;
+      max-height: calc(100vh - 24px); max-height: calc(100dvh - 24px);
+      overflow: hidden; background: var(--card);
+      border: 1px solid var(--border); border-radius: 16px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+    }
+    .tip-table-modal-head {
+      display: flex; align-items: center; justify-content: space-between; flex: 0 0 auto; gap: 8px;
+      padding: 10px 12px 10px 14px; background: #0f172a; color: #fff; border-bottom: 1px solid var(--border);
+    }
+    .tip-table-modal-title { font-size: 17px; font-weight: 800; line-height: 1.3; letter-spacing: -0.01em; white-space: nowrap; }
+    .tip-table-modal-tools { display: flex; align-items: center; gap: 6px; }
+    .tip-table-modal-tools button { font-family: inherit; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+    .tip-table-modal-zoom {
+      min-width: 44px; height: 38px; padding: 0 10px;
+      border: 1px solid rgba(255, 255, 255, 0.35); border-radius: 999px;
+      background: rgba(255, 255, 255, 0.08); color: #fff; font-size: 16px; font-weight: 800; line-height: 1;
+    }
+    .tip-table-modal-zoom[disabled] { opacity: 0.35; }
+    .tip-table-modal-close {
+      height: 38px; padding: 0 14px; border: 0; border-radius: 999px;
+      background: var(--accent); color: #111827; font-size: 15px; font-weight: 800; line-height: 1; white-space: nowrap;
+    }
+    .tip-table-modal-body {
+      flex: 1 1 auto; overflow: auto; -webkit-overflow-scrolling: touch; overscroll-behavior: contain;
+      padding: 14px 12px 20px; background: var(--bg);
+    }
+    .tip-table-modal-body table {
+      width: 100%; min-width: 100%; margin: 0 auto; border-collapse: collapse !important; table-layout: auto;
+      background: var(--card);
+    }
+    .tip-table-modal-body table col { width: auto !important; }
+    .tip-table-modal-body table th,
+    .tip-table-modal-body table td {
+      padding: calc(9px * var(--tip-zoom, 1)) 7px !important;
+      border: 1px solid var(--border) !important;
+      font-size: calc(16px * var(--tip-zoom, 1)) !important;
+      line-height: 1.5 !important; letter-spacing: -0.01em;
+      white-space: normal !important; word-break: keep-all; overflow-wrap: break-word;
+      vertical-align: top; text-align: left; background: transparent;
+    }
+    .tip-table-modal-body table th { background: var(--card-soft) !important; color: var(--muted) !important; font-weight: 800 !important; }
+    .tip-table-modal-body table td { color: var(--text) !important; }
+    .tip-table-modal-body table th.num,
+    .tip-table-modal-body table td.num { text-align: right; }
+    .tip-table-modal-body table small { font-size: calc(13px * var(--tip-zoom, 1)); color: var(--muted); font-weight: 600; line-height: 1.45; display: inline-block; }
+    body.tip-table-modal-open { overflow: hidden; }
+
+    @media screen and (max-width: 767px) {
+      .tip-table-modal { padding: 8px; }
+      .tip-table-modal-card { max-height: calc(100vh - 16px); max-height: calc(100dvh - 16px); border-radius: 14px; }
+      .tip-table-modal-head { padding: 9px 10px 9px 12px; }
+      .tip-table-modal-title { font-size: 16px; }
+      .tip-table-modal-body { padding: 12px 8px 18px; }
+    }
+  
+  </style>
 </head>
+
 <body>
   <div class="wrap">
-    <div class="top-bar">
-      <div class="brand">🍯 꿀팁저장소 · @honey.tipbox</div>
-      <a class="back-link" href="../">← 전체 가이드</a>
-    </div>
+    <a class="hub-top" href="https://honeytipbox.github.io/">← 꿀팁저장소 가이드 모음</a>
 
-    <h1>사장님 25만&nbsp;원<br/><span>12월&nbsp;18일</span> 마감</h1>
-    <p class="lead">
-      신청은 <b>12월&nbsp;18일(금) 18시</b>, 사용은 <b>12월&nbsp;31일(목)</b>까지.<br/>
-      두 날짜 중 하나만 넘겨도 25만&nbsp;원은 <b>0원</b>이 됩니다.
-    </p>
+    <h1>사장님 <span>25만 원</span><br/>12월 18일 마감</h1>
+    <p class="lead"><strong>12월 18일 18시</strong> 신청, 12월 31일까지 사용</p>
+    <div class="dday-pill"><span class="dot"></span>사업체당 25만 원 · 2026년 12월 12일 기준 누리집에 신청 가능 안내</div>
 
-    <div class="dday-pill"><span class="dot"></span><span id="dday">신청 마감까지 D-6</span></div>
-
-    <!-- 핵심 요약 -->
-    <div class="hero-stat">
-      <div class="label">✔ 30초 요약</div>
-      <div class="big">
-        사업체당 <em>25만&nbsp;원</em>,<br/>
-        신청은 <em>12월&nbsp;18일 18시</em>까지
-      </div>
-      <div class="sub">
-        2025년 연매출이 <b>0원 초과 ~ 1억 400만&nbsp;원 미만</b>이고,
-        2025년&nbsp;12월&nbsp;31일 이전에 개업해 <b>지금 영업 중</b>이면 대상입니다.
-        서류 없이 휴대폰으로 신청하고, 등록한 <b>본인 카드</b>로 고정비를 결제하면 자동으로 차감됩니다.
-      </div>
-
-      <div class="rate-box">
-        <div class="rate-cell">
-          <div class="who">① 신청 마감</div>
-          <div class="val down">12월&nbsp;18일(금) 18:00</div>
-          <div class="note">예산이 바닥나면 이 날 전에 조기 마감됩니다</div>
+    <div class="hero-stat" id="s0">
+      <div class="label">30초 요약</div>
+      <div class="sum-list">
+        <div class="sum-item">
+          <span class="sum-num">①</span>
+          <div class="sum-body">
+            <div class="sum-name">신청 마감 — <b>12월 18일(금) 18:00</b></div>
+            <div class="sum-meta">예산이 바닥나면 이 날 전에 조기 마감 · 11월 27일 기준 5,527억 원 지급(96.2%), 남은 직접 지원 예산 3.8%</div>
+          </div>
         </div>
-        <div class="rate-cell">
-          <div class="who">② 사용 기한</div>
-          <div class="val">12월&nbsp;31일(목)</div>
-          <div class="note">남은 잔액은 국고 회수 · 현금으로 돌려받지 못합니다</div>
+        <div class="sum-item">
+          <span class="sum-num">②</span>
+          <div class="sum-body">
+            <div class="sum-name">사용 기한 — <b>12월 31일(목)</b></div>
+            <div class="sum-meta">남은 잔액은 국고 회수 · 현금으로 돌려받지 못합니다</div>
+          </div>
         </div>
-        <div class="rate-cell">
-          <div class="who">③ 지원 금액</div>
-          <div class="val">25만&nbsp;원</div>
-          <div class="note">사업체 1곳당 1회 (사업체가 여러 개여도 1곳만)</div>
+        <div class="sum-item">
+          <span class="sum-num">③</span>
+          <div class="sum-body">
+            <div class="sum-name">지원 금액 — <b>25만 원</b></div>
+            <div class="sum-meta">사업체 1곳당 1회 (사업체가 여러 개여도 1곳만) · 서류 없이 휴대폰 신청, 등록한 본인 카드로 고정비 결제 시 자동 차감</div>
+          </div>
         </div>
       </div>
     </div>
 
-    <a class="cta-btn" href="https://voucher.sbiz24.kr" target="_blank" rel="noopener">소상공인 경영안정 바우처 신청하기 →</a>
-    <div class="cta-sub">12월&nbsp;12일 기준 — 누리집에 <b>현재 신청 가능합니다</b> 안내가 떠 있습니다</div>
-
-    <div class="warn-note" style="margin-top:16px;">
-      <strong>예산이 이미 96.2% 나갔습니다</strong><br/>
-      11월&nbsp;27일 기준 5,527억&nbsp;원이 지급됐고, 남은 직접 지원 예산은 <b>3.8%</b>입니다.
-      공고에도 “예산 소진 시 조기 마감”이 적혀 있으니, 18일을 기다리지 마세요.
-    </div>
-
-    <!-- 1. 대상 -->
-    <div class="section" style="margin-top:16px;">
-      <div class="sec-title"><span class="sec-num">1</span> 받을 수 있는 사장님인가요?</div>
-      <div class="sec-sub">
-        아래 <b>세 가지를 모두</b> 만족해야 합니다. 하나라도 어긋나면 신청해도 선정되지 않습니다.
+    <!-- 1 · 받을 수 있는 사장님인가요? -->
+    <div class="section" id="s1">
+      <h2 class="sec-title"><span class="badge">1</span> 받을 수 있는 사장님인가요?</h2>
+      <p class="sec-sub">아래 세 가지를 모두 만족해야 합니다. 하나라도 어긋나면 신청해도 선정되지 않습니다.</p>
+      <ol class="steps">
+        <li><strong>2025년 12월 31일 이전에 개업</strong> — 사업자등록증상 개업연월일 기준입니다. 발급일자가 아닙니다.</li>
+        <li><strong>2025년 연매출 0원 초과 ~ 1억 400만 원 미만</strong> — 국세청에 신고한 매출액(부가세 신고 기준)으로 봅니다. 2025년에 개업했다면 개업 이후 월평균 × 12개월로 연환산합니다.</li>
+        <li><strong>신청일 기준 영업 중</strong> — 휴업·폐업 상태면 안 됩니다. 국세청 신고 기준으로 확인합니다.</li>
+      </ol>
+      <div class="ok-box">
+        <strong>2025년에 개업했다면</strong> — 예) 2025년 10월 20일 개업, 매출 2,500만 원 → (2,500만 ÷ 3개월) × 12개월 = 1억 원 → 대상에 해당합니다. 일수로 나눠 계산하면 1억 2,674만 원이 되어 탈락하니, 개월 수로 계산한 금액이 기준입니다.
       </div>
-
-      <div class="cond">
-        <div class="cond-badge">1</div>
-        <div class="cond-text">
-          <strong>2025년&nbsp;12월&nbsp;31일 이전에 개업</strong>
-          <span>사업자등록증상 <b>개업연월일</b> 기준입니다. 발급일자가 아닙니다.</span>
-        </div>
-      </div>
-
-      <div class="cond">
-        <div class="cond-badge">2</div>
-        <div class="cond-text">
-          <strong>2025년 연매출 0원 초과 ~ 1억 400만&nbsp;원 미만</strong>
-          <span>국세청에 신고한 매출액(부가세 신고 기준)으로 봅니다. 2025년에 개업했다면 <b>개업 이후 월평균 × 12개월</b>로 연환산합니다.</span>
-        </div>
-      </div>
-
-      <div class="cond">
-        <div class="cond-badge">3</div>
-        <div class="cond-text">
-          <strong>신청일 기준 영업 중</strong>
-          <span>휴업·폐업 상태면 안 됩니다. 국세청 신고 기준으로 확인합니다.</span>
-        </div>
-      </div>
-
-      <div class="tip-note">
-        <strong>2025년에 개업했다면</strong><br/>
-        예) 2025년&nbsp;10월&nbsp;20일 개업, 매출 2,500만&nbsp;원 → (2,500만 ÷ 3개월) × 12개월 = <b>1억&nbsp;원</b> → 대상에 해당합니다.
-        일수로 나눠 계산하면 1억 2,674만&nbsp;원이 되어 탈락하니, 개월 수로 계산한 금액이 기준입니다.
-      </div>
-
-      <div class="warn-note">
-        <strong>제외 업종 · 1인 1사업체</strong><br/>
-        <b>유흥업, 담배 중개업, 도박기계·사행성업, 가상자산 매매·중개업, 성인용품 판매, 약국·한약국, 통관업</b> 등
-        소상공인 정책자금 제외 업종은 신청할 수 없습니다.
-        사업체가 여러 개여도 <b>1곳만</b>, 공동대표 사업체는 <b>주대표 1명만</b> 신청됩니다.
+      <div class="warn-box">
+        <strong>제외 업종 · 1인 1사업체</strong> — 유흥업, 담배 중개업, 도박기계·사행성업, 가상자산 매매·중개업, 성인용품 판매, 약국·한약국, 통관업 등 소상공인 정책자금 제외 업종은 신청할 수 없습니다. 사업체가 여러 개여도 1곳만, 공동대표 사업체는 주대표 1명만 신청됩니다.
       </div>
     </div>
 
-    <!-- 2. 사용처 -->
-    <div class="section">
-      <div class="sec-title"><span class="sec-num">2</span> 25만&nbsp;원, 여기서만 씁니다</div>
-      <div class="sec-sub">
-        사용처는 모두 합쳐 <b>9개 항목</b>입니다. 등록한 카드로 결제하면 그 자리에서 자동으로 먼저 차감됩니다.
+    <!-- 2 · 25만 원, 여기서만 씁니다 -->
+    <div class="section" id="s2">
+      <h2 class="sec-title"><span class="badge">2</span> 25만 원, 여기서만 씁니다</h2>
+      <p class="sec-sub">사용처는 모두 합쳐 <strong>9개 항목</strong>입니다. 등록한 카드로 결제하면 그 자리에서 자동으로 먼저 차감됩니다.</p>
+      <div class="tbl-wrap">
+        <table class="tbl stack oneline">
+          <thead>
+            <tr><th>사용처</th><th>범위</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><b>⚡ 전기요금</b></td><td>한전 · 구역전기</td></tr>
+            <tr><td><b>🔥 가스요금</b></td><td>도시가스 · LPG</td></tr>
+            <tr><td><b>💧 수도요금</b></td><td>상·하수도</td></tr>
+            <tr><td><b>🏛️ 국민연금</b></td><td>사업주 부담액 포함</td></tr>
+            <tr><td><b>🏥 건강보험료</b></td><td>사업주 부담액 포함</td></tr>
+            <tr><td><b>👷 고용보험료</b></td><td>사업주 부담액 포함</td></tr>
+            <tr><td><b>🛡️ 산재보험료</b></td><td>사업주 부담액 포함</td></tr>
+            <tr><td><b>⛽ 차량 연료비</b></td><td>휘발유·경유·가스·전기 모두</td></tr>
+            <tr><td><b>🏪 전통시장 화재공제료</b></td><td>소상공인시장진흥공단이 운영하는 전통시장 화재공제만</td></tr>
+          </tbody>
+        </table>
       </div>
-
-      <div class="use-grid">
-        <div class="use-item">
-          <span class="ic">⚡</span>
-          <span class="nm">전기요금</span>
-          <span class="sm">한전 · 구역전기</span>
-        </div>
-        <div class="use-item">
-          <span class="ic">🔥</span>
-          <span class="nm">가스요금</span>
-          <span class="sm">도시가스 · LPG</span>
-        </div>
-        <div class="use-item">
-          <span class="ic">💧</span>
-          <span class="nm">수도요금</span>
-          <span class="sm">상·하수도</span>
-        </div>
-        <div class="use-item">
-          <span class="ic">🏛️</span>
-          <span class="nm">국민연금</span>
-          <span class="sm">사업주 부담액 포함</span>
-        </div>
-        <div class="use-item">
-          <span class="ic">🏥</span>
-          <span class="nm">건강보험료</span>
-          <span class="sm">사업주 부담액 포함</span>
-        </div>
-        <div class="use-item">
-          <span class="ic">👷</span>
-          <span class="nm">고용보험료</span>
-          <span class="sm">사업주 부담액 포함</span>
-        </div>
-        <div class="use-item">
-          <span class="ic">🛡️</span>
-          <span class="nm">산재보험료</span>
-          <span class="sm">사업주 부담액 포함</span>
-        </div>
-        <div class="use-item">
-          <span class="ic">⛽</span>
-          <span class="nm">차량 연료비</span>
-          <span class="sm">휘발유·경유·가스·전기 모두</span>
-        </div>
-        <div class="use-item wide">
-          <span class="ic">🏪</span>
-          <span class="nm">전통시장 화재공제료</span>
-          <span class="sm">소상공인시장진흥공단이 운영하는 전통시장 화재공제만</span>
-        </div>
-      </div>
-
-      <div class="tip-note">
-        <strong>4대 보험료는 사업주 몫까지 됩니다</strong><br/>
-        사업주가 부담하는 보험료와 사업주 본인 보험료 모두 사용할 수 있습니다.
-        연료비는 사업용 차량이면 유종과 상관없이 됩니다.
-      </div>
-
-      <div class="warn-note">
-        <strong>통신비는 올해 빠졌습니다</strong><br/>
-        휴대전화 요금, 인터넷, 소액결제는 사용처가 아닙니다.
-        <b>임대료, 인건비, 물품 구매</b>도 안 됩니다. 여기 9개 항목에 없는 결제는 전부 사장님 돈으로 나갑니다.
-      </div>
-
-      <div class="tip-note">
-        <strong>25만&nbsp;원을 넘으면?</strong><br/>
-        넘는 금액과 사용처가 아닌 결제는 본인 부담입니다.<br/>
-        예) 공과금 10만&nbsp;원 + 식당 40만&nbsp;원 → 바우처 10만&nbsp;원 차감(잔액 15만&nbsp;원), 식당 40만&nbsp;원은 본인 부담.<br/>
-        신청할 때 전통시장 화재공제 가입을 함께 선택하면, <b>공제료만큼 빼고</b> 나머지가 바우처로 들어옵니다.
+      <ul class="bullets">
+        <li><strong>4대 보험료는 사업주 몫까지 됩니다.</strong> 사업주가 부담하는 보험료와 사업주 본인 보험료 모두 사용할 수 있습니다. 연료비는 사업용 차량이면 유종과 상관없이 됩니다.</li>
+        <li><strong>25만 원을 넘으면?</strong> 넘는 금액과 사용처가 아닌 결제는 본인 부담입니다. 예) 공과금 10만 원 + 식당 40만 원 → 바우처 10만 원 차감(잔액 15만 원), 식당 40만 원은 본인 부담.</li>
+        <li>신청할 때 <strong>전통시장 화재공제 가입</strong>을 함께 선택하면, 공제료만큼 빼고 나머지가 바우처로 들어옵니다.</li>
+      </ul>
+      <div class="warn-box">
+        <strong>통신비는 올해 빠졌습니다.</strong> 휴대전화 요금, 인터넷, 소액결제는 사용처가 아닙니다. 임대료, 인건비, 물품 구매도 안 됩니다. 여기 9개 항목에 없는 결제는 전부 사장님 돈으로 나갑니다.
       </div>
     </div>
 
-    <!-- 3. 카드 -->
-    <div class="section">
-      <div class="sec-title"><span class="sec-num">3</span> 카드, 여기서 틀리면 못 받습니다</div>
-      <div class="sec-sub">
-        바우처는 <b>카드로만</b> 씁니다. 신청할 때 고른 카드에 25만&nbsp;원이 얹히는 구조입니다.
-      </div>
-
-      <div class="cond">
-        <div class="cond-badge">1</div>
-        <div class="cond-text">
-          <strong>본인 명의 개인 카드만 (신용·체크)</strong>
-          <span>사장님 <b>본인 이름</b>으로 만든 개인카드여야 합니다. <b>법인카드, 가족카드, 다른 지원사업 바우처 카드</b>는 등록되지 않습니다.</span>
-        </div>
-      </div>
-
-      <div class="cond">
-        <div class="cond-badge">2</div>
-        <div class="cond-text">
-          <strong>카드사는 신청할 때 9곳 중 1곳 선택</strong>
-          <span>KB국민, 농협, 롯데, BC, 삼성, 신한, 우리, 하나, 현대카드 (가나다순)</span>
-        </div>
-      </div>
-
-      <div class="cond">
-        <div class="cond-badge">3</div>
-        <div class="cond-text">
-          <strong>등록된 뒤에는 못 바꿉니다</strong>
-          <span>카드도, 카드사도 변경이 안 됩니다. 고른 카드사에 <b>카드가 없으면 등록이 거절</b>될 수 있으니 미리 발급받아 두세요.</span>
-        </div>
-      </div>
-
-      <div class="warn-note">
-        <strong>계좌 자동이체로 내던 요금은 차감되지 않습니다</strong><br/>
-        전기·가스·보험료를 계좌 자동이체로 내고 있다면, 바우처 카드로 결제해야 25만&nbsp;원이 빠집니다.
-        결제 수단을 카드로 바꿀 수 있는지 해당 기관(한전·도시가스·보험공단 등)에 먼저 확인하세요.
+    <!-- 3 · 카드, 여기서 틀리면 못 받습니다 -->
+    <div class="section" id="s3">
+      <h2 class="sec-title"><span class="badge">3</span> 카드, 여기서 틀리면 못 받습니다</h2>
+      <p class="sec-sub">바우처는 카드로만 씁니다. 신청할 때 고른 카드에 25만 원이 얹히는 구조입니다.</p>
+      <ol class="steps">
+        <li><strong>본인 명의 개인 카드만 (신용·체크)</strong> — 사장님 본인 이름으로 만든 개인카드여야 합니다. 법인카드, 가족카드, 다른 지원사업 바우처 카드는 등록되지 않습니다.</li>
+        <li><strong>카드사는 신청할 때 9곳 중 1곳 선택</strong> — KB국민, 농협, 롯데, BC, 삼성, 신한, 우리, 하나, 현대카드 (가나다순)</li>
+        <li><strong>등록된 뒤에는 못 바꿉니다</strong> — 카드도, 카드사도 변경이 안 됩니다. 고른 카드사에 카드가 없으면 등록이 거절될 수 있으니 미리 발급받아 두세요.</li>
+      </ol>
+      <div class="warn-box">
+        <strong>계좌 자동이체로 내던 요금은 차감되지 않습니다.</strong> 전기·가스·보험료를 계좌 자동이체로 내고 있다면, 바우처 카드로 결제해야 25만 원이 빠집니다. 결제 수단을 카드로 바꿀 수 있는지 해당 기관(한전·도시가스·보험공단 등)에 먼저 확인하세요.
       </div>
     </div>
 
-    <!-- 4. 신청 방법 -->
-    <div class="section">
-      <div class="sec-title"><span class="sec-num">4</span> 휴대폰 하나로, 서류 없이</div>
-      <div class="sec-sub">
-        온라인 신청만 됩니다. 자격은 <b>국세청 과세정보로 확인</b>하므로 실물 서류를 낼 필요가 없습니다.
-      </div>
-
-      <div class="step">
-        <div class="step-n">1</div>
-        <div class="step-t">
-          <strong>정보 제공 동의</strong>
-          <span>매출·업종·개업일을 확인하기 위한 동의입니다.</span>
-        </div>
-      </div>
-      <div class="step">
-        <div class="step-n">2</div>
-        <div class="step-t">
-          <strong>본인인증</strong>
-          <span>휴대폰 인증, 간편인증, 공동인증서 중 하나로 하면 됩니다.</span>
-        </div>
-      </div>
-      <div class="step">
-        <div class="step-n">3</div>
-        <div class="step-t">
-          <strong>사업자등록번호·업체 정보 입력 + 카드사 선택</strong>
-          <span>업체명, 신청자 성명, 개업일을 입력하고 쓸 카드사를 고릅니다. <b>개업일 칸에는 발급일이 아니라 사업자등록증의 개업연월일</b>을 적으세요.</span>
-        </div>
-      </div>
-      <div class="step">
-        <div class="step-n">4</div>
-        <div class="step-t">
-          <strong>신청 완료</strong>
-          <span>알림톡으로 접수 안내가 옵니다. 결과도 같은 누리집에서 확인할 수 있습니다.</span>
-        </div>
-      </div>
-
-      <div class="tip-note">
-        <strong>신청한 뒤 순서</strong><br/>
-        공단이 매출·업종·개업일을 검증 → 선정 알림톡 → 카드사에 정보가 넘어가 <b>자동 등록</b> → 25만&nbsp;원 부여.
-        보통 <b>영업일 기준 약 3일</b> 걸리고, 카드 등록 안내 문자는 카드사에서 따로 옵니다.
+    <!-- 4 · 휴대폰 하나로, 서류 없이 -->
+    <div class="section" id="s4">
+      <h2 class="sec-title"><span class="badge">4</span> 휴대폰 하나로, 서류 없이</h2>
+      <p class="sec-sub">온라인 신청만 됩니다. 자격은 국세청 과세정보로 확인하므로 실물 서류를 낼 필요가 없습니다.</p>
+      <ol class="steps">
+        <li><strong>정보 제공 동의</strong> — 매출·업종·개업일을 확인하기 위한 동의입니다.</li>
+        <li><strong>본인인증</strong> — 휴대폰 인증, 간편인증, 공동인증서 중 하나로 하면 됩니다.</li>
+        <li><strong>사업자등록번호·업체 정보 입력 + 카드사 선택</strong> — 업체명, 신청자 성명, 개업일을 입력하고 쓸 카드사를 고릅니다. 개업일 칸에는 발급일이 아니라 사업자등록증의 개업연월일을 적으세요.</li>
+        <li><strong>신청 완료</strong> — 알림톡으로 접수 안내가 옵니다. 결과도 같은 누리집에서 확인할 수 있습니다.</li>
+      </ol>
+      <p class="tbl-note">※ 신청한 뒤 순서 — 공단이 매출·업종·개업일을 검증 → 선정 알림톡 → 카드사에 정보가 넘어가 자동 등록 → 25만 원 부여. 보통 영업일 기준 약 3일 걸리고, 카드 등록 안내 문자는 카드사에서 따로 옵니다.</p>
+      <div class="warn-box">
+        <strong>예산이 이미 96.2% 나갔습니다.</strong> 11월 27일 기준 5,527억 원이 지급됐고, 남은 직접 지원 예산은 3.8%입니다. 공고에도 “예산 소진 시 조기 마감”이 적혀 있으니, 18일을 기다리지 마세요.
       </div>
     </div>
 
-    <!-- 5. 체크리스트 -->
-    <div class="section">
-      <div class="sec-title"><span class="sec-num">5</span> 신청 전 5가지, 눌러서 체크</div>
-      <div class="sec-sub">한 번 누르면 체크됩니다. 이 화면을 닫아도 남아 있습니다.</div>
-
-      <div class="check-item" data-key="v25c1" onclick="toggleCheck(this)">
+    <!-- 체크리스트 -->
+    <div class="section" id="checklist">
+      <h2 class="sec-title"><span class="badge">✓</span> 신청 전 5가지</h2>
+      <div class="check-item" onclick="toggleCheck(this)" data-key="voucher25-chk-v3-1">
         <div class="check-box"></div>
-        <div class="check-text">
-          <strong>① 내 업종이 제외 업종이 아닌지</strong>
-          <span>유흥·담배 중개·도박·사행성·가상자산·약국 등은 안 됩니다. 애매하면 <b>공고문 붙임1</b>에서 업종 코드로 확인하세요.</span>
-        </div>
+        <div class="check-text"><strong>① 내 업종이 제외 업종이 아닌지</strong>
+          <span>유흥·담배 중개·도박·사행성·가상자산·약국 등은 안 됩니다. 애매하면 공고문 붙임1에서 업종 코드로 확인하세요</span></div>
       </div>
-
-      <div class="check-item" data-key="v25c2" onclick="toggleCheck(this)">
+      <div class="check-item" onclick="toggleCheck(this)" data-key="voucher25-chk-v3-2">
         <div class="check-box"></div>
-        <div class="check-text">
-          <strong>② 2025년 매출이 1억 400만&nbsp;원 미만인지</strong>
-          <span>국세청에 신고한 매출 기준입니다. 부가세 신고를 아직 안 했다면 <b>신고 후</b>에 신청해야 합니다.</span>
-        </div>
+        <div class="check-text"><strong>② 2025년 매출이 1억 400만 원 미만인지</strong>
+          <span>국세청에 신고한 매출 기준입니다. 부가세 신고를 아직 안 했다면 신고 후에 신청해야 합니다</span></div>
       </div>
-
-      <div class="check-item" data-key="v25c3" onclick="toggleCheck(this)">
+      <div class="check-item" onclick="toggleCheck(this)" data-key="voucher25-chk-v3-3">
         <div class="check-box"></div>
-        <div class="check-text">
-          <strong>③ 등록할 카드가 본인 명의 개인 신용·체크카드인지</strong>
-          <span>고른 카드사에 카드가 있는지도 확인하세요. 없으면 <b>등록 거절</b>될 수 있습니다.</span>
-        </div>
+        <div class="check-text"><strong>③ 등록할 카드가 본인 명의 개인 신용·체크카드인지</strong>
+          <span>고른 카드사에 카드가 있는지도 확인하세요. 없으면 등록 거절될 수 있습니다</span></div>
       </div>
-
-      <div class="check-item" data-key="v25c4" onclick="toggleCheck(this)">
+      <div class="check-item" onclick="toggleCheck(this)" data-key="voucher25-chk-v3-4">
         <div class="check-box"></div>
-        <div class="check-text">
-          <strong>④ 12월&nbsp;18일 전에 신청하기</strong>
-          <span>예산이 바닥나면 그 전에 닫힙니다. <i>오늘 신청</i>이 가장 안전합니다.</span>
-        </div>
+        <div class="check-text"><strong>④ 12월 18일 전에 신청하기</strong>
+          <span>예산이 바닥나면 그 전에 닫힙니다. 오늘 신청이 가장 안전합니다</span></div>
       </div>
-
-      <div class="check-item" data-key="v25c5" onclick="toggleCheck(this)">
+      <div class="check-item" onclick="toggleCheck(this)" data-key="voucher25-chk-v3-5">
         <div class="check-box"></div>
-        <div class="check-text">
-          <strong>⑤ 12월&nbsp;31일 전에 다 쓰기</strong>
-          <span>계좌 자동이체로 내던 요금은 <b>카드 결제로 바꿔야</b> 차감됩니다. 12월 요금 결제일을 미리 챙기세요.</span>
-        </div>
-      </div>
-    </div>
-
-    <!-- 6. 공식 링크 -->
-    <div class="section">
-      <div class="sec-title"><span class="sec-num">6</span> 공식 신청·확인처</div>
-      <div class="sec-sub">신청과 잔액 조회는 아래 공식 사이트에서만 하세요. 신청 대행을 부르는 곳은 없습니다.</div>
-
-      <a class="cta-btn" href="https://voucher.sbiz24.kr" target="_blank" rel="noopener">소상공인 경영안정 바우처 신청하기 →</a>
-      <a class="cta-btn second" href="https://www.sbiz24.kr" target="_blank" rel="noopener">소상공인24 — 신청·결과 확인</a>
-      <div class="cta-sub">
-        두 곳 모두 같은 사업입니다. 누리집에서 <b>신청 결과와 잔액</b>도 조회됩니다.
-      </div>
-
-      <div class="link-list">
-        <a class="link-row" href="https://voucher.sbiz24.kr/pdf/notice.pdf" target="_blank" rel="noopener">
-          <span class="lt">중소벤처기업부 공고 제2026-37호<small>대상·사용처·제외 업종 원문 (PDF)</small></span>
-          <span class="arrow">→</span>
-        </a>
-        <a class="link-row" href="https://semas.or.kr/web/SUP01/SUP0103/SUP010303.kmdc" target="_blank" rel="noopener">
-          <span class="lt">소상공인시장진흥공단 안내<small>사용처·지원 절차</small></span>
-          <span class="arrow">→</span>
-        </a>
-        <a class="link-row" href="https://www.mss.go.kr/site/smba/ex/bbs/View.do?bcIdx=1065091&amp;cbIdx=86" target="_blank" rel="noopener">
-          <span class="lt">중기부 보도자료 (2026.1.27.)<small>230만 명 규모 · 예산 5,790억&nbsp;원</small></span>
-          <span class="arrow">→</span>
-        </a>
-      </div>
-
-      <div class="cta-sub" style="margin-top:14px;">
-        전용 콜센터 <b class="nw">1533-0600</b> (평일 09:00~18:00)<br/>
-        공단 통합콜센터 <b class="nw">1533-0100</b> → 내선 2번
+        <div class="check-text"><strong>⑤ 12월 31일 전에 다 쓰기</strong>
+          <span>계좌 자동이체로 내던 요금은 카드 결제로 바꿔야 차감됩니다. 12월 요금 결제일을 미리 챙기세요</span></div>
       </div>
     </div>
 
     <!-- 공식 사이트·문의처 -->
     <div class="section" id="official-contact">
-      <div class="sec-title"><span class="sec-num">☎</span> 공식 사이트·문의처</div>
-      <p class="sec-sub">신청·조회는 공식 사이트에서, 궁금한 점은 아래 공식 문의처로 확인하세요.</p>
-      <div class="link-list">
-        <a class="link-row" href="https://voucher.sbiz24.kr" target="_blank" rel="noopener">
-          <span class="lt">소상공인 경영안정 바우처<small>신청·잔액 조회</small></span>
-          <span class="arrow">→</span>
+      <h2 class="sec-title"><span class="badge">☎</span> 공식 사이트·문의처</h2>
+      <p class="sec-sub">신청과 잔액 조회는 아래 공식 사이트에서만 하세요. 신청 대행을 부르는 곳은 없습니다.</p>
+      <h3 class="sub-h">공식 사이트</h3>
+      <div class="site-grid">
+        <a class="site-btn" href="https://voucher.sbiz24.kr" target="_blank" rel="noopener">
+          <span class="site-ico">🎫</span>
+          <span class="site-name">소상공인 경영안정 바우처</span>
+          <span class="site-host">voucher.<wbr/>sbiz24.<wbr/>kr</span>
         </a>
-        <a class="link-row" href="https://www.sbiz24.kr" target="_blank" rel="noopener">
-          <span class="lt">소상공인24<small>신청·결과 확인</small></span>
-          <span class="arrow">→</span>
+        <a class="site-btn" href="https://www.sbiz24.kr" target="_blank" rel="noopener">
+          <span class="site-ico">🏪</span>
+          <span class="site-name">소상공인24</span>
+          <span class="site-host">sbiz24.<wbr/>kr</span>
         </a>
-        <a class="link-row" href="https://www.mss.go.kr" target="_blank" rel="noopener">
-          <span class="lt">중소벤처기업부<small>공고·보도자료 원문</small></span>
-          <span class="arrow">→</span>
+        <a class="site-btn" href="https://www.mss.go.kr" target="_blank" rel="noopener">
+          <span class="site-ico">🏛️</span>
+          <span class="site-name">중소벤처기업부</span>
+          <span class="site-host">mss.<wbr/>go.kr</span>
         </a>
       </div>
-      <a class="cta-btn" href="tel:15330600">📞 전용 콜센터 <span class="nw">1533-0600</span> 바로 걸기</a>
-      <a class="cta-btn" href="tel:15330100">📞 공단 통합콜센터 <span class="nw">1533-0100</span> 바로 걸기</a>
-      <div class="cta-sub" style="margin-top:14px">
-        ☎ 전용 콜센터 <b class="nw">1533-0600</b> (평일 09:00~18:00)<br/>
-        ☎ 공단 통합콜센터 <b class="nw">1533-0100</b> → 내선 2번 (평일 09:00~18:00)<br/>
-        채팅상담 평일 09:00~18:00 · 챗봇 24시간
+      <h3 class="sub-h">전화 문의처</h3>
+      <div class="tel-grid">
+        <a class="tel-card" href="tel:15330600">
+          <span class="tel-org">전용 콜센터</span>
+          <span class="tel-num">1533-0600</span>
+        </a>
+        <a class="tel-card" href="tel:15330100">
+          <span class="tel-org">공단 통합콜센터 (→ 내선 2번)</span>
+          <span class="tel-num">1533-0100</span>
+        </a>
       </div>
+      <ul class="bullets">
+        <li><strong>소상공인 경영안정 바우처</strong> voucher.sbiz24.kr — 신청·잔액 조회</li>
+        <li><strong>소상공인24</strong> sbiz24.kr — 신청·결과 확인</li>
+        <li><strong>중소벤처기업부</strong> mss.go.kr — 공고·보도자료 원문 · <a href="https://www.mss.go.kr/site/smba/ex/bbs/View.do?bcIdx=1065091&cbIdx=86" target="_blank" rel="noopener" style="color:var(--accent);font-weight:800">공고 제2026-37호(2026.1.28, PDF)</a></li>
+      </ul>
+      <p class="tbl-note">☎ 전용 콜센터 1533-0600 (평일 09:00~18:00) ☎ 공단 통합콜센터 1533-0100 → 내선 2번 (평일 09:00~18:00) 채팅상담 평일 09:00~18:00 · 챗봇 24시간</p>
     </div>
 
     <div class="social-row">
-      <a class="social-btn" href="https://www.instagram.com/honey.tipbox/" target="_blank" rel="noopener">📸 @honey.tipbox 인스타</a>
-      <a class="social-btn" href="https://www.youtube.com/@honey.tipbox" target="_blank" rel="noopener">▶️ 꿀팁왔숑 유튜브</a>
+      <a class="social-btn" href="https://www.instagram.com/honey.tipbox/" target="_blank" rel="noopener">📸 인스타<em>@honey.<wbr/>tipbox</em></a>
+      <a class="social-btn" href="https://www.threads.com/@honey.tipbox" target="_blank" rel="noopener">🧵 스레드<em>@honey.<wbr/>tipbox</em></a>
+      <a class="social-btn" href="https://www.youtube.com/@honey.tipbox" target="_blank" rel="noopener">▶️ 유튜브<em>꿀팁왔숑</em></a>
     </div>
+
+    <a class="cta-sub" href="https://honeytipbox.github.io/">🏠 꿀팁저장소 가이드 모음으로 돌아가기</a>
 
     <p class="footnote">
-      <strong>2026년&nbsp;12월&nbsp;12일 기준 · 중소벤처기업부 공고 제2026-37호(2026.1.28.)와 바우처 누리집 안내로 확인했습니다.</strong><br/>
-      신청 마감일은 공고에 <b>잠정</b>으로 적혀 있고, 예산이 소진되면 그 전에 조기 마감될 수 있습니다.
-      기한 연장은 12월&nbsp;1일 내부 검토 보도만 있고 <b>확정된 바 없으며</b>, 공고·누리집 기한은 그대로입니다.
-      2027년 중기부 예산에는 이 사업이 편성되지 않았습니다(12월&nbsp;8일 보도).
-      신청 전에 누리집에서 잔여 예산과 기한을 다시 확인하세요.<br/><br/>
-      출처: 중소벤처기업부 공고 제2026-37호 · 바우처 누리집(voucher.sbiz24.kr, 12.12 확인) · 중기부 보도자료(2026.1.27.) ·
-      소상공인시장진흥공단 · 예산 집행 보도(2026.12.1., 11.27 기준 96.2%)
+      2026년 12월 12일 기준 · 중소벤처기업부 공고 제2026-37호(2026.1.28.)와 바우처 누리집 안내로 확인했습니다. 신청 마감일은 공고에 잠정으로 적혀 있고, 예산이 소진되면 그 전에 조기 마감될 수 있습니다. 기한 연장은 12월 1일 내부 검토 보도만 있고 확정된 바 없으며, 공고·누리집 기한은 그대로입니다. 2027년 중기부 예산에는 이 사업이 편성되지 않았습니다(12월 8일 보도). 신청 전에 누리집에서 잔여 예산과 기한을 다시 확인하세요. 출처: 중소벤처기업부 공고 제2026-37호 · 바우처 누리집(voucher.sbiz24.kr, 12.12 확인) · 중기부 보도자료(2026.1.27., 230만 명 규모·예산 5,790억 원) · 소상공인시장진흥공단 · 예산 집행 보도(2026.12.1., 11.27 기준 96.2%)
     </p>
-  </div>
-
-  <div class="fixbar">
-    <div class="fixbar-in">
-      <div class="fix-txt">
-        <b id="dday-fix">신청 마감 D-6</b>
-        <span>12.18(금) 18:00 · 사용 12.31(목)</span>
-      </div>
-      <a class="fix-btn" href="https://voucher.sbiz24.kr" target="_blank" rel="noopener">신청하기</a>
-    </div>
   </div>
 
   <script>
     (function () {
-      // 신청 마감까지 남은 날 (한국 시간 기준, 날짜 차이)
-      function kstDate(d) {
-        var t = new Date(d.getTime() + 9 * 60 * 60 * 1000);
-        return t.getUTCFullYear() + '-' + String(t.getUTCMonth() + 1).padStart(2, '0') + '-' + String(t.getUTCDate()).padStart(2, '0');
-      }
-      var now = new Date();
-      var today = kstDate(now);
-      var dDayText = '';
-      var fixText = '';
-      var diffDays = Math.round((Date.parse('2026-12-18') - Date.parse(today)) / 86400000);
-      var afterDeadline = now >= new Date('2026-12-18T18:00:00+09:00');
-      var afterUse = now >= new Date('2026-12-31T23:59:59+09:00');
-
-      if (!afterDeadline) {
-        dDayText = '신청 마감까지 D-' + diffDays;
-        fixText = '신청 마감 D-' + diffDays;
-      } else if (!afterUse) {
-        dDayText = '신청 마감 · 사용은 12월 31일까지';
-        fixText = '사용 마감까지';
-      } else {
-        dDayText = '2026년 신청·사용 모두 종료';
-        fixText = '접수 종료';
-      }
-      document.getElementById('dday').textContent = dDayText;
-      document.getElementById('dday-fix').textContent = fixText;
-
-      // 체크 상태 저장 (이 기기 브라우저에만)
+      // 체크리스트: 이 기기 브라우저에만 저장
       var items = document.querySelectorAll('.check-item');
       items.forEach(function (el) {
         var key = el.getAttribute('data-key');
@@ -1052,6 +728,178 @@
         try { localStorage.setItem(el.getAttribute('data-key'), done ? '1' : '0'); } catch (e) {}
       };
     })();
+  
+  </script>
+  <!-- [v3 공통] 표 돋보기(확대) 모달 — 모바일(≤767px) 전용. 24개 가이드 공통 블록 -->
+  <script>
+    (function () {
+      function initTipTableZoom() {
+        var view = document.querySelector('.wrap');
+        if (!view) return;
+        var tables = view.querySelectorAll('table');
+        if (!tables.length) return;
+
+        var mq = window.matchMedia ? window.matchMedia('(max-width: 767px)') : null;
+        function isMobile() {
+          return mq ? mq.matches : window.innerWidth <= 767;
+        }
+
+        function decorateTables() {
+          var mobile = isMobile();
+          for (var i = 0; i < tables.length; i++) {
+            var tb = tables[i];
+            var prev = tb.previousElementSibling;
+            var hasHint = !!(prev && prev.className === 'tip-table-hint');
+            if (mobile) {
+              if (!tb.hasAttribute('tabindex')) tb.setAttribute('tabindex', '0');
+              tb.setAttribute('role', 'button');
+              tb.setAttribute('aria-label', '표 확대해서 보기');
+              if (!tb.getAttribute('title')) tb.setAttribute('title', '표를 누르면 크게 볼 수 있어요');
+              if (!hasHint) {
+                var hint = document.createElement('div');
+                hint.className = 'tip-table-hint';
+                hint.textContent = '🔍 표를 누르면 크게 볼 수 있어요';
+                tb.parentNode.insertBefore(hint, tb);
+              }
+            } else {
+              tb.removeAttribute('tabindex');
+              tb.removeAttribute('role');
+              tb.removeAttribute('aria-label');
+              if (tb.getAttribute('title') === '표를 누르면 크게 볼 수 있어요') tb.removeAttribute('title');
+              if (hasHint) prev.parentNode.removeChild(prev);
+            }
+          }
+        }
+
+        decorateTables();
+
+        var modal = document.getElementById('tipTableModal');
+        if (!modal) {
+          modal = document.createElement('div');
+          modal.id = 'tipTableModal';
+          modal.className = 'tip-table-modal';
+          modal.setAttribute('role', 'dialog');
+          modal.setAttribute('aria-modal', 'true');
+          modal.setAttribute('aria-labelledby', 'tipTableModalTitle');
+          modal.hidden = true;
+          modal.innerHTML =
+            '<div class="tip-table-modal-card" role="document">' +
+              '<div class="tip-table-modal-head">' +
+                '<strong class="tip-table-modal-title" id="tipTableModalTitle">🔍 표 확대 보기</strong>' +
+                '<div class="tip-table-modal-tools">' +
+                  '<button type="button" class="tip-table-modal-zoom" data-tip-zoom="-1" aria-label="글자 작게">A−</button>' +
+                  '<button type="button" class="tip-table-modal-zoom" data-tip-zoom="1" aria-label="글자 크게">A+</button>' +
+                  '<button type="button" class="tip-table-modal-close" aria-label="확대 보기 닫기">✕ 닫기</button>' +
+                '</div>' +
+              '</div>' +
+              '<div class="tip-table-modal-body" tabindex="0"></div>' +
+            '</div>';
+          document.body.appendChild(modal);
+        }
+
+        var body = modal.querySelector('.tip-table-modal-body');
+        var closeBtn = modal.querySelector('.tip-table-modal-close');
+        var zoomSteps = [1, 1.25, 1.5, 1.8];
+        var zoomIndex = 0;
+        var lastFocus = null;
+
+        function applyZoom() {
+          body.style.setProperty('--tip-zoom', String(zoomSteps[zoomIndex]));
+          var btns = modal.querySelectorAll('.tip-table-modal-zoom');
+          for (var i = 0; i < btns.length; i++) {
+            var dir = parseInt(btns[i].getAttribute('data-tip-zoom'), 10);
+            btns[i].disabled = (dir < 0 && zoomIndex === 0) || (dir > 0 && zoomIndex === zoomSteps.length - 1);
+          }
+        }
+
+        function openModal(srcTable) {
+          if (!isMobile()) return;
+          body.innerHTML = '';
+          body.scrollTop = 0;
+          body.scrollLeft = 0;
+          var clone = srcTable.cloneNode(true);
+          clone.removeAttribute('id');
+          clone.removeAttribute('title');
+          clone.removeAttribute('tabindex');
+          clone.removeAttribute('role');
+          clone.removeAttribute('aria-label');
+          if (clone.classList) clone.classList.remove('stack', 'oneline'); /* 모달 안에서는 카드형이 아닌 원본 표 그대로 */
+          body.appendChild(clone);
+          zoomIndex = 0;
+          applyZoom();
+          lastFocus = document.activeElement;
+          modal.hidden = false;
+          document.body.classList.add('tip-table-modal-open');
+          closeBtn.focus();
+        }
+
+        function closeModal() {
+          if (modal.hidden) return;
+          modal.hidden = true;
+          document.body.classList.remove('tip-table-modal-open');
+          body.innerHTML = '';
+          if (lastFocus && lastFocus.focus) lastFocus.focus();
+        }
+
+        view.addEventListener('click', function (e) {
+          if (!isMobile()) return;
+          var t = e.target;
+          if (e.target && e.target.closest && e.target.closest('a, button, input, select, textarea')) return;
+          while (t && t !== view && t.tagName !== 'TABLE') t = t.parentNode;
+          if (!t || t.tagName !== 'TABLE') return;
+          if (window.getSelection && String(window.getSelection()).length > 0) return;
+          e.preventDefault();
+          openModal(t);
+        });
+
+        view.addEventListener('keydown', function (e) {
+          if (!isMobile()) return;
+          if (e.key !== 'Enter' && e.key !== ' ') return;
+          if (e.target && e.target.tagName === 'TABLE') {
+            e.preventDefault();
+            openModal(e.target);
+          }
+        });
+
+        modal.addEventListener('click', function (e) {
+          if (e.target === modal) { closeModal(); return; }
+          var zb = e.target.closest ? e.target.closest('[data-tip-zoom]') : null;
+          if (zb) {
+            var dir = parseInt(zb.getAttribute('data-tip-zoom'), 10);
+            zoomIndex = Math.max(0, Math.min(zoomSteps.length - 1, zoomIndex + dir));
+            applyZoom();
+            return;
+          }
+          if (e.target.closest && e.target.closest('.tip-table-modal-close')) closeModal();
+        });
+
+        document.addEventListener('keydown', function (e) {
+          if (e.key === 'Escape' && !modal.hidden) {
+            e.preventDefault();
+            closeModal();
+          }
+        });
+
+        function onViewportChange() {
+          if (!isMobile()) closeModal();
+          decorateTables();
+        }
+
+        if (mq) {
+          if (mq.addEventListener) mq.addEventListener('change', onViewportChange);
+          else if (mq.addListener) mq.addListener(onViewportChange);
+        } else {
+          window.addEventListener('resize', onViewportChange);
+        }
+      }
+
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', initTipTableZoom);
+      } else {
+        initTipTableZoom();
+      }
+    })();
+  
   </script>
   <script src="/font-ctrl.js"></script>
 </body>
