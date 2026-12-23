@@ -1,0 +1,1015 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>부모님(사망자) 통장·계좌 정리 순서 — 사망신고 전 자동납부·카드 → 상속인 금융거래 조회 → 환급금·단순승인 주의 | 꿀팁저장소</title>
+  <meta name="description" content="2026.12.24 기준. 사망신고 접수 다음 날부터 고인 명의 금융거래가 전 금융권에서 차단됩니다. 3단계 순서로 정리했습니다. ① 사망신고 전 자동납부·카드 해지·예외 인출 ② 금감원 상속인 금융거래 조회(신분증·기본증명서·가족관계증명서, 방문 접수, 20일 이내, 접수 시 계좌 지급정지) ③ 안심상속으로 국세·지방세·건강보험 환급금 확인 후 상속인이 청구. 안심상속 기한은 2026.12.30부터 1년→2년 확대, 4순위 상속인까지 확대. 고인 통장 출금은 단순승인 위험. 수수료·개정 예규 등 [확인 불가]·[시행 전] 항목 구분." />
+  <link rel="canonical" href="https://honeytipbox.github.io/inherited-account/" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="꿀팁저장소" />
+  <meta property="og:title" content="부모님(사망자) 통장·계좌 정리 순서 — 이 순서로" />
+  <meta property="og:description" content="사망신고 다음 날 전 금융권 차단 · ① 자동납부·카드 정리 → ② 금감원 상속인 금융거래 조회 → ③ 안심상속 환급금·단순승인 주의 · 안심상속 기한 2026.12.30부터 1년→2년." />
+  <meta property="og:url" content="https://honeytipbox.github.io/inherited-account/" />
+  <meta property="og:image" content="https://honeytipbox.github.io/og/og-inherited-account.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="부모님(사망자) 통장·계좌 정리 순서 가이드 카드" />
+  <meta property="og:locale" content="ko_KR" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="부모님(사망자) 통장·계좌 정리 순서 — 이 순서로" />
+  <meta name="twitter:description" content="사망신고 다음 날 전 금융권 차단 · ① 자동납부·카드 정리 → ② 금감원 상속인 금융거래 조회 → ③ 안심상속 환급금·단순승인 주의 · 안심상속 기한 2026.12.30부터 1년→2년." />
+  <meta name="twitter:image" content="https://honeytipbox.github.io/og/og-inherited-account.png" />
+  
+  <style>
+    /* ════════════════════════════════════════════════════════════════
+       꿀팁저장소 웹가이드 v3 "다이어트" 공통 모듈
+       — hidden-money 시범 적용. 24개 가이드 일괄 적용용으로 모듈화.
+       ▶ 가이드별 교체 항목: :root 색상 토큰(강조색 등)과 본문 콘텐츠뿐.
+       ▶ 목차
+         1) 디자인 토큰 (색 · 타입 · 간격)
+         2) 공통 줄맞춤 (왼쪽 정렬 · word-break:keep-all · 1.65 · pretty/balance)
+         3) 간격 규칙 (섹션 18px · 제목-본문 · 박스)
+         4) 표 규칙 (숫자·금액 열 오른쪽 정렬 = .num)
+         5) 버튼 모듈 (공식 사이트 2×2 그리드 · 전화 카드 2열)
+         6) 본문 컴포넌트 (섹션·박스·스텝·KPI·요약·체크리스트)
+         7) 반응형 (≤400px / ≤480px 표 스택) · font-ctrl 확대 보정
+         8) 표 돋보기(확대) 모달 — 모바일(≤767px) 전용 · 24개 가이드 공통
+       ════════════════════════════════════════════════════════════════ */
+    :root {
+      /* ── 1) 색상 토큰 ── */
+      --bg: #0f172a;
+      --card: #1e293b;
+      --card-soft: #26334a;
+      --border: #3b4a63;
+      --text: #f8fafc;
+      --muted: #d5dde7;
+      --accent: #facc15;
+      --green: #22c55e;
+      --blue: #38bdf8;
+      --mint: #72f5b8;
+      --red: #fb7185;
+
+      /* ── 1) [v3 공통] 타입 토큰 ── */
+      --fs-body: 21px;        /* 본문 기본 (≤400px: 20px) */
+      --lh-body: 1.65;        /* 본문 행간 — 전 가이드 공통 */
+      --lh-title: 1.38;       /* 제목 행간 */
+      --lh-tight: 1.45;       /* 카드·목록 행간 */
+
+      /* ── 1) [v3 공통] 간격 토큰 ── */
+      --gap-section: 18px;    /* 섹션 사이 간격 (고정) */
+      --gap-title: 12px;      /* 섹션 제목 → 바로 아래 본문 */
+      --gap-sub-top: 22px;    /* 소제목(h3) 위 간격 */
+      --gap-sub-bottom: 10px; /* 소제목(h3) 아래 간격 */
+      --gap-box: 14px;        /* 문단·표·박스 사이 간격 */
+      --gap-item: 10px;       /* 카드·행 목록 사이 간격 */
+      --pad-section: 22px 19px;
+      --radius: 18px;
+      --radius-sm: 13px;
+      --radius-xs: 9px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { -webkit-text-size-adjust: 100%; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", "Noto Sans KR", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      font-size: var(--fs-body);
+      line-height: var(--lh-body);
+      padding: 26px 16px 60px;
+      -webkit-font-smoothing: antialiased;
+      word-break: keep-all;
+      overflow-wrap: break-word;
+    }
+    .wrap { max-width: 560px; margin: 0 auto; text-align: left; }
+
+    /* ── 2) [v3 공통] 줄맞춤 규칙 ────────────────────────────────────
+       모든 본문 왼쪽 정렬 · 어절 단위 줄바꿈(keep-all) · 행간 1.65
+       문단은 text-wrap:pretty, 제목은 text-wrap:balance */
+    .wrap p, .wrap li, .wrap td, .wrap th, .wrap .sum-meta, .wrap .cap,
+    .wrap .check-text strong, .wrap .check-text span, .wrap .tel-org,
+    .wrap .site-name, .wrap .site-host {
+      word-break: keep-all;
+      line-height: var(--lh-body);
+      text-wrap: pretty;
+    }
+    .wrap h1, .wrap h2, .wrap h3, .wrap .sec-title, .wrap .sub-h {
+      text-wrap: balance;
+    }
+
+    /* 상단 링크 */
+    .hub-top {
+      display: flex; width: fit-content; align-items: center; gap: 6px;
+      background: var(--card-soft); border: 1px solid var(--border);
+      color: var(--muted); font-size: 18px; font-weight: 800; text-decoration: none;
+      padding: 10px 16px; border-radius: 999px; margin-bottom: 16px;
+    }
+    .hub-top:active { background: #33425c; }
+    h1 { font-size: clamp(32px, 8.8vw, 40px); font-weight: 800; line-height: 1.34; letter-spacing: -0.02em; margin-bottom: 14px; }
+    h1 span { color: var(--accent); }
+    .lead { font-size: 21px; color: var(--muted); margin-bottom: 18px; }
+    .lead strong { color: #fff; }
+
+    .dday-pill {
+      display: inline-flex; align-items: center; gap: 9px;
+      background: rgba(250, 204, 21, 0.13); border: 1px solid rgba(250, 204, 21, 0.5);
+      color: #fef9c3; font-size: 19px; font-weight: 800; line-height: 1.4;
+      padding: 10px 17px; border-radius: 999px; margin-bottom: 18px;
+    }
+    .dday-pill .dot {
+      width: 9px; height: 9px; border-radius: 50%;
+      background: var(--accent); box-shadow: 0 0 0 4px rgba(250, 204, 21, 0.2); flex-shrink: 0;
+    }
+
+    /* 30초 요약 (hero-stat) */
+    .hero-stat {
+      background: linear-gradient(135deg, #1e293b 0%, #3b2a0e 100%);
+      border: 2px solid var(--accent); border-radius: var(--radius);
+      padding: 20px 18px; margin-bottom: var(--gap-section);
+    }
+    .hero-stat .label { font-size: 19px; color: var(--accent); font-weight: 900; margin-bottom: 10px; letter-spacing: 0.01em; }
+    .sum-list { display: flex; flex-direction: column; gap: var(--gap-item); }
+
+    /* ── 3) [v3 공통] 간격 규칙 ──────────────────────────────────── */
+    .section {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: var(--pad-section);
+      margin-bottom: var(--gap-section);
+    }
+    h2.sec-title {
+      font-size: 25px; font-weight: 800; line-height: var(--lh-title);
+      margin: 0 0 var(--gap-title); display: flex; align-items: flex-start; gap: 10px;
+    }
+    h2.sec-title + p.sec-sub { margin-top: 0; }
+    .sec-title .badge {
+      display: inline-flex; align-items: center; justify-content: center; min-width: 35px; height: 35px;
+      border-radius: var(--radius-xs); background: var(--accent); color: #0f172a; font-size: 19px; font-weight: 900; flex-shrink: 0; margin-top: 3px;
+    }
+    .sec-sub { font-size: 20px; color: var(--muted); margin: 0 0 var(--gap-box); }
+    .sec-sub strong { color: #fff; }
+    p { font-size: inherit; }
+
+    h3.sub-h {
+      font-size: 22px; font-weight: 800; color: #fff;
+      margin: var(--gap-sub-top) 0 var(--gap-sub-bottom);
+      line-height: var(--lh-title); display: flex; align-items: flex-start; gap: 9px;
+    }
+    .sub-h::before { content: ""; width: 5px; height: 21px; border-radius: 2px; background: var(--accent); flex-shrink: 0; margin-top: 8px; }
+
+    /* ── 6) 본문 컴포넌트 ── */
+    .sum-item {
+      background: var(--card-soft); border: 1px solid var(--border);
+      border-radius: var(--radius-sm); padding: 14px 14px;
+      display: flex; align-items: flex-start; gap: 10px;
+    }
+    .sum-num {
+      font-size: 19px; font-weight: 900; color: #0f172a; background: var(--accent);
+      border-radius: 7px; padding: 2px 9px; flex-shrink: 0; margin-top: 2px; line-height: 1.4;
+    }
+    .sum-body { min-width: 0; }
+    .sum-name { font-size: 21px; font-weight: 800; color: #fff; line-height: var(--lh-tight); margin-bottom: 3px; }
+    .sum-money { font-size: 24px; font-weight: 900; color: var(--accent); line-height: 1.35; }
+    .sum-meta { font-size: 19px; color: var(--muted); }
+    .sum-meta b { color: #fff; }
+
+    ul.bullets { list-style: none; display: flex; flex-direction: column; gap: 9px; }
+    ul.bullets li { font-size: 20px; padding-left: 20px; position: relative; }
+    ul.bullets li::before { content: "•"; color: var(--accent); font-weight: 900; position: absolute; left: 0; top: 0; }
+    ul.bullets strong { color: #fff; }
+
+    ol.steps { list-style: none; counter-reset: st; display: flex; flex-direction: column; gap: 9px; margin-bottom: var(--gap-box); }
+    ol.steps li { counter-increment: st; position: relative; padding-left: 43px; font-size: 20px; }
+    ol.steps li::before {
+      content: counter(st); position: absolute; left: 0; top: 2px;
+      width: 30px; height: 30px; border-radius: 8px;
+      background: rgba(250, 204, 21, 0.16); border: 1px solid rgba(250, 204, 21, 0.5);
+      color: var(--accent); font-size: 17px; font-weight: 900;
+      display: flex; align-items: center; justify-content: center;
+      line-height: 1;
+    }
+    ol.steps li strong { color: #fff; }
+
+    .kpi { background: var(--card-soft); border: 1px solid var(--border); border-radius: 14px; padding: 16px 15px; margin-bottom: var(--gap-box); }
+    .kpi .num { font-size: 31px; font-weight: 900; color: var(--accent); line-height: 1.3; letter-spacing: -0.02em; margin-bottom: 8px; text-wrap: balance; }
+    .kpi .num small { display: block; font-size: 21px; font-weight: 800; color: var(--text); margin: 4px 0 0 0; letter-spacing: 0; line-height: 1.4; }
+    .kpi .cap { font-size: 20px; color: var(--muted); font-weight: 600; }
+    .kpi .cap strong { color: #fff; }
+
+    /* ── 4) [v3 공통] 표 규칙 ───────────────────────────────────────
+       · 표 숫자·금액·시간 열은 th.num / td.num 으로 오른쪽 정렬(모바일 스택 시 왼쪽)
+       · 모바일(≤480px)에서는 .stack 표가 제목 위·내용 아래 카드형 행으로 쌓임 */
+    .tbl-wrap { overflow-x: auto; margin: 0 -4px var(--gap-box); }
+    table.tbl { width: 100%; border-collapse: collapse; font-size: 19px; }
+    table.tbl th, table.tbl td { padding: 12px 7px; border-bottom: 1px solid var(--border); text-align: left; vertical-align: top; }
+    table.tbl th { font-size: 18.5px; font-weight: 800; color: var(--muted); background: var(--card-soft); }
+    table.tbl td:first-child, table.tbl th:first-child { padding-left: 9px; padding-right: 4px; }
+    table.tbl th.num, table.tbl td.num { text-align: right; font-variant-numeric: tabular-nums; }
+    table.tbl td b { color: #fff; }
+    table.tbl td .gold { color: var(--accent); font-weight: 800; }
+    table.tbl td .cy { color: var(--blue); font-weight: 800; }
+    table.tbl td .kill { color: #fecdd3; font-weight: 800; }
+    table.tbl td .live { color: #86efac; font-weight: 800; }
+    table.tbl small { font-size: 17px; color: var(--muted); font-weight: 600; line-height: 1.5; display: inline-block; }
+    table.tbl tr:last-child td { border-bottom: none; }
+    .nw { white-space: nowrap; }
+    .tbl-note { font-size: 18px; color: #b9c5d4; margin-top: 10px; }
+
+    .warn-box { margin-top: var(--gap-box); background: rgba(251, 113, 133, 0.12); border: 1px solid rgba(251, 113, 133, 0.5); border-radius: 14px; padding: 16px 16px; font-size: 20px; }
+    .warn-box strong { color: #fecdd3; }
+    .amber-box { margin-top: var(--gap-box); background: rgba(250, 204, 21, 0.1); border: 1px solid rgba(250, 204, 21, 0.55); border-radius: 14px; padding: 16px 16px; font-size: 20px; }
+    .amber-box strong { color: #fef08a; }
+    .ok-box { margin-top: var(--gap-box); background: rgba(56, 189, 248, 0.1); border: 1px solid rgba(56, 189, 248, 0.5); border-radius: 14px; padding: 16px 16px; font-size: 20px; }
+    .ok-box strong { color: #bae6fd; }
+
+    .tag-unknown {
+      display: inline-block; font-size: 17px; font-weight: 800; line-height: 1.4;
+      color: #fde68a; background: rgba(250, 204, 21, 0.14);
+      border: 1px dashed rgba(250, 204, 21, 0.7); border-radius: 7px;
+      padding: 0 8px; white-space: nowrap; vertical-align: baseline;
+      margin-right: 4px;
+    }
+    .tag-confirmed {
+      display: inline-block; font-size: 17px; font-weight: 800; line-height: 1.4;
+      color: #bbf7d0; background: rgba(34, 197, 94, 0.14);
+      border: 1px solid rgba(34, 197, 94, 0.55); border-radius: 7px;
+      padding: 0 8px; white-space: nowrap; vertical-align: baseline;
+      margin-right: 4px;
+    }
+
+    .check-item {
+      display: flex; align-items: flex-start; gap: 14px; padding: 15px; border-radius: var(--radius-sm);
+      background: var(--card-soft); border: 1px solid var(--border); margin-bottom: var(--gap-item); cursor: pointer;
+      transition: all 0.15s ease; -webkit-tap-highlight-color: transparent;
+    }
+    .check-item:last-of-type { margin-bottom: 0; }
+    .check-item.done { border-color: var(--green); background: rgba(34, 197, 94, 0.12); }
+    .check-box {
+      width: 30px; height: 30px; border-radius: 8px; border: 2px solid var(--accent);
+      display: inline-flex; align-items: center; justify-content: center; font-weight: 900;
+      font-size: 18px; color: #0f172a; flex-shrink: 0; margin-top: 3px;
+    }
+    .check-item.done .check-box { background: var(--green); border-color: var(--green); color: #052e16; }
+    .check-text { min-width: 0; }
+    .check-text strong { display: block; font-size: 20px; margin-bottom: 3px; }
+    .check-text span { font-size: 18.5px; color: var(--muted); display: block; }
+    .check-text span b { color: var(--text); }
+
+    .cta-btn {
+      display: block; width: 100%; text-align: center; background: var(--accent); color: #0f172a;
+      font-size: 19px; font-weight: 900; text-decoration: none; padding: 13px 15px; border-radius: 12px; margin-top: 10px;
+    }
+    .cta-sub {
+      display: block; width: 100%; text-align: center; color: var(--text); font-size: 20px; font-weight: 800;
+      text-decoration: none; padding: 16px 18px; border-radius: 15px; margin-top: 10px; border: 1px solid var(--border);
+    }
+    .cta-btn:active { filter: brightness(0.94); }
+    .cta-sub:active { background: #33425c; }
+
+    /* ── 5) [v3 공통] 버튼 모듈 ─────────────────────────────────────
+       5-a) 공식 사이트 버튼 : 2열 그리드(2×2) · 진한 노란(#facc15) 버튼
+       5-b) 전화 문의처      : 2열 카드 (기관명 작게 위 · 번호 크게 아래) · 연노랑 재질(rgba(250,204,21,.12) 배경) 전화 카드
+       → 24개 가이드 공통. 가이드마다 항목만 교체해 그대로 재사용한다. */
+    .site-grid {
+      display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px; margin-bottom: var(--gap-box);
+    }
+    .site-btn {
+      box-sizing: border-box; word-break: keep-all; min-width: 0;
+      display: flex; flex-direction: column; align-items: flex-start; gap: 2px;
+      text-decoration: none; text-align: left;
+      background: var(--accent); color: #0f172a;
+      border: 1px solid var(--accent); border-radius: var(--radius-sm);
+      padding: 12px 13px;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .site-btn .site-ico { font-size: 20px; line-height: 1.25; }
+    .site-btn .site-name { font-size: var(--site-name-size, 19px); font-weight: 900; line-height: var(--lh-tight); }
+    .site-btn .site-host { font-size: var(--site-host-size, 15px); font-weight: 700; line-height: 1.35; color: #3f3206; overflow-wrap: anywhere; }
+    .site-btn:active { filter: brightness(0.94); }
+
+    .tel-grid {
+      display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px; margin-bottom: var(--gap-box);
+    }
+    .tel-card {
+      box-sizing: border-box; word-break: keep-all; min-width: 0;
+      display: flex; flex-direction: column; justify-content: center; gap: 3px;
+      text-decoration: none; text-align: left;
+      background: rgba(250, 204, 21, 0.12); border: 1px solid rgba(250, 204, 21, 0.4);
+      border-radius: var(--radius-sm); padding: 12px 13px;
+      -webkit-tap-highlight-color: transparent;
+      transition: background-color 0.15s ease, border-color 0.15s ease, filter 0.1s ease;
+    }
+    @media (hover: hover) {
+      .tel-card:hover { background: rgba(250,204,21,.18); border-color: rgba(250,204,21,.55); }
+    }
+    .tel-card:active { background: rgba(250,204,21,.24); border-color: var(--accent); }
+    .tel-card:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+    .tel-org { font-size: var(--tel-org-size, 16px); font-weight: 700; color: var(--muted); line-height: 1.35; }
+    .tel-num {
+      font-size: var(--tel-num-size, 22px); font-weight: 900; color: var(--accent);
+      line-height: 1.25; letter-spacing: -0.01em; white-space: nowrap; font-variant-numeric: tabular-nums;
+    }
+
+    /* 버튼 모듈 크기 변수: 기본(390~400px) → font-ctrl 모드별 보정 */
+    .wrap {
+      --site-name-size: 18.5px;
+      --site-host-size: 14.5px;
+      --tel-org-size: 15.5px;
+      --tel-num-size: 21px;
+    }
+    html[data-htb-font="md"] .wrap {
+      --site-name-size: 17.5px;
+      --site-host-size: 14px;
+      --tel-org-size: 15px;
+      --tel-num-size: 19px;
+    }
+    html[data-htb-font="lg"] .wrap {
+      --site-name-size: 15.5px;
+      --site-host-size: 13px;
+      --tel-org-size: 14px;
+      --tel-num-size: 16.5px;
+    }
+    html[data-htb-font="md"] .wrap .site-btn,
+    html[data-htb-font="lg"] .wrap .site-btn,
+    html[data-htb-font="md"] .wrap .tel-card,
+    html[data-htb-font="lg"] .wrap .tel-card { padding: 11px 10px; }
+
+    .social-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 14px; }
+    .social-btn {
+      display: block; text-align: center; padding: 13px 4px; border-radius: 13px; background: var(--card);
+      border: 1px solid var(--border); color: var(--text); font-size: 17px; font-weight: 800; text-decoration: none; line-height: 1.35;
+      min-width: 0;
+    }
+    .social-btn em { display: block; font-style: normal; font-size: 17px; letter-spacing: -0.01em; color: #b9c5d4; font-weight: 500; margin-top: 3px; overflow-wrap: normal; }
+    .footnote { margin-top: 24px; font-size: 17.5px; color: #b9c5d4; }
+
+    /* ── 7) 반응형 ── */
+    @media (max-width: 400px) {
+      body { padding: 22px 13px 52px; font-size: 20px; }
+      .lead { font-size: 20px; }
+      .hero-stat { padding: 18px 15px; }
+      .kpi { padding: 15px 14px; }
+      .kpi .num { font-size: 29px; }
+      .section { padding: 20px 15px; }
+      h2.sec-title { font-size: 24px; }
+      h3.sub-h { font-size: 21px; }
+      .sum-name { font-size: 20px; }
+      .sum-meta { font-size: 18.5px; }
+      table.tbl { font-size: 18.5px; }
+      table.tbl th { font-size: 18px; }
+      .wrap {
+        --site-name-size: 18px;
+        --site-host-size: 14px;
+        --tel-org-size: 15px;
+        --tel-num-size: 20px;
+      }
+      html[data-htb-font="md"] .wrap {
+        --site-name-size: 17px;
+        --site-host-size: 13.5px;
+        --tel-org-size: 14.5px;
+        --tel-num-size: 18.5px;
+      }
+      html[data-htb-font="lg"] .wrap {
+        --site-name-size: 15.5px;
+        --site-host-size: 13px;
+        --tel-org-size: 13.5px;
+        --tel-num-size: 16.5px;
+      }
+    }
+
+    /* ── 모바일(≤480px): 설명이 긴 표는 제목 위·내용 아래 카드형 행으로 쌓는다 ── */
+    @media (max-width: 480px) {
+      table.tbl.stack, table.tbl.stack tbody, table.tbl.stack tr, table.tbl.stack td { display: block; width: 100%; }
+      table.tbl.stack thead { display: none; }
+      table.tbl.stack { border-collapse: separate; font-size: 20px; }
+      table.tbl.stack tr {
+        background: var(--card-soft); border: 1px solid var(--border); border-radius: 13px;
+        padding: 13px 15px 14px; margin-bottom: 10px;
+      }
+      table.tbl.stack tr:last-child { margin-bottom: 0; }
+      table.tbl.stack td { border: 0; padding: 0; min-width: 0; font-size: 20px; text-align: left; }
+      table.tbl.stack td.num { text-align: left; }
+      table.tbl.stack td:first-child { font-size: 20px; font-weight: 800; line-height: 1.42; margin-bottom: 3px; padding-left: 0; }
+      table.tbl.stack td:first-child b { color: var(--accent); }
+      table.tbl.stack td:last-child { color: var(--muted); }
+      table.tbl.stack td b { color: #fff; }
+      table.tbl.stack td .gold { color: var(--accent); }
+      table.tbl.stack td .cy { color: var(--blue); }
+      table.tbl.stack td .live { color: #86efac; }
+      table.tbl.stack td .kill { color: #fecdd3; }
+
+      /* 짧은 2열 표(.stack.oneline): 카드 안에서 '항목 — 값'을 한 줄에 이어 붙인다.
+         긴 설명·복수 열 비교표·전화 문의처 6행 표는 기존 stack 카드형 그대로 둔다. */
+      table.tbl.stack.oneline tr { display: block; }
+      table.tbl.stack.oneline td { display: inline; width: auto; margin-bottom: 0; }
+      table.tbl.stack.oneline td:first-child { margin-bottom: 0; }
+      table.tbl.stack.oneline td:last-child::before {
+        content: " —\00a0"; color: #94a3b8; font-weight: 500;
+        /* 앞 공백에서만 줄바꿈 — 줄 끝에 '—'가 홀로 남지 않고 값과 붙어 다음 줄로 간다 */
+      }
+      table.tbl.stack.oneline td br { display: none; }
+      table.tbl.stack.oneline td:last-child b { white-space: nowrap; } /* 값("다음 영업일 입금" 등)은 중간에서 쪼개지지 않게 */
+      table.tbl.stack.oneline td small { display: block; margin-top: 2px; }
+      /* 크게(lg=1.30)에서도 '항목 — 값'이 한 줄에 들어오도록 좁은 폭만큼 글자를 완만하게 줄이고 좌우 여백을 줄인다 */
+      html[data-htb-font="lg"] .wrap table.tbl.stack.oneline tr { padding-left: 11px; padding-right: 11px; }
+      html[data-htb-font="lg"] .wrap table.tbl.stack.oneline td { font-size: 17px; }
+      html[data-htb-font="lg"] .wrap table.tbl.stack.oneline td small { font-size: 15.5px; }
+    }
+
+    /* font-ctrl 확대(lg)에서 nowrap 해제 · 리드 2줄 유지 보정 */
+    html[data-htb-font="lg"] .wrap .nw { white-space: normal; }
+    html[data-htb-font="lg"] .wrap .lead { font-size: 19px; }
+
+    /* ── 8) [v3 공통] 표 돋보기(확대) 모달 ─────────────────────────────
+       · 모바일(≤767px): 표 위에 힌트가 보이고, 표를 누르면 원본 표를 모달로 크게 본다.
+       · 클래스: .tip-table-hint / .tip-table-modal / .tip-table-modal-card /
+         -head / -title / -tools / -zoom / -close / -body
+       · 배율: A− / A+ 로 1 → 1.25 → 1.5 → 1.8배 (body 의 --tip-zoom 변수)
+       · 24개 가이드 공통 블록 — 그대로 복사해 쓰고, 색은 :root 토큰을 따른다. */
+    .tip-table-hint { display: none; }
+    @media screen and (max-width: 767px) {
+      .tip-table-hint {
+        display: block; margin: 0 0 8px; padding-left: 2px;
+        color: #cbd5e1; font-size: 16px; font-weight: 700; line-height: 1.4; letter-spacing: -0.01em;
+      }
+      .wrap table.tbl { cursor: zoom-in; }
+      .wrap table.tbl:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+    }
+
+    .tip-table-modal {
+      position: fixed; inset: 0; z-index: 100000;
+      display: flex; align-items: center; justify-content: center;
+      box-sizing: border-box; padding: 12px;
+      background: rgba(2, 6, 23, 0.86);
+      -webkit-backdrop-filter: blur(3px); backdrop-filter: blur(3px);
+      font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", "Noto Sans KR", sans-serif;
+    }
+    .tip-table-modal[hidden] { display: none; }
+    .tip-table-modal *, .tip-table-modal *::before, .tip-table-modal *::after { box-sizing: border-box; }
+    .tip-table-modal-card {
+      display: flex; flex-direction: column; width: 100%; max-width: 920px;
+      max-height: calc(100vh - 24px); max-height: calc(100dvh - 24px);
+      overflow: hidden; background: var(--card);
+      border: 1px solid var(--border); border-radius: 16px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+    }
+    .tip-table-modal-head {
+      display: flex; align-items: center; justify-content: space-between; flex: 0 0 auto; gap: 8px;
+      padding: 10px 12px 10px 14px; background: #0f172a; color: #fff; border-bottom: 1px solid var(--border);
+    }
+    .tip-table-modal-title { font-size: 17px; font-weight: 800; line-height: 1.3; letter-spacing: -0.01em; white-space: nowrap; }
+    .tip-table-modal-tools { display: flex; align-items: center; gap: 6px; }
+    .tip-table-modal-tools button { font-family: inherit; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+    .tip-table-modal-zoom {
+      min-width: 44px; height: 38px; padding: 0 10px;
+      border: 1px solid rgba(255, 255, 255, 0.35); border-radius: 999px;
+      background: rgba(255, 255, 255, 0.08); color: #fff; font-size: 16px; font-weight: 800; line-height: 1;
+    }
+    .tip-table-modal-zoom[disabled] { opacity: 0.35; }
+    .tip-table-modal-close {
+      height: 38px; padding: 0 14px; border: 0; border-radius: 999px;
+      background: var(--accent); color: #111827; font-size: 15px; font-weight: 800; line-height: 1; white-space: nowrap;
+    }
+    .tip-table-modal-body {
+      flex: 1 1 auto; overflow: auto; -webkit-overflow-scrolling: touch; overscroll-behavior: contain;
+      padding: 14px 12px 20px; background: var(--bg);
+    }
+    .tip-table-modal-body table {
+      width: 100%; min-width: 100%; margin: 0 auto; border-collapse: collapse !important; table-layout: auto;
+      background: var(--card);
+    }
+    .tip-table-modal-body table col { width: auto !important; }
+    .tip-table-modal-body table th,
+    .tip-table-modal-body table td {
+      padding: calc(9px * var(--tip-zoom, 1)) 7px !important;
+      border: 1px solid var(--border) !important;
+      font-size: calc(16px * var(--tip-zoom, 1)) !important;
+      line-height: 1.5 !important; letter-spacing: -0.01em;
+      white-space: normal !important; word-break: keep-all; overflow-wrap: break-word;
+      vertical-align: top; text-align: left; background: transparent;
+    }
+    .tip-table-modal-body table th { background: var(--card-soft) !important; color: var(--muted) !important; font-weight: 800 !important; }
+    .tip-table-modal-body table td { color: var(--text) !important; }
+    .tip-table-modal-body table th.num,
+    .tip-table-modal-body table td.num { text-align: right; }
+    .tip-table-modal-body table small { font-size: calc(13px * var(--tip-zoom, 1)); color: var(--muted); font-weight: 600; line-height: 1.45; display: inline-block; }
+    body.tip-table-modal-open { overflow: hidden; }
+
+    @media screen and (max-width: 767px) {
+      .tip-table-modal { padding: 8px; }
+      .tip-table-modal-card { max-height: calc(100vh - 16px); max-height: calc(100dvh - 16px); border-radius: 14px; }
+      .tip-table-modal-head { padding: 9px 10px 9px 12px; }
+      .tip-table-modal-title { font-size: 16px; }
+      .tip-table-modal-body { padding: 12px 8px 18px; }
+    }
+  
+  </style>
+</head>
+
+<body>
+  <div class="wrap">
+    <a class="hub-top" href="https://honeytipbox.github.io/">← 꿀팁저장소 가이드 모음</a>
+
+    <h1>부모님(사망자)<br/><span>통장·계좌 정리 순서</span></h1>
+    <p class="lead">사망신고 <strong>다음 날</strong>부터 고인 명의 금융거래가 전 금융권에서 차단됩니다. <strong>① 자동납부·카드 → ② 상속인 금융거래 조회 → ③ 환급금·출금 주의</strong> 순서로 정리했습니다.</p>
+    <div class="dday-pill"><span class="dot"></span>2026.12.24 기준 · 안심상속 기한 2026.12.30부터 1년 → 2년 확대</div>
+
+    <div class="hero-stat" id="s0">
+      <div class="label">30초 요약</div>
+      <div class="sum-list">
+        <div class="sum-item">
+          <span class="sum-num">①</span>
+          <div class="sum-body">
+            <div class="sum-name">사망신고 전 <b>자동납부·카드 정리</b></div>
+            <div class="sum-meta">사망신고 접수 다음 날 전 금융권(4,890개사) 차단 · 통신비·보험료 자동이체 결제수단 변경 · 카드사에 알리고 해지 · 병원비·장례비는 예외 인출</div>
+          </div>
+        </div>
+        <div class="sum-item">
+          <span class="sum-num">②</span>
+          <div class="sum-body">
+            <div class="sum-name">금감원 <b>상속인 금융거래 조회</b></div>
+            <div class="sum-meta">예금·대출·보험·카드·증권·상조 등 조회 · 신분증 + 기본증명서 + 사망자 기준 가족관계증명서 · 은행·우체국 등 방문 접수 · 20일 이내</div>
+          </div>
+        </div>
+        <div class="sum-item">
+          <span class="sum-num">③</span>
+          <div class="sum-body">
+            <div class="sum-name">안심상속으로 <b>환급금 확인</b> → 상속인이 청구</div>
+            <div class="sum-meta">국세·지방세·건강보험(·국민연금) 환급금 · 세무서·지자체·공단 지사에 청구</div>
+          </div>
+        </div>
+        <div class="sum-item">
+          <span class="sum-num">④</span>
+          <div class="sum-body">
+            <div class="sum-name">안심상속 기한 <b>2026.12.30부터 1년 → 2년</b></div>
+            <div class="sum-meta">사망일이 속한 달의 말일부터 · 4순위 상속인(4촌 이내 방계혈족)까지 확대 · 행안부 2026.12.14 발표</div>
+          </div>
+        </div>
+        <div class="sum-item">
+          <span class="sum-num">⑤</span>
+          <div class="sum-body">
+            <div class="sum-name">고인 통장에서 <b>돈부터 꺼내면 단순승인 위험</b></div>
+            <div class="sum-meta">상속재산 처분행위로 평가될 수 있음 · 조회 신청 자체는 처분행위 아님 · 상속포기·한정승인 3개월</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 1 · ① 사망신고 전 — 자동납부·카드부터 정리 -->
+    <div class="section" id="s1">
+      <h2 class="sec-title"><span class="badge">1</span> ① 사망신고 전 — 자동납부·카드부터 정리</h2>
+      <p class="sec-sub">사망신고를 접수한 <strong>다음 날</strong>부터 모든 금융권에서 고인 명의 금융거래가 차단됩니다. 차단되고 나면 자동이체도 함께 멈추므로, 사망신고 전에 결제수단을 바꿔 두어야 합니다.</p>
+      <ul class="bullets">
+        <li><strong>차단 시점</strong> — 2026년 9월 11일부터 <b>사망신고 접수 다음 날</b>부터 모든 금융권(은행·보험·카드·증권·저축은행·상호금융 등 4,890개사)에서 사망자 명의 금융거래가 차단됩니다. 유가족이 따로 신청하지 않아도 되고, <b>입금은 허용</b>됩니다.</li>
+        <li><strong>자동납부 변경</strong> — 통신료·보험료 등 자동이체의 결제수단을 다른 계좌나 카드로 <b>사망신고 전에</b> 바꿔 두세요.</li>
+        <li><strong>카드 해지</strong> — 사망은 카드 이용 정지·해지 사유입니다. 카드사에 사망 사실을 알리고 해지·잔액 정산 절차를 확인하세요(카드사별 서류·접수 방법이 다릅니다).</li>
+        <li><strong>예외 인출</strong> — 사망신고 후에도 치료비·장례비 등 긴급 자금은 가족관계증명서 등 관련 서류를 제출하면 예외적으로 인출할 수 있습니다(금융회사가 병원·요양원·장례식장 등에 직접 이체).</li>
+      </ul>
+      <div class="warn-box">
+        <strong>차단은 ‘사망일 다음 날’이 아니라 ‘사망신고 접수 다음 날’입니다.</strong> 사망신고는 사망일 이후 30일 이내에 해야 하므로, 그 전에 자동이체부터 바꿔 두는 것이 안전합니다.
+      </div>
+      <p class="tbl-note">※ 근거: 금융위원회 보도자료(2026.9.7) · 보도설명자료(2026.9.18) · 신용카드 개인회원 표준약관(2026.4.1 개정).</p>
+    </div>
+
+    <!-- 2 · ② 금감원 상속인 금융거래 조회 — 예금·대출·보험·카드 한 번에 -->
+    <div class="section" id="s2">
+      <h2 class="sec-title"><span class="badge">2</span> ② 금감원 상속인 금융거래 조회 — 예금·대출·보험·카드 한 번에</h2>
+      <p class="sec-sub">피상속인 명의의 금융채권·금융채무·보관금품을 여러 금융회사를 일일이 돌지 않고 한 번에 조회하는 서비스입니다(금융소비자 정보포털 파인).</p>
+      <div class="tbl-wrap">
+        <table class="tbl stack">
+          <thead>
+            <tr><th>구분</th><th>조회 내용</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><b>금융채권</b></td><td>각종 예금, 보험계약, 예탁증권 등</td></tr>
+            <tr><td><b>금융채무</b></td><td>대출, 신용카드이용대금, 지급보증 등</td></tr>
+            <tr><td><b>보관금품</b></td><td>국민주, 대여금고, 보관어음 등</td></tr>
+            <tr><td><b>공공정보</b></td><td>국세·지방세·과태료 등 일정 금액 이상 체납정보</td></tr>
+            <tr><td><b>그 밖에</b></td><td>연금 가입 여부, <b>상조회사 가입 여부</b>(성명·생년월일·휴대폰번호 모두 일치 시) 등</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3 class="sub-h">준비물 — 세 가지면 됩니다</h3>
+      <ul class="bullets">
+        <li><strong>상속인 신분증</strong></li>
+        <li><strong>기본증명서</strong> — 사망일·주민등록번호가 기재된 것(또는 사망진단서)</li>
+        <li><strong>사망자 기준 가족관계증명서</strong> — 최근 3개월 내 발급, 주민등록번호 기재. 2007년 12월 31일 이전 사망자는 제적등본</li>
+        <li><strong>대리인 신청</strong> — 상속인 중 1인 또는 그 대리인이 신청할 수 있습니다. 대리인은 위임장 + 인감증명서(또는 본인서명사실확인서) + 대리인 신분증이 추가로 필요합니다.</li>
+      </ul>
+
+      <h3 class="sub-h">접수처·처리 기간·결과 확인</h3>
+      <ul class="bullets">
+        <li><strong>방문 접수만 가능</strong> — 인터넷·우편 신청은 안 됩니다. 금감원 본원 1층 금융민원센터·각 지원, 전 은행(수출입은행·외은지점 제외), 농·수협 단위조합, 우체국, 삼성생명·한화생명·KB생명·교보생명·삼성화재 고객센터, 유안타증권, 지자체(안심상속).</li>
+        <li><strong>처리 기간</strong> — 신청일로부터 <b>20일 이내</b>(금융협회별 3~20일).</li>
+        <li><strong>결과 확인</strong> — 접수일부터 3개월까지 금융감독원 홈페이지·각 금융협회에서 확인(서면 통보 없음). 정확한 잔액·거래내역·인출 절차는 해당 금융회사에 문의하세요.</li>
+        <li><strong>수수료</strong> — <span class="tag-unknown">[확인 불가]</span> 공식 제도안내·신청서·안내문 어디에도 수수료 조항이 없어, 이 글에는 수수료를 쓰지 않았습니다. 방문 전 금감원 콜센터 1332에서 확인하세요.</li>
+      </ul>
+      <div class="warn-box">
+        <strong>조회 신청서가 접수되면 그 계좌는 지급정지됩니다.</strong> 금융회사가 해당 계좌에 임의로 지급정지 조치를 하므로 자동이체가 즉시 제한되고, 이후 예금 지급은 원칙적으로 상속인 전원의 청구로 해당 금융회사에서만 가능합니다. 그래서 ① 자동납부 정리가 먼저입니다.
+      </div>
+      <div class="ok-box">
+        <strong>조회 신청 자체는 처분행위가 아닙니다.</strong> 파인 상담사례는 “상속인 금융거래조회는 재산의 처분행위가 아니므로 상속인의 확정, 상속승인·포기 등과는 아무런 관련이 없다”고 안내합니다. 걱정되는 출금·환급금 신청과는 다릅니다.
+      </div>
+    </div>
+
+    <!-- 3 · 안심상속 원스톱 — 사망신고와 동시에 신청 -->
+    <div class="section" id="s3">
+      <h2 class="sec-title"><span class="badge">2+</span> 안심상속 원스톱 — 사망신고와 동시에 신청</h2>
+      <p class="sec-sub">금융거래뿐 아니라 국세·지방세·4대 사회보험료·토지·자동차까지 한 번에 조회하는 행정안전부·정부24 서비스입니다.</p>
+      <div class="tbl-wrap">
+        <table class="tbl stack">
+          <thead>
+            <tr><th>조회 항목</th><th>내용</th><th>처리 기간</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><b>금융거래</b></td><td>피상속인 명의 모든 금융채권·채무 + 선불식 할부거래(상조) 가입 여부</td><td>20일 이내</td></tr>
+            <tr><td><b>국세</b></td><td>체납·미납 + <b>국세 환급금</b> (홈택스 확인)</td><td>20일 이내</td></tr>
+            <tr><td><b>지방세</b></td><td>체납·미납 + <b>지방세 환급금</b></td><td>7일 이내</td></tr>
+            <tr><td><b>4대 사회보험료</b></td><td>건강보험·국민연금·고용보험·산재 체납·미납 + 건강보험·국민연금 <b>환급금</b></td><td>20일 이내</td></tr>
+            <tr><td><b>연금·공제회</b></td><td>국민연금·공무원연금·사학연금·군인연금·근로복지공단 퇴직연금, 공제회 가입 여부</td><td>20일 이내</td></tr>
+            <tr><td><b>자동차·토지·건축물·어선</b></td><td>소유 내역</td><td>자동차·건축물·어선 즉시 / 토지 7일 이내</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3 class="sub-h">신청 방법·기한</h3>
+      <ul class="bullets">
+        <li><strong>사망신고와 동시에</strong> — 주민센터(행정복지센터)에서 사망신고와 함께 신청할 수 있습니다. 사망신고 후에는 시·구청·주민센터 방문 또는 정부24 온라인(1·2순위 상속인만)으로 신청합니다.</li>
+        <li><strong>신청 기한</strong> — 현행은 ‘사망일이 속한 달의 말일부터 1년 이내’입니다. <b>2026년 12월 30일부터 1년 → 2년 이내</b>로 연장됩니다(행정안전부 2026.12.14 발표, 예규 개정 시행 12.30).</li>
+        <li><strong>4순위 상속인까지 확대</strong> — 2026년 12월 30일부터 4촌 이내 방계혈족(4순위 상속인)도 신청할 수 있습니다.</li>
+        <li><strong>수수료</strong> — 안심상속 통합처리 신청은 수수료가 없습니다(정부24 ‘수수료 없음’). 별도 증명서 발급 수수료는 별도입니다.</li>
+        <li><strong>금융 조회 중복 신청 불필요</strong> — 안심상속으로 금융거래 조회를 신청하면 결과가 금융감독원 홈페이지에 게재되므로, 금감원·은행에 상속인 금융거래조회를 따로 신청할 필요가 없습니다(참고).</li>
+      </ul>
+      <div class="amber-box">
+        <strong>2026년 12월 30일 전에 신청하면 현행 1년 기한이 적용됩니다.</strong> 기한을 넘기지 않게 ‘사망일이 속한 달의 말일’을 기준으로 계산하세요. 개정 예규 원문은 2026-12-24 현재 국가법령정보센터에 종전 예규(제329호)만 게시되어 있어, 시행일·내용은 행안부 보도자료(2026.12.14) 기준입니다 <span class="tag-unknown">[시행 전]</span>.
+      </div>
+    </div>
+
+    <!-- 4 · ③ 미수령 환급금 — 국세·지방세·건강보험, 상속인이 청구 -->
+    <div class="section" id="s4">
+      <h2 class="sec-title"><span class="badge">3</span> ③ 미수령 환급금 — 국세·지방세·건강보험, 상속인이 청구</h2>
+      <p class="sec-sub">안심상속 조회에서 나온 환급금은 상속인이 해당 기관에 직접 청구해야 받을 수 있습니다.</p>
+      <div class="tbl-wrap">
+        <table class="tbl stack">
+          <thead>
+            <tr><th>구분</th><th>조회</th><th>청구처·서류</th><th>시효</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><b>국세</b></td><td>안심상속 → 홈택스 확인</td><td>사망자 주소지 관할 <b>세무서</b> (‘국세환급금 지급자 변경신청서’ 등)</td><td><b>시효 5년</b></td></tr>
+            <tr><td><b>지방세</b></td><td>안심상속 → 7일 이내 통보</td><td>관할 <b>시·군·구청 세무과</b> (지자체별 서류 확인)</td><td><b>시효 5년</b></td></tr>
+            <tr><td><b>건강보험</b></td><td>안심상속 4대 보험료 조회에 포함 → 공단 홈페이지 확인</td><td><b>국민건강보험공단 지사</b> — 지급신청서, 사망자 기준 가족관계증명서, 신청인 신분증 사본, 100만 원 초과 시 상속대표선정동의서</td><td><b>시효 3년</b></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="tbl-note">※ 국세는 국세기본법, 지방세는 지방세기본법, 건강보험료 환급금은 건강보험 기준 시효입니다(국민연금 환급금은 5년).</p>
+      <ul class="bullets">
+        <li><strong>국민연금 환급금</strong> — 안심상속 4대 사회보험료 조회에 건강보험·국민연금 환급금이 함께 포함됩니다.</li>
+        <li><strong>본인부담상한액 초과금</strong> — 수진자가 사망한 경우에도 상속인이 신청합니다(100만 원 초과 시 상속대표선정동의서).</li>
+        <li><strong>지방세 소액 환급금</strong> — 10만 원 이하이고 지급결정일부터 6개월 이내 환급되지 않으면 주된 상속자에게 지급될 수 있습니다.</li>
+        <li><strong>체납이 있으면 충당</strong> — 국세·지방세 체납액이 있으면 환급금이 체납액에 우선 충당될 수 있습니다.</li>
+      </ul>
+      <div class="warn-box">
+        <strong>망인의 본인부담상한제 사후환급금을 신청하면 ‘상속인의 권리 행사’가 됩니다.</strong> 공단은 추후 상속포기 등 절차를 진행할 때 불이익을 받을 수 있다고 안내합니다. 빚이 의심된다면 환급금 신청 전에 상속 방법부터 확인하세요.
+      </div>
+    </div>
+
+    <!-- 5 · ③-주의 — 통장에서 돈부터 꺼내면 단순승인 위험 -->
+    <div class="section" id="s5">
+      <h2 class="sec-title"><span class="badge">!</span> ③-주의 — 통장에서 돈부터 꺼내면 단순승인 위험</h2>
+      <p class="sec-sub">상속재산에 대한 처분행위를 하면 단순승인한 것으로 봅니다(민법 제1026조 제1호). 빚이 의심될수록 출금이 문제가 됩니다.</p>
+      <ul class="bullets">
+        <li><strong>단순승인</strong> — 상속재산에 대한 처분행위를 하면 단순승인으로 봅니다. 빚까지 고스란히 물려받게 됩니다.</li>
+        <li><strong>포기·한정승인 기한 3개월</strong> — 상속개시 있음을 안 날부터 3개월 안에 법원에 상속포기·한정승인을 신고할 수 있습니다(법원에 기간 연장 신청 가능).</li>
+        <li><strong>조회 신청은 안전, 출금·환급금 신청은 주의</strong> — 상속인 금융거래조회 신청 자체는 처분행위가 아닙니다. 그러나 고인 통장에서 돈을 먼저 꺼내 쓰면 처분행위로 평가되어 단순승인 위험이 있습니다.</li>
+        <li><strong>급한 병원비·장례비는 예외 인출</strong> — 관련 서류를 제출해 금융회사가 병원·요양원·장례식장 등에 직접 이체하는 방식을 이용하세요.</li>
+      </ul>
+      <div class="warn-box">
+        <strong>‘통장 정리 = 돈부터 출금’은 가장 위험한 순서입니다.</strong> 상속 방법(단순승인·한정승인·포기)을 먼저 정하고, 조회로 예금과 빚을 확인한 뒤 움직이세요.
+      </div>
+    </div>
+
+    <!-- 6 · [확인 불가]·[시행 전]·기관별 주의 사항 -->
+    <div class="section" id="s6">
+      <h2 class="sec-title"><span class="badge">?</span> [확인 불가]·[시행 전]·기관별 주의 사항</h2>
+      <p class="sec-sub">공식 자료로 확인되지 않았거나 기관마다 달라 단정하지 않은 항목입니다.</p>
+      <h3 class="sub-h">[확인 불가]</h3>
+      <ul class="bullets">
+        <li><span class="tag-unknown">[확인 불가]</span> <strong>금감원 상속인 금융거래 조회 신청 수수료</strong> — 파인 제도안내·신청서·안내문·결과 조회 페이지에 수수료 조항이 없습니다. 공식 페이지에 수수료 문구가 확인되지 않아 이 글에는 수수료를 쓰지 않았습니다. 방문 전 금감원 콜센터 1332에서 확인하세요.</li>
+      </ul>
+
+      <h3 class="sub-h">[시행 전]</h3>
+      <ul class="bullets">
+        <li><span class="tag-unknown">[시행 전]</span> <strong>안심상속 개정 예규(기한 2년·4순위 확대) 원문</strong> — 2026-12-24 현재 국가법령정보센터에는 종전 예규(제329호, 시행 2025.6.23)만 게시되어 있습니다. 시행일·내용은 행안부 보도자료(2026.12.14) 기준이며 2026년 12월 30일부터 적용됩니다.</li>
+      </ul>
+
+      <h3 class="sub-h">기관별로 다를 수 있는 것</h3>
+      <ul class="bullets">
+        <li><strong>카드 해지</strong> — 카드사별 제출 서류·접수 방법이 다릅니다. 카드사 고객센터에 확인하세요.</li>
+        <li><strong>지방세 환급금</strong> — 지자체별 신청 서류·절차가 다를 수 있어 관할 세무과에 먼저 확인하세요.</li>
+        <li><strong>상속예금 소액 간소화(참고)</strong> — 상속예금 원금 총액 300만 원 이하이면 상속인 1인이 신청, 300만 원 초과 1,000만 원 이하이면 상속인 2/3 이상이 신청하는 방식으로 개선됐습니다(2024년 7월 금감원·9개 협회, 금융회사별 상이).</li>
+      </ul>
+    </div>
+
+    <!-- 체크리스트 -->
+    <div class="section" id="checklist">
+      <h2 class="sec-title"><span class="badge">✓</span> 3단계 체크리스트</h2>
+      <div class="check-item" onclick="toggleCheck(this)" data-key="inherited-account-chk-v3-1">
+        <div class="check-box"></div>
+        <div class="check-text"><strong>① 사망신고 전 자동납부·카드 정리 (1단계)</strong>
+          <span>통신비·보험료 자동이체 결제수단 변경 · 카드사에 사망 알리고 카드 해지 · 사망신고 접수 다음 날 전 금융권 차단 · 병원비·장례비는 예외 인출</span></div>
+      </div>
+      <div class="check-item" onclick="toggleCheck(this)" data-key="inherited-account-chk-v3-2">
+        <div class="check-box"></div>
+        <div class="check-text"><strong>② 상속인 금융거래 조회 (2단계 · 금감원 파인)</strong>
+          <span>신분증 · 기본증명서 · 사망자 기준 가족관계증명서(최근 3개월) · 은행·우체국 등 방문 접수만 · 신청일로부터 20일 이내 · 접수 시 계좌 지급정지</span></div>
+      </div>
+      <div class="check-item" onclick="toggleCheck(this)" data-key="inherited-account-chk-v3-3">
+        <div class="check-box"></div>
+        <div class="check-text"><strong>③ 안심상속은 사망신고와 동시에 (2단계 보조)</strong>
+          <span>주민센터·정부24(1·2순위만) · 금융거래·국세·지방세·4대 보험료·연금·자동차·토지까지 한 번에 · 수수료 없음(정부24)</span></div>
+      </div>
+      <div class="check-item" onclick="toggleCheck(this)" data-key="inherited-account-chk-v3-4">
+        <div class="check-box"></div>
+        <div class="check-text"><strong>④ 미수령 환급금은 상속인이 청구 (3단계)</strong>
+          <span>국세 → 세무서 · 지방세 → 지자체 · 건강보험 → 공단 지사 · 시효는 국세·지방세 5년, 건강보험 3년</span></div>
+      </div>
+      <div class="check-item" onclick="toggleCheck(this)" data-key="inherited-account-chk-v3-5">
+        <div class="check-box"></div>
+        <div class="check-text"><strong>⑤ 안심상속 기한: 2026.12.30부터 1년 → 2년</strong>
+          <span>사망일이 속한 달의 말일부터 · 4순위 상속인(4촌 이내 방계혈족)까지 확대 · 12.30 전 신청은 현행 1년</span></div>
+      </div>
+      <div class="check-item" onclick="toggleCheck(this)" data-key="inherited-account-chk-v3-6">
+        <div class="check-box"></div>
+        <div class="check-text"><strong>⑥ 출금 전 단순승인 주의</strong>
+          <span>고인 통장에서 돈부터 꺼내 쓰면 상속재산 처분행위로 단순승인 위험 · 조회 신청 자체는 처분행위 아님 · 상속포기·한정승인 3개월</span></div>
+      </div>
+    </div>
+
+    <!-- 공식 사이트·문의처 -->
+    <div class="section" id="official-contact">
+      <h2 class="sec-title"><span class="badge">☎</span> 공식 사이트·문의처</h2>
+      <p class="sec-sub">상속인 금융거래 조회는 금융감독원 콜센터 1332, 건강보험 환급금은 국민건강보험공단 1577-1000에서 확인하세요.</p>
+      <h3 class="sub-h">공식 사이트</h3>
+      <div class="site-grid">
+        <a class="site-btn" href="https://fine.fss.or.kr/fine/main/contents.do?menuNo=900209" target="_blank" rel="noopener">
+          <span class="site-ico">🔎</span>
+          <span class="site-name">파인<br/>상속인 금융거래 조회</span>
+          <span class="site-host">fine.<wbr/>fss.<wbr/>or.<wbr/>kr</span>
+        </a>
+        <a class="site-btn" href="https://www.gov.kr/portal/onestopSvc/safeInheritance" target="_blank" rel="noopener">
+          <span class="site-ico">🏛️</span>
+          <span class="site-name">정부24<br/>안심상속</span>
+          <span class="site-host">gov.<wbr/>kr</span>
+        </a>
+        <a class="site-btn" href="https://www.fss.or.kr/fss/cvpl/inhCerEc/main.do?menuNo=200010" target="_blank" rel="noopener">
+          <span class="site-ico">📋</span>
+          <span class="site-name">금감원<br/>조회결과 확인</span>
+          <span class="site-host">fss.<wbr/>or.<wbr/>kr</span>
+        </a>
+        <a class="site-btn" href="https://s.nts.go.kr/nts/cm/cntnts/cntntsView.do?cntntsId=7725&amp;mi=2332" target="_blank" rel="noopener">
+          <span class="site-ico">🧾</span>
+          <span class="site-name">국세청<br/>상속재산 확인</span>
+          <span class="site-host">nts.<wbr/>go.<wbr/>kr</span>
+        </a>
+      </div>
+      <h3 class="sub-h">전화 문의처</h3>
+      <div class="tel-grid">
+        <a class="tel-card" href="tel:1332">
+          <span class="tel-org">금융감독원 콜센터<br/>(유료)</span>
+          <span class="tel-num">1332</span>
+        </a>
+        <a class="tel-card" href="tel:02-3145-5114">
+          <span class="tel-org">금융감독원 대표전화</span>
+          <span class="tel-num">02-3145-5114</span>
+        </a>
+        <a class="tel-card" href="tel:1577-1000">
+          <span class="tel-org">국민건강보험공단</span>
+          <span class="tel-num">1577-1000</span>
+        </a>
+        <a class="tel-card" href="tel:1544-9944">
+          <span class="tel-org">국세환급금 찾기 ARS<br/>(본인 명의)</span>
+          <span class="tel-num">1544-9944</span>
+        </a>
+      </div>
+      <ul class="bullets">
+        <li><strong>금융감독원 콜센터 1332</strong> — 유료, 통화료 발신자 부담. 상속인 금융거래 조회 문의 · 대표전화 02-3145-5114</li>
+        <li><strong>금융소비자 정보포털 파인 fine.fss.or.kr</strong> — 제도안내·신청서·위임장 양식 · <strong>금융감독원 fss.or.kr</strong> — 조회 결과 확인(접수일부터 3개월까지)</li>
+        <li><strong>정부24 gov.kr</strong> — 안심상속 신청·민원안내 · <strong>국세청 s.nts.go.kr</strong> — 상속재산의 확인(안심상속)</li>
+        <li><strong>국민건강보험공단 1577-1000</strong> — 보험료·본인부담상한액 환급금 상속인 신청</li>
+        <li><strong>국세환급금 찾기 ARS 1544-9944</strong> — 본인 명의 국세 환급금 조회(최근 5년)</li>
+      </ul>
+      <p class="tbl-note">☎ 금융감독원 콜센터 1332 (유료) ☎ 국민건강보험공단 1577-1000 ☎ 금융감독원 대표전화 02-3145-5114</p>
+    </div>
+
+    <div class="social-row">
+      <a class="social-btn" href="https://www.instagram.com/honey.tipbox/" target="_blank" rel="noopener">📸 인스타<em>@honey.<wbr/>tipbox</em></a>
+      <a class="social-btn" href="https://www.threads.com/@honey.tipbox" target="_blank" rel="noopener">🧵 스레드<em>@honey.<wbr/>tipbox</em></a>
+      <a class="social-btn" href="https://www.youtube.com/@honey.tipbox" target="_blank" rel="noopener">▶️ 유튜브<em>꿀팁왔숑</em></a>
+    </div>
+
+    <a class="cta-sub" href="https://honeytipbox.github.io/">🏠 꿀팁저장소 가이드 모음으로 돌아가기</a>
+
+    <p class="footnote">
+      2026년 12월 24일 기준 · 금융감독원 파인 제도안내·상담사례, 금융위원회 보도자료(2026.9.7)·보도설명자료(2026.9.18), 행정안전부 예규·보도자료(2026.12.14), 정부24, 국세청, 국민건강보험공단, 국가법령정보센터(민법·국세기본법·지방세기본법)에서 확인했습니다. <b>[확인 불가]</b> 항목(금감원 상속인 금융거래 조회 신청 수수료)과 <b>[시행 전]</b> 항목(안심상속 개정 예규 원문)은 공식 자료로 확인되지 않아 단정하지 않았습니다. 카드사·지자체별 서류와 절차는 다를 수 있습니다. 출처: 금융감독원 파인 · 금융위원회 · 행정안전부 · 정부24 · 국세청 · 국민건강보험공단. 이 페이지는 정보 안내이며 정부·금융기관 공식 페이지가 아닙니다.
+    </p>
+  </div>
+
+  <script>
+    (function () {
+      // 체크리스트: 이 기기 브라우저에만 저장
+      var items = document.querySelectorAll('.check-item');
+      items.forEach(function (el) {
+        var key = el.getAttribute('data-key');
+        var saved = null;
+        try { saved = localStorage.getItem(key); } catch (e) {}
+        if (saved === '1') {
+          el.classList.add('done');
+          el.querySelector('.check-box').textContent = '✓';
+        }
+      });
+      window.toggleCheck = function (el) {
+        el.classList.toggle('done');
+        var done = el.classList.contains('done');
+        el.querySelector('.check-box').textContent = done ? '✓' : '';
+        try { localStorage.setItem(el.getAttribute('data-key'), done ? '1' : '0'); } catch (e) {}
+      };
+    })();
+  
+  </script>
+  <!-- [v3 공통] 표 돋보기(확대) 모달 — 모바일(≤767px) 전용. 24개 가이드 공통 블록 -->
+  <script>
+    (function () {
+      function initTipTableZoom() {
+        var view = document.querySelector('.wrap');
+        if (!view) return;
+        var tables = view.querySelectorAll('table');
+        if (!tables.length) return;
+
+        var mq = window.matchMedia ? window.matchMedia('(max-width: 767px)') : null;
+        function isMobile() {
+          return mq ? mq.matches : window.innerWidth <= 767;
+        }
+
+        function decorateTables() {
+          var mobile = isMobile();
+          for (var i = 0; i < tables.length; i++) {
+            var tb = tables[i];
+            var prev = tb.previousElementSibling;
+            var hasHint = !!(prev && prev.className === 'tip-table-hint');
+            if (mobile) {
+              if (!tb.hasAttribute('tabindex')) tb.setAttribute('tabindex', '0');
+              tb.setAttribute('role', 'button');
+              tb.setAttribute('aria-label', '표 확대해서 보기');
+              if (!tb.getAttribute('title')) tb.setAttribute('title', '표를 누르면 크게 볼 수 있어요');
+              if (!hasHint) {
+                var hint = document.createElement('div');
+                hint.className = 'tip-table-hint';
+                hint.textContent = '🔍 표를 누르면 크게 볼 수 있어요';
+                tb.parentNode.insertBefore(hint, tb);
+              }
+            } else {
+              tb.removeAttribute('tabindex');
+              tb.removeAttribute('role');
+              tb.removeAttribute('aria-label');
+              if (tb.getAttribute('title') === '표를 누르면 크게 볼 수 있어요') tb.removeAttribute('title');
+              if (hasHint) prev.parentNode.removeChild(prev);
+            }
+          }
+        }
+
+        decorateTables();
+
+        var modal = document.getElementById('tipTableModal');
+        if (!modal) {
+          modal = document.createElement('div');
+          modal.id = 'tipTableModal';
+          modal.className = 'tip-table-modal';
+          modal.setAttribute('role', 'dialog');
+          modal.setAttribute('aria-modal', 'true');
+          modal.setAttribute('aria-labelledby', 'tipTableModalTitle');
+          modal.hidden = true;
+          modal.innerHTML =
+            '<div class="tip-table-modal-card" role="document">' +
+              '<div class="tip-table-modal-head">' +
+                '<strong class="tip-table-modal-title" id="tipTableModalTitle">🔍 표 확대 보기</strong>' +
+                '<div class="tip-table-modal-tools">' +
+                  '<button type="button" class="tip-table-modal-zoom" data-tip-zoom="-1" aria-label="글자 작게">A−</button>' +
+                  '<button type="button" class="tip-table-modal-zoom" data-tip-zoom="1" aria-label="글자 크게">A+</button>' +
+                  '<button type="button" class="tip-table-modal-close" aria-label="확대 보기 닫기">✕ 닫기</button>' +
+                '</div>' +
+              '</div>' +
+              '<div class="tip-table-modal-body" tabindex="0"></div>' +
+            '</div>';
+          document.body.appendChild(modal);
+        }
+
+        var body = modal.querySelector('.tip-table-modal-body');
+        var closeBtn = modal.querySelector('.tip-table-modal-close');
+        var zoomSteps = [1, 1.25, 1.5, 1.8];
+        var zoomIndex = 0;
+        var lastFocus = null;
+
+        function applyZoom() {
+          body.style.setProperty('--tip-zoom', String(zoomSteps[zoomIndex]));
+          var btns = modal.querySelectorAll('.tip-table-modal-zoom');
+          for (var i = 0; i < btns.length; i++) {
+            var dir = parseInt(btns[i].getAttribute('data-tip-zoom'), 10);
+            btns[i].disabled = (dir < 0 && zoomIndex === 0) || (dir > 0 && zoomIndex === zoomSteps.length - 1);
+          }
+        }
+
+        function openModal(srcTable) {
+          if (!isMobile()) return;
+          body.innerHTML = '';
+          body.scrollTop = 0;
+          body.scrollLeft = 0;
+          var clone = srcTable.cloneNode(true);
+          clone.removeAttribute('id');
+          clone.removeAttribute('title');
+          clone.removeAttribute('tabindex');
+          clone.removeAttribute('role');
+          clone.removeAttribute('aria-label');
+          if (clone.classList) clone.classList.remove('stack', 'oneline'); /* 모달 안에서는 카드형이 아닌 원본 표 그대로 */
+          body.appendChild(clone);
+          zoomIndex = 0;
+          applyZoom();
+          lastFocus = document.activeElement;
+          modal.hidden = false;
+          document.body.classList.add('tip-table-modal-open');
+          closeBtn.focus();
+        }
+
+        function closeModal() {
+          if (modal.hidden) return;
+          modal.hidden = true;
+          document.body.classList.remove('tip-table-modal-open');
+          body.innerHTML = '';
+          if (lastFocus && lastFocus.focus) lastFocus.focus();
+        }
+
+        view.addEventListener('click', function (e) {
+          if (!isMobile()) return;
+          var t = e.target;
+          if (e.target && e.target.closest && e.target.closest('a, button, input, select, textarea')) return;
+          while (t && t !== view && t.tagName !== 'TABLE') t = t.parentNode;
+          if (!t || t.tagName !== 'TABLE') return;
+          if (window.getSelection && String(window.getSelection()).length > 0) return;
+          e.preventDefault();
+          openModal(t);
+        });
+
+        view.addEventListener('keydown', function (e) {
+          if (!isMobile()) return;
+          if (e.key !== 'Enter' && e.key !== ' ') return;
+          if (e.target && e.target.tagName === 'TABLE') {
+            e.preventDefault();
+            openModal(e.target);
+          }
+        });
+
+        modal.addEventListener('click', function (e) {
+          if (e.target === modal) { closeModal(); return; }
+          var zb = e.target.closest ? e.target.closest('[data-tip-zoom]') : null;
+          if (zb) {
+            var dir = parseInt(zb.getAttribute('data-tip-zoom'), 10);
+            zoomIndex = Math.max(0, Math.min(zoomSteps.length - 1, zoomIndex + dir));
+            applyZoom();
+            return;
+          }
+          if (e.target.closest && e.target.closest('.tip-table-modal-close')) closeModal();
+        });
+
+        document.addEventListener('keydown', function (e) {
+          if (e.key === 'Escape' && !modal.hidden) {
+            e.preventDefault();
+            closeModal();
+          }
+        });
+
+        function onViewportChange() {
+          if (!isMobile()) closeModal();
+          decorateTables();
+        }
+
+        if (mq) {
+          if (mq.addEventListener) mq.addEventListener('change', onViewportChange);
+          else if (mq.addListener) mq.addListener(onViewportChange);
+        } else {
+          window.addEventListener('resize', onViewportChange);
+        }
+      }
+
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', initTipTableZoom);
+      } else {
+        initTipTableZoom();
+      }
+    })();
+  
+  </script>
+  <script src="/font-ctrl.js"></script>
+</body>
+</html>

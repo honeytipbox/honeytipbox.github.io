@@ -1,0 +1,1043 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>국민연금 노령연금 자동지급 — 시범사업 352명 결과·2027년 본사업 예정·수급 개시 연령표 | 꿀팁저장소</title>
+  <meta name="description" content="2026.12.23 국민연금공단 발표 기준. 2026.9.1~12.16 노령연금 자동지급 시범사업 결과(확정)와 2027년 본사업 추진 예정(시기·대상 미발표)을 나눠 정리했습니다. 카카오톡 3회 안내 2,032명 → 11월까지 464명 신청 → 수급 시기 도래 352명 자동 지급, 420개월(35년) 이상+6가지 요건, 홈페이지·앱 ‘내 곁에 국민연금’, 청구 절차 8단계→4단계, 출생연도별 수급 개시 연령표, 가입기간 10년 이상, 청구 시효 5년, 상담 1355." />
+  <link rel="canonical" href="https://honeytipbox.github.io/nps-autopay/" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="꿀팁저장소" />
+  <meta property="og:title" content="국민연금 노령연금 자동지급 — 시범사업 결과와 2027년 본사업 정리" />
+  <meta property="og:description" content="시범사업 352명 자동 지급(확정) · 420개월(35년) 이상+6가지 요건 · 출생연도별 수급 개시 연령표 · 2027년 본사업 추진 예정, 시기·대상 미발표." />
+  <meta property="og:url" content="https://honeytipbox.github.io/nps-autopay/" />
+  <meta property="og:image" content="https://honeytipbox.github.io/og/og-nps-autopay.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="국민연금 노령연금 자동지급 가이드 카드" />
+  <meta property="og:locale" content="ko_KR" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="국민연금 노령연금 자동지급 — 시범사업 결과와 2027년 본사업 정리" />
+  <meta name="twitter:description" content="시범사업 352명 자동 지급(확정) · 420개월(35년) 이상+6가지 요건 · 출생연도별 수급 개시 연령표 · 2027년 본사업 추진 예정, 시기·대상 미발표." />
+  <meta name="twitter:image" content="https://honeytipbox.github.io/og/og-nps-autopay.png" />
+  
+  <style>
+    /* ════════════════════════════════════════════════════════════════
+       꿀팁저장소 웹가이드 v3 "다이어트" 공통 모듈
+       — hidden-money 시범 적용. 24개 가이드 일괄 적용용으로 모듈화.
+       ▶ 가이드별 교체 항목: :root 색상 토큰(강조색 등)과 본문 콘텐츠뿐.
+       ▶ 목차
+         1) 디자인 토큰 (색 · 타입 · 간격)
+         2) 공통 줄맞춤 (왼쪽 정렬 · word-break:keep-all · 1.65 · pretty/balance)
+         3) 간격 규칙 (섹션 18px · 제목-본문 · 박스)
+         4) 표 규칙 (숫자·금액 열 오른쪽 정렬 = .num)
+         5) 버튼 모듈 (공식 사이트 2×2 그리드 · 전화 카드 2열)
+         6) 본문 컴포넌트 (섹션·박스·스텝·KPI·요약·체크리스트)
+         7) 반응형 (≤400px / ≤480px 표 스택) · font-ctrl 확대 보정
+         8) 표 돋보기(확대) 모달 — 모바일(≤767px) 전용 · 24개 가이드 공통
+       ════════════════════════════════════════════════════════════════ */
+    :root {
+      /* ── 1) 색상 토큰 ── */
+      --bg: #0f172a;
+      --card: #1e293b;
+      --card-soft: #26334a;
+      --border: #3b4a63;
+      --text: #f8fafc;
+      --muted: #d5dde7;
+      --accent: #facc15;
+      --green: #22c55e;
+      --blue: #38bdf8;
+      --mint: #72f5b8;
+      --red: #fb7185;
+
+      /* ── 1) [v3 공통] 타입 토큰 ── */
+      --fs-body: 21px;        /* 본문 기본 (≤400px: 20px) */
+      --lh-body: 1.65;        /* 본문 행간 — 전 가이드 공통 */
+      --lh-title: 1.38;       /* 제목 행간 */
+      --lh-tight: 1.45;       /* 카드·목록 행간 */
+
+      /* ── 1) [v3 공통] 간격 토큰 ── */
+      --gap-section: 18px;    /* 섹션 사이 간격 (고정) */
+      --gap-title: 12px;      /* 섹션 제목 → 바로 아래 본문 */
+      --gap-sub-top: 22px;    /* 소제목(h3) 위 간격 */
+      --gap-sub-bottom: 10px; /* 소제목(h3) 아래 간격 */
+      --gap-box: 14px;        /* 문단·표·박스 사이 간격 */
+      --gap-item: 10px;       /* 카드·행 목록 사이 간격 */
+      --pad-section: 22px 19px;
+      --radius: 18px;
+      --radius-sm: 13px;
+      --radius-xs: 9px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { -webkit-text-size-adjust: 100%; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", "Noto Sans KR", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      font-size: var(--fs-body);
+      line-height: var(--lh-body);
+      padding: 26px 16px 60px;
+      -webkit-font-smoothing: antialiased;
+      word-break: keep-all;
+      overflow-wrap: break-word;
+    }
+    .wrap { max-width: 560px; margin: 0 auto; text-align: left; }
+
+    /* ── 2) [v3 공통] 줄맞춤 규칙 ────────────────────────────────────
+       모든 본문 왼쪽 정렬 · 어절 단위 줄바꿈(keep-all) · 행간 1.65
+       문단은 text-wrap:pretty, 제목은 text-wrap:balance */
+    .wrap p, .wrap li, .wrap td, .wrap th, .wrap .sum-meta, .wrap .cap,
+    .wrap .check-text strong, .wrap .check-text span, .wrap .tel-org,
+    .wrap .site-name, .wrap .site-host {
+      word-break: keep-all;
+      line-height: var(--lh-body);
+      text-wrap: pretty;
+    }
+    .wrap h1, .wrap h2, .wrap h3, .wrap .sec-title, .wrap .sub-h {
+      text-wrap: balance;
+    }
+
+    /* 상단 링크 */
+    .hub-top {
+      display: flex; width: fit-content; align-items: center; gap: 6px;
+      background: var(--card-soft); border: 1px solid var(--border);
+      color: var(--muted); font-size: 18px; font-weight: 800; text-decoration: none;
+      padding: 10px 16px; border-radius: 999px; margin-bottom: 16px;
+    }
+    .hub-top:active { background: #33425c; }
+    h1 { font-size: clamp(32px, 8.8vw, 40px); font-weight: 800; line-height: 1.34; letter-spacing: -0.02em; margin-bottom: 14px; }
+    h1 span { color: var(--accent); }
+    .lead { font-size: 21px; color: var(--muted); margin-bottom: 18px; }
+    .lead strong { color: #fff; }
+
+    .dday-pill {
+      display: inline-flex; align-items: center; gap: 9px;
+      background: rgba(250, 204, 21, 0.13); border: 1px solid rgba(250, 204, 21, 0.5);
+      color: #fef9c3; font-size: 19px; font-weight: 800; line-height: 1.4;
+      padding: 10px 17px; border-radius: 999px; margin-bottom: 18px;
+    }
+    .dday-pill .dot {
+      width: 9px; height: 9px; border-radius: 50%;
+      background: var(--accent); box-shadow: 0 0 0 4px rgba(250, 204, 21, 0.2); flex-shrink: 0;
+    }
+
+    /* 30초 요약 (hero-stat) */
+    .hero-stat {
+      background: linear-gradient(135deg, #1e293b 0%, #3b2a0e 100%);
+      border: 2px solid var(--accent); border-radius: var(--radius);
+      padding: 20px 18px; margin-bottom: var(--gap-section);
+    }
+    .hero-stat .label { font-size: 19px; color: var(--accent); font-weight: 900; margin-bottom: 10px; letter-spacing: 0.01em; }
+    .sum-list { display: flex; flex-direction: column; gap: var(--gap-item); }
+
+    /* ── 3) [v3 공통] 간격 규칙 ──────────────────────────────────── */
+    .section {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: var(--pad-section);
+      margin-bottom: var(--gap-section);
+    }
+    h2.sec-title {
+      font-size: 25px; font-weight: 800; line-height: var(--lh-title);
+      margin: 0 0 var(--gap-title); display: flex; align-items: flex-start; gap: 10px;
+    }
+    h2.sec-title + p.sec-sub { margin-top: 0; }
+    .sec-title .badge {
+      display: inline-flex; align-items: center; justify-content: center; min-width: 35px; height: 35px;
+      border-radius: var(--radius-xs); background: var(--accent); color: #0f172a; font-size: 19px; font-weight: 900; flex-shrink: 0; margin-top: 3px;
+    }
+    .sec-sub { font-size: 20px; color: var(--muted); margin: 0 0 var(--gap-box); }
+    .sec-sub strong { color: #fff; }
+    p { font-size: inherit; }
+
+    h3.sub-h {
+      font-size: 22px; font-weight: 800; color: #fff;
+      margin: var(--gap-sub-top) 0 var(--gap-sub-bottom);
+      line-height: var(--lh-title); display: flex; align-items: flex-start; gap: 9px;
+    }
+    .sub-h::before { content: ""; width: 5px; height: 21px; border-radius: 2px; background: var(--accent); flex-shrink: 0; margin-top: 8px; }
+
+    /* ── 6) 본문 컴포넌트 ── */
+    .sum-item {
+      background: var(--card-soft); border: 1px solid var(--border);
+      border-radius: var(--radius-sm); padding: 14px 14px;
+      display: flex; align-items: flex-start; gap: 10px;
+    }
+    .sum-num {
+      font-size: 19px; font-weight: 900; color: #0f172a; background: var(--accent);
+      border-radius: 7px; padding: 2px 9px; flex-shrink: 0; margin-top: 2px; line-height: 1.4;
+    }
+    .sum-body { min-width: 0; }
+    .sum-name { font-size: 21px; font-weight: 800; color: #fff; line-height: var(--lh-tight); margin-bottom: 3px; }
+    .sum-money { font-size: 24px; font-weight: 900; color: var(--accent); line-height: 1.35; }
+    .sum-meta { font-size: 19px; color: var(--muted); }
+    .sum-meta b { color: #fff; }
+
+    ul.bullets { list-style: none; display: flex; flex-direction: column; gap: 9px; }
+    ul.bullets li { font-size: 20px; padding-left: 20px; position: relative; }
+    ul.bullets li::before { content: "•"; color: var(--accent); font-weight: 900; position: absolute; left: 0; top: 0; }
+    ul.bullets strong { color: #fff; }
+
+    ol.steps { list-style: none; counter-reset: st; display: flex; flex-direction: column; gap: 9px; margin-bottom: var(--gap-box); }
+    ol.steps li { counter-increment: st; position: relative; padding-left: 43px; font-size: 20px; }
+    ol.steps li::before {
+      content: counter(st); position: absolute; left: 0; top: 2px;
+      width: 30px; height: 30px; border-radius: 8px;
+      background: rgba(250, 204, 21, 0.16); border: 1px solid rgba(250, 204, 21, 0.5);
+      color: var(--accent); font-size: 17px; font-weight: 900;
+      display: flex; align-items: center; justify-content: center;
+      line-height: 1;
+    }
+    ol.steps li strong { color: #fff; }
+
+    .kpi { background: var(--card-soft); border: 1px solid var(--border); border-radius: 14px; padding: 16px 15px; margin-bottom: var(--gap-box); }
+    .kpi .num { font-size: 31px; font-weight: 900; color: var(--accent); line-height: 1.3; letter-spacing: -0.02em; margin-bottom: 8px; text-wrap: balance; }
+    .kpi .num small { display: block; font-size: 21px; font-weight: 800; color: var(--text); margin: 4px 0 0 0; letter-spacing: 0; line-height: 1.4; }
+    .kpi .cap { font-size: 20px; color: var(--muted); font-weight: 600; }
+    .kpi .cap strong { color: #fff; }
+
+    /* ── 4) [v3 공통] 표 규칙 ───────────────────────────────────────
+       · 표 숫자·금액·시간 열은 th.num / td.num 으로 오른쪽 정렬(모바일 스택 시 왼쪽)
+       · 모바일(≤480px)에서는 .stack 표가 제목 위·내용 아래 카드형 행으로 쌓임 */
+    .tbl-wrap { overflow-x: auto; margin: 0 -4px var(--gap-box); }
+    table.tbl { width: 100%; border-collapse: collapse; font-size: 19px; }
+    table.tbl th, table.tbl td { padding: 12px 7px; border-bottom: 1px solid var(--border); text-align: left; vertical-align: top; }
+    table.tbl th { font-size: 18.5px; font-weight: 800; color: var(--muted); background: var(--card-soft); }
+    table.tbl td:first-child, table.tbl th:first-child { padding-left: 9px; padding-right: 4px; }
+    table.tbl th.num, table.tbl td.num { text-align: right; font-variant-numeric: tabular-nums; }
+    table.tbl td b { color: #fff; }
+    table.tbl td .gold { color: var(--accent); font-weight: 800; }
+    table.tbl td .cy { color: var(--blue); font-weight: 800; }
+    table.tbl td .kill { color: #fecdd3; font-weight: 800; }
+    table.tbl td .live { color: #86efac; font-weight: 800; }
+    table.tbl small { font-size: 17px; color: var(--muted); font-weight: 600; line-height: 1.5; display: inline-block; }
+    table.tbl tr:last-child td { border-bottom: none; }
+    .nw { white-space: nowrap; }
+    .tbl-note { font-size: 18px; color: #b9c5d4; margin-top: 10px; }
+
+    .warn-box { margin-top: var(--gap-box); background: rgba(251, 113, 133, 0.12); border: 1px solid rgba(251, 113, 133, 0.5); border-radius: 14px; padding: 16px 16px; font-size: 20px; }
+    .warn-box strong { color: #fecdd3; }
+    .amber-box { margin-top: var(--gap-box); background: rgba(250, 204, 21, 0.1); border: 1px solid rgba(250, 204, 21, 0.55); border-radius: 14px; padding: 16px 16px; font-size: 20px; }
+    .amber-box strong { color: #fef08a; }
+    .ok-box { margin-top: var(--gap-box); background: rgba(56, 189, 248, 0.1); border: 1px solid rgba(56, 189, 248, 0.5); border-radius: 14px; padding: 16px 16px; font-size: 20px; }
+    .ok-box strong { color: #bae6fd; }
+
+    .tag-unknown {
+      display: inline-block; font-size: 17px; font-weight: 800; line-height: 1.4;
+      color: #fde68a; background: rgba(250, 204, 21, 0.14);
+      border: 1px dashed rgba(250, 204, 21, 0.7); border-radius: 7px;
+      padding: 0 8px; white-space: nowrap; vertical-align: baseline;
+      margin-right: 4px;
+    }
+    .tag-confirmed {
+      display: inline-block; font-size: 17px; font-weight: 800; line-height: 1.4;
+      color: #bbf7d0; background: rgba(34, 197, 94, 0.14);
+      border: 1px solid rgba(34, 197, 94, 0.55); border-radius: 7px;
+      padding: 0 8px; white-space: nowrap; vertical-align: baseline;
+      margin-right: 4px;
+    }
+
+    .check-item {
+      display: flex; align-items: flex-start; gap: 14px; padding: 15px; border-radius: var(--radius-sm);
+      background: var(--card-soft); border: 1px solid var(--border); margin-bottom: var(--gap-item); cursor: pointer;
+      transition: all 0.15s ease; -webkit-tap-highlight-color: transparent;
+    }
+    .check-item:last-of-type { margin-bottom: 0; }
+    .check-item.done { border-color: var(--green); background: rgba(34, 197, 94, 0.12); }
+    .check-box {
+      width: 30px; height: 30px; border-radius: 8px; border: 2px solid var(--accent);
+      display: inline-flex; align-items: center; justify-content: center; font-weight: 900;
+      font-size: 18px; color: #0f172a; flex-shrink: 0; margin-top: 3px;
+    }
+    .check-item.done .check-box { background: var(--green); border-color: var(--green); color: #052e16; }
+    .check-text { min-width: 0; }
+    .check-text strong { display: block; font-size: 20px; margin-bottom: 3px; }
+    .check-text span { font-size: 18.5px; color: var(--muted); display: block; }
+    .check-text span b { color: var(--text); }
+
+    .cta-btn {
+      display: block; width: 100%; text-align: center; background: var(--accent); color: #0f172a;
+      font-size: 19px; font-weight: 900; text-decoration: none; padding: 13px 15px; border-radius: 12px; margin-top: 10px;
+    }
+    .cta-sub {
+      display: block; width: 100%; text-align: center; color: var(--text); font-size: 20px; font-weight: 800;
+      text-decoration: none; padding: 16px 18px; border-radius: 15px; margin-top: 10px; border: 1px solid var(--border);
+    }
+    .cta-btn:active { filter: brightness(0.94); }
+    .cta-sub:active { background: #33425c; }
+
+    /* ── 5) [v3 공통] 버튼 모듈 ─────────────────────────────────────
+       5-a) 공식 사이트 버튼 : 2열 그리드(2×2) · 진한 노란(#facc15) 버튼
+       5-b) 전화 문의처      : 2열 카드 (기관명 작게 위 · 번호 크게 아래) · 연노랑 재질(rgba(250,204,21,.12) 배경) 전화 카드
+       → 24개 가이드 공통. 가이드마다 항목만 교체해 그대로 재사용한다. */
+    .site-grid {
+      display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px; margin-bottom: var(--gap-box);
+    }
+    .site-btn {
+      box-sizing: border-box; word-break: keep-all; min-width: 0;
+      display: flex; flex-direction: column; align-items: flex-start; gap: 2px;
+      text-decoration: none; text-align: left;
+      background: var(--accent); color: #0f172a;
+      border: 1px solid var(--accent); border-radius: var(--radius-sm);
+      padding: 12px 13px;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .site-btn .site-ico { font-size: 20px; line-height: 1.25; }
+    .site-btn .site-name { font-size: var(--site-name-size, 19px); font-weight: 900; line-height: var(--lh-tight); }
+    .site-btn .site-host { font-size: var(--site-host-size, 15px); font-weight: 700; line-height: 1.35; color: #3f3206; overflow-wrap: anywhere; }
+    .site-btn:active { filter: brightness(0.94); }
+
+    .tel-grid {
+      display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px; margin-bottom: var(--gap-box);
+    }
+    .tel-card {
+      box-sizing: border-box; word-break: keep-all; min-width: 0;
+      display: flex; flex-direction: column; justify-content: center; gap: 3px;
+      text-decoration: none; text-align: left;
+      background: rgba(250, 204, 21, 0.12); border: 1px solid rgba(250, 204, 21, 0.4);
+      border-radius: var(--radius-sm); padding: 12px 13px;
+      -webkit-tap-highlight-color: transparent;
+      transition: background-color 0.15s ease, border-color 0.15s ease, filter 0.1s ease;
+    }
+    @media (hover: hover) {
+      .tel-card:hover { background: rgba(250,204,21,.18); border-color: rgba(250,204,21,.55); }
+    }
+    .tel-card:active { background: rgba(250,204,21,.24); border-color: var(--accent); }
+    .tel-card:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+    .tel-org { font-size: var(--tel-org-size, 16px); font-weight: 700; color: var(--muted); line-height: 1.35; }
+    .tel-num {
+      font-size: var(--tel-num-size, 22px); font-weight: 900; color: var(--accent);
+      line-height: 1.25; letter-spacing: -0.01em; white-space: nowrap; font-variant-numeric: tabular-nums;
+    }
+
+    /* 버튼 모듈 크기 변수: 기본(390~400px) → font-ctrl 모드별 보정 */
+    .wrap {
+      --site-name-size: 18.5px;
+      --site-host-size: 14.5px;
+      --tel-org-size: 15.5px;
+      --tel-num-size: 21px;
+    }
+    html[data-htb-font="md"] .wrap {
+      --site-name-size: 17.5px;
+      --site-host-size: 14px;
+      --tel-org-size: 15px;
+      --tel-num-size: 19px;
+    }
+    html[data-htb-font="lg"] .wrap {
+      --site-name-size: 15.5px;
+      --site-host-size: 13px;
+      --tel-org-size: 14px;
+      --tel-num-size: 16.5px;
+    }
+    html[data-htb-font="md"] .wrap .site-btn,
+    html[data-htb-font="lg"] .wrap .site-btn,
+    html[data-htb-font="md"] .wrap .tel-card,
+    html[data-htb-font="lg"] .wrap .tel-card { padding: 11px 10px; }
+
+    .social-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 14px; }
+    .social-btn {
+      display: block; text-align: center; padding: 13px 4px; border-radius: 13px; background: var(--card);
+      border: 1px solid var(--border); color: var(--text); font-size: 17px; font-weight: 800; text-decoration: none; line-height: 1.35;
+      min-width: 0;
+    }
+    .social-btn em { display: block; font-style: normal; font-size: 17px; letter-spacing: -0.01em; color: #b9c5d4; font-weight: 500; margin-top: 3px; overflow-wrap: normal; }
+    .footnote { margin-top: 24px; font-size: 17.5px; color: #b9c5d4; }
+
+    /* ── 7) 반응형 ── */
+    @media (max-width: 400px) {
+      body { padding: 22px 13px 52px; font-size: 20px; }
+      .lead { font-size: 20px; }
+      .hero-stat { padding: 18px 15px; }
+      .kpi { padding: 15px 14px; }
+      .kpi .num { font-size: 29px; }
+      .section { padding: 20px 15px; }
+      h2.sec-title { font-size: 24px; }
+      h3.sub-h { font-size: 21px; }
+      .sum-name { font-size: 20px; }
+      .sum-meta { font-size: 18.5px; }
+      table.tbl { font-size: 18.5px; }
+      table.tbl th { font-size: 18px; }
+      .wrap {
+        --site-name-size: 18px;
+        --site-host-size: 14px;
+        --tel-org-size: 15px;
+        --tel-num-size: 20px;
+      }
+      html[data-htb-font="md"] .wrap {
+        --site-name-size: 17px;
+        --site-host-size: 13.5px;
+        --tel-org-size: 14.5px;
+        --tel-num-size: 18.5px;
+      }
+      html[data-htb-font="lg"] .wrap {
+        --site-name-size: 15.5px;
+        --site-host-size: 13px;
+        --tel-org-size: 13.5px;
+        --tel-num-size: 16.5px;
+      }
+    }
+
+    /* ── 모바일(≤480px): 설명이 긴 표는 제목 위·내용 아래 카드형 행으로 쌓는다 ── */
+    @media (max-width: 480px) {
+      table.tbl.stack, table.tbl.stack tbody, table.tbl.stack tr, table.tbl.stack td { display: block; width: 100%; }
+      table.tbl.stack thead { display: none; }
+      table.tbl.stack { border-collapse: separate; font-size: 20px; }
+      table.tbl.stack tr {
+        background: var(--card-soft); border: 1px solid var(--border); border-radius: 13px;
+        padding: 13px 15px 14px; margin-bottom: 10px;
+      }
+      table.tbl.stack tr:last-child { margin-bottom: 0; }
+      table.tbl.stack td { border: 0; padding: 0; min-width: 0; font-size: 20px; text-align: left; }
+      table.tbl.stack td.num { text-align: left; }
+      table.tbl.stack td:first-child { font-size: 20px; font-weight: 800; line-height: 1.42; margin-bottom: 3px; padding-left: 0; }
+      table.tbl.stack td:first-child b { color: var(--accent); }
+      table.tbl.stack td:last-child { color: var(--muted); }
+      table.tbl.stack td b { color: #fff; }
+      table.tbl.stack td .gold { color: var(--accent); }
+      table.tbl.stack td .cy { color: var(--blue); }
+      table.tbl.stack td .live { color: #86efac; }
+      table.tbl.stack td .kill { color: #fecdd3; }
+
+      /* 짧은 2열 표(.stack.oneline): 카드 안에서 '항목 — 값'을 한 줄에 이어 붙인다.
+         긴 설명·복수 열 비교표·전화 문의처 6행 표는 기존 stack 카드형 그대로 둔다. */
+      table.tbl.stack.oneline tr { display: block; }
+      table.tbl.stack.oneline td { display: inline; width: auto; margin-bottom: 0; }
+      table.tbl.stack.oneline td:first-child { margin-bottom: 0; }
+      table.tbl.stack.oneline td:last-child::before {
+        content: " —\00a0"; color: #94a3b8; font-weight: 500;
+        /* 앞 공백에서만 줄바꿈 — 줄 끝에 '—'가 홀로 남지 않고 값과 붙어 다음 줄로 간다 */
+      }
+      table.tbl.stack.oneline td br { display: none; }
+      table.tbl.stack.oneline td:last-child b { white-space: nowrap; } /* 값("다음 영업일 입금" 등)은 중간에서 쪼개지지 않게 */
+      table.tbl.stack.oneline td small { display: block; margin-top: 2px; }
+      /* 크게(lg=1.30)에서도 '항목 — 값'이 한 줄에 들어오도록 좁은 폭만큼 글자를 완만하게 줄이고 좌우 여백을 줄인다 */
+      html[data-htb-font="lg"] .wrap table.tbl.stack.oneline tr { padding-left: 11px; padding-right: 11px; }
+      html[data-htb-font="lg"] .wrap table.tbl.stack.oneline td { font-size: 17px; }
+      html[data-htb-font="lg"] .wrap table.tbl.stack.oneline td small { font-size: 15.5px; }
+    }
+
+    /* font-ctrl 확대(lg)에서 nowrap 해제 · 리드 2줄 유지 보정 */
+    html[data-htb-font="lg"] .wrap .nw { white-space: normal; }
+    html[data-htb-font="lg"] .wrap .lead { font-size: 19px; }
+
+    /* ── 8) [v3 공통] 표 돋보기(확대) 모달 ─────────────────────────────
+       · 모바일(≤767px): 표 위에 힌트가 보이고, 표를 누르면 원본 표를 모달로 크게 본다.
+       · 클래스: .tip-table-hint / .tip-table-modal / .tip-table-modal-card /
+         -head / -title / -tools / -zoom / -close / -body
+       · 배율: A− / A+ 로 1 → 1.25 → 1.5 → 1.8배 (body 의 --tip-zoom 변수)
+       · 24개 가이드 공통 블록 — 그대로 복사해 쓰고, 색은 :root 토큰을 따른다. */
+    .tip-table-hint { display: none; }
+    @media screen and (max-width: 767px) {
+      .tip-table-hint {
+        display: block; margin: 0 0 8px; padding-left: 2px;
+        color: #cbd5e1; font-size: 16px; font-weight: 700; line-height: 1.4; letter-spacing: -0.01em;
+      }
+      .wrap table.tbl { cursor: zoom-in; }
+      .wrap table.tbl:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+    }
+
+    .tip-table-modal {
+      position: fixed; inset: 0; z-index: 100000;
+      display: flex; align-items: center; justify-content: center;
+      box-sizing: border-box; padding: 12px;
+      background: rgba(2, 6, 23, 0.86);
+      -webkit-backdrop-filter: blur(3px); backdrop-filter: blur(3px);
+      font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", "Noto Sans KR", sans-serif;
+    }
+    .tip-table-modal[hidden] { display: none; }
+    .tip-table-modal *, .tip-table-modal *::before, .tip-table-modal *::after { box-sizing: border-box; }
+    .tip-table-modal-card {
+      display: flex; flex-direction: column; width: 100%; max-width: 920px;
+      max-height: calc(100vh - 24px); max-height: calc(100dvh - 24px);
+      overflow: hidden; background: var(--card);
+      border: 1px solid var(--border); border-radius: 16px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+    }
+    .tip-table-modal-head {
+      display: flex; align-items: center; justify-content: space-between; flex: 0 0 auto; gap: 8px;
+      padding: 10px 12px 10px 14px; background: #0f172a; color: #fff; border-bottom: 1px solid var(--border);
+    }
+    .tip-table-modal-title { font-size: 17px; font-weight: 800; line-height: 1.3; letter-spacing: -0.01em; white-space: nowrap; }
+    .tip-table-modal-tools { display: flex; align-items: center; gap: 6px; }
+    .tip-table-modal-tools button { font-family: inherit; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+    .tip-table-modal-zoom {
+      min-width: 44px; height: 38px; padding: 0 10px;
+      border: 1px solid rgba(255, 255, 255, 0.35); border-radius: 999px;
+      background: rgba(255, 255, 255, 0.08); color: #fff; font-size: 16px; font-weight: 800; line-height: 1;
+    }
+    .tip-table-modal-zoom[disabled] { opacity: 0.35; }
+    .tip-table-modal-close {
+      height: 38px; padding: 0 14px; border: 0; border-radius: 999px;
+      background: var(--accent); color: #111827; font-size: 15px; font-weight: 800; line-height: 1; white-space: nowrap;
+    }
+    .tip-table-modal-body {
+      flex: 1 1 auto; overflow: auto; -webkit-overflow-scrolling: touch; overscroll-behavior: contain;
+      padding: 14px 12px 20px; background: var(--bg);
+    }
+    .tip-table-modal-body table {
+      width: 100%; min-width: 100%; margin: 0 auto; border-collapse: collapse !important; table-layout: auto;
+      background: var(--card);
+    }
+    .tip-table-modal-body table col { width: auto !important; }
+    .tip-table-modal-body table th,
+    .tip-table-modal-body table td {
+      padding: calc(9px * var(--tip-zoom, 1)) 7px !important;
+      border: 1px solid var(--border) !important;
+      font-size: calc(16px * var(--tip-zoom, 1)) !important;
+      line-height: 1.5 !important; letter-spacing: -0.01em;
+      white-space: normal !important; word-break: keep-all; overflow-wrap: break-word;
+      vertical-align: top; text-align: left; background: transparent;
+    }
+    .tip-table-modal-body table th { background: var(--card-soft) !important; color: var(--muted) !important; font-weight: 800 !important; }
+    .tip-table-modal-body table td { color: var(--text) !important; }
+    .tip-table-modal-body table th.num,
+    .tip-table-modal-body table td.num { text-align: right; }
+    .tip-table-modal-body table small { font-size: calc(13px * var(--tip-zoom, 1)); color: var(--muted); font-weight: 600; line-height: 1.45; display: inline-block; }
+    body.tip-table-modal-open { overflow: hidden; }
+
+    @media screen and (max-width: 767px) {
+      .tip-table-modal { padding: 8px; }
+      .tip-table-modal-card { max-height: calc(100vh - 16px); max-height: calc(100dvh - 16px); border-radius: 14px; }
+      .tip-table-modal-head { padding: 9px 10px 9px 12px; }
+      .tip-table-modal-title { font-size: 16px; }
+      .tip-table-modal-body { padding: 12px 8px 18px; }
+    }
+  
+  </style>
+</head>
+
+<body>
+  <div class="wrap">
+    <a class="hub-top" href="https://honeytipbox.github.io/">← 꿀팁저장소 가이드 모음</a>
+
+    <h1>국민연금 노령연금<br/><span>자동지급</span> 총정리</h1>
+    <p class="lead">2026.12.23 국민연금공단 발표 기준. 서류 없이 자동 지급된 <strong>시범사업 결과(확정)</strong>와 아직 정해지지 않은 <strong>2027년 본사업(예정)</strong>을 나눠 정리했습니다.</p>
+    <div class="dday-pill"><span class="dot"></span>2026.12.23 공단 발표 · 시범사업 2026.9.1~12.16 · 2027년 본사업 시기·대상 미발표</div>
+
+    <div class="hero-stat" id="s0">
+      <div class="label">30초 요약</div>
+      <div class="sum-list">
+        <div class="sum-item">
+          <span class="sum-num">①</span>
+          <div class="sum-body">
+            <div class="sum-name">시범사업 결과 — <b>352명 자동 지급</b> <span class="tag-confirmed">확정</span></div>
+            <div class="sum-meta">2026.9.1~12.16 · 카카오톡 3회 안내 2,032명 → 11월까지 464명 신청 → 수급 시기 도래 352명 자동 지급</div>
+          </div>
+        </div>
+        <div class="sum-item">
+          <span class="sum-num">②</span>
+          <div class="sum-body">
+            <div class="sum-name">대상은 <b>420개월(35년) 이상 납부 + 6가지 요건</b> <span class="tag-confirmed">확정</span></div>
+            <div class="sum-meta">공단이 카카오톡으로 안내한 수급 예정자 중 · 청구 절차 8단계 → 4단계</div>
+          </div>
+        </div>
+        <div class="sum-item">
+          <span class="sum-num">③</span>
+          <div class="sum-body">
+            <div class="sum-name">홈페이지·앱 <b>‘내 곁에 국민연금’</b>에서 계좌·연락처 미리 등록</div>
+            <div class="sum-meta">수급 연령에 도달하면 별도 청구·서류 제출 없이 매달 자동 지급 · 전용 화면 신설</div>
+          </div>
+        </div>
+        <div class="sum-item">
+          <span class="sum-num">④</span>
+          <div class="sum-body">
+            <div class="sum-name">2027년 본사업 <b>추진 예정</b> — 시기·대상 <span class="tag-unknown">[미정]</span></div>
+            <div class="sum-meta">공단 “2027년 본사업에 적극 반영할 예정” · 이사장 “대상과 범위를 확대해 나가겠다” · 확정 아님</div>
+          </div>
+        </div>
+        <div class="sum-item">
+          <span class="sum-num">⑤</span>
+          <div class="sum-body">
+            <div class="sum-name">수급 개시 연령 <b>1961~1964년생 만 63세</b> (확정)</div>
+            <div class="sum-meta">출생연도별 표 수록 · 가입기간 10년 이상 · 2026년 대상 1963년생 · 청구 시효 5년</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 1 · 시범사업 결과 — 2026.9.1~12.16, 352명 자동 지급 (확정) -->
+    <div class="section" id="s1">
+      <h2 class="sec-title"><span class="badge">1</span> 시범사업 결과 — 2026.9.1~12.16, 352명 자동 지급 (확정)</h2>
+      <p class="sec-sub">국민연금공단이 <strong>2026년 12월 23일</strong> 보도자료로 밝힌 시범사업 결과입니다. 아래 숫자는 모두 공단 발표 원문에서 확인한 확정 사실입니다.</p>
+      <div class="tbl-wrap">
+        <table class="tbl stack">
+          <thead>
+            <tr><th>구분</th><th>내용</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><b>시범사업 기간</b></td><td>2026년 9월 1일 ~ 12월 16일 (약 세 달 반)</td></tr>
+            <tr><td><b>신청 안내</b></td><td>카카오톡으로 <b>3회</b>에 걸쳐 총 <b>2,032명</b>에게 ‘자동지급 신청 안내문’ 발송</td></tr>
+            <tr><td><b>신청</b></td><td>11월까지 <b>464명</b> (안내 대상의 약 22.8% · 계산치)</td></tr>
+            <tr><td><b>자동 지급</b></td><td>수급 시기가 도래한 <b class="gold">352명</b>에게 연금 자동 지급</td></tr>
+            <tr><td><b>청구 절차</b></td><td>기존 <b>8단계 → 4단계</b>로 축소 · 자동지급 신청 전용 화면 신설</td></tr>
+            <tr><td><b>공단 평가</b></td><td>신청주의로 인한 사각지대를 해소하는 <b>첫걸음</b></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="tbl-note">※ 근거: 국민연금공단 보도자료(2026.12.23) · 붙임 인포그래픽. 22.8%는 464 ÷ 2,032 계산치로 공단이 발표한 수치가 아닙니다.</p>
+      <div class="warn-box">
+        <strong>352명은 신청자 464명 전원이 아닙니다.</strong> 공단이 고른 수급 예정자 2,032명에게 안내 → 그중 464명이 신청 → 수급 시기가 실제로 도래한 352명에게 자동 지급된 구조입니다. 신청만 한다고 바로 지급되는 것이 아닙니다.
+      </div>
+    </div>
+
+    <!-- 2 · 자동지급 작동 방식 — 계좌·연락처만 미리 등록 (확정) -->
+    <div class="section" id="s2">
+      <h2 class="sec-title"><span class="badge">2</span> 자동지급 작동 방식 — 계좌·연락처만 미리 등록 (확정)</h2>
+      <p class="sec-sub">수급 연령에 도달하기 <strong>전에</strong> 기본 정보를 등록해 두면, 수급 연령이 됐을 때 청구·서류 없이 연금이 자동으로 지급됩니다.</p>
+      <ol class="steps">
+        <li><strong>수급 연령 전</strong> — 국민연금공단 홈페이지 또는 모바일 앱 ‘내 곁에 국민연금’의 자동지급 신청 전용 화면에서 <b>수급 계좌·연락처 등 기본 정보</b> 입력</li>
+        <li><strong>수급 연령 도달</strong> — 별도의 청구 절차나 서류 제출 없이</li>
+        <li><strong>매달 자동 지급</strong> — 연금이 자동으로 지급</li>
+      </ol>
+      <div class="amber-box">
+        <strong>신청주의가 폐지된 것은 아닙니다.</strong> 공단은 이번 시범사업을 “신청주의로 인한 사각지대를 해소하는 <b>첫걸음</b>”으로 표현했습니다. 자동지급 역시 기본 정보 입력(신청)이 필요하고, 공단이 안내한 대상 중 요건을 갖춘 분으로 한정됩니다.
+      </div>
+
+      <h3 class="sub-h">헷갈리는 것들</h3>
+      <ul class="bullets">
+        <li><strong>청구 절차 8단계 → 4단계</strong> — 고령층이 쓰기 쉽게 자동지급 신청 전용 화면을 신설하고 온라인 노령연금 청구 절차를 대폭 줄였습니다.</li>
+        <li><strong>지금도 원칙은 본인 청구</strong> — 자동지급 대상이 아니거나 아직 안내를 받지 못했다면, 수급권이 생긴 때부터 직접 청구해야 합니다(내방·우편·팩스·ARS·홈페이지·정부24·앱).</li>
+        <li><strong>등록하는 정보</strong> — 수급 계좌, 연락처 등 기본 정보입니다. 나머지 청구 서류는 따로 내지 않습니다.</li>
+      </ul>
+    </div>
+
+    <!-- 3 · 시범사업 대상 조건 — 420개월(35년) 이상 + 6가지 요건 (확정) -->
+    <div class="section" id="s3">
+      <h2 class="sec-title"><span class="badge">3</span> 시범사업 대상 조건 — 420개월(35년) 이상 + 6가지 요건 (확정)</h2>
+      <p class="sec-sub">시범사업 대상은 <strong>420개월(35년) 이상 보험료를 납부</strong>한 가입자 중 자동지급 요건을 충족할 가능성이 높은 수급 예정자였습니다.</p>
+      <div class="tbl-wrap">
+        <table class="tbl stack">
+          <thead>
+            <tr><th>#</th><th>자동지급 요건 (공단 보도자료 원문)</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><b>①</b></td><td>추가적인 보험료 납부 미희망</td></tr>
+            <tr><td><b>②</b></td><td>출산크레딧 미해당</td></tr>
+            <tr><td><b>③</b></td><td>소득이 있는 업무 비종사</td></tr>
+            <tr><td><b>④</b></td><td>지급연기 신청 미희망</td></tr>
+            <tr><td><b>⑤</b></td><td>분할연금 미해당</td></tr>
+            <tr><td><b>⑥</b></td><td>외국연금 가입 또는 외국 거주기간 없음</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="tbl-note">※ 근거: 국민연금공단 보도자료(2026.12.23) · 붙임 인포그래픽.</p>
+      <div class="warn-box">
+        <strong>대상은 모든 35년 이상 납부자가 아닙니다.</strong> 공단이 카카오톡으로 안내문을 보낸 수급 예정자 중에서 요건을 충족할 가능성이 높은 분으로 한정됐습니다. 추가 납부·지급연기처럼 본인이 선택하는 부분이 있는 분은 자동지급에서 빠집니다.
+      </div>
+    </div>
+
+    <!-- 4 · 노령연금 수급 개시 연령표 — 출생연도별 (확정) -->
+    <div class="section" id="s4">
+      <h2 class="sec-title"><span class="badge">4</span> 노령연금 수급 개시 연령표 — 출생연도별 (확정)</h2>
+      <p class="sec-sub">국민연금공단 ‘알기쉬운 국민연금’, 보건복지부, 법제처 찾기 쉬운 생활법령에서 교차 확인한 표입니다.</p>
+      <div class="tbl-wrap">
+        <table class="tbl stack">
+          <thead>
+            <tr><th>출생연도</th><th>지급개시연령</th><th class="num">그 나이가 되는 해 <small>(참고·계산)</small></th></tr>
+          </thead>
+          <tbody>
+            <tr><td><b>1952년생 이전</b></td><td><b>60세</b> <small>(특수직종근로자 55세)</small></td><td class="num">2012년 이전</td></tr>
+            <tr><td><b>1953~1956년생</b></td><td>61세</td><td class="num">2014~2017년</td></tr>
+            <tr><td><b>1957~1960년생</b></td><td>62세</td><td class="num">2019~2022년</td></tr>
+            <tr><td><b>1961~1964년생</b></td><td><b class="gold">63세</b></td><td class="num">2024~2027년</td></tr>
+            <tr><td><b>1965~1968년생</b></td><td>64세</td><td class="num">2029~2032년</td></tr>
+            <tr><td><b>1969년생 이후</b></td><td>65세</td><td class="num">2034년 이후</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="tbl-note">※ ‘그 나이가 되는 해’는 출생연도와 지급개시연령으로 계산한 참고값입니다. 가입기간이 10년 이상이어야 노령연금을 받을 수 있고, 지급은 수급 연령에 도달한 다음 달부터 평생 매월 이뤄집니다.</p>
+      <div class="warn-box">
+        <strong>2027년에 만 63세가 되는 해는 1964년생입니다.</strong> 2026년 시범사업 대상은 1963년생이었습니다(공단 각주). 다만 공단은 2027년 본사업 대상에 1964년생이 포함되는지 아직 발표하지 않았습니다 <span class="tag-unknown">[미정]</span>. “1964년생이 본사업 대상”은 아닙니다.
+      </div>
+
+      <h3 class="sub-h">헷갈리는 것들</h3>
+      <ul class="bullets">
+        <li><strong>청구 시효 5년</strong> — 수급권이 생긴 때부터 5년 안에 청구하지 않으면 소멸시효가 완성됩니다(최근 5년분 역산 지급).</li>
+        <li><strong>조기노령연금 지급개시연령(참고)</strong> — 1953~1956년생 56세 · 1957~1960년생 57세 · 1961~1964년생 58세 · 1965~1968년생 59세 · 1969년생 이후 60세.</li>
+        <li><strong>2028년에는 새로 지급개시연령에 도달하는 출생연도가 없습니다</strong> — 1964년생 63세(2027년)와 1965년생 64세(2029년) 사이이기 때문입니다(표에서 계산).</li>
+      </ul>
+    </div>
+
+    <!-- 5 · 2027년 본사업 — 추진 예정, 시기·대상은 아직 미발표 -->
+    <div class="section" id="s5">
+      <h2 class="sec-title"><span class="badge">5</span> 2027년 본사업 — 추진 예정, 시기·대상은 아직 미발표</h2>
+      <p class="sec-sub">공단이 밝힌 것은 <strong>예정·방침</strong>까지입니다. 시행 시기와 적용 대상은 확정된 바 없습니다.</p>
+      <div class="tbl-wrap">
+        <table class="tbl stack">
+          <thead>
+            <tr><th>구분</th><th>내용</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><b>예정·방침</b><br/><small>공단 보도자료</small></td><td>수급자 의견·운영 성과를 분석해 <b>2027년 본사업에 적극 반영할 예정</b></td></tr>
+            <tr><td><b>방침</b><br/><small>김성주 이사장</small></td><td>“앞으로도 자동지급 대상과 범위를 확대해 나가겠다”</td></tr>
+            <tr><td><b>미발표</b> <span class="tag-unknown">[미정]</span></td><td>본사업 <b>시행 시기</b> · <b>적용 대상</b> · 35년 요건 유지 여부 · 모든 수급자로의 확대 여부 → 아직 발표되지 않음</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="amber-box">
+        <span class="tag-unknown">[미정]</span> <strong>“2027년 본사업 추진 예정”은 확정 시행이 아닙니다.</strong> 공단은 “적극 반영할 예정”, “확대해 나가겠다”는 방침만 밝혔고, 본사업 시기·대상·요건은 공단 보도자료에도 언론 보도에도 공개되지 않았습니다(2026-12-24 기준).
+      </div>
+
+      <h3 class="sub-h">헷갈리는 것들</h3>
+      <ul class="bullets">
+        <li><strong>공적연금기관 최초 시도</strong> — 이사장은 “국내 공적연금기관 중 최초로 시도한 사업”이라며 “모두가 누리는 연금”을 강조했습니다.</li>
+        <li><strong>본사업이 시행되면 달라지는 점</strong>은 시기·대상 발표를 기다려야 합니다. 그 전까지는 자동지급을 전제로 하지 말고 직접 청구 일정을 확인하는 게 안전합니다.</li>
+        <li><strong>발표일은 2026년 12월 23일</strong> — 보도자료 게시일이며 기자회견 날짜가 아닙니다.</li>
+      </ul>
+    </div>
+
+    <!-- 6 · 과장 표현 주의 — “신청주의 완전 폐지”는 사실이 아닙니다 -->
+    <div class="section" id="s6">
+      <h2 class="sec-title"><span class="badge">!</span> 과장 표현 주의 — “신청주의 완전 폐지”는 사실이 아닙니다</h2>
+      <p class="sec-sub">기사 제목만 보면 오해하기 쉬운 표현을 공단 보도자료 원문과 맞춰 정리했습니다.</p>
+      <div class="tbl-wrap">
+        <table class="tbl stack">
+          <thead>
+            <tr><th>흔히 보이는 표현</th><th>실제</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><b>“신청주의 완전 폐지”</b></td><td>공단은 “신청주의로 인한 사각지대를 해소하는 <b>첫걸음</b>”이라고만 표현했습니다. 자동지급도 기본 정보 입력(신청)이 필요하고, 공단이 안내한 대상 중 요건 충족자로 한정됩니다.</td></tr>
+            <tr><td><b>“2027년부터 누구나 자동지급”</b></td><td>2027년 본사업 <b>추진 예정</b>일 뿐, 시기·대상은 <span class="tag-unknown">[미정]</span>입니다.</td></tr>
+            <tr><td><b>“이제 연금 신청 안 해도 된다”</b></td><td>지금은 <b>본인이 직접 청구</b>해야 지급됩니다(내방·우편·팩스·ARS·홈페이지·정부24·앱). 청구 시효는 5년.</td></tr>
+            <tr><td><b>“35년 이상이면 누구나 대상”</b></td><td>35년 이상 납부자 중 <b>6가지 요건 충족 가능성이 높은 수급 예정자</b>로 공단이 선정한 분(카카오톡 안내 수신자)만 대상이었습니다.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="warn-box">
+        <strong>“2027년부터 모든 수급자가 자동으로 받는다”는 발표는 없습니다.</strong> 공단 보도자료와 언론 보도 어디에도 확정된 내용이 없습니다.
+      </div>
+    </div>
+
+    <!-- 7 · 지금 할 일 — 받을 나이가 가까우면 직접 청구 -->
+    <div class="section" id="s7">
+      <h2 class="sec-title"><span class="badge">✓</span> 지금 할 일 — 받을 나이가 가까우면 직접 청구</h2>
+      <p class="sec-sub">시범사업은 2026년 12월 16일 종료됐습니다. 2027년 본사업 일정·대상은 아직 발표되지 않았습니다.</p>
+      <ol class="steps">
+        <li><strong>내 출생연도로 수급 연령 확인</strong> — 위 표에서 내가 받을 나이(만 60~65세)와 그 해를 확인</li>
+        <li><strong>자동지급을 기다리지 말고 직접 청구</strong> — 수급 연령이 가까우면 공단 지사·홈페이지·모바일 앱·정부24·ARS·우편·팩스로 청구</li>
+        <li><strong>청구 시효 5년 확인</strong> — 수급권이 생긴 때부터 5년 안에 청구</li>
+        <li><strong>상담 1355</strong> — 유료, 평일 09~18시. 공단은 “상담을 거쳐 예상연금액을 확인한 뒤 신청하라”고 당부</li>
+      </ol>
+      <div class="ok-box">
+        <strong>공단 당부 (KTV 국민방송 보도)</strong> — 연금 지급 후에는 추가 납부가 불가능하므로, 공단 상담을 거쳐 예상연금액을 확인한 뒤 신청하면 시간과 비용을 절약할 수 있습니다.
+      </div>
+
+      <h3 class="sub-h">헷갈리는 것들</h3>
+      <ul class="bullets">
+        <li><strong>전자민원 ‘노령연금 자동지급 신청’ 화면</strong> — 공단 메뉴가 있는 것은 확인되지만, 화면 본문은 로그인 후 열려 운영 일정은 <span class="tag-unknown">[확인 불가]</span>입니다. 시범사업은 12월 16일에 종료됐습니다.</li>
+        <li><strong>지금 받을 나이인데 안내를 못 받았다면</strong> — 자동지급을 기다리지 말고 공단 지사·홈페이지·정부24·ARS·우편·팩스로 직접 청구하세요.</li>
+      </ul>
+    </div>
+
+    <!-- 8 · [미정]·[확인 불가]·계산치 모아 보기 -->
+    <div class="section" id="s8">
+      <h2 class="sec-title"><span class="badge">?</span> [미정]·[확인 불가]·계산치 모아 보기</h2>
+      <p class="sec-sub">공식 자료로 확인되지 않았거나 아직 정해지지 않아 단정하지 않은 항목입니다.</p>
+      <h3 class="sub-h">[미정] — 아직 정해지지 않음</h3>
+      <ul class="bullets">
+        <li><span class="tag-unknown">[미정]</span> 2027년 본사업 <strong>시행 시기</strong></li>
+        <li><span class="tag-unknown">[미정]</span> 본사업 <strong>적용 대상</strong>(1964년생 포함 여부), 35년 이상 요건 유지 여부, 모든 수급자로의 확대 여부</li>
+      </ul>
+
+      <h3 class="sub-h">[확인 불가] — 공식 자료로 확인되지 않음</h3>
+      <ul class="bullets">
+        <li><span class="tag-unknown">[확인 불가]</span> <strong>전자민원 자동지급 신청 화면의 운영 일정</strong> — 공단 공식 페이지 본문은 로그인 후 로드되어 직접 확인하지 못했습니다. 일부 민간 블로그가 전한 신청 화면 중단 기간도 공단 공식 자료로 확인되지 않아 이 글에 쓰지 않았습니다.</li>
+      </ul>
+
+      <h3 class="sub-h">계산치 — 공단 발표 아님</h3>
+      <ul class="bullets">
+        <li>464 ÷ 2,032 ≈ <strong>22.8%</strong> — 안내 대상 대비 11월까지 신청자 비율(계산)</li>
+        <li><strong>2027년에 만 63세가 되는 해 = 1964년생</strong> — 출생연도 + 63 계산. 공단이 “1964년생이 본사업 대상”이라고 발표한 것은 아닙니다.</li>
+        <li><strong>표의 ‘그 나이가 되는 해’</strong> — 출생연도와 지급개시연령으로 계산한 참고값</li>
+      </ul>
+    </div>
+
+    <!-- 체크리스트 -->
+    <div class="section" id="checklist">
+      <h2 class="sec-title"><span class="badge">✓</span> 한눈에 체크리스트</h2>
+      <div class="check-item" onclick="toggleCheck(this)" data-key="nps-autopay-chk-v3-1">
+        <div class="check-box"></div>
+        <div class="check-text"><strong>① 2026년 시범사업은 9.1~12.16 진행 · 12.23 공단 발표 (확정)</strong>
+          <span>카카오톡 3회 안내 2,032명 → 11월까지 464명 신청 → 수급 시기 도래 352명 자동 지급 · 청구 절차 8단계 → 4단계</span></div>
+      </div>
+      <div class="check-item" onclick="toggleCheck(this)" data-key="nps-autopay-chk-v3-2">
+        <div class="check-box"></div>
+        <div class="check-text"><strong>② 대상은 420개월(35년) 이상 납부 + 6가지 요건 충족 가능성이 높은 수급 예정자</strong>
+          <span>공단이 카카오톡으로 안내한 분으로 한정 · 추가 납부·지급연기 신청자는 제외</span></div>
+      </div>
+      <div class="check-item" onclick="toggleCheck(this)" data-key="nps-autopay-chk-v3-3">
+        <div class="check-box"></div>
+        <div class="check-text"><strong>③ 수급 연령 전에 홈페이지·앱 ‘내 곁에 국민연금’에서 계좌·연락처 등록</strong>
+          <span>서류 제출 없이 자동 지급 · 지금도 원칙은 본인 청구(청구 시효 5년)</span></div>
+      </div>
+      <div class="check-item" onclick="toggleCheck(this)" data-key="nps-autopay-chk-v3-4">
+        <div class="check-box"></div>
+        <div class="check-text"><strong>④ 내 출생연도 지급개시연령 확인 — 1961~1964년생 만 63세</strong>
+          <span>가입기간 10년 이상 · 2026년 대상 1963년생 · 2027년 만 63세는 1964년생(본사업 대상 여부 [미정])</span></div>
+      </div>
+      <div class="check-item" onclick="toggleCheck(this)" data-key="nps-autopay-chk-v3-5">
+        <div class="check-box"></div>
+        <div class="check-text"><strong>⑤ 2027년 본사업은 추진 예정일 뿐 시기·대상 미발표</strong>
+          <span>신청주의 완전 폐지 아님 · “2027년부터 누구나 자동지급” 아님 · 받을 나이가 가까우면 직접 청구</span></div>
+      </div>
+      <div class="check-item" onclick="toggleCheck(this)" data-key="nps-autopay-chk-v3-6">
+        <div class="check-box"></div>
+        <div class="check-text"><strong>⑥ 상담은 국민연금공단 1355</strong>
+          <span>유료 · 평일 09~18시 · 상담 후 예상연금액 확인 뒤 신청(지급 후 추가 납부 불가)</span></div>
+      </div>
+    </div>
+
+    <!-- 공식 사이트·문의처 -->
+    <div class="section" id="official-contact">
+      <h2 class="sec-title"><span class="badge">☎</span> 공식 사이트·문의처</h2>
+      <p class="sec-sub">국민연금 노령연금 청구·수급 연령·자동지급 문의는 국민연금공단 고객센터 1355(유료, 평일 09~18시)에서 확인하세요.</p>
+      <h3 class="sub-h">공식 사이트</h3>
+      <div class="site-grid">
+        <a class="site-btn" href="https://www.nps.or.kr" target="_blank" rel="noopener">
+          <span class="site-ico">🏦</span>
+          <span class="site-name">국민연금공단</span>
+          <span class="site-host">nps.<wbr/>or.<wbr/>kr</span>
+        </a>
+        <a class="site-btn" href="https://nps.or.kr/pnsinfo/ntpsklg/getOHAF0056M0.do" target="_blank" rel="noopener">
+          <span class="site-ico">📘</span>
+          <span class="site-name">노령연금 안내<br/>알기쉬운 국민연금</span>
+          <span class="site-host">nps.<wbr/>or.<wbr/>kr</span>
+        </a>
+        <a class="site-btn" href="https://www.nps.or.kr/pnsgdnc/nscvrgdata/getOHAE0002M1.do?menuId=MN24000898&amp;pstId=ZZ202600000000001408&amp;hmpgCd=01&amp;hmpgBbsCd=BS20240145&amp;sortSe=FR&amp;pageIndex=1&amp;searchText=&amp;searchGbu=" target="_blank" rel="noopener">
+          <span class="site-ico">📄</span>
+          <span class="site-name">공단 보도자료<br/>2026.12.23</span>
+          <span class="site-host">nps.<wbr/>or.<wbr/>kr</span>
+        </a>
+        <a class="site-btn" href="https://www.gov.kr" target="_blank" rel="noopener">
+          <span class="site-ico">🏛️</span>
+          <span class="site-name">정부24</span>
+          <span class="site-host">gov.<wbr/>kr</span>
+        </a>
+      </div>
+      <h3 class="sub-h">전화 문의처</h3>
+      <div class="tel-grid">
+        <a class="tel-card" href="tel:1355">
+          <span class="tel-org">국민연금공단<br/>고객센터 (유료)</span>
+          <span class="tel-num">1355</span>
+        </a>
+      </div>
+      <ul class="bullets">
+        <li><strong>국민연금공단 고객센터 1355</strong> — 유료, 평일 09:00~18:00. 노령연금 청구·수급 연령·자동지급 문의.</li>
+        <li><strong>국민연금공단 홈페이지 nps.or.kr</strong> — ‘알기쉬운 국민연금 &gt; 노령연금’에서 지급개시연령표·청구 방법 확인 · 모바일 앱 ‘내 곁에 국민연금’</li>
+        <li><strong>정부24 gov.kr</strong> — 노령연금 청구 · 공단 보도자료(2026.12.23) 원문은 위 ‘공단 보도자료’ 버튼에서 열 수 있습니다.</li>
+        <li><strong>2027년 본사업 시기·대상</strong> — 아직 발표되지 않았습니다 <span class="tag-unknown">[미정]</span>.</li>
+      </ul>
+      <p class="tbl-note">☎ 국민연금공단 고객센터 1355 (유료, 평일 09:00~18:00)</p>
+    </div>
+
+    <div class="social-row">
+      <a class="social-btn" href="https://www.instagram.com/honey.tipbox/" target="_blank" rel="noopener">📸 인스타<em>@honey.<wbr/>tipbox</em></a>
+      <a class="social-btn" href="https://www.threads.com/@honey.tipbox" target="_blank" rel="noopener">🧵 스레드<em>@honey.<wbr/>tipbox</em></a>
+      <a class="social-btn" href="https://www.youtube.com/@honey.tipbox" target="_blank" rel="noopener">▶️ 유튜브<em>꿀팁왔숑</em></a>
+    </div>
+
+    <a class="cta-sub" href="https://honeytipbox.github.io/">🏠 꿀팁저장소 가이드 모음으로 돌아가기</a>
+
+    <p class="footnote">
+      2026년 12월 24일 기준 · 국민연금공단 보도자료(2026.12.23)와 ‘알기쉬운 국민연금 &gt; 노령연금’, 보건복지부, 법제처 찾기 쉬운 생활법령, 국가법령정보센터(국민연금법)에서 확인했습니다. <b>[미정]</b> 항목(2027년 본사업 시행 시기·적용 대상·35년 요건 유지 여부·전체 수급자 확대 여부)과 <b>[확인 불가]</b> 항목(전자민원 자동지급 신청 화면 운영 일정)은 공식 자료로 확인되지 않아 단정하지 않았습니다. 22.8%와 ‘그 나이가 되는 해’는 계산치입니다. 출처: 국민연금공단 보도자료(2026.12.23) · 붙임 인포그래픽 · 알기쉬운 국민연금 노령연금 · 보건복지부 국민연금 급여 · 법제처 찾기 쉬운 생활법령 · 국민연금법 제61조 · KTV 국민방송(2026.12.23). 이 페이지는 정보 안내이며 국민연금공단 공식 페이지가 아닙니다.
+    </p>
+  </div>
+
+  <script>
+    (function () {
+      // 체크리스트: 이 기기 브라우저에만 저장
+      var items = document.querySelectorAll('.check-item');
+      items.forEach(function (el) {
+        var key = el.getAttribute('data-key');
+        var saved = null;
+        try { saved = localStorage.getItem(key); } catch (e) {}
+        if (saved === '1') {
+          el.classList.add('done');
+          el.querySelector('.check-box').textContent = '✓';
+        }
+      });
+      window.toggleCheck = function (el) {
+        el.classList.toggle('done');
+        var done = el.classList.contains('done');
+        el.querySelector('.check-box').textContent = done ? '✓' : '';
+        try { localStorage.setItem(el.getAttribute('data-key'), done ? '1' : '0'); } catch (e) {}
+      };
+    })();
+  
+  </script>
+  <!-- [v3 공통] 표 돋보기(확대) 모달 — 모바일(≤767px) 전용. 24개 가이드 공통 블록 -->
+  <script>
+    (function () {
+      function initTipTableZoom() {
+        var view = document.querySelector('.wrap');
+        if (!view) return;
+        var tables = view.querySelectorAll('table');
+        if (!tables.length) return;
+
+        var mq = window.matchMedia ? window.matchMedia('(max-width: 767px)') : null;
+        function isMobile() {
+          return mq ? mq.matches : window.innerWidth <= 767;
+        }
+
+        function decorateTables() {
+          var mobile = isMobile();
+          for (var i = 0; i < tables.length; i++) {
+            var tb = tables[i];
+            var prev = tb.previousElementSibling;
+            var hasHint = !!(prev && prev.className === 'tip-table-hint');
+            if (mobile) {
+              if (!tb.hasAttribute('tabindex')) tb.setAttribute('tabindex', '0');
+              tb.setAttribute('role', 'button');
+              tb.setAttribute('aria-label', '표 확대해서 보기');
+              if (!tb.getAttribute('title')) tb.setAttribute('title', '표를 누르면 크게 볼 수 있어요');
+              if (!hasHint) {
+                var hint = document.createElement('div');
+                hint.className = 'tip-table-hint';
+                hint.textContent = '🔍 표를 누르면 크게 볼 수 있어요';
+                tb.parentNode.insertBefore(hint, tb);
+              }
+            } else {
+              tb.removeAttribute('tabindex');
+              tb.removeAttribute('role');
+              tb.removeAttribute('aria-label');
+              if (tb.getAttribute('title') === '표를 누르면 크게 볼 수 있어요') tb.removeAttribute('title');
+              if (hasHint) prev.parentNode.removeChild(prev);
+            }
+          }
+        }
+
+        decorateTables();
+
+        var modal = document.getElementById('tipTableModal');
+        if (!modal) {
+          modal = document.createElement('div');
+          modal.id = 'tipTableModal';
+          modal.className = 'tip-table-modal';
+          modal.setAttribute('role', 'dialog');
+          modal.setAttribute('aria-modal', 'true');
+          modal.setAttribute('aria-labelledby', 'tipTableModalTitle');
+          modal.hidden = true;
+          modal.innerHTML =
+            '<div class="tip-table-modal-card" role="document">' +
+              '<div class="tip-table-modal-head">' +
+                '<strong class="tip-table-modal-title" id="tipTableModalTitle">🔍 표 확대 보기</strong>' +
+                '<div class="tip-table-modal-tools">' +
+                  '<button type="button" class="tip-table-modal-zoom" data-tip-zoom="-1" aria-label="글자 작게">A−</button>' +
+                  '<button type="button" class="tip-table-modal-zoom" data-tip-zoom="1" aria-label="글자 크게">A+</button>' +
+                  '<button type="button" class="tip-table-modal-close" aria-label="확대 보기 닫기">✕ 닫기</button>' +
+                '</div>' +
+              '</div>' +
+              '<div class="tip-table-modal-body" tabindex="0"></div>' +
+            '</div>';
+          document.body.appendChild(modal);
+        }
+
+        var body = modal.querySelector('.tip-table-modal-body');
+        var closeBtn = modal.querySelector('.tip-table-modal-close');
+        var zoomSteps = [1, 1.25, 1.5, 1.8];
+        var zoomIndex = 0;
+        var lastFocus = null;
+
+        function applyZoom() {
+          body.style.setProperty('--tip-zoom', String(zoomSteps[zoomIndex]));
+          var btns = modal.querySelectorAll('.tip-table-modal-zoom');
+          for (var i = 0; i < btns.length; i++) {
+            var dir = parseInt(btns[i].getAttribute('data-tip-zoom'), 10);
+            btns[i].disabled = (dir < 0 && zoomIndex === 0) || (dir > 0 && zoomIndex === zoomSteps.length - 1);
+          }
+        }
+
+        function openModal(srcTable) {
+          if (!isMobile()) return;
+          body.innerHTML = '';
+          body.scrollTop = 0;
+          body.scrollLeft = 0;
+          var clone = srcTable.cloneNode(true);
+          clone.removeAttribute('id');
+          clone.removeAttribute('title');
+          clone.removeAttribute('tabindex');
+          clone.removeAttribute('role');
+          clone.removeAttribute('aria-label');
+          if (clone.classList) clone.classList.remove('stack', 'oneline'); /* 모달 안에서는 카드형이 아닌 원본 표 그대로 */
+          body.appendChild(clone);
+          zoomIndex = 0;
+          applyZoom();
+          lastFocus = document.activeElement;
+          modal.hidden = false;
+          document.body.classList.add('tip-table-modal-open');
+          closeBtn.focus();
+        }
+
+        function closeModal() {
+          if (modal.hidden) return;
+          modal.hidden = true;
+          document.body.classList.remove('tip-table-modal-open');
+          body.innerHTML = '';
+          if (lastFocus && lastFocus.focus) lastFocus.focus();
+        }
+
+        view.addEventListener('click', function (e) {
+          if (!isMobile()) return;
+          var t = e.target;
+          if (e.target && e.target.closest && e.target.closest('a, button, input, select, textarea')) return;
+          while (t && t !== view && t.tagName !== 'TABLE') t = t.parentNode;
+          if (!t || t.tagName !== 'TABLE') return;
+          if (window.getSelection && String(window.getSelection()).length > 0) return;
+          e.preventDefault();
+          openModal(t);
+        });
+
+        view.addEventListener('keydown', function (e) {
+          if (!isMobile()) return;
+          if (e.key !== 'Enter' && e.key !== ' ') return;
+          if (e.target && e.target.tagName === 'TABLE') {
+            e.preventDefault();
+            openModal(e.target);
+          }
+        });
+
+        modal.addEventListener('click', function (e) {
+          if (e.target === modal) { closeModal(); return; }
+          var zb = e.target.closest ? e.target.closest('[data-tip-zoom]') : null;
+          if (zb) {
+            var dir = parseInt(zb.getAttribute('data-tip-zoom'), 10);
+            zoomIndex = Math.max(0, Math.min(zoomSteps.length - 1, zoomIndex + dir));
+            applyZoom();
+            return;
+          }
+          if (e.target.closest && e.target.closest('.tip-table-modal-close')) closeModal();
+        });
+
+        document.addEventListener('keydown', function (e) {
+          if (e.key === 'Escape' && !modal.hidden) {
+            e.preventDefault();
+            closeModal();
+          }
+        });
+
+        function onViewportChange() {
+          if (!isMobile()) closeModal();
+          decorateTables();
+        }
+
+        if (mq) {
+          if (mq.addEventListener) mq.addEventListener('change', onViewportChange);
+          else if (mq.addListener) mq.addListener(onViewportChange);
+        } else {
+          window.addEventListener('resize', onViewportChange);
+        }
+      }
+
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', initTipTableZoom);
+      } else {
+        initTipTableZoom();
+      }
+    })();
+  
+  </script>
+  <script src="/font-ctrl.js"></script>
+</body>
+</html>
