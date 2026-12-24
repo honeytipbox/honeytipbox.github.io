@@ -1,0 +1,1146 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>2027년 대중교통 소득공제 40% 폐지 — 신용 15%·체크 30%·모바일티머니 직불 30% 등록 방법 총정리 | 꿀팁저장소</title>
+  <meta name="description" content="2026.12.24 기준. 조세특례제한법 법률 제22152호(2026.12.22 공포)로 2027년 1월 1일 사용분부터 대중교통 40% 우대공제가 삭제됩니다. 2027년 공제율은 신용카드 15%, 체크·직불·선불·현금영수증 30%. 연 120만 원이면 소득공제 48만 원 → 18만 원·36만 원. 모바일티머니·삼성월렛·이즐은 앱에 소득공제를 등록해야 직불 30%(미등록 0원). 추가공제 한도 300→200만·200→100만 원, 모두의카드 2027년 예산 8,720억 원 확정, 환급률은 공고 전." />
+  <link rel="canonical" href="https://honeytipbox.github.io/transit-deduction-2027/" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="꿀팁저장소" />
+  <meta property="og:title" content="2027년 대중교통 40% 공제 폐지 — 신용 15% vs 체크·모바일 30%" />
+  <meta property="og:description" content="2027.1.1 사용분부터 대중교통 40% 우대공제 삭제 · 신용 15% · 체크·직불·선불·현금영수증 30% · 모바일티머니·삼성월렛은 ‘소득공제 등록’해야 직불 30% · 연 120만 원 48만 → 18만·36만 원." />
+  <meta property="og:url" content="https://honeytipbox.github.io/transit-deduction-2027/" />
+  <meta property="og:image" content="https://honeytipbox.github.io/og/og-transit-deduction-2027.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="2027년 대중교통 소득공제 40% 폐지 가이드 카드" />
+  <meta property="og:locale" content="ko_KR" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="2027년 대중교통 40% 공제 폐지 — 신용 15% vs 체크·모바일 30%" />
+  <meta name="twitter:description" content="2027.1.1 사용분부터 대중교통 40% 우대공제 삭제 · 신용 15% · 체크·직불·선불·현금영수증 30% · 모바일티머니·삼성월렛은 ‘소득공제 등록’해야 직불 30% · 연 120만 원 48만 → 18만·36만 원." />
+  <meta name="twitter:image" content="https://honeytipbox.github.io/og/og-transit-deduction-2027.png" />
+  
+  <style>
+    /* ════════════════════════════════════════════════════════════════
+       꿀팁저장소 웹가이드 v3 "다이어트" 공통 모듈
+       — hidden-money 시범 적용. 24개 가이드 일괄 적용용으로 모듈화.
+       ▶ 가이드별 교체 항목: :root 색상 토큰(강조색 등)과 본문 콘텐츠뿐.
+       ▶ 목차
+         1) 디자인 토큰 (색 · 타입 · 간격)
+         2) 공통 줄맞춤 (왼쪽 정렬 · word-break:keep-all · 1.65 · pretty/balance)
+         3) 간격 규칙 (섹션 18px · 제목-본문 · 박스)
+         4) 표 규칙 (숫자·금액 열 오른쪽 정렬 = .num)
+         5) 버튼 모듈 (공식 사이트 2×2 그리드 · 전화 카드 2열)
+         6) 본문 컴포넌트 (섹션·박스·스텝·KPI·요약·체크리스트)
+         7) 반응형 (≤400px / ≤480px 표 스택) · font-ctrl 확대 보정
+         8) 표 돋보기(확대) 모달 — 모바일(≤767px) 전용 · 24개 가이드 공통
+       ════════════════════════════════════════════════════════════════ */
+    :root {
+      /* ── 1) 색상 토큰 ── */
+      --bg: #0f172a;
+      --card: #1e293b;
+      --card-soft: #26334a;
+      --border: #3b4a63;
+      --text: #f8fafc;
+      --muted: #d5dde7;
+      --accent: #facc15;
+      --green: #22c55e;
+      --blue: #38bdf8;
+      --mint: #72f5b8;
+      --red: #fb7185;
+
+      /* ── 1) [v3 공통] 타입 토큰 ── */
+      --fs-body: 21px;        /* 본문 기본 (≤400px: 20px) */
+      --lh-body: 1.65;        /* 본문 행간 — 전 가이드 공통 */
+      --lh-title: 1.38;       /* 제목 행간 */
+      --lh-tight: 1.45;       /* 카드·목록 행간 */
+
+      /* ── 1) [v3 공통] 간격 토큰 ── */
+      --gap-section: 18px;    /* 섹션 사이 간격 (고정) */
+      --gap-title: 12px;      /* 섹션 제목 → 바로 아래 본문 */
+      --gap-sub-top: 22px;    /* 소제목(h3) 위 간격 */
+      --gap-sub-bottom: 10px; /* 소제목(h3) 아래 간격 */
+      --gap-box: 14px;        /* 문단·표·박스 사이 간격 */
+      --gap-item: 10px;       /* 카드·행 목록 사이 간격 */
+      --pad-section: 22px 19px;
+      --radius: 18px;
+      --radius-sm: 13px;
+      --radius-xs: 9px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { -webkit-text-size-adjust: 100%; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", "Noto Sans KR", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      font-size: var(--fs-body);
+      line-height: var(--lh-body);
+      padding: 26px 16px 60px;
+      -webkit-font-smoothing: antialiased;
+      word-break: keep-all;
+      overflow-wrap: break-word;
+    }
+    .wrap { max-width: 560px; margin: 0 auto; text-align: left; }
+
+    /* ── 2) [v3 공통] 줄맞춤 규칙 ────────────────────────────────────
+       모든 본문 왼쪽 정렬 · 어절 단위 줄바꿈(keep-all) · 행간 1.65
+       문단은 text-wrap:pretty, 제목은 text-wrap:balance */
+    .wrap p, .wrap li, .wrap td, .wrap th, .wrap .sum-meta, .wrap .cap,
+    .wrap .check-text strong, .wrap .check-text span, .wrap .tel-org,
+    .wrap .site-name, .wrap .site-host {
+      word-break: keep-all;
+      line-height: var(--lh-body);
+      text-wrap: pretty;
+    }
+    .wrap h1, .wrap h2, .wrap h3, .wrap .sec-title, .wrap .sub-h {
+      text-wrap: balance;
+    }
+
+    /* 상단 링크 */
+    .hub-top {
+      display: flex; width: fit-content; align-items: center; gap: 6px;
+      background: var(--card-soft); border: 1px solid var(--border);
+      color: var(--muted); font-size: 18px; font-weight: 800; text-decoration: none;
+      padding: 10px 16px; border-radius: 999px; margin-bottom: 16px;
+    }
+    .hub-top:active { background: #33425c; }
+    h1 { font-size: clamp(32px, 8.8vw, 40px); font-weight: 800; line-height: 1.34; letter-spacing: -0.02em; margin-bottom: 14px; }
+    h1 span { color: var(--accent); }
+    .lead { font-size: 21px; color: var(--muted); margin-bottom: 18px; }
+    .lead strong { color: #fff; }
+
+    .dday-pill {
+      display: inline-flex; align-items: center; gap: 9px;
+      background: rgba(250, 204, 21, 0.13); border: 1px solid rgba(250, 204, 21, 0.5);
+      color: #fef9c3; font-size: 19px; font-weight: 800; line-height: 1.4;
+      padding: 10px 17px; border-radius: 999px; margin-bottom: 18px;
+    }
+    .dday-pill .dot {
+      width: 9px; height: 9px; border-radius: 50%;
+      background: var(--accent); box-shadow: 0 0 0 4px rgba(250, 204, 21, 0.2); flex-shrink: 0;
+    }
+
+    /* 30초 요약 (hero-stat) */
+    .hero-stat {
+      background: linear-gradient(135deg, #1e293b 0%, #3b2a0e 100%);
+      border: 2px solid var(--accent); border-radius: var(--radius);
+      padding: 20px 18px; margin-bottom: var(--gap-section);
+    }
+    .hero-stat .label { font-size: 19px; color: var(--accent); font-weight: 900; margin-bottom: 10px; letter-spacing: 0.01em; }
+    .sum-list { display: flex; flex-direction: column; gap: var(--gap-item); }
+
+    /* ── 3) [v3 공통] 간격 규칙 ──────────────────────────────────── */
+    .section {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: var(--pad-section);
+      margin-bottom: var(--gap-section);
+    }
+    h2.sec-title {
+      font-size: 25px; font-weight: 800; line-height: var(--lh-title);
+      margin: 0 0 var(--gap-title); display: flex; align-items: flex-start; gap: 10px;
+    }
+    h2.sec-title + p.sec-sub { margin-top: 0; }
+    .sec-title .badge {
+      display: inline-flex; align-items: center; justify-content: center; min-width: 35px; height: 35px;
+      border-radius: var(--radius-xs); background: var(--accent); color: #0f172a; font-size: 19px; font-weight: 900; flex-shrink: 0; margin-top: 3px;
+    }
+    .sec-sub { font-size: 20px; color: var(--muted); margin: 0 0 var(--gap-box); }
+    .sec-sub strong { color: #fff; }
+    p { font-size: inherit; }
+
+    h3.sub-h {
+      font-size: 22px; font-weight: 800; color: #fff;
+      margin: var(--gap-sub-top) 0 var(--gap-sub-bottom);
+      line-height: var(--lh-title); display: flex; align-items: flex-start; gap: 9px;
+    }
+    .sub-h::before { content: ""; width: 5px; height: 21px; border-radius: 2px; background: var(--accent); flex-shrink: 0; margin-top: 8px; }
+
+    /* ── 6) 본문 컴포넌트 ── */
+    .sum-item {
+      background: var(--card-soft); border: 1px solid var(--border);
+      border-radius: var(--radius-sm); padding: 14px 14px;
+      display: flex; align-items: flex-start; gap: 10px;
+    }
+    .sum-num {
+      font-size: 19px; font-weight: 900; color: #0f172a; background: var(--accent);
+      border-radius: 7px; padding: 2px 9px; flex-shrink: 0; margin-top: 2px; line-height: 1.4;
+    }
+    .sum-body { min-width: 0; }
+    .sum-name { font-size: 21px; font-weight: 800; color: #fff; line-height: var(--lh-tight); margin-bottom: 3px; }
+    .sum-money { font-size: 24px; font-weight: 900; color: var(--accent); line-height: 1.35; }
+    .sum-meta { font-size: 19px; color: var(--muted); }
+    .sum-meta b { color: #fff; }
+
+    ul.bullets { list-style: none; display: flex; flex-direction: column; gap: 9px; }
+    ul.bullets li { font-size: 20px; padding-left: 20px; position: relative; }
+    ul.bullets li::before { content: "•"; color: var(--accent); font-weight: 900; position: absolute; left: 0; top: 0; }
+    ul.bullets strong { color: #fff; }
+
+    ol.steps { list-style: none; counter-reset: st; display: flex; flex-direction: column; gap: 9px; margin-bottom: var(--gap-box); }
+    ol.steps li { counter-increment: st; position: relative; padding-left: 43px; font-size: 20px; }
+    ol.steps li::before {
+      content: counter(st); position: absolute; left: 0; top: 2px;
+      width: 30px; height: 30px; border-radius: 8px;
+      background: rgba(250, 204, 21, 0.16); border: 1px solid rgba(250, 204, 21, 0.5);
+      color: var(--accent); font-size: 17px; font-weight: 900;
+      display: flex; align-items: center; justify-content: center;
+      line-height: 1;
+    }
+    ol.steps li strong { color: #fff; }
+
+    .kpi { background: var(--card-soft); border: 1px solid var(--border); border-radius: 14px; padding: 16px 15px; margin-bottom: var(--gap-box); }
+    .kpi .num { font-size: 31px; font-weight: 900; color: var(--accent); line-height: 1.3; letter-spacing: -0.02em; margin-bottom: 8px; text-wrap: balance; }
+    .kpi .num small { display: block; font-size: 21px; font-weight: 800; color: var(--text); margin: 4px 0 0 0; letter-spacing: 0; line-height: 1.4; }
+    .kpi .cap { font-size: 20px; color: var(--muted); font-weight: 600; }
+    .kpi .cap strong { color: #fff; }
+
+    /* ── 4) [v3 공통] 표 규칙 ───────────────────────────────────────
+       · 표 숫자·금액·시간 열은 th.num / td.num 으로 오른쪽 정렬(모바일 스택 시 왼쪽)
+       · 모바일(≤480px)에서는 .stack 표가 제목 위·내용 아래 카드형 행으로 쌓임 */
+    .tbl-wrap { overflow-x: auto; margin: 0 -4px var(--gap-box); }
+    table.tbl { width: 100%; border-collapse: collapse; font-size: 19px; }
+    table.tbl th, table.tbl td { padding: 12px 7px; border-bottom: 1px solid var(--border); text-align: left; vertical-align: top; }
+    table.tbl th { font-size: 18.5px; font-weight: 800; color: var(--muted); background: var(--card-soft); }
+    table.tbl td:first-child, table.tbl th:first-child { padding-left: 9px; padding-right: 4px; }
+    table.tbl th.num, table.tbl td.num { text-align: right; font-variant-numeric: tabular-nums; }
+    table.tbl td b { color: #fff; }
+    table.tbl td .gold { color: var(--accent); font-weight: 800; }
+    table.tbl td .cy { color: var(--blue); font-weight: 800; }
+    table.tbl td .kill { color: #fecdd3; font-weight: 800; }
+    table.tbl td .live { color: #86efac; font-weight: 800; }
+    table.tbl small { font-size: 17px; color: var(--muted); font-weight: 600; line-height: 1.5; display: inline-block; }
+    table.tbl tr:last-child td { border-bottom: none; }
+    .nw { white-space: nowrap; }
+    .tbl-note { font-size: 18px; color: #b9c5d4; margin-top: 10px; }
+
+    .warn-box { margin-top: var(--gap-box); background: rgba(251, 113, 133, 0.12); border: 1px solid rgba(251, 113, 133, 0.5); border-radius: 14px; padding: 16px 16px; font-size: 20px; }
+    .warn-box strong { color: #fecdd3; }
+    .amber-box { margin-top: var(--gap-box); background: rgba(250, 204, 21, 0.1); border: 1px solid rgba(250, 204, 21, 0.55); border-radius: 14px; padding: 16px 16px; font-size: 20px; }
+    .amber-box strong { color: #fef08a; }
+    .ok-box { margin-top: var(--gap-box); background: rgba(56, 189, 248, 0.1); border: 1px solid rgba(56, 189, 248, 0.5); border-radius: 14px; padding: 16px 16px; font-size: 20px; }
+    .ok-box strong { color: #bae6fd; }
+
+    .tag-unknown {
+      display: inline-block; font-size: 17px; font-weight: 800; line-height: 1.4;
+      color: #fde68a; background: rgba(250, 204, 21, 0.14);
+      border: 1px dashed rgba(250, 204, 21, 0.7); border-radius: 7px;
+      padding: 0 8px; white-space: nowrap; vertical-align: baseline;
+      margin-right: 4px;
+    }
+    .tag-confirmed {
+      display: inline-block; font-size: 17px; font-weight: 800; line-height: 1.4;
+      color: #bbf7d0; background: rgba(34, 197, 94, 0.14);
+      border: 1px solid rgba(34, 197, 94, 0.55); border-radius: 7px;
+      padding: 0 8px; white-space: nowrap; vertical-align: baseline;
+      margin-right: 4px;
+    }
+
+    .check-item {
+      display: flex; align-items: flex-start; gap: 14px; padding: 15px; border-radius: var(--radius-sm);
+      background: var(--card-soft); border: 1px solid var(--border); margin-bottom: var(--gap-item); cursor: pointer;
+      transition: all 0.15s ease; -webkit-tap-highlight-color: transparent;
+    }
+    .check-item:last-of-type { margin-bottom: 0; }
+    .check-item.done { border-color: var(--green); background: rgba(34, 197, 94, 0.12); }
+    .check-box {
+      width: 30px; height: 30px; border-radius: 8px; border: 2px solid var(--accent);
+      display: inline-flex; align-items: center; justify-content: center; font-weight: 900;
+      font-size: 18px; color: #0f172a; flex-shrink: 0; margin-top: 3px;
+    }
+    .check-item.done .check-box { background: var(--green); border-color: var(--green); color: #052e16; }
+    .check-text { min-width: 0; }
+    .check-text strong { display: block; font-size: 20px; margin-bottom: 3px; }
+    .check-text span { font-size: 18.5px; color: var(--muted); display: block; }
+    .check-text span b { color: var(--text); }
+
+    .cta-btn {
+      display: block; width: 100%; text-align: center; background: var(--accent); color: #0f172a;
+      font-size: 19px; font-weight: 900; text-decoration: none; padding: 13px 15px; border-radius: 12px; margin-top: 10px;
+    }
+    .cta-sub {
+      display: block; width: 100%; text-align: center; color: var(--text); font-size: 20px; font-weight: 800;
+      text-decoration: none; padding: 16px 18px; border-radius: 15px; margin-top: 10px; border: 1px solid var(--border);
+    }
+    .cta-btn:active { filter: brightness(0.94); }
+    .cta-sub:active { background: #33425c; }
+
+    /* ── 5) [v3 공통] 버튼 모듈 ─────────────────────────────────────
+       5-a) 공식 사이트 버튼 : 2열 그리드(2×2) · 진한 노란(#facc15) 버튼
+       5-b) 전화 문의처      : 2열 카드 (기관명 작게 위 · 번호 크게 아래) · 연노랑 재질(rgba(250,204,21,.12) 배경) 전화 카드
+       → 24개 가이드 공통. 가이드마다 항목만 교체해 그대로 재사용한다. */
+    .site-grid {
+      display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px; margin-bottom: var(--gap-box);
+    }
+    .site-btn {
+      box-sizing: border-box; word-break: keep-all; min-width: 0;
+      display: flex; flex-direction: column; align-items: flex-start; gap: 2px;
+      text-decoration: none; text-align: left;
+      background: var(--accent); color: #0f172a;
+      border: 1px solid var(--accent); border-radius: var(--radius-sm);
+      padding: 12px 13px;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .site-btn .site-ico { font-size: 20px; line-height: 1.25; }
+    .site-btn .site-name { font-size: var(--site-name-size, 19px); font-weight: 900; line-height: var(--lh-tight); }
+    .site-btn .site-host { font-size: var(--site-host-size, 15px); font-weight: 700; line-height: 1.35; color: #3f3206; overflow-wrap: anywhere; }
+    .site-btn:active { filter: brightness(0.94); }
+
+    .tel-grid {
+      display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px; margin-bottom: var(--gap-box);
+    }
+    .tel-card {
+      box-sizing: border-box; word-break: keep-all; min-width: 0;
+      display: flex; flex-direction: column; justify-content: center; gap: 3px;
+      text-decoration: none; text-align: left;
+      background: rgba(250, 204, 21, 0.12); border: 1px solid rgba(250, 204, 21, 0.4);
+      border-radius: var(--radius-sm); padding: 12px 13px;
+      -webkit-tap-highlight-color: transparent;
+      transition: background-color 0.15s ease, border-color 0.15s ease, filter 0.1s ease;
+    }
+    @media (hover: hover) {
+      .tel-card:hover { background: rgba(250,204,21,.18); border-color: rgba(250,204,21,.55); }
+    }
+    .tel-card:active { background: rgba(250,204,21,.24); border-color: var(--accent); }
+    .tel-card:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+    .tel-org { font-size: var(--tel-org-size, 16px); font-weight: 700; color: var(--muted); line-height: 1.35; }
+    .tel-num {
+      font-size: var(--tel-num-size, 22px); font-weight: 900; color: var(--accent);
+      line-height: 1.25; letter-spacing: -0.01em; white-space: nowrap; font-variant-numeric: tabular-nums;
+    }
+
+    /* 버튼 모듈 크기 변수: 기본(390~400px) → font-ctrl 모드별 보정 */
+    .wrap {
+      --site-name-size: 18.5px;
+      --site-host-size: 14.5px;
+      --tel-org-size: 15.5px;
+      --tel-num-size: 21px;
+    }
+    html[data-htb-font="md"] .wrap {
+      --site-name-size: 17.5px;
+      --site-host-size: 14px;
+      --tel-org-size: 15px;
+      --tel-num-size: 19px;
+    }
+    html[data-htb-font="lg"] .wrap {
+      --site-name-size: 15.5px;
+      --site-host-size: 13px;
+      --tel-org-size: 14px;
+      --tel-num-size: 16.5px;
+    }
+    html[data-htb-font="md"] .wrap .site-btn,
+    html[data-htb-font="lg"] .wrap .site-btn,
+    html[data-htb-font="md"] .wrap .tel-card,
+    html[data-htb-font="lg"] .wrap .tel-card { padding: 11px 10px; }
+
+    .social-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 14px; }
+    .social-btn {
+      display: block; text-align: center; padding: 13px 4px; border-radius: 13px; background: var(--card);
+      border: 1px solid var(--border); color: var(--text); font-size: 17px; font-weight: 800; text-decoration: none; line-height: 1.35;
+      min-width: 0;
+    }
+    .social-btn em { display: block; font-style: normal; font-size: 17px; letter-spacing: -0.01em; color: #b9c5d4; font-weight: 500; margin-top: 3px; overflow-wrap: normal; }
+    .footnote { margin-top: 24px; font-size: 17.5px; color: #b9c5d4; }
+
+    /* ── 7) 반응형 ── */
+    @media (max-width: 400px) {
+      body { padding: 22px 13px 52px; font-size: 20px; }
+      .lead { font-size: 20px; }
+      .hero-stat { padding: 18px 15px; }
+      .kpi { padding: 15px 14px; }
+      .kpi .num { font-size: 29px; }
+      .section { padding: 20px 15px; }
+      h2.sec-title { font-size: 24px; }
+      h3.sub-h { font-size: 21px; }
+      .sum-name { font-size: 20px; }
+      .sum-meta { font-size: 18.5px; }
+      table.tbl { font-size: 18.5px; }
+      table.tbl th { font-size: 18px; }
+      .wrap {
+        --site-name-size: 18px;
+        --site-host-size: 14px;
+        --tel-org-size: 15px;
+        --tel-num-size: 20px;
+      }
+      html[data-htb-font="md"] .wrap {
+        --site-name-size: 17px;
+        --site-host-size: 13.5px;
+        --tel-org-size: 14.5px;
+        --tel-num-size: 18.5px;
+      }
+      html[data-htb-font="lg"] .wrap {
+        --site-name-size: 15.5px;
+        --site-host-size: 13px;
+        --tel-org-size: 13.5px;
+        --tel-num-size: 16.5px;
+      }
+    }
+
+    /* ── 모바일(≤480px): 새 표준 최종본(2026-12-24, 커밋 95aecb6) — 오른쪽 잘림 방지 격자 표 유지 ── */
+    @media (max-width: 480px) {
+      .tbl-wrap { overflow-x: hidden; margin: 0 0 var(--gap-box); }
+      table.tbl.stack {
+        width: 100%; table-layout: auto; border-collapse: collapse;
+        font-size: 12.5px; border: 1px solid rgba(148, 163, 184, 0.35); border-radius: 10px; overflow: hidden;
+      }
+      table.tbl.stack th, table.tbl.stack td {
+        padding: 7px 4px; border: 1px solid rgba(148, 163, 184, 0.25);
+        font-size: 12.5px; line-height: 1.38; white-space: normal !important;
+        word-break: break-word; overflow-wrap: anywhere; vertical-align: top;
+      }
+      table.tbl.stack th { font-size: 11.5px; font-weight: 800; color: #f8fafc; background: rgba(30, 41, 59, 0.9); text-align: center; }
+      table.tbl.stack td:first-child { text-align: center; }
+      table.tbl.stack td:first-child, table.tbl.stack th:first-child { padding-left: 5px; padding-right: 4px; }
+      table.tbl.stack td.num, table.tbl.stack th.num, table.tbl.stack .nw { white-space: normal !important; font-size: 12px; }
+      table.tbl.stack small { font-size: 10.5px; line-height: 1.3; }
+    }
+
+    /* font-ctrl 확대(lg)에서 nowrap 해제 · 리드 2줄 유지 보정 */
+    html[data-htb-font="lg"] .wrap .nw { white-space: normal; }
+    html[data-htb-font="lg"] .wrap .lead { font-size: 19px; }
+
+    /* ── 8) [v3 공통] 표 돋보기(확대) 모달 ─────────────────────────────
+       · 모바일(≤767px): 표 위에 힌트가 보이고, 표를 누르면 원본 표를 모달로 크게 본다.
+       · 클래스: .tip-table-hint / .tip-table-modal / .tip-table-modal-card /
+         -head / -title / -tools / -zoom / -close / -body
+       · 배율: A− / A+ 로 1 → 1.25 → 1.5 → 1.8배 (body 의 --tip-zoom 변수)
+       · 24개 가이드 공통 블록 — 그대로 복사해 쓰고, 색은 :root 토큰을 따른다. */
+    .tip-table-hint { display: none; }
+    @media screen and (max-width: 767px) {
+      .tip-table-hint {
+        display: block; margin: 0 0 8px; padding-left: 2px;
+        color: #cbd5e1; font-size: 16px; font-weight: 700; line-height: 1.4; letter-spacing: -0.01em;
+      }
+      .wrap table.tbl { cursor: zoom-in; }
+      .wrap table.tbl:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+    }
+
+    .tip-table-modal {
+      position: fixed; inset: 0; z-index: 100000;
+      display: flex; align-items: center; justify-content: center;
+      box-sizing: border-box; padding: 12px;
+      background: rgba(2, 6, 23, 0.86);
+      -webkit-backdrop-filter: blur(3px); backdrop-filter: blur(3px);
+      font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", "Noto Sans KR", sans-serif;
+    }
+    .tip-table-modal[hidden] { display: none; }
+    .tip-table-modal *, .tip-table-modal *::before, .tip-table-modal *::after { box-sizing: border-box; }
+    .tip-table-modal-card {
+      display: flex; flex-direction: column; width: 100%; max-width: 920px;
+      max-height: calc(100vh - 24px); max-height: calc(100dvh - 24px);
+      overflow: hidden; background: var(--card);
+      border: 1px solid var(--border); border-radius: 16px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+    }
+    .tip-table-modal-head {
+      display: flex; align-items: center; justify-content: space-between; flex: 0 0 auto; gap: 8px;
+      padding: 10px 12px 10px 14px; background: #0f172a; color: #fff; border-bottom: 1px solid var(--border);
+    }
+    .tip-table-modal-title { font-size: 17px; font-weight: 800; line-height: 1.3; letter-spacing: -0.01em; white-space: nowrap; }
+    .tip-table-modal-tools { display: flex; align-items: center; gap: 6px; }
+    .tip-table-modal-tools button { font-family: inherit; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+    .tip-table-modal-zoom {
+      min-width: 44px; height: 38px; padding: 0 10px;
+      border: 1px solid rgba(255, 255, 255, 0.35); border-radius: 999px;
+      background: rgba(255, 255, 255, 0.08); color: #fff; font-size: 16px; font-weight: 800; line-height: 1;
+    }
+    .tip-table-modal-zoom[disabled] { opacity: 0.35; }
+    .tip-table-modal-close {
+      height: 38px; padding: 0 14px; border: 0; border-radius: 999px;
+      background: var(--accent); color: #111827; font-size: 15px; font-weight: 800; line-height: 1; white-space: nowrap;
+    }
+    .tip-table-modal-body {
+      flex: 1 1 auto; overflow: auto; -webkit-overflow-scrolling: touch; overscroll-behavior: contain;
+      padding: 14px 12px 20px; background: var(--bg);
+    }
+    .tip-table-modal-body table {
+      width: 100%; min-width: 100%; margin: 0 auto; border-collapse: collapse !important; table-layout: auto;
+      background: var(--card);
+    }
+    .tip-table-modal-body table col { width: auto !important; }
+    .tip-table-modal-body table th,
+    .tip-table-modal-body table td {
+      padding: calc(9px * var(--tip-zoom, 1)) 7px !important;
+      border: 1px solid var(--border) !important;
+      font-size: calc(16px * var(--tip-zoom, 1)) !important;
+      line-height: 1.5 !important; letter-spacing: -0.01em;
+      white-space: normal !important; word-break: keep-all; overflow-wrap: break-word;
+      vertical-align: top; text-align: left; background: transparent;
+    }
+    .tip-table-modal-body table th { background: var(--card-soft) !important; color: var(--muted) !important; font-weight: 800 !important; }
+    .tip-table-modal-body table td { color: var(--text) !important; }
+    .tip-table-modal-body table th.num,
+    .tip-table-modal-body table td.num { text-align: right; }
+    .tip-table-modal-body table small { font-size: calc(13px * var(--tip-zoom, 1)); color: var(--muted); font-weight: 600; line-height: 1.45; display: inline-block; }
+    body.tip-table-modal-open { overflow: hidden; }
+
+    @media screen and (max-width: 767px) {
+      .tip-table-modal { padding: 8px; }
+      .tip-table-modal-card { max-height: calc(100vh - 16px); max-height: calc(100dvh - 16px); border-radius: 14px; }
+      .tip-table-modal-head { padding: 9px 10px 9px 12px; }
+      .tip-table-modal-title { font-size: 16px; }
+      .tip-table-modal-body { padding: 12px 8px 18px; }
+    }
+  
+  </style>
+</head>
+
+<body>
+  <div class="wrap">
+    <a class="hub-top" href="https://honeytipbox.github.io/">← 꿀팁저장소 가이드 모음</a>
+
+    <h1>2027년 대중교통<br/><span>40% 공제 폐지</span> 총정리</h1>
+    <p class="lead">2027년 1월 1일 사용분부터 대중교통에만 따로 주던 <strong>40% 우대공제가 삭제</strong>됩니다. 같은 교통비도 <strong>신용카드 15% · 체크·직불·선불·현금영수증 30%</strong>로 계산되고, <strong>모바일티머니·삼성월렛·이즐은 앱에 ‘소득공제 등록’을 해야 직불 30%</strong>를 받습니다.</p>
+    <div class="dday-pill"><span class="dot"></span>2027. 1. 1. 사용분부터 시행 · 조세특례제한법 법률 제22152호(2026.12.22 공포) · 2026.12.24 기준</div>
+
+    <div class="hero-stat" id="s0">
+      <div class="label">30초 요약</div>
+      <div class="sum-list">
+        <div class="sum-item">
+          <span class="sum-num">①</span>
+          <div class="sum-body">
+            <div class="sum-name">2027.1.1 사용분부터 <b>대중교통 40% 우대공제 삭제</b> <span class="tag-confirmed">확정</span></div>
+            <div class="sum-meta">2026.12.31까지 사용분은 40% 그대로 → 2027년 1~2월 연말정산 · 새 기준은 2027년 사용분부터, 2028년 초 연말정산에 반영</div>
+          </div>
+        </div>
+        <div class="sum-item">
+          <span class="sum-num">②</span>
+          <div class="sum-body">
+            <div class="sum-name">2027년 공제율 — <b>신용 15% · 체크·직불·선불·현금영수증 30%</b></div>
+            <div class="sum-meta">교통비가 공제에서 빠지는 게 아니라 대중교통 전용 40% 우대 항목이 삭제되는 것 · 추가공제에서도 대중교통 제외</div>
+          </div>
+        </div>
+        <div class="sum-item">
+          <span class="sum-num">③</span>
+          <div class="sum-body">
+            <div class="sum-name">연 120만 원 기준 <b>48만 원 → 18만 원 · 36만 원</b> (소득공제액)</div>
+            <div class="sum-meta">실제 세금 차이(소득세 + 지방소득세 10%): 15% 구간 7만 9,200원 → 2만 9,700원 · 5만 9,400원 / 24% 구간 12만 6,720원 → 4만 7,520원 · 9만 5,040원</div>
+          </div>
+        </div>
+        <div class="sum-item">
+          <span class="sum-num">④</span>
+          <div class="sum-body">
+            <div class="sum-name">반전 — <b>모바일티머니·삼성월렛·이즐은 등록하면 직불 30%</b> <span class="tag-confirmed">확정</span></div>
+            <div class="sum-meta">선불충전형·후불청구형 모두 공식 안내상 신용카드 사용분에서 제외 · 앱에 ‘소득공제 등록’ 필수 · 미등록 0원 · 등록일 이후 사용분만</div>
+          </div>
+        </div>
+        <div class="sum-item">
+          <span class="sum-num">⑤</span>
+          <div class="sum-body">
+            <div class="sum-name">추가공제 한도 <b>300→200만 · 200→100만 원</b> · 모두의카드 2027 예산 8,720억 원</div>
+            <div class="sum-meta">대중교통은 추가공제 대상에서 빠짐 · 전통시장 40%·기본한도 유지 · 문화체육 30%는 총급여 7천만 원 초과자도 적용 · 모두의카드 환급률은 <span class="tag-unknown">[공고 전]</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 1 · 2027.1.1 시행 — 대중교통 40% 우대 항목이 삭제됩니다 (확정) -->
+    <div class="section" id="s1">
+      <h2 class="sec-title"><span class="badge">1</span> 2027.1.1 시행 — 대중교통 40% 우대 항목이 삭제됩니다 (확정)</h2>
+      <p class="sec-sub">2026년 12월 22일 공포된 <strong>조세특례제한법 일부개정법률(법률 제22152호)</strong>이 2027년 1월 1일부터 시행됩니다. 2027년 1월 1일 <strong>사용분부터</strong> 대중교통에만 따로 주던 40% 우대율이 사라지고, 일반 신용카드·직불카드 공제율로 계산됩니다.</p>
+      <div class="tbl-wrap">
+        <table class="tbl stack">
+          <colgroup><col style="width:30%" /><col style="width:39%" /><col style="width:31%" /></colgroup>
+          <thead>
+            <tr><th>사용 시기</th><th>대중교통 공제율</th><th>반영되는 연말정산</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><b>2026년 사용분</b><br/><small>2026.1.1~12.31</small></td><td>결제수단 무관 <b>40%</b> <small>(종전 규정)</small></td><td><b>2027년 1~2월</b><br/><small>2026년 귀속</small></td></tr>
+            <tr><td><b>2027년 사용분</b><br/><small>2027.1.1~12.31</small></td><td>신용 <b>15%</b> · 체크·직불·선불·현금영수증 <b class="gold">30%</b></td><td><b>2028년 초</b><br/><small>2027년 귀속</small></td></tr>
+            <tr><td><b>2028년 사용분</b><br/><small>2028.1.1~12.31</small></td><td>동일 <small>(적용기한 2028.12.31까지)</small></td><td>2029년 초</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="tbl-note">※ 2026.12.24 기준 · 조세특례제한법 [시행 2027. 1. 1.] [법률 제22152호, 2026. 12. 22., 일부개정] 부칙 제1조·제68조, 제126조의2 제2항.</p>
+      <div class="warn-box">
+        <strong>기준은 ‘연말정산하는 날’이 아니라 ‘돈을 쓴 날’입니다.</strong> 2026년 12월 31일까지 쓴 교통비는 2026년 사용분이라 40%가 적용됩니다(부칙 제68조). 2026년 12월에 쓴 카드 대금이 2027년 1월에 청구돼도 마찬가지입니다. 반대로 2027년 1월 1일부터 쓴 교통비는 2027년 1~2월 연말정산이 아니라 <b>2028년 초 연말정산</b>에 처음 반영됩니다.
+      </div>
+
+      <h3 class="sub-h">헷갈리는 것들</h3>
+      <ul class="bullets">
+        <li><strong>공포·시행</strong> — 2026년 12월 2일 국회 의결, 12월 22일 공포(법률 제22152호), 2027년 1월 1일 시행. 부칙 제68조는 이 법 시행 전에 신용카드 등을 사용한 경우 종전 규정을 적용하도록 정했습니다.</li>
+        <li><strong>적용기한 2028년 12월 31일 유지</strong> — 2029년 이후 사용분은 현행법상 추가 입법이 없으면 이 공제 제도 자체가 적용되지 않습니다. 연장 여부는 <span class="tag-unknown">[확인 불가]</span></li>
+        <li><strong>2026년 세제개편 후속 시행령</strong> — 2027년 시행령 개정 내용은 2026년 12월 24일 기준 공포·확인되지 않았습니다 <span class="tag-unknown">[확인 불가]</span></li>
+      </ul>
+    </div>
+
+    <!-- 2 · 2026년 vs 2027년 — 공제율·한도 전체 대조표 -->
+    <div class="section" id="s2">
+      <h2 class="sec-title"><span class="badge">2</span> 2026년 vs 2027년 — 공제율·한도 전체 대조표</h2>
+      <p class="sec-sub">바뀌는 것은 대중교통 우대율과 추가공제 한도입니다. 신용카드 15%·체크카드 등 30% 기본공제율과 기본한도, 전통시장 40%는 그대로 유지됩니다.</p>
+      <div class="tbl-wrap">
+        <table class="tbl stack">
+          <colgroup><col style="width:30%" /><col style="width:35%" /><col style="width:35%" /></colgroup>
+          <thead>
+            <tr><th>항목</th><th>2026년 사용분</th><th>2027년 사용분부터</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><b>공제 문턱</b><br/><small>최저사용금액</small></td><td>총급여의 25% 초과분</td><td>그대로</td></tr>
+            <tr><td><b>신용카드</b></td><td>15%</td><td>15%</td></tr>
+            <tr><td><b>체크·직불·기명식 선불·현금영수증</b></td><td>30%</td><td>30%</td></tr>
+            <tr><td><b>전통시장</b></td><td>40%</td><td><b>40% 유지</b></td></tr>
+            <tr><td><b>대중교통</b></td><td>결제수단 무관 <b>40%</b></td><td>별도 40% 항목 <b class="kill">삭제</b> → 신용 <b>15%</b> · 체크·직불·선불·현금영수증 <b class="gold">30%</b></td></tr>
+            <tr><td><b>문화체육</b><br/><small>도서·공연, 박물관·미술관·영화관, 체육시설</small></td><td>30%<br/><small>총급여 7천만 원 이하만</small></td><td><b>30% · 총급여 제한 폐지</b><br/><small>7천만 원 초과자도 30%</small></td></tr>
+            <tr><td><b>기본한도</b><br/><small>자녀 없음</small></td><td>7천만 원 이하 300만 원<br/>초과 250만 원</td><td>그대로<br/><small>자녀 1명 350/275만 · 2명 이상 400/300만 원</small></td></tr>
+            <tr><td><b>추가공제 대상</b></td><td>전통시장·<b>대중교통</b>·문화체육</td><td>전통시장·문화체육<br/><small>대중교통 제외</small></td></tr>
+            <tr><td><b>추가공제 한도</b></td><td>7천만 원 이하 300만 원<br/>초과 200만 원</td><td><b class="gold">200만 원</b><br/><b class="gold">100만 원</b></td></tr>
+            <tr><td><b>적용기한</b></td><td>2028.12.31 사용분까지</td><td>그대로</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="warn-box">
+        <strong>대중교통비가 공제에서 빠지는 것은 아닙니다.</strong> 대중교통에만 따로 주던 40% 우대 항목(제126조의2 제2항 제2호)이 삭제되고, 교통비도 신용 15%·체크 등 30% 기본공제로 계산됩니다. 추가공제 대상에서도 대중교통만 빠집니다.
+      </div>
+
+      <h3 class="sub-h">헷갈리는 것들</h3>
+      <ul class="bullets">
+        <li><strong>추가공제 구조</strong> — 기본한도를 초과하는 금액과 추가공제 대상 사용분에 공제율을 곱한 금액 중 <b>작은 금액</b>을 한도로 더합니다(제126조의2 제11항). 2027년에는 합계액 한도가 200만 원(7천만 원 초과 100만 원)으로 낮아지고, 대중교통이 대상에서 빠집니다.</li>
+        <li><strong>문화체육 30% 총급여 제한 폐지</strong> — 2027년부터 총급여 7천만 원 초과자도 문화체육 사용분 30%를 적용받고, 추가공제(전통시장+문화체육, 연 100만 원 한도) 대상에도 포함됩니다.</li>
+        <li><strong>그대로인 것</strong> — 국외 사용액·자동차 구입·사업비용 등은 계속 공제 제외입니다.</li>
+      </ul>
+    </div>
+
+    <!-- 3 · 연 120만 원이면 — 48만 원 → 18만 원 · 36만 원 -->
+    <div class="section" id="s3">
+      <h2 class="sec-title"><span class="badge">3</span> 연 120만 원이면 — 48만 원 → 18만 원 · 36만 원</h2>
+      <p class="sec-sub">대중교통비를 한 달 10만 원, 1년에 <strong>120만 원</strong> 쓴다고 가정합니다. 총급여 25% 문턱을 이미 넘겼고 기본한도·추가한도에 여유가 있다고 가정한 계산입니다.</p>
+      <div class="tbl-wrap">
+        <table class="tbl stack">
+          <colgroup><col style="width:46%" /><col style="width:30%" /><col style="width:24%" /></colgroup>
+          <thead>
+            <tr><th>사용분 (공제율)</th><th class="num">소득공제액</th><th>2026년 대비</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><b>2026년 대중교통</b> <small>(40%)</small></td><td class="num"><b>48만 원</b></td><td>기준</td></tr>
+            <tr><td><b>2027년 신용카드</b> <small>(15%)</small></td><td class="num"><b>18만 원</b></td><td><b class="kill">30만 원↓</b></td></tr>
+            <tr><td><b>2027년 체크·선불·현금영수증</b> <small>(30%)</small></td><td class="num"><b class="gold">36만 원</b></td><td><b class="kill">12만 원↓</b></td></tr>
+            <tr><td><b>2027년 신용 vs 체크 차이</b> <small>(15%p)</small></td><td class="num">18만 원 차</td><td>—</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="tbl-note">※ 소득공제액 기준 · 1,200,000 × 40% / 15% / 30% 검산(오차 0원).</p>
+
+      <h3 class="sub-h">실제 세금 차이 — 소득세 + 지방소득세 10%</h3>
+      <div class="tbl-wrap">
+        <table class="tbl stack">
+          <colgroup><col style="width:46%" /><col style="width:27%" /><col style="width:27%" /></colgroup>
+          <thead>
+            <tr><th>구분</th><th class="num">15% 구간<br/><small>합산 16.5%</small></th><th class="num">24% 구간<br/><small>합산 26.4%</small></th></tr>
+          </thead>
+          <tbody>
+            <tr><td><b>2026년 (40%)</b></td><td class="num"><b>7만 9,200원</b></td><td class="num"><b>12만 6,720원</b></td></tr>
+            <tr><td><b>2027년 신용카드 (15%)</b></td><td class="num"><b>2만 9,700원</b></td><td class="num"><b>4만 7,520원</b></td></tr>
+            <tr><td><b>2027년 체크·선불·현금영수증 (30%)</b></td><td class="num"><b class="gold">5만 9,400원</b></td><td class="num"><b class="gold">9만 5,040원</b></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="tbl-note">※ 절세액 = 소득공제액 × (소득세율 + 지방소득세 표준세율 10%). 소득세율 구간이 공제 후에도 바뀌지 않는다고 가정.</p>
+
+      <div class="warn-box">
+        <strong>소득공제액 48만 원은 세금 48만 원을 돌려받는다는 뜻이 아닙니다.</strong> 소득공제는 과세표준을 줄이는 금액이라 실제 절세액은 세율 구간에 따라 달라집니다. 15% 구간에서 2027년 신용카드는 2만 9,700원, 체크·선불·현금영수증은 5만 9,400원 아끼는 셈입니다. 같은 교통비로 신용 vs 체크 세금 차이는 15% 구간 2만 9,700원, 24% 구간 4만 7,520원입니다.
+      </div>
+
+      <h3 class="sub-h">계산할 때 꼭 확인할 것</h3>
+      <ul class="bullets">
+        <li><strong>한도 구속 주의</strong> — 2026년은 대중교통 40% 공제액이 추가공제 한도(7천만 원 이하 300만 원) 안에 들어야 그대로 반영됩니다. 2027년에는 대중교통이 추가공제 대상에서 빠져 <b>기본한도까지만</b> 반영됩니다. 기본한도·추가한도를 이미 다른 지출로 채운 고지출자는 감소 폭이 더 커질 수 있습니다.</li>
+        <li><strong>총급여 25% 문턱</strong> — 총급여의 25%를 못 넘으면 공제액은 <b>0원</b>입니다.</li>
+        <li><strong>지방소득세</strong> — 표준세율(소득세액의 10%) 기준 계산입니다. 지자체 조례에 따른 가감(±50%)은 <span class="tag-unknown">[확인 불가]</span></li>
+      </ul>
+    </div>
+
+    <!-- 4 · 추가공제 한도 축소 — 대중교통 빠지고 300→200 · 200→100만 원 -->
+    <div class="section" id="s4">
+      <h2 class="sec-title"><span class="badge">4</span> 추가공제 한도 축소 — 대중교통 빠지고 300→200 · 200→100만 원</h2>
+      <p class="sec-sub">기본한도를 채운 뒤 더 받는 추가공제에서도 대중교통이 빠지고, 한도가 줄어듭니다. 전통시장 40%와 기본한도는 그대로입니다.</p>
+      <div class="tbl-wrap">
+        <table class="tbl stack">
+          <colgroup><col style="width:26%" /><col style="width:37%" /><col style="width:37%" /></colgroup>
+          <thead>
+            <tr><th>구분</th><th>2026년</th><th>2027년</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><b>추가공제 대상</b></td><td>전통시장 + <b>대중교통</b> + 문화체육</td><td>전통시장 + 문화체육<br/><small>대중교통 제외</small></td></tr>
+            <tr><td><b>추가공제 한도</b></td><td>연 200만 원<br/><small>7천만 원 이하: 연 300만 원</small></td><td><b class="gold">연 100만 원</b><br/><small>7천만 원 이하: 연 200만 원</small></td></tr>
+            <tr><td><b>전통시장 공제율</b></td><td>40%</td><td><b>40% 유지</b></td></tr>
+            <tr><td><b>기본한도</b></td><td>300만 원(7천만 원 이하)<br/>250만 원(초과) · 자녀 가산</td><td>유지</td></tr>
+            <tr><td><b>문화체육 30%</b></td><td>총급여 7천만 원 이하만</td><td><b>총급여 제한 없음</b></td></tr>
+            <tr><td><b>적용기한</b></td><td>2028.12.31</td><td>유지</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="amber-box">
+        <strong>문화체육 30%는 2027년부터 총급여 7천만 원을 넘는 사람도 받습니다.</strong> 도서·신문·공연, 박물관·미술관·영화관, 대통령령으로 정하는 체육시설(문화체육관광부장관 지정 사업자)이 대상입니다. 2027년 개별 시설·사업자 지정과 시행령 세부는 <span class="tag-unknown">[확인 불가]</span>
+      </div>
+
+      <h3 class="sub-h">헷갈리는 것들</h3>
+      <ul class="bullets">
+        <li><strong>전통시장 40%</strong> — 결제수단(신용·현금영수증·직불·선불)과 무관하게 적용됩니다.</li>
+        <li><strong>추가공제 한도가 줄어드는 방향</strong> — 7천만 원 이하 300만→200만 원, 7천만 원 초과 200만→100만 원. 대중교통이 빠지고 한도까지 낮아져 둔 효과가 겹칩니다.</li>
+      </ul>
+    </div>
+
+    <!-- 5 · 반전 — 실물 신용카드 15% vs 모바일티머니·삼성월렛 30% -->
+    <div class="section" id="s5">
+      <h2 class="sec-title"><span class="badge">5</span> 반전 — 실물 신용카드 15% vs 모바일티머니·삼성월렛 30%</h2>
+      <p class="sec-sub">요즘처럼 휴대폰으로 교통카드를 쓰는 경우, 공식 안내상 <strong>모바일티머니·삼성월렛·이즐은 직불카드 공제율(2027년 30%)</strong>이 적용됩니다. 단, 앱에 <strong>‘소득공제 등록’을 해야</strong> 하고, 신용카드를 연결한 후불청구형도 카드사 신용카드 사용분에 포함되지 않습니다.</p>
+      <div class="tbl-wrap">
+        <table class="tbl stack">
+          <colgroup><col style="width:38%" /><col style="width:20%" /><col style="width:42%" /></colgroup>
+          <thead>
+            <tr><th>결제 수단</th><th class="num">2027년<br/>공제율</th><th>소득공제 등록</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><b>실물 신용카드</b><br/><small>후불교통 기능 포함</small></td><td class="num"><b>15%</b></td><td>불필요 <small>(카드사가 제출)</small></td></tr>
+            <tr><td><b>실물 체크카드</b><br/><small>후불교통 기능 포함</small></td><td class="num"><b>30%</b></td><td>불필요 <small>(카드사가 제출)</small></td></tr>
+            <tr><td><b>모바일티머니 선불충전형</b><br/><small>안드로이드·아이폰·애플페이 티머니</small></td><td class="num"><b class="gold">30%</b></td><td><b>필요</b> <small>(모바일티머니 앱) · 미등록 0원</small></td></tr>
+            <tr><td><b>모바일티머니 후불청구형</b><br/><small>신용·체크카드 연결</small></td><td class="num"><b class="gold">30%</b></td><td><b>필요</b> <small>(모바일티머니 앱) · 미등록 0원</small></td></tr>
+            <tr><td><b>KB Pay 모바일이즐 후불형</b><br/><small>신용카드 연결</small></td><td class="num"><b class="gold">30%</b></td><td><b>필요</b> <small>(KB Pay 앱 또는 이즐) · 미등록 0원</small></td></tr>
+            <tr><td><b>삼성월렛 교통카드</b><br/><small>티머니·이즐, 선불·후불</small></td><td class="num"><b class="gold">30%</b></td><td><b>필요</b> <small>(삼성월렛 ‘소득공제 신청’) · 미등록 0원</small></td></tr>
+            <tr><td><b>실물 선불 티머니</b></td><td class="num"><b class="gold">30%</b></td><td><b>필요</b> <small>(티머니 카드&amp;페이) · 미등록 0원</small></td></tr>
+            <tr><td><b>실물 선불 이즐(캐시비)</b></td><td class="num"><b class="gold">30%</b></td><td><b>필요</b> <small>(이즐 홈페이지·앱) · 미등록 0원</small></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="warn-box">
+        <strong>등록하지 않으면 0원입니다.</strong> 모바일티머니·삼성월렛 교통카드·실물 선불카드는 카드사가 자동으로 제출하지 않습니다. 또 ① 등록일 이후 사용분만 반영(등록 전 사용분은 소급 없음) ② 충전액이 아니라 <b>실제로 대중교통에 사용한 금액</b>만 공제됩니다.
+      </div>
+
+      <h3 class="sub-h">모바일티머니 후불청구형은 왜 30%인가요?</h3>
+      <ul class="bullets">
+        <li><strong>공식 안내</strong> — KB국민카드 모바일티머니 안내는 “본 서비스 이용금액은 <b>신용카드 소득공제 대상금액에 포함되지 않습니다.</b> 단, 모바일티머니 앱에서 별도로 소득공제 신청 시 직불카드의 소득공제율 적용”이라고 밝힙니다. KB Pay 모바일이즐 후불형도 같은 취지입니다.</li>
+        <li><strong>티머니 이용동의</strong> — “모바일티머니 사용금액은 ‘직불카드’로 소득공제가 적용되며, 신용카드 사용분에서는 제외됩니다.”</li>
+        <li><strong>실물 카드 후불교통은 카드 종류를 따라갑니다</strong> — 신용카드에 붙은 후불교통은 15%, 체크카드에 붙은 후불교통은 30%입니다. “후불이면 무조건 신용 15%”가 아닙니다.</li>
+        <li><strong>삼성월렛 공제율</strong> — 삼성월렛 자체 안내는 공제율 숫자를 명시하지 않고 소득공제 신청·소급 불가만 안내합니다. 30%는 티머니·이즐·KB국민카드의 모바일 교통카드 안내 기준입니다.</li>
+        <li><strong>USIM 교체</strong> — 모바일티머니·삼성월렛 교통카드는 USIM·휴대폰 교체 시 소득공제를 다시 신청해야 할 수 있습니다. 삼성월렛은 USIM 변경 전까지 교통카드를 삭제·재등록해도 자동 신청이라고 안내합니다.</li>
+        <li><strong>등록 명의</strong> — 모바일티머니 앱은 휴대폰 명의자 본인 명의로만 등록됩니다(2차 안내 기준 · 공식 약관 원문 <span class="tag-unknown">[확인 불가]</span>).</li>
+      </ul>
+    </div>
+
+    <!-- 6 · 등록 방법 — 지금 앱에서 ‘소득공제 등록’부터 -->
+    <div class="section" id="s6">
+      <h2 class="sec-title"><span class="badge">6</span> 등록 방법 — 지금 앱에서 ‘소득공제 등록’부터</h2>
+      <p class="sec-sub">네 가지 등록 경로입니다. 등록 전에 쓴 교통비는 소급되지 않으므로 오늘 바로 등록해 두는 것이 좋습니다.</p>
+      <div class="tbl-wrap">
+        <table class="tbl stack">
+          <colgroup><col style="width:34%" /><col style="width:66%" /></colgroup>
+          <thead>
+            <tr><th>수단</th><th>등록 경로</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><b>모바일티머니 앱</b><br/><small>선불·후불청구형·애플페이 티머니</small></td><td>앱 메뉴(≡) → 교통카드 → <b>소득공제 등록/해지</b> → 카드 선택 → 주민등록번호 뒷자리 7자리 입력</td></tr>
+            <tr><td><b>삼성월렛</b></td><td>전체 → 교통카드 → 등록된 교통카드 선택 → 우측 상단 더보기(⋮) → <b>소득공제 신청</b></td></tr>
+            <tr><td><b>실물 선불 티머니</b></td><td>티머니 카드&amp;페이(pay.tmoney.co.kr) → 전체메뉴 → 카드/할인등록 → 카드등록 → 카드번호 입력 + 소득공제 체크</td></tr>
+            <tr><td><b>이즐(캐시비)</b></td><td>이즐 홈페이지(cashbee.co.kr)·이즐 앱 → <b>소득공제 신청</b></td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3 class="sub-h">등록 3원칙 — 공식 안내 공통</h3>
+      <ol class="steps">
+        <li><strong>등록일 이후 사용분만</strong> — 등록 전 사용분은 소급되지 않습니다(삼성전자·이즐·티머니·국세청 안내).</li>
+        <li><strong>충전액이 아니라 실제 사용액</strong> — 남은 충전 잔액은 공제 대상이 아닙니다.</li>
+        <li><strong>등록하지 않으면 0원</strong> — 실물 신용·체크카드만 카드사가 자동으로 제출합니다.</li>
+      </ol>
+      <div class="ok-box">
+        <strong>2027년 공제율은 대중교통 40% 삭제 후의 기본공제율 기준입니다.</strong> 2026년 사용분은 위 수단 모두 대중교통 40%가 적용됩니다. 2027년 사용분부터 모바일·선불은 직불 30%, 실물 신용카드는 15%입니다.
+      </div>
+    </div>
+
+    <!-- 7 · 오해 정정 — “2027년부터 대중교통 공제가 없어진다?”는 사실이 아닙니다 -->
+    <div class="section" id="s7">
+      <h2 class="sec-title"><span class="badge">!</span> 오해 정정 — “2027년부터 대중교통 공제가 없어진다?”는 사실이 아닙니다</h2>
+      <p class="sec-sub">기사 제목만 보면 헷갈리기 쉬운 표현을 법령 원문과 공식 안내에 맞춰 정리했습니다.</p>
+      <div class="tbl-wrap">
+        <table class="tbl stack">
+          <colgroup><col style="width:40%" /><col style="width:60%" /></colgroup>
+          <thead>
+            <tr><th>흔히 보이는 표현</th><th>실제</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><b>“2027년부터 대중교통 소득공제가 없어진다”</b></td><td>없어지는 것은 대중교통에만 따로 주던 40% 우대율입니다. 교통비는 신용 15%·체크·선불·현금영수증 30% 기본공제로 계산됩니다.</td></tr>
+            <tr><td><b>“2027년 1~2월 연말정산부터 달라진다”</b></td><td>2027년 초 연말정산은 2026년 사용분이라 40% 그대로입니다. 새 기준은 2027년 사용분 → 2028년 초 연말정산부터 반영됩니다.</td></tr>
+            <tr><td><b>“2027년에 신용카드로 교통비를 내면 공제 0원”</b></td><td>15% 기본공제가 적용됩니다. 다만 체크·선불(30%)보다 절반 수준입니다.</td></tr>
+            <tr><td><b>“12월에 미리 충전만 해 두면 40% 공제된다”</b></td><td>선불카드는 실제로 사용(탑승)한 금액만, 등록일 이후 사용분만 공제됩니다. 충전만 해 둔 잔액은 공제 대상이 아닙니다.</td></tr>
+            <tr><td><b>“모바일티머니 후불청구형은 신용카드라서 15%”</b></td><td>공식 안내는 다릅니다. 신용카드 사용분에서 제외되고, 앱에서 소득공제를 신청하면 직불카드 공제율(2027년 30%)이 적용됩니다. 신청하지 않으면 0원입니다.</td></tr>
+            <tr><td><b>“실물 신용카드에 교통카드 기능이 있으면 30%”</b></td><td>실물 신용카드에 붙은 후불교통은 신용 15%, 체크카드에 붙은 기능은 30%입니다.</td></tr>
+            <tr><td><b>“등록 전에 탄 것도 나중에 등록하면 소급된다”</b></td><td>삼성월렛·티머니·이즐 모두 등록(신청) 전 사용분은 소급되지 않는다고 안내합니다.</td></tr>
+            <tr><td><b>“택시·항공권도 대중교통 40% 대상”</b></td><td>대중교통수단은 노선버스·도시철도·여객철도·내항 정기 여객선 등입니다. 택시·항공권은 2026년에도 40% 대상이 아니었고 결제수단별 15%/30%로 계산됩니다.</td></tr>
+            <tr><td><b>“대중교통 40%에 추가공제 한도도 그대로”</b></td><td>2027년부터 대중교통은 추가공제 대상에서 빠지고, 추가공제 한도도 7천만 원 이하 300→200만 원, 초과 200→100만 원으로 줄어듭니다.</td></tr>
+            <tr><td><b>“모두의카드가 2027년부터 없어진다”</b></td><td>2027년 예산이 2026년 본예산보다 늘어 확정됐고, 청소년 유형 신설·지방권 강화 방향이 발표됐습니다. 다만 2027년 환급률은 <span class="tag-unknown">[공고 전]</span>입니다.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="warn-box">
+        <strong>“모두의카드 예산이 늘었으니 2027년 반값·환급률도 확정”은 아닙니다.</strong> 예산 8,720억 원만 확정됐고, 2027년 환급률·기준금액·반값 연중 시행 여부는 공고 전입니다.
+      </div>
+    </div>
+
+    <!-- 8 · 모두의카드 2027 — 예산 8,720억 원 확정, 환급률은 공고 전 -->
+    <div class="section" id="s8">
+      <h2 class="sec-title"><span class="badge">8</span> 모두의카드 2027 — 예산 8,720억 원 확정, 환급률은 공고 전</h2>
+      <p class="sec-sub">줄어든 소득공제를 모두의카드가 받쳐 줍니다. 다만 <strong>예산 확정</strong>과 <strong>환급률 확정</strong>은 별개입니다.</p>
+      <div class="tbl-wrap">
+        <table class="tbl stack">
+          <colgroup><col style="width:26%" /><col style="width:74%" /></colgroup>
+          <thead>
+            <tr><th>구분</th><th>2027년 내용</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><b>예산 확정</b></td><td><b class="gold">8,720억 원</b> <small>(2026년 본예산 5,580억 원 → 8,720억 원, +3,140억 원 · 2026.12.2 국회 의결, 12.3 국토교통부 발표)</small></td></tr>
+            <tr><td><b>국토교통부 방향</b></td><td>지방권 혜택 강화 · <b>청소년 유형 신설</b> <small>(자녀를 둔 가정의 교통비 부담 완화)</small></td></tr>
+            <tr><td><b>2027 경제정책방향</b><br/><small>2026.12.22</small></td><td>출퇴근 시차시간 환급률 <b>+30%p 상시화</b> · 청소년 유형 신설</td></tr>
+            <tr><td><b>공고 전</b> <span class="tag-unknown">[공고 전]</span></td><td>2027년 정률형 환급률 · 정액형 기준금액 · 반값 연중 시행 여부 · 지방권 세부 기준 · 청소년 유형 세부 기준 · 시차 인센티브 세부 운영 → 2026.12.24 기준 공고되지 않음</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="amber-box">
+        <span class="tag-unknown">[공고 전]</span> <strong>예산이 확정된 것과 내 환급액이 정해진 것은 다릅니다.</strong> 2027년 환급률·기준금액·반값 시행 여부는 아직 공고되지 않았습니다.
+      </div>
+
+      <h3 class="sub-h">2026년 현행 기준 (참고 — 2027년 기준으로 단정하지 않음)</h3>
+      <ul class="bullets">
+        <li><strong>정률형(기본형) 환급률</strong> — 일반 20% · 청년·2자녀·어르신 30% · 3자녀 이상 50% · 저소득 53.3%</li>
+        <li><strong>정액형 기준금액(수도권, 2026.10 이용분~)</strong> — 일반 6.2만/10만 원 · 청년·2자녀·어르신 5.5만/9만 원 · 3자녀 이상·저소득 4.5만/8만 원 (일반형/플러스형)</li>
+        <li><strong>환급 조건</strong> — 카드 발급 + 회원가입·카드 등록 + 월 15회 이상 대중교통 이용(가입 첫 달은 15회 미만도 지급), 최대한도 없음. 정률제·정액제 중 시스템이 가장 큰 혜택을 자동 적용</li>
+        <li><strong>청소년</strong> — 2026.12.1부터 만 13~18세 가입·이용 가능(현재 정률형 20%, 수도권 일반형 6.2만 원 기준). 2027.1 청소년 유형(기본형 30% 등) 신설 예정 <span class="tag-unknown">[공고 전]</span></li>
+        <li><strong>출퇴근 시차시간 인센티브(+30%p)</strong> — 2026.12.31 이용분까지(승차 기준 05:30~06:30 / 09:00~10:00 / 16:00~17:00 / 19:00~20:00). 2027년에는 상시화 방향</li>
+        <li><strong>반값 모두의카드</strong> — 2026년 4~9월 이용분에만 정액형 기준금액 50% 인하 → 종료, 10월 이용분부터 원래 기준금액</li>
+        <li><strong>2026년 12월 이용분 감액 가능</strong> — 일부 지자체(부산광역시, 강원 평창군, 전남 강진군, 전남 완도군 등) 예산 부족으로 환급금 일부 감액 가능. 2차 보도 기준이며 공식 누리집 공지 원문은 <span class="tag-unknown">[확인 불가]</span></li>
+      </ul>
+    </div>
+
+    <!-- 9 · [공고 전]·[확인 불가]·계산치 모아 보기 -->
+    <div class="section" id="s9">
+      <h2 class="sec-title"><span class="badge">?</span> [공고 전]·[확인 불가]·계산치 모아 보기</h2>
+      <p class="sec-sub">아직 공고되지 않았거나 공식 자료로 확인되지 않아 단정하지 않은 항목입니다.</p>
+      <h3 class="sub-h">[공고 전] — 2027년 공고 전</h3>
+      <ul class="bullets">
+        <li><span class="tag-unknown">[공고 전]</span> 2027년 모두의카드 정률형 환급률 · 정액형 기준금액 · 반값 연중 시행 여부</li>
+        <li><span class="tag-unknown">[공고 전]</span> 지방권 혜택 강화의 지역별 기준금액·대상, 청소년 유형 세부 기준, 시차시간 인센티브 2027년 세부 운영</li>
+      </ul>
+
+      <h3 class="sub-h">[확인 불가] — 공식 자료로 확인되지 않음</h3>
+      <ul class="bullets">
+        <li><span class="tag-unknown">[확인 불가]</span> <strong>2026년 세제개편 후속 조세특례제한법 시행령 개정 내용</strong>(2027년 시행령) — 2026.12.24 기준 공포·확인되지 않음</li>
+        <li><span class="tag-unknown">[확인 불가]</span> <strong>모바일티머니 후불청구형의 2027년 국세청 연말정산 간소화 자료 표시 방식</strong> — 2026년 기준 사업자 안내·약관으로 확인, 2027년 시행령·국세청 안내는 확인되지 않음</li>
+        <li><span class="tag-unknown">[확인 불가]</span> <strong>실물 신용카드 후불교통 이용분의 2027년 카드사별 간소화 자료 제출·표시 방식</strong></li>
+        <li><span class="tag-unknown">[확인 불가]</span> <strong>2027년 시행령상 기명식 선불카드·선불전자지급수단의 실지명의 확인 방법</strong></li>
+        <li><span class="tag-unknown">[확인 불가]</span> <strong>문화체육 체육시설·전통시장 구역의 2027년 지정 범위</strong></li>
+        <li><span class="tag-unknown">[확인 불가]</span> <strong>결제·충전 시점과 실제 이용 시점이 다른 선구매 승차권(기차·고속버스 등)의 귀속 연도</strong></li>
+        <li><span class="tag-unknown">[확인 불가]</span> <strong>지자체 조례에 따른 개인지방소득세 세율 가감(±50%)</strong> — 이 글의 계산은 표준세율 10% 기준</li>
+        <li><span class="tag-unknown">[확인 불가]</span> <strong>2029년 이후 신용카드 등 소득공제 제도 연장 여부</strong> — 현행 적용기한 2028.12.31</li>
+        <li><span class="tag-unknown">[확인 불가]</span> <strong>모두의카드 2026년 12월 이용분 감액 대상 지자체·비율</strong> — 2차 보도 기준, 공식 누리집 공지 원문 확인 불가</li>
+        <li><span class="tag-unknown">[확인 불가]</span> <strong>모바일티머니 앱 소득공제 등록 명의 제한(휴대폰 명의자 본인 한정)</strong> — 2차 안내 기준, 공식 약관 원문 확인 불가</li>
+      </ul>
+
+      <h3 class="sub-h">계산치 — 공식 발표 아님</h3>
+      <ul class="bullets">
+        <li>연 120만 원 × 40% / 15% / 30% = <strong>48만 / 18만 / 36만 원</strong></li>
+        <li>실제 세금 차이 = 소득공제액 × (소득세율 + 지방소득세 10% 표준세율): 15% 구간 합산 16.5%, 24% 구간 합산 26.4%</li>
+        <li>감소 폭(신용 30만 원↓, 체크 12만 원↓, 신용 vs 체크 18만 원 차)과 15%·24% 구간 절세액은 위 가정에 따른 계산치입니다</li>
+      </ul>
+    </div>
+
+    <!-- 체크리스트 -->
+    <div class="section" id="checklist">
+      <h2 class="sec-title"><span class="badge">✓</span> 한눈에 체크리스트</h2>
+      <div class="check-item" onclick="toggleCheck(this)" data-key="transit-deduction-2027-chk-v3-1">
+        <div class="check-box"></div>
+        <div class="check-text"><strong>① 2027.1.1 사용분부터 대중교통 40% 우대 항목 삭제 (확정)</strong>
+          <span>조세특례제한법 법률 제22152호 · 2026.12.22 공포 → 2027.1.1 시행 · 부칙 제68조: 시행 전 사용분은 종전 규정</span></div>
+      </div>
+      <div class="check-item" onclick="toggleCheck(this)" data-key="transit-deduction-2027-chk-v3-2">
+        <div class="check-box"></div>
+        <div class="check-text"><strong>② 2026.12.31까지 사용분은 40% 그대로 — 2027년 1~2월 연말정산</strong>
+          <span>기준은 쓴 날 · 2027년 사용분부터 신용 15% · 체크·직불·선불·현금영수증 30% → 2028년 초 연말정산 반영</span></div>
+      </div>
+      <div class="check-item" onclick="toggleCheck(this)" data-key="transit-deduction-2027-chk-v3-3">
+        <div class="check-box"></div>
+        <div class="check-text"><strong>③ 연 120만 원이면 48만 원 → 18만 원(신용) · 36만 원(체크 등)</strong>
+          <span>15% 구간 절세액 7만 9,200원 → 2만 9,700원 · 5만 9,400원 / 24% 구간 12만 6,720원 → 4만 7,520원 · 9만 5,040원</span></div>
+      </div>
+      <div class="check-item" onclick="toggleCheck(this)" data-key="transit-deduction-2027-chk-v3-4">
+        <div class="check-box"></div>
+        <div class="check-text"><strong>④ 모바일티머니·삼성월렛·이즐은 앱에 ‘소득공제 등록’ 필수</strong>
+          <span>등록하면 직불 30% · 선불·후불청구형 모두 신용카드 사용분 제외 · 미등록 0원 · 등록일 이후 사용분만 · 실제 사용액 기준</span></div>
+      </div>
+      <div class="check-item" onclick="toggleCheck(this)" data-key="transit-deduction-2027-chk-v3-5">
+        <div class="check-box"></div>
+        <div class="check-text"><strong>⑤ 추가공제 한도 300→200만 · 200→100만 원, 대중교통 추가공제 제외</strong>
+          <span>전통시장 40%·기본한도 유지 · 문화체육 30% 총급여 제한 폐지 · 적용기한 2028.12.31 유지</span></div>
+      </div>
+      <div class="check-item" onclick="toggleCheck(this)" data-key="transit-deduction-2027-chk-v3-6">
+        <div class="check-box"></div>
+        <div class="check-text"><strong>⑥ 모두의카드 2027 예산 8,720억 원 확정 — 환급률은 공고 전</strong>
+          <span>지방권 혜택 강화·청소년 유형 신설 방향 · 2027년 환급률·기준금액·반값 시행 여부는 [공고 전]</span></div>
+      </div>
+    </div>
+
+    <!-- 공식 사이트·문의처 -->
+    <div class="section" id="official-contact">
+      <h2 class="sec-title"><span class="badge">☎</span> 공식 사이트·문의처</h2>
+      <p class="sec-sub">연말정산·소득공제 문의는 국세상담센터 126, 교통카드 등록은 티머니 1644-0088·이즐 1644-0006, 모두의카드는 031-427-4415에서 확인하세요.</p>
+      <h3 class="sub-h">공식 사이트</h3>
+      <div class="site-grid">
+        <a class="site-btn" href="https://www.hometax.go.kr" target="_blank" rel="noopener">
+          <span class="site-ico">🏛️</span>
+          <span class="site-name">국세청 홈택스</span>
+          <span class="site-host">hometax.<wbr/>go.<wbr/>kr</span>
+        </a>
+        <a class="site-btn" href="https://www.law.go.kr/LSW/lsRvsDocListP.do?lsId=001584" target="_blank" rel="noopener">
+          <span class="site-ico">⚖️</span>
+          <span class="site-name">조세특례제한법<br/>개정문·부칙</span>
+          <span class="site-host">law.<wbr/>go.<wbr/>kr</span>
+        </a>
+        <a class="site-btn" href="https://www.korea.kr/news/policyFocusView.do?newsId=148977916&amp;pkgId=49500845" target="_blank" rel="noopener">
+          <span class="site-ico">📋</span>
+          <span class="site-name">정책브리핑<br/>2027 교통비 예산</span>
+          <span class="site-host">korea.<wbr/>kr</span>
+        </a>
+        <a class="site-btn" href="https://www.cashbee.co.kr/cb/register/nmbrIndctReg.do" target="_blank" rel="noopener">
+          <span class="site-ico">💳</span>
+          <span class="site-name">이즐(캐시비)<br/>소득공제 신청</span>
+          <span class="site-host">cashbee.<wbr/>co.<wbr/>kr</span>
+        </a>
+      </div>
+      <h3 class="sub-h">전화 문의처</h3>
+      <div class="tel-grid">
+        <a class="tel-card" href="tel:126">
+          <span class="tel-org">국세상담센터<br/>연말정산·소득공제</span>
+          <span class="tel-num">126</span>
+        </a>
+        <a class="tel-card" href="tel:1644-0088">
+          <span class="tel-org">티머니 고객센터<br/>모바일·선불 등록</span>
+          <span class="tel-num">1644-0088</span>
+        </a>
+        <a class="tel-card" href="tel:1644-0006">
+          <span class="tel-org">이즐 고객센터<br/>이즐·캐시비</span>
+          <span class="tel-num">1644-0006</span>
+        </a>
+        <a class="tel-card" href="tel:031-427-4415">
+          <span class="tel-org">모두의카드 고객센터<br/>가입·환급</span>
+          <span class="tel-num">031-427-4415</span>
+        </a>
+      </div>
+      <ul class="bullets">
+        <li><strong>국세상담센터 126</strong> — 연말정산·소득공제 일반 문의. <strong>국세청 홈택스 hometax.go.kr</strong> — 연말정산 간소화 자료 조회</li>
+        <li><strong>티머니 고객센터 1644-0088</strong> — 모바일티머니·실물 선불 티머니 소득공제 등록. <strong>이즐 고객센터 1644-0006</strong> — 이즐(캐시비) 소득공제 등록</li>
+        <li><strong>모두의카드 고객센터 031-427-4415</strong> — 가입·환급·카드 등록. 한국교통안전공단(모두의카드 정책) 054-459-7441 · 7442 · 7446</li>
+        <li><strong>삼성월렛 교통카드 안내</strong> — 삼성전자 서비스(samsungsvc.co.kr) · <strong>모바일티머니·KB Pay 모바일이즐 안내</strong> — KB국민카드(card.kbcard.com)</li>
+        <li><strong>모두의카드 2027년 환급률·기준금액</strong> — 아직 공고되지 않았습니다 <span class="tag-unknown">[공고 전]</span></li>
+      </ul>
+      <p class="tbl-note">☎ 국세상담센터 126 ☎ 티머니 고객센터 1644-0088 ☎ 이즐 고객센터 1644-0006 ☎ 모두의카드 고객센터 031-427-4415</p>
+    </div>
+
+    <div class="social-row">
+      <a class="social-btn" href="https://www.instagram.com/honey.tipbox/" target="_blank" rel="noopener">📸 인스타<em>@honey.<wbr/>tipbox</em></a>
+      <a class="social-btn" href="https://www.threads.com/@honey.tipbox" target="_blank" rel="noopener">🧵 스레드<em>@honey.<wbr/>tipbox</em></a>
+      <a class="social-btn" href="https://www.youtube.com/@honey.tipbox" target="_blank" rel="noopener">▶️ 유튜브<em>꿀팁왔숑</em></a>
+    </div>
+
+    <a class="cta-sub" href="https://honeytipbox.github.io/">🏠 꿀팁저장소 가이드 모음으로 돌아가기</a>
+
+    <p class="footnote">
+      2026년 12월 24일 기준 · 조세특례제한법 [시행 2027. 1. 1.] [법률 제22152호, 2026. 12. 22., 일부개정] 개정문·부칙, 국가법령정보센터, 국세청, 정책브리핑, 국토교통부 보도참고자료, KB국민카드·티머니·이즐·삼성전자 서비스 공식 안내에서 확인했습니다. <b>[공고 전]</b> 항목(2027년 모두의카드 환급률·기준금액·반값 시행 여부 등)과 <b>[확인 불가]</b> 항목은 공식 자료로 확인되지 않아 단정하지 않았습니다. 세금 차이와 48만/18만/36만 원은 명시한 가정에 따른 계산치입니다. 이 페이지는 정보 안내이며 정부·국세청·카드사 공식 페이지가 아닙니다.
+    </p>
+  </div>
+
+  <script>
+    (function () {
+      // 체크리스트: 이 기기 브라우저에만 저장
+      var items = document.querySelectorAll('.check-item');
+      items.forEach(function (el) {
+        var key = el.getAttribute('data-key');
+        var saved = null;
+        try { saved = localStorage.getItem(key); } catch (e) {}
+        if (saved === '1') {
+          el.classList.add('done');
+          el.querySelector('.check-box').textContent = '✓';
+        }
+      });
+      window.toggleCheck = function (el) {
+        el.classList.toggle('done');
+        var done = el.classList.contains('done');
+        el.querySelector('.check-box').textContent = done ? '✓' : '';
+        try { localStorage.setItem(el.getAttribute('data-key'), done ? '1' : '0'); } catch (e) {}
+      };
+    })();
+  
+  </script>
+  <!-- [v3 공통] 표 돋보기(확대) 모달 — 모바일(≤767px) 전용. 24개 가이드 공통 블록 -->
+  <script>
+    (function () {
+      function initTipTableZoom() {
+        var view = document.querySelector('.wrap');
+        if (!view) return;
+        var tables = view.querySelectorAll('table');
+        if (!tables.length) return;
+
+        var mq = window.matchMedia ? window.matchMedia('(max-width: 767px)') : null;
+        function isMobile() {
+          return mq ? mq.matches : window.innerWidth <= 767;
+        }
+
+        function decorateTables() {
+          var mobile = isMobile();
+          for (var i = 0; i < tables.length; i++) {
+            var tb = tables[i];
+            var prev = tb.previousElementSibling;
+            var hasHint = !!(prev && prev.className === 'tip-table-hint');
+            if (mobile) {
+              if (!tb.hasAttribute('tabindex')) tb.setAttribute('tabindex', '0');
+              tb.setAttribute('role', 'button');
+              tb.setAttribute('aria-label', '표 확대해서 보기');
+              if (!tb.getAttribute('title')) tb.setAttribute('title', '표를 누르면 크게 볼 수 있어요');
+              if (!hasHint) {
+                var hint = document.createElement('div');
+                hint.className = 'tip-table-hint';
+                hint.textContent = '🔍 표를 누르면 크게 볼 수 있어요';
+                tb.parentNode.insertBefore(hint, tb);
+              }
+            } else {
+              tb.removeAttribute('tabindex');
+              tb.removeAttribute('role');
+              tb.removeAttribute('aria-label');
+              if (tb.getAttribute('title') === '표를 누르면 크게 볼 수 있어요') tb.removeAttribute('title');
+              if (hasHint) prev.parentNode.removeChild(prev);
+            }
+          }
+        }
+
+        decorateTables();
+
+        var modal = document.getElementById('tipTableModal');
+        if (!modal) {
+          modal = document.createElement('div');
+          modal.id = 'tipTableModal';
+          modal.className = 'tip-table-modal';
+          modal.setAttribute('role', 'dialog');
+          modal.setAttribute('aria-modal', 'true');
+          modal.setAttribute('aria-labelledby', 'tipTableModalTitle');
+          modal.hidden = true;
+          modal.innerHTML =
+            '<div class="tip-table-modal-card" role="document">' +
+              '<div class="tip-table-modal-head">' +
+                '<strong class="tip-table-modal-title" id="tipTableModalTitle">🔍 표 확대 보기</strong>' +
+                '<div class="tip-table-modal-tools">' +
+                  '<button type="button" class="tip-table-modal-zoom" data-tip-zoom="-1" aria-label="글자 작게">A−</button>' +
+                  '<button type="button" class="tip-table-modal-zoom" data-tip-zoom="1" aria-label="글자 크게">A+</button>' +
+                  '<button type="button" class="tip-table-modal-close" aria-label="확대 보기 닫기">✕ 닫기</button>' +
+                '</div>' +
+              '</div>' +
+              '<div class="tip-table-modal-body" tabindex="0"></div>' +
+            '</div>';
+          document.body.appendChild(modal);
+        }
+
+        var body = modal.querySelector('.tip-table-modal-body');
+        var closeBtn = modal.querySelector('.tip-table-modal-close');
+        var zoomSteps = [1, 1.25, 1.5, 1.8];
+        var zoomIndex = 0;
+        var lastFocus = null;
+
+        function applyZoom() {
+          body.style.setProperty('--tip-zoom', String(zoomSteps[zoomIndex]));
+          var btns = modal.querySelectorAll('.tip-table-modal-zoom');
+          for (var i = 0; i < btns.length; i++) {
+            var dir = parseInt(btns[i].getAttribute('data-tip-zoom'), 10);
+            btns[i].disabled = (dir < 0 && zoomIndex === 0) || (dir > 0 && zoomIndex === zoomSteps.length - 1);
+          }
+        }
+
+        function openModal(srcTable) {
+          if (!isMobile()) return;
+          body.innerHTML = '';
+          body.scrollTop = 0;
+          body.scrollLeft = 0;
+          var clone = srcTable.cloneNode(true);
+          clone.removeAttribute('id');
+          clone.removeAttribute('title');
+          clone.removeAttribute('tabindex');
+          clone.removeAttribute('role');
+          clone.removeAttribute('aria-label');
+          if (clone.classList) clone.classList.remove('stack', 'oneline'); /* 모달 안에서는 카드형이 아닌 원본 표 그대로 */
+          body.appendChild(clone);
+          zoomIndex = 0;
+          applyZoom();
+          lastFocus = document.activeElement;
+          modal.hidden = false;
+          document.body.classList.add('tip-table-modal-open');
+          closeBtn.focus();
+        }
+
+        function closeModal() {
+          if (modal.hidden) return;
+          modal.hidden = true;
+          document.body.classList.remove('tip-table-modal-open');
+          body.innerHTML = '';
+          if (lastFocus && lastFocus.focus) lastFocus.focus();
+        }
+
+        view.addEventListener('click', function (e) {
+          if (!isMobile()) return;
+          var t = e.target;
+          if (e.target && e.target.closest && e.target.closest('a, button, input, select, textarea')) return;
+          while (t && t !== view && t.tagName !== 'TABLE') t = t.parentNode;
+          if (!t || t.tagName !== 'TABLE') return;
+          if (window.getSelection && String(window.getSelection()).length > 0) return;
+          e.preventDefault();
+          openModal(t);
+        });
+
+        view.addEventListener('keydown', function (e) {
+          if (!isMobile()) return;
+          if (e.key !== 'Enter' && e.key !== ' ') return;
+          if (e.target && e.target.tagName === 'TABLE') {
+            e.preventDefault();
+            openModal(e.target);
+          }
+        });
+
+        modal.addEventListener('click', function (e) {
+          if (e.target === modal) { closeModal(); return; }
+          var zb = e.target.closest ? e.target.closest('[data-tip-zoom]') : null;
+          if (zb) {
+            var dir = parseInt(zb.getAttribute('data-tip-zoom'), 10);
+            zoomIndex = Math.max(0, Math.min(zoomSteps.length - 1, zoomIndex + dir));
+            applyZoom();
+            return;
+          }
+          if (e.target.closest && e.target.closest('.tip-table-modal-close')) closeModal();
+        });
+
+        document.addEventListener('keydown', function (e) {
+          if (e.key === 'Escape' && !modal.hidden) {
+            e.preventDefault();
+            closeModal();
+          }
+        });
+
+        function onViewportChange() {
+          if (!isMobile()) closeModal();
+          decorateTables();
+        }
+
+        if (mq) {
+          if (mq.addEventListener) mq.addEventListener('change', onViewportChange);
+          else if (mq.addListener) mq.addListener(onViewportChange);
+        } else {
+          window.addEventListener('resize', onViewportChange);
+        }
+      }
+
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', initTipTableZoom);
+      } else {
+        initTipTableZoom();
+      }
+    })();
+  
+  </script>
+  <script src="/font-ctrl.js"></script>
+</body>
+</html>
