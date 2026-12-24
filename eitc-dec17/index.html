@@ -373,43 +373,16 @@
       }
     }
 
-    /* ── 모바일(≤480px): 설명이 긴 표는 제목 위·내용 아래 카드형 행으로 쌓는다 ── */
+    /* ── 모바일(≤480px): 처음부터 깔끔한 격자 표로 표시 (누르면 확대 모달) ── */
     @media (max-width: 480px) {
-      table.tbl.stack, table.tbl.stack tbody, table.tbl.stack tr, table.tbl.stack td { display: block; width: 100%; }
-      table.tbl.stack thead { display: none; }
-      table.tbl.stack { border-collapse: separate; font-size: 20px; }
-      table.tbl.stack tr {
-        background: var(--card-soft); border: 1px solid var(--border); border-radius: 13px;
-        padding: 13px 15px 14px; margin-bottom: 10px;
+      table.tbl.stack { border-collapse: collapse; font-size: 14.5px; border: 1px solid rgba(148, 163, 184, 0.35); border-radius: 10px; overflow: hidden; table-layout: auto; }
+      table.tbl.stack th, table.tbl.stack td {
+        padding: 9px 5px; border: 1px solid rgba(148, 163, 184, 0.25); font-size: 14.5px; line-height: 1.4; word-break: keep-all;
       }
-      table.tbl.stack tr:last-child { margin-bottom: 0; }
-      table.tbl.stack td { border: 0; padding: 0; min-width: 0; font-size: 20px; text-align: left; }
-      table.tbl.stack td.num { text-align: left; }
-      table.tbl.stack td:first-child { font-size: 20px; font-weight: 800; line-height: 1.42; margin-bottom: 3px; padding-left: 0; }
-      table.tbl.stack td:first-child b { color: var(--accent); }
-      table.tbl.stack td:last-child { color: var(--muted); }
-      table.tbl.stack td b { color: #fff; }
-      table.tbl.stack td .gold { color: var(--accent); }
-      table.tbl.stack td .cy { color: var(--blue); }
-      table.tbl.stack td .live { color: #86efac; }
-      table.tbl.stack td .kill { color: #fecdd3; }
-
-      /* 짧은 2열 표(.stack.oneline): 카드 안에서 '항목 — 값'을 한 줄에 이어 붙인다.
-         긴 설명·복수 열 비교표·전화 문의처 6행 표는 기존 stack 카드형 그대로 둔다. */
-      table.tbl.stack.oneline tr { display: block; }
-      table.tbl.stack.oneline td { display: inline; width: auto; margin-bottom: 0; }
-      table.tbl.stack.oneline td:first-child { margin-bottom: 0; }
-      table.tbl.stack.oneline td:last-child::before {
-        content: " —\00a0"; color: #94a3b8; font-weight: 500;
-        /* 앞 공백에서만 줄바꿈 — 줄 끝에 '—'가 홀로 남지 않고 값과 붙어 다음 줄로 간다 */
-      }
-      table.tbl.stack.oneline td br { display: none; }
-      table.tbl.stack.oneline td:last-child b { white-space: nowrap; } /* 값("다음 영업일 입금" 등)은 중간에서 쪼개지지 않게 */
-      table.tbl.stack.oneline td small { display: block; margin-top: 2px; }
-      /* 크게(lg=1.30)에서도 '항목 — 값'이 한 줄에 들어오도록 좁은 폭만큼 글자를 완만하게 줄이고 좌우 여백을 줄인다 */
-      html[data-htb-font="lg"] .wrap table.tbl.stack.oneline tr { padding-left: 11px; padding-right: 11px; }
-      html[data-htb-font="lg"] .wrap table.tbl.stack.oneline td { font-size: 17px; }
-      html[data-htb-font="lg"] .wrap table.tbl.stack.oneline td small { font-size: 15.5px; }
+      table.tbl.stack th { font-size: 13.5px; font-weight: 800; color: #f8fafc; background: rgba(30, 41, 59, 0.9); }
+      table.tbl.stack td:first-child, table.tbl.stack th:first-child { padding-left: 6px; padding-right: 5px; }
+      table.tbl.stack td.num, table.tbl.stack th.num { white-space: nowrap; font-size: 13.5px; }
+      table.tbl.stack small { font-size: 12px; }
     }
 
     /* font-ctrl 확대(lg)에서 nowrap 해제 · 리드 2줄 유지 보정 */
