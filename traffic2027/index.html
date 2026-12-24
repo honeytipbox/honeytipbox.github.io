@@ -379,16 +379,22 @@
       }
     }
 
-    /* ── 모바일(≤480px): 처음부터 깔끔한 격자 표로 표시 (누르면 확대 모달) ── */
+    /* ── 모바일(≤480px): 처음부터 깔끔한 격자 표로 표시 (한 화면 100% 폭 · 누르면 확대 모달) ── */
     @media (max-width: 480px) {
-      table.tbl.stack { border-collapse: collapse; font-size: 14.5px; border: 1px solid rgba(148, 163, 184, 0.35); border-radius: 10px; overflow: hidden; table-layout: auto; }
-      table.tbl.stack th, table.tbl.stack td {
-        padding: 9px 5px; border: 1px solid rgba(148, 163, 184, 0.25); font-size: 14.5px; line-height: 1.4; word-break: keep-all;
+      .tbl-wrap { overflow-x: hidden; margin: 0 0 var(--gap-box); }
+      table.tbl.stack {
+        width: 100%; table-layout: fixed; border-collapse: collapse;
+        font-size: 12.5px; border: 1px solid rgba(148, 163, 184, 0.35); border-radius: 10px; overflow: hidden;
       }
-      table.tbl.stack th { font-size: 13.5px; font-weight: 800; color: #f8fafc; background: rgba(30, 41, 59, 0.9); }
-      table.tbl.stack td:first-child, table.tbl.stack th:first-child { padding-left: 6px; padding-right: 5px; }
-      table.tbl.stack td.num, table.tbl.stack th.num { white-space: nowrap; font-size: 13.5px; }
-      table.tbl.stack small { font-size: 12px; }
+      table.tbl.stack th, table.tbl.stack td {
+        padding: 7px 4px; border: 1px solid rgba(148, 163, 184, 0.25);
+        font-size: 12.5px; line-height: 1.38; white-space: normal !important;
+        word-break: break-word; overflow-wrap: anywhere; vertical-align: top;
+      }
+      table.tbl.stack th { font-size: 11.5px; font-weight: 800; color: #f8fafc; background: rgba(30, 41, 59, 0.9); }
+      table.tbl.stack td:first-child, table.tbl.stack th:first-child { padding-left: 5px; padding-right: 4px; }
+      table.tbl.stack td.num, table.tbl.stack th.num, table.tbl.stack .nw { white-space: normal !important; font-size: 12px; }
+      table.tbl.stack small { font-size: 10.5px; line-height: 1.3; }
     }
 
     /* font-ctrl 확대(lg)에서 nowrap 해제 · 리드 2줄 유지 보정 */
