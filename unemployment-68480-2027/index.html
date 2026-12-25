@@ -1,0 +1,1153 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>2027년 실업급여 하한액 68,480원 — 12/31 퇴사 vs 1/1 이후 퇴사, 이직일 기준 총정리 | 꿀팁저장소</title>
+  <meta name="description" content="2026.12.25 기준. 2027년 최저임금 10,700원(고시 제2026-60호)으로 2027년 이직자 실업급여 하한액은 하루 68,480원(8시간·계산값), 2026년 이직자는 66,048원. 기준은 신청일·상실일이 아닌 이직일입니다. 하루 차이 2,432원, 120일 291,840원, 270일 656,640원. 6시간 51,360원·4시간 34,240원. 고임금 상한 적용자는 하루 +380원(270일 102,600원). 상한 70,568원·주 6일·보험료율 2.0%는 미확정. 부정수급은 반환·추가징수·형사처벌, 합법 대안은 실제 근로관계 유지." />
+  <link rel="canonical" href="https://honeytipbox.github.io/unemployment-68480-2027/" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="꿀팁저장소" />
+  <meta property="og:title" content="2027년 실업급여 하한액 68,480원 — 12/31 vs 1/1 퇴사" />
+  <meta property="og:description" content="2027년 최저임금 10,700원 × 8시간 × 80% = 68,480원(계산값) · 기준은 신청일이 아니라 이직일 · 12/31 퇴사는 상실일이 1/1이어도 66,048원 · 하루 차이 2,432원 · 최대 270일 656,640원." />
+  <meta property="og:url" content="https://honeytipbox.github.io/unemployment-68480-2027/" />
+  <meta property="og:image" content="https://honeytipbox.github.io/og/og-unemployment-68480-2027.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="2027년 실업급여 하한액 68,480원 가이드 카드" />
+  <meta property="og:locale" content="ko_KR" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="2027년 실업급여 하한액 68,480원 — 12/31 vs 1/1 퇴사" />
+  <meta name="twitter:description" content="2027년 최저임금 10,700원 × 8시간 × 80% = 68,480원(계산값) · 기준은 신청일이 아니라 이직일 · 12/31 퇴사는 상실일이 1/1이어도 66,048원 · 하루 차이 2,432원 · 최대 270일 656,640원." />
+  <meta name="twitter:image" content="https://honeytipbox.github.io/og/og-unemployment-68480-2027.png" />
+  
+  <style>
+    /* ════════════════════════════════════════════════════════════════
+       꿀팁저장소 웹가이드 v3 "다이어트" 공통 모듈
+       — hidden-money 시범 적용. 24개 가이드 일괄 적용용으로 모듈화.
+       ▶ 가이드별 교체 항목: :root 색상 토큰(강조색 등)과 본문 콘텐츠뿐.
+       ▶ 목차
+         1) 디자인 토큰 (색 · 타입 · 간격)
+         2) 공통 줄맞춤 (왼쪽 정렬 · word-break:keep-all · 1.65 · pretty/balance)
+         3) 간격 규칙 (섹션 18px · 제목-본문 · 박스)
+         4) 표 규칙 (숫자·금액 열 오른쪽 정렬 = .num)
+         5) 버튼 모듈 (공식 사이트 2×2 그리드 · 전화 카드 2열)
+         6) 본문 컴포넌트 (섹션·박스·스텝·KPI·요약·체크리스트)
+         7) 반응형 (≤400px / ≤480px 표 스택) · font-ctrl 확대 보정
+         8) 표 돋보기(확대) 모달 — 모바일(≤767px) 전용 · 24개 가이드 공통
+       ════════════════════════════════════════════════════════════════ */
+    :root {
+      /* ── 1) 색상 토큰 ── */
+      --bg: #0f172a;
+      --card: #1e293b;
+      --card-soft: #26334a;
+      --border: #3b4a63;
+      --text: #f8fafc;
+      --muted: #d5dde7;
+      --accent: #facc15;
+      --green: #22c55e;
+      --blue: #38bdf8;
+      --mint: #72f5b8;
+      --red: #fb7185;
+
+      /* ── 1) [v3 공통] 타입 토큰 ── */
+      --fs-body: 21px;        /* 본문 기본 (≤400px: 20px) */
+      --lh-body: 1.65;        /* 본문 행간 — 전 가이드 공통 */
+      --lh-title: 1.38;       /* 제목 행간 */
+      --lh-tight: 1.45;       /* 카드·목록 행간 */
+
+      /* ── 1) [v3 공통] 간격 토큰 ── */
+      --gap-section: 18px;    /* 섹션 사이 간격 (고정) */
+      --gap-title: 12px;      /* 섹션 제목 → 바로 아래 본문 */
+      --gap-sub-top: 22px;    /* 소제목(h3) 위 간격 */
+      --gap-sub-bottom: 10px; /* 소제목(h3) 아래 간격 */
+      --gap-box: 14px;        /* 문단·표·박스 사이 간격 */
+      --gap-item: 10px;       /* 카드·행 목록 사이 간격 */
+      --pad-section: 22px 19px;
+      --radius: 18px;
+      --radius-sm: 13px;
+      --radius-xs: 9px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { -webkit-text-size-adjust: 100%; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", "Noto Sans KR", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      font-size: var(--fs-body);
+      line-height: var(--lh-body);
+      padding: 26px 16px 60px;
+      -webkit-font-smoothing: antialiased;
+      word-break: keep-all;
+      overflow-wrap: break-word;
+    }
+    .wrap { max-width: 560px; margin: 0 auto; text-align: left; }
+
+    /* ── 2) [v3 공통] 줄맞춤 규칙 ────────────────────────────────────
+       모든 본문 왼쪽 정렬 · 어절 단위 줄바꿈(keep-all) · 행간 1.65
+       문단은 text-wrap:pretty, 제목은 text-wrap:balance */
+    .wrap p, .wrap li, .wrap td, .wrap th, .wrap .sum-meta, .wrap .cap,
+    .wrap .check-text strong, .wrap .check-text span, .wrap .tel-org,
+    .wrap .site-name, .wrap .site-host {
+      word-break: keep-all;
+      line-height: var(--lh-body);
+      text-wrap: pretty;
+    }
+    .wrap h1, .wrap h2, .wrap h3, .wrap .sec-title, .wrap .sub-h {
+      text-wrap: balance;
+    }
+
+    /* 상단 링크 */
+    .hub-top {
+      display: flex; width: fit-content; align-items: center; gap: 6px;
+      background: var(--card-soft); border: 1px solid var(--border);
+      color: var(--muted); font-size: 18px; font-weight: 800; text-decoration: none;
+      padding: 10px 16px; border-radius: 999px; margin-bottom: 16px;
+    }
+    .hub-top:active { background: #33425c; }
+    h1 { font-size: clamp(32px, 8.8vw, 40px); font-weight: 800; line-height: 1.34; letter-spacing: -0.02em; margin-bottom: 14px; }
+    h1 span { color: var(--accent); }
+    .lead { font-size: 21px; color: var(--muted); margin-bottom: 18px; }
+    .lead strong { color: #fff; }
+
+    .dday-pill {
+      display: inline-flex; align-items: center; gap: 9px;
+      background: rgba(250, 204, 21, 0.13); border: 1px solid rgba(250, 204, 21, 0.5);
+      color: #fef9c3; font-size: 19px; font-weight: 800; line-height: 1.4;
+      padding: 10px 17px; border-radius: 999px; margin-bottom: 18px;
+    }
+    .dday-pill .dot {
+      width: 9px; height: 9px; border-radius: 50%;
+      background: var(--accent); box-shadow: 0 0 0 4px rgba(250, 204, 21, 0.2); flex-shrink: 0;
+    }
+
+    /* 30초 요약 (hero-stat) */
+    .hero-stat {
+      background: linear-gradient(135deg, #1e293b 0%, #3b2a0e 100%);
+      border: 2px solid var(--accent); border-radius: var(--radius);
+      padding: 20px 18px; margin-bottom: var(--gap-section);
+    }
+    .hero-stat .label { font-size: 19px; color: var(--accent); font-weight: 900; margin-bottom: 10px; letter-spacing: 0.01em; }
+    .sum-list { display: flex; flex-direction: column; gap: var(--gap-item); }
+
+    /* ── 3) [v3 공통] 간격 규칙 ──────────────────────────────────── */
+    .section {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: var(--pad-section);
+      margin-bottom: var(--gap-section);
+    }
+    h2.sec-title {
+      font-size: 25px; font-weight: 800; line-height: var(--lh-title);
+      margin: 0 0 var(--gap-title); display: flex; align-items: flex-start; gap: 10px;
+    }
+    h2.sec-title + p.sec-sub { margin-top: 0; }
+    .sec-title .badge {
+      display: inline-flex; align-items: center; justify-content: center; min-width: 35px; height: 35px;
+      border-radius: var(--radius-xs); background: var(--accent); color: #0f172a; font-size: 19px; font-weight: 900; flex-shrink: 0; margin-top: 3px;
+    }
+    .sec-sub { font-size: 20px; color: var(--muted); margin: 0 0 var(--gap-box); }
+    .sec-sub strong { color: #fff; }
+    p { font-size: inherit; }
+
+    h3.sub-h {
+      font-size: 22px; font-weight: 800; color: #fff;
+      margin: var(--gap-sub-top) 0 var(--gap-sub-bottom);
+      line-height: var(--lh-title); display: flex; align-items: flex-start; gap: 9px;
+    }
+    .sub-h::before { content: ""; width: 5px; height: 21px; border-radius: 2px; background: var(--accent); flex-shrink: 0; margin-top: 8px; }
+
+    /* ── 6) 본문 컴포넌트 ── */
+    .sum-item {
+      background: var(--card-soft); border: 1px solid var(--border);
+      border-radius: var(--radius-sm); padding: 14px 14px;
+      display: flex; align-items: flex-start; gap: 10px;
+    }
+    .sum-num {
+      font-size: 19px; font-weight: 900; color: #0f172a; background: var(--accent);
+      border-radius: 7px; padding: 2px 9px; flex-shrink: 0; margin-top: 2px; line-height: 1.4;
+    }
+    .sum-body { min-width: 0; }
+    .sum-name { font-size: 21px; font-weight: 800; color: #fff; line-height: var(--lh-tight); margin-bottom: 3px; }
+    .sum-money { font-size: 24px; font-weight: 900; color: var(--accent); line-height: 1.35; }
+    .sum-meta { font-size: 19px; color: var(--muted); }
+    .sum-meta b { color: #fff; }
+
+    ul.bullets { list-style: none; display: flex; flex-direction: column; gap: 9px; }
+    ul.bullets li { font-size: 20px; padding-left: 20px; position: relative; }
+    ul.bullets li::before { content: "•"; color: var(--accent); font-weight: 900; position: absolute; left: 0; top: 0; }
+    ul.bullets strong { color: #fff; }
+
+    ol.steps { list-style: none; counter-reset: st; display: flex; flex-direction: column; gap: 9px; margin-bottom: var(--gap-box); }
+    ol.steps li { counter-increment: st; position: relative; padding-left: 43px; font-size: 20px; }
+    ol.steps li::before {
+      content: counter(st); position: absolute; left: 0; top: 2px;
+      width: 30px; height: 30px; border-radius: 8px;
+      background: rgba(250, 204, 21, 0.16); border: 1px solid rgba(250, 204, 21, 0.5);
+      color: var(--accent); font-size: 17px; font-weight: 900;
+      display: flex; align-items: center; justify-content: center;
+      line-height: 1;
+    }
+    ol.steps li strong { color: #fff; }
+
+    .kpi { background: var(--card-soft); border: 1px solid var(--border); border-radius: 14px; padding: 16px 15px; margin-bottom: var(--gap-box); }
+    .kpi .num { font-size: 31px; font-weight: 900; color: var(--accent); line-height: 1.3; letter-spacing: -0.02em; margin-bottom: 8px; text-wrap: balance; }
+    .kpi .num small { display: block; font-size: 21px; font-weight: 800; color: var(--text); margin: 4px 0 0 0; letter-spacing: 0; line-height: 1.4; }
+    .kpi .cap { font-size: 20px; color: var(--muted); font-weight: 600; }
+    .kpi .cap strong { color: #fff; }
+
+    /* ── 4) [v3 공통] 표 규칙 ───────────────────────────────────────
+       · 표 숫자·금액·시간 열은 th.num / td.num 으로 오른쪽 정렬(모바일 스택 시 왼쪽)
+       · 모바일(≤480px)에서는 .stack 표가 제목 위·내용 아래 카드형 행으로 쌓임 */
+    .tbl-wrap { overflow-x: auto; margin: 0 -4px var(--gap-box); }
+    table.tbl { width: 100%; border-collapse: collapse; font-size: 19px; }
+    table.tbl th, table.tbl td { padding: 12px 7px; border-bottom: 1px solid var(--border); text-align: left; vertical-align: top; }
+    table.tbl th { font-size: 18.5px; font-weight: 800; color: var(--muted); background: var(--card-soft); }
+    table.tbl td:first-child, table.tbl th:first-child { padding-left: 9px; padding-right: 4px; }
+    table.tbl th.num, table.tbl td.num { text-align: right; font-variant-numeric: tabular-nums; }
+    table.tbl td b { color: #fff; }
+    table.tbl td .gold { color: var(--accent); font-weight: 800; }
+    table.tbl td .cy { color: var(--blue); font-weight: 800; }
+    table.tbl td .kill { color: #fecdd3; font-weight: 800; }
+    table.tbl td .live { color: #86efac; font-weight: 800; }
+    table.tbl small { font-size: 17px; color: var(--muted); font-weight: 600; line-height: 1.5; display: inline-block; }
+    table.tbl tr:last-child td { border-bottom: none; }
+    .nw { white-space: nowrap; }
+    .tbl-note { font-size: 18px; color: #b9c5d4; margin-top: 10px; }
+
+    .warn-box { margin-top: var(--gap-box); background: rgba(251, 113, 133, 0.12); border: 1px solid rgba(251, 113, 133, 0.5); border-radius: 14px; padding: 16px 16px; font-size: 20px; }
+    .warn-box strong { color: #fecdd3; }
+    .amber-box { margin-top: var(--gap-box); background: rgba(250, 204, 21, 0.1); border: 1px solid rgba(250, 204, 21, 0.55); border-radius: 14px; padding: 16px 16px; font-size: 20px; }
+    .amber-box strong { color: #fef08a; }
+    .ok-box { margin-top: var(--gap-box); background: rgba(56, 189, 248, 0.1); border: 1px solid rgba(56, 189, 248, 0.5); border-radius: 14px; padding: 16px 16px; font-size: 20px; }
+    .ok-box strong { color: #bae6fd; }
+
+    .tag-unknown {
+      display: inline-block; font-size: 17px; font-weight: 800; line-height: 1.4;
+      color: #fde68a; background: rgba(250, 204, 21, 0.14);
+      border: 1px dashed rgba(250, 204, 21, 0.7); border-radius: 7px;
+      padding: 0 8px; white-space: nowrap; vertical-align: baseline;
+      margin-right: 4px;
+    }
+    .tag-confirmed {
+      display: inline-block; font-size: 17px; font-weight: 800; line-height: 1.4;
+      color: #bbf7d0; background: rgba(34, 197, 94, 0.14);
+      border: 1px solid rgba(34, 197, 94, 0.55); border-radius: 7px;
+      padding: 0 8px; white-space: nowrap; vertical-align: baseline;
+      margin-right: 4px;
+    }
+
+    .check-item {
+      display: flex; align-items: flex-start; gap: 14px; padding: 15px; border-radius: var(--radius-sm);
+      background: var(--card-soft); border: 1px solid var(--border); margin-bottom: var(--gap-item); cursor: pointer;
+      transition: all 0.15s ease; -webkit-tap-highlight-color: transparent;
+    }
+    .check-item:last-of-type { margin-bottom: 0; }
+    .check-item.done { border-color: var(--green); background: rgba(34, 197, 94, 0.12); }
+    .check-box {
+      width: 30px; height: 30px; border-radius: 8px; border: 2px solid var(--accent);
+      display: inline-flex; align-items: center; justify-content: center; font-weight: 900;
+      font-size: 18px; color: #0f172a; flex-shrink: 0; margin-top: 3px;
+    }
+    .check-item.done .check-box { background: var(--green); border-color: var(--green); color: #052e16; }
+    .check-text { min-width: 0; }
+    .check-text strong { display: block; font-size: 20px; margin-bottom: 3px; }
+    .check-text span { font-size: 18.5px; color: var(--muted); display: block; }
+    .check-text span b { color: var(--text); }
+
+    .cta-btn {
+      display: block; width: 100%; text-align: center; background: var(--accent); color: #0f172a;
+      font-size: 19px; font-weight: 900; text-decoration: none; padding: 13px 15px; border-radius: 12px; margin-top: 10px;
+    }
+    .cta-sub {
+      display: block; width: 100%; text-align: center; color: var(--text); font-size: 20px; font-weight: 800;
+      text-decoration: none; padding: 16px 18px; border-radius: 15px; margin-top: 10px; border: 1px solid var(--border);
+    }
+    .cta-btn:active { filter: brightness(0.94); }
+    .cta-sub:active { background: #33425c; }
+
+    /* ── 5) [v3 공통] 버튼 모듈 ─────────────────────────────────────
+       5-a) 공식 사이트 버튼 : 2열 그리드(2×2) · 진한 노란(#facc15) 버튼
+       5-b) 전화 문의처      : 2열 카드 (기관명 작게 위 · 번호 크게 아래) · 연노랑 재질(rgba(250,204,21,.12) 배경) 전화 카드
+       → 24개 가이드 공통. 가이드마다 항목만 교체해 그대로 재사용한다. */
+    .site-grid {
+      display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px; margin-bottom: var(--gap-box);
+    }
+    .site-btn {
+      box-sizing: border-box; word-break: keep-all; min-width: 0;
+      display: flex; flex-direction: column; align-items: flex-start; gap: 2px;
+      text-decoration: none; text-align: left;
+      background: var(--accent); color: #0f172a;
+      border: 1px solid var(--accent); border-radius: var(--radius-sm);
+      padding: 12px 13px;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .site-btn .site-ico { font-size: 20px; line-height: 1.25; }
+    .site-btn .site-name { font-size: var(--site-name-size, 19px); font-weight: 900; line-height: var(--lh-tight); }
+    .site-btn .site-host { font-size: var(--site-host-size, 15px); font-weight: 700; line-height: 1.35; color: #3f3206; overflow-wrap: anywhere; }
+    .site-btn:active { filter: brightness(0.94); }
+
+    .tel-grid {
+      display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px; margin-bottom: var(--gap-box);
+    }
+    .tel-card {
+      box-sizing: border-box; word-break: keep-all; min-width: 0;
+      display: flex; flex-direction: column; justify-content: center; gap: 3px;
+      text-decoration: none; text-align: left;
+      background: rgba(250, 204, 21, 0.12); border: 1px solid rgba(250, 204, 21, 0.4);
+      border-radius: var(--radius-sm); padding: 12px 13px;
+      -webkit-tap-highlight-color: transparent;
+      transition: background-color 0.15s ease, border-color 0.15s ease, filter 0.1s ease;
+    }
+    @media (hover: hover) {
+      .tel-card:hover { background: rgba(250,204,21,.18); border-color: rgba(250,204,21,.55); }
+    }
+    .tel-card:active { background: rgba(250,204,21,.24); border-color: var(--accent); }
+    .tel-card:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+    .tel-org { font-size: var(--tel-org-size, 16px); font-weight: 700; color: var(--muted); line-height: 1.35; }
+    .tel-num {
+      font-size: var(--tel-num-size, 22px); font-weight: 900; color: var(--accent);
+      line-height: 1.25; letter-spacing: -0.01em; white-space: nowrap; font-variant-numeric: tabular-nums;
+    }
+
+    /* 버튼 모듈 크기 변수: 기본(390~400px) → font-ctrl 모드별 보정 */
+    .wrap {
+      --site-name-size: 18.5px;
+      --site-host-size: 14.5px;
+      --tel-org-size: 15.5px;
+      --tel-num-size: 21px;
+    }
+    html[data-htb-font="md"] .wrap {
+      --site-name-size: 17.5px;
+      --site-host-size: 14px;
+      --tel-org-size: 15px;
+      --tel-num-size: 19px;
+    }
+    html[data-htb-font="lg"] .wrap {
+      --site-name-size: 15.5px;
+      --site-host-size: 13px;
+      --tel-org-size: 14px;
+      --tel-num-size: 16.5px;
+    }
+    html[data-htb-font="md"] .wrap .site-btn,
+    html[data-htb-font="lg"] .wrap .site-btn,
+    html[data-htb-font="md"] .wrap .tel-card,
+    html[data-htb-font="lg"] .wrap .tel-card { padding: 11px 10px; }
+
+    .social-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 14px; }
+    .social-btn {
+      display: block; text-align: center; padding: 13px 4px; border-radius: 13px; background: var(--card);
+      border: 1px solid var(--border); color: var(--text); font-size: 17px; font-weight: 800; text-decoration: none; line-height: 1.35;
+      min-width: 0;
+    }
+    .social-btn em { display: block; font-style: normal; font-size: 17px; letter-spacing: -0.01em; color: #b9c5d4; font-weight: 500; margin-top: 3px; overflow-wrap: normal; }
+    .footnote { margin-top: 24px; font-size: 17.5px; color: #b9c5d4; }
+
+    /* ── 7) 반응형 ── */
+    @media (max-width: 400px) {
+      body { padding: 22px 13px 52px; font-size: 20px; }
+      .lead { font-size: 20px; }
+      .hero-stat { padding: 18px 15px; }
+      .kpi { padding: 15px 14px; }
+      .kpi .num { font-size: 29px; }
+      .section { padding: 20px 15px; }
+      h2.sec-title { font-size: 24px; }
+      h3.sub-h { font-size: 21px; }
+      .sum-name { font-size: 20px; }
+      .sum-meta { font-size: 18.5px; }
+      table.tbl { font-size: 18.5px; }
+      table.tbl th { font-size: 18px; }
+      .wrap {
+        --site-name-size: 18px;
+        --site-host-size: 14px;
+        --tel-org-size: 15px;
+        --tel-num-size: 20px;
+      }
+      html[data-htb-font="md"] .wrap {
+        --site-name-size: 17px;
+        --site-host-size: 13.5px;
+        --tel-org-size: 14.5px;
+        --tel-num-size: 18.5px;
+      }
+      html[data-htb-font="lg"] .wrap {
+        --site-name-size: 15.5px;
+        --site-host-size: 13px;
+        --tel-org-size: 13.5px;
+        --tel-num-size: 16.5px;
+      }
+    }
+
+    /* ── 모바일(≤480px): 새 표준 최종본(2026-12-24, 커밋 95aecb6) — 오른쪽 잘림 방지 격자 표 유지 ── */
+    @media (max-width: 480px) {
+      .tbl-wrap { overflow-x: hidden; margin: 0 0 var(--gap-box); }
+      table.tbl.stack {
+        width: 100%; table-layout: auto; border-collapse: collapse;
+        font-size: 12.5px; border: 1px solid rgba(148, 163, 184, 0.35); border-radius: 10px; overflow: hidden;
+      }
+      table.tbl.stack th, table.tbl.stack td {
+        padding: 7px 4px; border: 1px solid rgba(148, 163, 184, 0.25);
+        font-size: 12.5px; line-height: 1.38; white-space: normal !important;
+        word-break: break-word; overflow-wrap: anywhere; vertical-align: top;
+      }
+      table.tbl.stack th { font-size: 11.5px; font-weight: 800; color: #f8fafc; background: rgba(30, 41, 59, 0.9); text-align: center; }
+      table.tbl.stack td:first-child { text-align: center; }
+      table.tbl.stack td:first-child, table.tbl.stack th:first-child { padding-left: 5px; padding-right: 4px; }
+      table.tbl.stack td.num, table.tbl.stack th.num, table.tbl.stack .nw { white-space: normal !important; font-size: 12px; }
+      table.tbl.stack small { font-size: 10.5px; line-height: 1.3; }
+    }
+
+    /* font-ctrl 확대(lg)에서 nowrap 해제 · 리드 2줄 유지 보정 */
+    html[data-htb-font="lg"] .wrap .nw { white-space: normal; }
+    html[data-htb-font="lg"] .wrap .lead { font-size: 19px; }
+
+    /* ── 8) [v3 공통] 표 돋보기(확대) 모달 ─────────────────────────────
+       · 모바일(≤767px): 표 위에 힌트가 보이고, 표를 누르면 원본 표를 모달로 크게 본다.
+       · 클래스: .tip-table-hint / .tip-table-modal / .tip-table-modal-card /
+         -head / -title / -tools / -zoom / -close / -body
+       · 배율: A− / A+ 로 1 → 1.25 → 1.5 → 1.8배 (body 의 --tip-zoom 변수)
+       · 24개 가이드 공통 블록 — 그대로 복사해 쓰고, 색은 :root 토큰을 따른다. */
+    .tip-table-hint { display: none; }
+    @media screen and (max-width: 767px) {
+      .tip-table-hint {
+        display: block; margin: 0 0 8px; padding-left: 2px;
+        color: #cbd5e1; font-size: 16px; font-weight: 700; line-height: 1.4; letter-spacing: -0.01em;
+      }
+      .wrap table.tbl { cursor: zoom-in; }
+      .wrap table.tbl:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+    }
+
+    .tip-table-modal {
+      position: fixed; inset: 0; z-index: 100000;
+      display: flex; align-items: center; justify-content: center;
+      box-sizing: border-box; padding: 12px;
+      background: rgba(2, 6, 23, 0.86);
+      -webkit-backdrop-filter: blur(3px); backdrop-filter: blur(3px);
+      font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", "Noto Sans KR", sans-serif;
+    }
+    .tip-table-modal[hidden] { display: none; }
+    .tip-table-modal *, .tip-table-modal *::before, .tip-table-modal *::after { box-sizing: border-box; }
+    .tip-table-modal-card {
+      display: flex; flex-direction: column; width: 100%; max-width: 920px;
+      max-height: calc(100vh - 24px); max-height: calc(100dvh - 24px);
+      overflow: hidden; background: var(--card);
+      border: 1px solid var(--border); border-radius: 16px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+    }
+    .tip-table-modal-head {
+      display: flex; align-items: center; justify-content: space-between; flex: 0 0 auto; gap: 8px;
+      padding: 10px 12px 10px 14px; background: #0f172a; color: #fff; border-bottom: 1px solid var(--border);
+    }
+    .tip-table-modal-title { font-size: 17px; font-weight: 800; line-height: 1.3; letter-spacing: -0.01em; white-space: nowrap; }
+    .tip-table-modal-tools { display: flex; align-items: center; gap: 6px; }
+    .tip-table-modal-tools button { font-family: inherit; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+    .tip-table-modal-zoom {
+      min-width: 44px; height: 38px; padding: 0 10px;
+      border: 1px solid rgba(255, 255, 255, 0.35); border-radius: 999px;
+      background: rgba(255, 255, 255, 0.08); color: #fff; font-size: 16px; font-weight: 800; line-height: 1;
+    }
+    .tip-table-modal-zoom[disabled] { opacity: 0.35; }
+    .tip-table-modal-close {
+      height: 38px; padding: 0 14px; border: 0; border-radius: 999px;
+      background: var(--accent); color: #111827; font-size: 15px; font-weight: 800; line-height: 1; white-space: nowrap;
+    }
+    .tip-table-modal-body {
+      flex: 1 1 auto; overflow: auto; -webkit-overflow-scrolling: touch; overscroll-behavior: contain;
+      padding: 14px 12px 20px; background: var(--bg);
+    }
+    .tip-table-modal-body table {
+      width: 100%; min-width: 100%; margin: 0 auto; border-collapse: collapse !important; table-layout: auto;
+      background: var(--card);
+    }
+    .tip-table-modal-body table col { width: auto !important; }
+    .tip-table-modal-body table th,
+    .tip-table-modal-body table td {
+      padding: calc(9px * var(--tip-zoom, 1)) 7px !important;
+      border: 1px solid var(--border) !important;
+      font-size: calc(16px * var(--tip-zoom, 1)) !important;
+      line-height: 1.5 !important; letter-spacing: -0.01em;
+      white-space: normal !important; word-break: keep-all; overflow-wrap: break-word;
+      vertical-align: top; text-align: left; background: transparent;
+    }
+    .tip-table-modal-body table th { background: var(--card-soft) !important; color: var(--muted) !important; font-weight: 800 !important; }
+    .tip-table-modal-body table td { color: var(--text) !important; }
+    .tip-table-modal-body table th.num,
+    .tip-table-modal-body table td.num { text-align: right; }
+    .tip-table-modal-body table small { font-size: calc(13px * var(--tip-zoom, 1)); color: var(--muted); font-weight: 600; line-height: 1.45; display: inline-block; }
+    body.tip-table-modal-open { overflow: hidden; }
+
+    @media screen and (max-width: 767px) {
+      .tip-table-modal { padding: 8px; }
+      .tip-table-modal-card { max-height: calc(100vh - 16px); max-height: calc(100dvh - 16px); border-radius: 14px; }
+      .tip-table-modal-head { padding: 9px 10px 9px 12px; }
+      .tip-table-modal-title { font-size: 16px; }
+      .tip-table-modal-body { padding: 12px 8px 18px; }
+    }
+  
+  </style>
+</head>
+
+<body>
+  <div class="wrap">
+    <a class="hub-top" href="https://honeytipbox.github.io/">← 꿀팁저장소 가이드 모음</a>
+
+    <h1>2027년 실업급여<br/><span>하한액 68,480원</span><br/>12/31 vs 1/1 퇴사</h1>
+    <p class="lead">2027년 1월 1일부터 최저임금이 시간급 <strong>10,700원</strong>으로 오르면서, 2027년에 퇴사(이직)한 사람의 실업급여 하한액은 하루 <strong>68,480원</strong>(8시간 기준·계산값)이 됩니다. 기준은 신청일도 자격상실일도 아닌 <strong>이직일</strong>(고용관계가 실제로 끝난 날)입니다.</p>
+    <div class="dday-pill"><span class="dot"></span>2027. 1. 1. 시행 · 최저임금 시간급 10,700원(고시 제2026-60호) · 2026.12.25 기준</div>
+
+    <div class="hero-stat" id="s0">
+      <div class="label">30초 요약</div>
+      <div class="sum-list">
+        <div class="sum-item">
+          <span class="sum-num">①</span>
+          <div class="sum-body">
+            <div class="sum-name">2027년 최저임금 <b>시간급 10,700원</b> 확정 — 하한액 <b>하루 68,480원</b>(8시간·계산값) <span class="tag-confirmed">최저임금 확정</span></div>
+            <div class="sum-meta">고용노동부고시 제2026-60호(2026.8.5) · 2027.1.1~12.31 · 10,320원보다 380원(3.7%) 인상 · 68,480원 = 10,700원 × 8시간 × 80% 계산값 · 2026년 이직자 66,048원은 공식 금액</div>
+          </div>
+        </div>
+        <div class="sum-item">
+          <span class="sum-num">②</span>
+          <div class="sum-body">
+            <div class="sum-name">기준은 <b>이직일</b> — 12/31 퇴사면 상실일이 1/1이어도 <b>66,048원</b></div>
+            <div class="sum-meta">고용보험법 제45조 제4항 “이직일 당시 적용되던 최저임금” · 상실일은 이직일 다음 날(제14조) · 1월에 신청해도 금액은 그대로, 수급기간 12개월만 줄어듦</div>
+          </div>
+        </div>
+        <div class="sum-item">
+          <span class="sum-num">③</span>
+          <div class="sum-body">
+            <div class="sum-name">하한액 차이 — 하루 <b>2,432원</b> · 120일 <b>291,840원</b> · 270일 <b>656,640원</b></div>
+            <div class="sum-meta">8시간 기준 · 6시간 51,360원 · 4시간 34,240원(계산값) · 지난해 수급자 63.4%(109.1만 명)가 하한액 적용(고용노동부)</div>
+          </div>
+        </div>
+        <div class="sum-item">
+          <span class="sum-num">④</span>
+          <div class="sum-body">
+            <div class="sum-name">고임금 상한 적용자도 내년엔 하루 <b>+380원</b>(270일 <b>102,600원</b>)</div>
+            <div class="sum-meta">현행 상한 68,100원보다 하한 68,480원이 380원 높아 제46조 제2항에 따라 하한액이 지급되는 구조(계산값) · 상한 연동안이 공포되면 달라짐 <span class="tag-unknown">[미확정]</span></div>
+          </div>
+        </div>
+        <div class="sum-item">
+          <span class="sum-num">⑤</span>
+          <div class="sum-body">
+            <div class="sum-name">미확정 개정안 3건 — <b>상한 70,568원 · 주 6일 지급 · 보험료율 2.0%</b></div>
+            <div class="sum-meta"><span class="tag-unknown">[미확정]</span> 시행령 공고 제2026-446호·제2026-450호 공포 전 · 고용보험법 개정안(의안 2223756) 본회의 표결 전 · 확정처럼 말하지 않습니다</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 1 · 2027년 하한액 68,480원 — 최저임금 10,700원에서 나온 숫자 -->
+    <div class="section" id="s1">
+      <h2 class="sec-title"><span class="badge">1</span> 2027년 하한액 68,480원 — 최저임금 10,700원에서 나온 숫자</h2>
+      <p class="sec-sub">2027년에 적용되는 최저임금은 시간급 <strong>10,700원</strong>(고용노동부고시 제2026-60호, 2026년 8월 5일)입니다. 2026년 10,320원보다 380원(3.7%) 올랐습니다. 여기에 고용보험법이 정한 계산식을 대입하면 2027년 하한액이 나옵니다.</p>
+      <div class="tbl-wrap">
+        <table class="tbl stack">
+          <colgroup><col style="width:30%" /><col style="width:70%" /></colgroup>
+          <thead>
+            <tr><th>항목</th><th>2027년 내용</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><b>고시</b></td><td>고용노동부고시 <b>제2026-60호</b> 「2027년 적용 최저임금 고시」 <small>(2026.8.5. 제정·고시)</small></td></tr>
+            <tr><td><b>시간급</b></td><td><b class="gold">10,700원</b> <small>(2026년 10,320원보다 380원 · 3.7% 인상)</small></td></tr>
+            <tr><td><b>월 환산액</b></td><td>2,236,300원 <small>(주 소정근로 40시간, 월 환산 기준시간 209시간 기준)</small></td></tr>
+            <tr><td><b>적용기간</b></td><td><b>2027. 1. 1. ~ 2027. 12. 31.</b></td></tr>
+            <tr><td><b>적용 범위</b></td><td>사업의 종류별 구분 없이 모든 사업장에 동일 적용 <small>(도급제 근로자 별도 적용 없음)</small></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="tbl-note">※ 고용노동부고시 제2026-60호 원문 · 고용노동부 보도자료(2026.8.5) · 최저임금위원회 공지(2026.8.5).</p>
+
+      <h3 class="sub-h">계산식 — 최저임금 × 하루 소정근로시간 × 80%</h3>
+      <div class="kpi">
+        <div class="num">68,480원<small>10,700원 × 8시간 × 80% = 2027년 하한액 (8시간 기준·계산값)</small></div>
+        <div class="cap">고용보험법 제45조 제4항(최저기초일액)과 제46조 제1항 제2호(최저구직급여일액 = 기초일액 × 80%)의 산식을 그대로 넣은 값입니다. <strong>68,480원을 금액으로 직접 적은 고용노동부·고용24 공식 페이지는 이번 확인에서 찾지 못했습니다 → 산식 계산값.</strong></div>
+      </div>
+
+      <h3 class="sub-h">헷갈리는 말풀이</h3>
+      <ul class="bullets">
+        <li><strong>하한액(최저구직급여일액)</strong> — 실업급여(구직급여)를 받는 사람의 하루 급여가 최저기준보다 낮으면, 그 최저기준까지 올려서 주는 하루 금액입니다.</li>
+        <li><strong>기초일액</strong> — 퇴사 전 평균임금을 하루 단위로 환산한 금액입니다. 여기에 80%를 곱한 값이 하한액의 기준이 됩니다(제46조 제1항 제2호).</li>
+        <li><strong>2026년 이직자 공식 금액</strong> — 고용노동부 빠른상담(2026.10.27)에 8시간 66,048원, 7시간 57,792원, 6시간 49,536원, 4시간 33,024원이 그대로 적혀 있습니다.</li>
+        <li><strong>언론도 같은 계산값</strong> — 파이낸셜뉴스·머니투데이(2026.7.15)는 “올해 6만 6,048원에서 내년 6만 8,480원으로 오른다”고 보도했습니다.</li>
+      </ul>
+    </div>
+
+    <!-- 2 · 12/31 퇴사 vs 1/1 이후 퇴사 — 금액을 가르는 건 이직일 -->
+    <div class="section" id="s2">
+      <h2 class="sec-title"><span class="badge">2</span> 12/31 퇴사 vs 1/1 이후 퇴사 — 금액을 가르는 건 이직일</h2>
+      <p class="sec-sub">조문은 <strong>“이직일 당시 적용되던 최저임금”</strong>을 기준으로 합니다(고용보험법 제45조 제4항). 자격상실일은 이직일의 다음 날이라, 12월 31일에 그만두면 상실일이 2027년 1월 1일이 되지만 금액은 2026년 기준 그대로입니다.</p>
+      <div class="tbl-wrap">
+        <table class="tbl stack">
+          <colgroup><col style="width:26%" /><col style="width:37%" /><col style="width:37%" /></colgroup>
+          <thead>
+            <tr><th>구분</th><th>2026-12-31 이직</th><th>2027-01-01 이후 이직</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><b>이직일</b><br/><small>고용관계가 끝난 날</small></td><td>2026-12-31</td><td>2027-01-01 이후 실제 종료일</td></tr>
+            <tr><td><b>자격상실일</b></td><td><b>2027-01-01</b><br/><small>이직일 다음 날(정상 조합)</small></td><td>이직일 다음 날</td></tr>
+            <tr><td><b>적용 최저임금</b></td><td>2026년 <b>10,320원</b></td><td>2027년 <b>10,700원</b></td></tr>
+            <tr><td><b>하한액(8시간)</b></td><td><b>66,048원</b> <small>(공식)</small></td><td><b class="gold">68,480원</b> <small>(계산값)</small></td></tr>
+            <tr><td><b>1월에 신청하면?</b></td><td>금액은 그대로 66,048원 · 수급기간만 줄어듦</td><td>—</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="tbl-note">※ 고용보험법 제45조 제4항(“이직일 당시 적용되던 「최저임금법」에 따른 … 최저임금액”) · 제14조 제1항 제3호(상실일 = 이직한 날의 다음 날) · 제48조 제1항(이직일의 다음 날부터 12개월 내 지급).</p>
+      <div class="warn-box">
+        <strong>“1월에 신청만 하면 68,480원”은 틀렸습니다.</strong> 기준은 신청일이 아니라 이직일이고, <b>상실일이 1월 1일이어도 2026년 기준</b>이 적용됩니다. 신청을 1월로 미뤄도 금액은 바뀌지 않고, 수급기간(이직일 다음 날부터 12개월)만 줄어듭니다.
+      </div>
+
+      <h3 class="sub-h">‘이직일’이란 정확히 언제인가요?</h3>
+      <ul class="bullets">
+        <li><strong>이직일</strong> — 고용보험법상 고용관계가 사실상 종료된 날입니다. 고용노동부 상담은 ① 사직서를 낸 경우 <b>사업주가 사직서를 수리한 날</b>, ② 계약기간 만료는 <b>계약기간 만료일</b>, ③ 정년퇴직은 <b>정년으로 정해진 날</b>, ④ 해고는 <b>사업주가 해고한 날</b>이라고 안내합니다.</li>
+        <li><strong>상실일</strong> — 이직일의 다음 날입니다(제14조 제1항 제3호).</li>
+        <li><strong>이직확인서</strong> — 실업 신고에 필요한 피보험 단위기간·이직 전 1일 소정근로시간 등을 확인하는 서류로, 사업주에게 발급을 요청할 수 있고 사업주는 발급해야 합니다(제42조 제3항).</li>
+      </ul>
+    </div>
+
+    <!-- 3 · 8시간·6시간·4시간 — 하루 근로시간에 비례합니다 -->
+    <div class="section" id="s3">
+      <h2 class="sec-title"><span class="badge">3</span> 8시간·6시간·4시간 — 하루 근로시간에 비례합니다</h2>
+      <p class="sec-sub">하한액은 이직 전 <strong>하루 소정근로시간</strong>(회사와 일하기로 정한 하루 근로시간)에 비례합니다. 2026년 금액은 고용노동부 상담 답변에 적힌 공식 금액이고, 2027년 금액은 같은 식에 10,700원을 넣은 계산값입니다.</p>
+      <div class="tbl-wrap">
+        <table class="tbl stack">
+          <colgroup><col style="width:25%" /><col style="width:25%" /><col style="width:28%" /><col style="width:22%" /></colgroup>
+          <thead>
+            <tr><th>하루 소정<br/>근로시간</th><th class="num">2026년 이직<br/><small>10,320원</small></th><th class="num">2027년 이직<br/><small>10,700원·계산값</small></th><th class="num">하루 차이</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><b>8시간</b></td><td class="num">66,048원</td><td class="num"><b class="gold">68,480원</b></td><td class="num"><b>2,432원</b></td></tr>
+            <tr><td><b>7시간</b></td><td class="num">57,792원</td><td class="num">59,920원</td><td class="num">2,128원</td></tr>
+            <tr><td><b>6시간</b></td><td class="num">49,536원</td><td class="num"><b>51,360원</b></td><td class="num">1,824원</td></tr>
+            <tr><td><b>4시간</b></td><td class="num">33,024원</td><td class="num"><b>34,240원</b></td><td class="num">1,216원</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="tbl-note">※ 2026년 금액: 고용노동부 빠른상담(2026.10.27) 답변에 명시 · 2027년 금액: 최저임금 10,700원 × 소정근로시간 × 80% 계산값.</p>
+      <ul class="bullets">
+        <li><strong>계산식</strong> — 2027년 하한액 = 10,700원 × 하루 소정근로시간 × 80%. 8시간 68,480원, 7시간 59,920원, 6시간 51,360원, 4시간 34,240원입니다.</li>
+        <li><strong>단시간 근로자도 똑같이 68,480원?</strong> 아닙니다. 하루 6시간 일하는 사람은 51,360원, 4시간은 34,240원처럼 근로시간에 비례해 줄어듭니다(계산값).</li>
+        <li><strong>‘소정근로시간’</strong> — 회사와 근로자가 ‘이 시간만큼 일하기로’ 정한 시간입니다. 실제로 더 일했더라도 하한액 계산은 이 소정근로시간을 기준으로 합니다.</li>
+      </ul>
+    </div>
+
+    <!-- 4 · 얼마나 차이가 나나 — 하루 2,432원, 최대 270일이면 656,640원 -->
+    <div class="section" id="s4">
+      <h2 class="sec-title"><span class="badge">4</span> 얼마나 차이가 나나 — 하루 2,432원, 최대 270일이면 656,640원</h2>
+      <p class="sec-sub">하한액이 적용되는 8시간 기준으로, 받을 수 있는 날 수(소정급여일수)만큼 계산하면 이렇게 차이가 납니다. 하루 차이 2,432원 = 68,480원 − 66,048원입니다.</p>
+      <div class="tbl-wrap">
+        <table class="tbl stack">
+          <colgroup><col style="width:19%" /><col style="width:29%" /><col style="width:29%" /><col style="width:23%" /></colgroup>
+          <thead>
+            <tr><th>소정급여<br/>일수</th><th class="num">2026년 이직<br/><small>66,048원</small></th><th class="num">2027년 이직<br/><small>68,480원</small></th><th class="num">차이</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>30일 <small>(참고 환산)</small></td><td class="num">1,981,440원</td><td class="num">2,054,400원</td><td class="num"><b>72,960원</b></td></tr>
+            <tr><td>120일</td><td class="num">7,925,760원</td><td class="num">8,217,600원</td><td class="num"><b>291,840원</b></td></tr>
+            <tr><td>150일</td><td class="num">9,907,200원</td><td class="num">10,272,000원</td><td class="num"><b>364,800원</b></td></tr>
+            <tr><td>180일</td><td class="num">11,888,640원</td><td class="num">12,326,400원</td><td class="num"><b>437,760원</b></td></tr>
+            <tr><td>210일</td><td class="num">13,870,080원</td><td class="num">14,380,800원</td><td class="num"><b>510,720원</b></td></tr>
+            <tr><td>240일</td><td class="num">15,851,520원</td><td class="num">16,435,200원</td><td class="num"><b>583,680원</b></td></tr>
+            <tr><td><b>최대 270일</b></td><td class="num">17,832,960원</td><td class="num">18,489,600원</td><td class="num"><b class="gold">656,640원</b></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="tbl-note">※ 하한액 적용·8시간 기준 계산값. 30일 환산은 하루 금액 × 30의 단순 환산이며, 실제 지급은 실업인정(실업 상태 확인)을 받은 날 수만큼 이뤄집니다.</p>
+
+      <h3 class="sub-h">소정급여일수 — 나이와 일한 기간으로 정해집니다</h3>
+      <div class="tbl-wrap">
+        <table class="tbl stack">
+          <colgroup><col style="width:34%" /><col style="width:33%" /><col style="width:33%" /></colgroup>
+          <thead>
+            <tr><th>피보험기간<br/><small>고용보험에 든 기간</small></th><th class="num">50세 미만</th><th class="num">50세 이상<br/>및 장애인</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>1년 미만</td><td class="num">120일</td><td class="num">120일</td></tr>
+            <tr><td>1~3년 미만</td><td class="num">150일</td><td class="num">180일</td></tr>
+            <tr><td>3~5년 미만</td><td class="num">180일</td><td class="num">210일</td></tr>
+            <tr><td>5~10년 미만</td><td class="num">210일</td><td class="num">240일</td></tr>
+            <tr><td>10년 이상</td><td class="num">240일</td><td class="num"><b class="gold">270일</b></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="tbl-note">※ 고용보험법 제50조·별표 1, 고용노동부 「고용보험 안내」 기준. 내 소정급여일수는 관할 고용센터·고용24에서 확인하세요.</p>
+    </div>
+
+    <!-- 5 · 고임금 상한 적용자 — 내년엔 하한이 상한을 넘습니다 (+380원) -->
+    <div class="section" id="s5">
+      <h2 class="sec-title"><span class="badge">5</span> 고임금 상한 적용자 — 내년엔 하한이 상한을 넘습니다 (+380원)</h2>
+      <p class="sec-sub">현행 상한은 하루 <strong>68,100원</strong>(기초일액 상한 113,500원 × 60%)입니다. 2027년 이직자에게 현행 조문이 그대로 적용되면 하한 68,480원이 상한보다 380원 높아, 고용보험법 제46조 제2항에 따라 <strong>하한액이 지급되는 구조</strong>가 됩니다(계산값).</p>
+      <div class="tbl-wrap">
+        <table class="tbl stack">
+          <colgroup><col style="width:30%" /><col style="width:70%" /></colgroup>
+          <thead>
+            <tr><th>구분</th><th>내용 (2026.12.25 현행 조문 기준)</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><b>현행 상한</b></td><td>기초일액 상한 <b>113,500원</b> × 60% = 하루 <b>68,100원</b> <small>(시행령 제68조 · 2026.9.18. 시행 제36588호)</small></td></tr>
+            <tr><td><b>2027년 하한<br/>(8시간)</b></td><td><b class="gold">68,480원</b> <small>(계산값)</small></td></tr>
+            <tr><td><b>2027년 이직자<br/>(현행 조문 유지 시)</b></td><td>68,480원 &gt; 68,100원 → 제46조 제2항에 따라 <b>68,480원 지급</b> 구조</td></tr>
+            <tr><td><b>2026년 상한 대비 차이</b></td><td>하루 <b>+380원</b> · 30일 <b>+11,400원</b> · 270일 <b>+102,600원</b> <small>(계산값)</small></td></tr>
+            <tr><td><b>상한액 연동 개정안</b></td><td>약 70,568원 <span class="tag-unknown">[미확정]</span> — 공포되면 차이가 달라집니다</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="tbl-note">※ 2026년 상한 68,100원은 기초일액 110,000→113,500원·구직급여 상한 66,000→68,100원으로 정한 2025.12.16 국무회의 의결(2026.1.1. 시행)에 따른 금액입니다.</p>
+      <div class="amber-box">
+        <strong>고임금 상한 적용자는 내년 인상 폭이 훨씬 작습니다.</strong> 하한액 적용자는 하루 2,432원(66,048→68,480원)이 오르지만, 상한 적용자는 현행 조문이 유지된다면 하루 380원(68,100→68,480원) 오르는 데 그칩니다. 개별 수급 여부·금액은 관할 고용센터에서 확인하세요.
+      </div>
+
+      <h3 class="sub-h">하한이 상한보다 높으면 어떻게 되나요?</h3>
+      <ul class="bullets">
+        <li><strong>제46조 제2항</strong> — 기초일액의 60%로 계산한 구직급여일액이 최저구직급여일액보다 낮으면, <b>최저구직급여일액을 그 수급자격자의 구직급여일액으로 합니다.</b></li>
+        <li><strong>‘기초일액’</strong> — 평균임금을 하루 단위로 환산한 금액입니다. 이 금액이 113,500원을 넘으면 113,500원으로 깎아서 계산합니다(제45조 제5항·시행령 제68조).</li>
+        <li><strong>계산값 표시</strong> — 위 68,480원 지급 구조와 +380원·+102,600원은 현행 조문을 그대로 넣은 계산값이고, 개별 판단은 고용센터가 합니다.</li>
+      </ul>
+    </div>
+
+    <!-- 6 · 미확정 개정안 3건 — 70,568원 · 주 6일 지급 · 보험료율 2.0% -->
+    <div class="section" id="s6">
+      <h2 class="sec-title"><span class="badge">6</span> 미확정 개정안 3건 — 70,568원 · 주 6일 지급 · 보험료율 2.0%</h2>
+      <p class="sec-sub">2026년 12월 25일 기준 <strong>국회 본회의 표결 전</strong>이거나 <strong>시행령 공포 전</strong>입니다. 아직 확정된 제도가 아닙니다.</p>
+      <div class="tbl-wrap">
+        <table class="tbl stack">
+          <colgroup><col style="width:23%" /><col style="width:35%" /><col style="width:42%" /></colgroup>
+          <thead>
+            <tr><th>개정안</th><th>내용</th><th>상태 (2026-12-25)</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><b>상한액<br/>하한 연동</b><br/><small>70,568원</small></td><td>기초일액 상한 = 최저임금 × 8시간 × 1,000분의 1,374 → 2027년 117,614.4원 × 60% = 70,568.64원 → <b>약 70,568원</b> <small>(원 단위 처리 <span class="tag-unknown">[미확인]</span>)</small></td><td><span class="tag-unknown">[미확정]</span> 입법예고 공고 <b>제2026-446호</b>(2026.9.22, 예고 ~11.2), 공포 전 · 부칙상 시행 2027.1.1.(안)</td></tr>
+            <tr><td><b>주 6일 지급</b></td><td>주 7일 → 무급휴일을 뺀 <b>주 6일</b>. 총 지급액·소정급여일수(120~270일)는 그대로, <b>받는 기간이 길어짐</b></td><td><span class="tag-unknown">[미확정]</span> 의안 <b>2223756</b>(대안) 11.30 소관위 대안, 12.8 법사위 수정가결, <b>본회의 표결 전</b> · 부칙상 시행 2027.4.1. 예정</td></tr>
+            <tr><td><b>보험료율<br/>2.0%</b></td><td>실업급여 계정 <b>1.8% → 2.0%</b> <small>(노·사 각 0.1%p)</small></td><td><span class="tag-unknown">[미확정]</span> 입법예고 공고 <b>제2026-450호</b>(2026.9.22), 공포 전 · 현행 시행령 제12조는 1,000분의 18</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="warn-box">
+        <strong>확정처럼 말하지 않습니다.</strong> 2026년 9월 1일 고용보험위원회가 개편 <b>방향</b>을 정하고 시행령 입법예고·국회 심사가 진행 중이지만, 2026년 12월 25일 기준 <b>공포·통과 확인되지 않았습니다.</b> 현행 시행령 제68조(113,500원)와 제12조(1.8%)는 그대로 유효합니다.
+      </div>
+      <ul class="bullets">
+        <li><strong>“하한의 103% 수준”과의 차이</strong> — 68,480원 × 1.03 = 70,534원이지만, 개정안 계수(최저임금 × 8시간 × 1,000분의 1,374)로 계산한 값은 70,568원입니다. 계수·반올림에서 생기는 차이입니다(계산값).</li>
+        <li><strong>언론 보도</strong> — 이데일리(2026.12.19)는 주 6일 지급 법안이 “국회 본회의 표결을 앞뒀다”, 보험료율은 “1.8%→2.0%로 오를 예정”이라고 전했습니다. 보도 기준이며 공포 여부는 별도 확인이 필요합니다.</li>
+        <li><strong>현행 조문</strong> — 2026.12.25 현재 고용보험법 제44조에는 ‘주 6일’ 문구가 없는 것으로 확인됐습니다 → 주 6일은 아직 시행 중인 규정이 아닙니다.</li>
+      </ul>
+    </div>
+
+    <!-- 7 · 누가 하한액을 받나 — 지난해 수급자 63.4%가 하한액 -->
+    <div class="section" id="s7">
+      <h2 class="sec-title"><span class="badge">7</span> 누가 하한액을 받나 — 지난해 수급자 63.4%가 하한액</h2>
+      <p class="sec-sub">고용노동부 「고용보험 제도개편 방안」(2026년 9월 1일)에 실린 2025년 구직급여 수급 현황입니다. 2025년 구직급여는 <strong>12.4조 원·172만 명</strong>이었습니다.</p>
+      <div class="tbl-wrap">
+        <table class="tbl stack">
+          <colgroup><col style="width:26%" /><col style="width:26%" /><col style="width:24%" /><col style="width:24%" /></colgroup>
+          <thead>
+            <tr><th>구분</th><th>이직 전 평균임금<br/><small>월 세전</small></th><th class="num">규모(2025년)</th><th class="num">구직급여액<br/>(하루)</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><b>상한액 적용</b></td><td>340만 원 이상</td><td class="num">55.5만 명<br/><small>(32.2%)</small></td><td class="num">68,100원</td></tr>
+            <tr><td><b>평균임금 60%</b></td><td>그 사이</td><td class="num">7.6만 명<br/><small>(4.4%)</small></td><td class="num">—</td></tr>
+            <tr><td><b>하한액 적용</b></td><td><b>330만 원 미만</b></td><td class="num"><b class="gold">109.1만 명</b><br/><small>(63.4%)</small></td><td class="num"><b>66,048원</b></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="tbl-note">※ 고용노동부 「고용보험 제도개편 방안」(2026.9.1, 5쪽) · 같은 표의 월(30일 기준)·120일 기준: 상한액 적용 월 204만 원·총 817만 원 / 하한액 적용 월 198만 원·총 793만 원.</p>
+      <div class="amber-box">
+        <strong>330만 원·340만 원 구간은 2026년 금액(하한 66,048원·상한 68,100원) 기준</strong>으로 고용노동부가 제시한 값입니다. 2027년 하한 68,480원 기준으로 다시 계산하면 하한 경계는 기초일액 <b>114,133원 미만</b>, 30일 환산 약 <b>342만 원</b>(이직 전 3개월이 92일이면 약 350만 원)으로 조금 올라갑니다(계산값).
+      </div>
+      <ul class="bullets">
+        <li><strong>“월급 330만 원 미만이면 무조건 하한”이 아닙니다.</strong> 평균임금은 상여금·수당과 이직 전 3개월의 총일수에 따라 달라집니다. 위 구간은 고용노동부가 발표한 참고 구분입니다.</li>
+        <li><strong>교차 보도</strong> — 파이낸셜뉴스·뉴스투데이·아시아투데이(2026.9.1~2) 모두 하한액 수급자 109만 1,000명(63.4%)으로 보도했습니다.</li>
+      </ul>
+    </div>
+
+    <!-- 8 · 부정수급 경고 — “서류 날짜만 1월로 바꿔 달라”는 안 됩니다 -->
+    <div class="section" id="s8">
+      <h2 class="sec-title"><span class="badge">8</span> 부정수급 경고 — “서류 날짜만 1월로 바꿔 달라”는 안 됩니다</h2>
+      <p class="sec-sub">실제 근로관계와 다른 이직일을 신고하는 것은 <strong>거짓이나 그 밖의 부정한 방법</strong>에 해당할 수 있습니다. 고용보험법은 지급제한·반환·추가징수·형사처벌을 이렇게 정하고 있습니다.</p>
+      <div class="tbl-wrap">
+        <table class="tbl stack">
+          <colgroup><col style="width:28%" /><col style="width:72%" /></colgroup>
+          <thead>
+            <tr><th>조문</th><th>내용</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><b>제61조 제1항</b><br/><small>지급제한</small></td><td>거짓이나 그 밖의 부정한 방법으로 실업급여를 받았거나 받으려 한 사람에게는 그 급여를 받은 날(또는 받으려 한 날)부터의 구직급여를 <b>지급하지 않습니다</b>.</td></tr>
+            <tr><td><b>제62조 제1항·제2항</b><br/><small>반환·추가징수</small></td><td>거짓·부정한 방법으로 받은 사람에게 <b>지급받은 구직급여의 전부·일부 반환</b>을 명령하고, 반환 명령을 하면 <b>받은 금액의 2배 이하 추가징수</b>. <b>사업주와 공모</b>한 경우에는 <b>5배 이하 추가징수</b>.</td></tr>
+            <tr><td><b>제62조 제3항</b><br/><small>연대책임</small></td><td>공모한 사업주도 <b>연대책임</b>을 집니다.</td></tr>
+            <tr><td><b>제116조</b><br/><small>벌칙</small></td><td>① 사업주와 공모하여 거짓·부정한 방법으로 급여를 받은 사람과 공모한 사업주는 각각 <b>5년 이하 징역 또는 5천만 원 이하 벌금</b> ② 그 밖의 해당자는 <b>3년 이하 징역 또는 3천만 원 이하 벌금</b></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="warn-box">
+        <strong>“날짜만 바꾸는 것”은 실제 근로관계와 다른 이직일 신고</strong>입니다. 허위 이직일만을 따로 겨냥한 처벌 조문은 <span class="tag-unknown">[미확인]</span>(일반 부정수급 조문인 제61·62·116조가 적용됩니다). 회사에 부탁해 서류 날짜를 바꾸면 나와 회사가 함께 처벌받을 수 있습니다.
+      </div>
+    </div>
+
+    <!-- 9 · 합법 대안 — 실제 근로관계를 1/1 이후까지 유지하세요 -->
+    <div class="section" id="s9">
+      <h2 class="sec-title"><span class="badge">9</span> 합법 대안 — 실제 근로관계를 1/1 이후까지 유지하세요</h2>
+      <p class="sec-sub">이직일을 늦추는 합법적인 방법은 하나뿐입니다. <strong>실제 고용관계 종료일 자체를 2027년 1월 1일 이후로 넘기는 것</strong>입니다. 이직확인서에 적힌 이직일이 실제와 같아야 합니다.</p>
+      <ol class="steps">
+        <li><strong>실제 고용관계 종료일(이직일)을 2027-01-01 이후로 넘긴다</strong> — 이직일은 마지막 출근일이 아니라 사업주와 합의된 고용관계 종료일입니다(사직서 수리일·계약 만료일 등).</li>
+        <li><strong>남은 연차를 1/1 이후의 소정근로일에 사용한다</strong> — 그날까지 고용관계가 이어져 이직일이 그 이후로 넘어갑니다. 계약 만료일을 1/1 이후로 연장하는 것도 방법입니다.</li>
+        <li><strong>1/1 신정에는 연차를 쓸 수 없습니다</strong> — 1월 1일은 공휴일(「관공서의 공휴일에 관한 규정」 제2조 제3호)이라 휴무일 가능성이 높고, 연차유급휴가는 애초부터 <b>소정근로일에만</b> 사용할 수 있습니다(고용노동부 상담 2026.10.19). 1/2(토)·1/3(일)도 소정근로일이 아니면 불가 → <b>1/4 이후 또는 사업장 소정근로일</b>에 사용하세요.</li>
+        <li><strong>고용센터·이직확인서 날짜를 미리 확인한다</strong> — “연차휴가 기간에도 근로관계가 유지된다”는 명문 공식 문구는 <span class="tag-unknown">[미확인]</span>입니다. 근로관계 종료일 처리와 이직확인서 날짜를 관할 고용센터에서 확인하세요.</li>
+      </ol>
+      <p class="tbl-note">※ 고용노동부 빠른상담(2026.10.19): “연차유급휴가는 소정근로일에 사용하여 근로제공의무가 면제되는 것이므로, 애초부터 근로제공의무가 없는 날인 휴(무)일 또는 비번일에 연차휴가를 사용한 것으로 처리할 수는 없습니다.”</p>
+      <div class="warn-box">
+        <strong>자진퇴사 주의.</strong> 스스로 사직하는 것은 원칙적으로 수급자격이 인정되지 않습니다(고용보험법 제58조·시행규칙 별표 2의 정당한 이직사유만 예외). 이직일을 조정하는 것 자체가 수급자격을 보장하지 않습니다.
+      </div>
+    </div>
+
+    <!-- 10 · 오해 정정 — “1월에 신청만 하면 68,480원”은 사실이 아닙니다 -->
+    <div class="section" id="s10">
+      <h2 class="sec-title"><span class="badge">!</span> 오해 정정 — “1월에 신청만 하면 68,480원”은 사실이 아닙니다</h2>
+      <p class="sec-sub">기사 제목만 보면 헷갈리기 쉬운 표현을 법령 원문과 고용노동부 공식 답변에 맞춰 정리했습니다.</p>
+      <div class="tbl-wrap">
+        <table class="tbl stack">
+          <colgroup><col style="width:40%" /><col style="width:60%" /></colgroup>
+          <thead>
+            <tr><th>흔히 보이는 표현</th><th>실제</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><b>“1월에 신청만 하면 68,480원”</b></td><td>신청일이 아니라 이직일 당시 최저임금 기준(제45조 제4항). 12/31 이직은 66,048원 유지. 신청을 미루면 수급기간만 줄어듦(제48조).</td></tr>
+            <tr><td><b>“상실일이 1/1이니 2027년 금액이다”</b></td><td>상실일 = 이직일 다음 날(제14조 제1항 제3호). 12/31 이직 → 상실일 1/1은 정상 조합이고, 금액 기준은 이직일입니다.</td></tr>
+            <tr><td><b>“무조건 270일 65만 원 더 받는다”</b></td><td>656,640원은 8시간·하한액·270일일 때 최대값. 120일 291,840원, 150일 364,800원. 고임금 상한 적용자는 차이가 훨씬 작습니다(현행 유지 시 하루 380원).</td></tr>
+            <tr><td><b>“월급 500만 원도 상한 7만 원 확정”</b></td><td>약 70,568원은 입법예고 개정안 계산값입니다. 2026-12-25 현재 공포 전이고, 현행 상한은 68,100원입니다.</td></tr>
+            <tr><td><b>“회사에 서류 날짜만 1월로 해 달라고 해라”</b></td><td>거짓·부정한 방법 → 지급제한·반환·추가징수(최대 5배)·형사처벌(제61·62·116조). 실제 근로관계 유지가 합법 경로입니다.</td></tr>
+            <tr><td><b>“1/1 출근 도장만 찍으면 된다”</b></td><td>출근 여부가 아니라 실제 고용관계 종료일이 기준입니다. 1/1은 신정 공휴일입니다.</td></tr>
+            <tr><td><b>“알바·단시간도 하루 68,480원”</b></td><td>1일 소정근로시간에 비례합니다. 6시간 51,360원, 4시간 34,240원(계산값).</td></tr>
+            <tr><td><b>“2027년부터 주 6일 지급·보험료율 2.0% 확정”</b></td><td><span class="tag-unknown">[미확정]</span> 법안은 본회의 표결 전, 시행령은 공포 전입니다.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- 11 · [미확정]·[미확인]·계산값 모아 보기 -->
+    <div class="section" id="s11">
+      <h2 class="sec-title"><span class="badge">?</span> [미확정]·[미확인]·계산값 모아 보기</h2>
+      <p class="sec-sub">아직 공포·통과 전이거나 공식 자료로 확인되지 않아 단정하지 않은 항목입니다.</p>
+      <h3 class="sub-h">[미확정] — 2026-12-25 기준 공포·표결 전</h3>
+      <ul class="bullets">
+        <li><span class="tag-unknown">[미확정]</span> <strong>상한액 연동 시행령</strong>(공고 제2026-446호) — 공포 전. 현행 시행령 제68조 113,500원 유효</li>
+        <li><span class="tag-unknown">[미확정]</span> <strong>주 6일 지급 법률</strong>(의안 2223756) — 국회 본회의 통과·공포 여부</li>
+        <li><span class="tag-unknown">[미확정]</span> <strong>보험료율 2.0%</strong>(공고 제2026-450호) — 공포 전. 현행 시행령 제12조 1.8% 유효</li>
+      </ul>
+
+      <h3 class="sub-h">[미확인] — 공식 자료로 확인되지 않음</h3>
+      <ul class="bullets">
+        <li><span class="tag-unknown">[미확인]</span> <strong>2027년 하한액 금액을 직접 적은 공식 페이지</strong>(고용노동부·고용24) — 68,480원은 계산값, 공식 페이지에서는 2026년 금액까지만 확인</li>
+        <li><span class="tag-unknown">[미확인]</span> <strong>상한 연동 시 원 단위 처리와 2027년 최종 상한 금액</strong> — 계산 70,568.64원 → 약 70,568원</li>
+        <li><span class="tag-unknown">[미확인]</span> <strong>“연차휴가 기간에도 근로관계가 유지된다”는 명문 공식 문구</strong> — 고용센터 확인 필요</li>
+        <li><span class="tag-unknown">[미확인]</span> <strong>공휴일이라 이직일이 자동으로 다음 날로 이동한다는 규정</strong> — 확인된 규정 없음</li>
+        <li><span class="tag-unknown">[미확인]</span> <strong>허위 이직일만을 겨냥한 별도 처벌 조문</strong> — 일반 부정수급 조문(제61·62·116조) 적용</li>
+        <li><span class="tag-unknown">[미확인]</span> <strong>고용24 실업급여 페이지의 2027년 기준 반영 내용</strong> — 동적 렌더로 본문 미확인</li>
+      </ul>
+
+      <h3 class="sub-h">계산값 — 공식 발표 아님</h3>
+      <ul class="bullets">
+        <li>68,480원 = 10,700원 × 8시간 × 80% · 7시간 59,920원 · 6시간 51,360원 · 4시간 34,240원</li>
+        <li>하루 차이 2,432원 → 30일 72,960원 · 120일 291,840원 · 150일 364,800원 · 270일 656,640원</li>
+        <li>고임금 상한 적용자: 하루 +380원 · 30일 +11,400원 · 270일 +102,600원(현행 조문 유지 시)</li>
+        <li>2027년 하한 경계: 기초일액 114,133원 미만 → 30일 환산 약 342만 원 · 92일 기준 약 350만 원</li>
+        <li>상한 연동 개정안 상한: 117,614.4원 × 60% = 70,568.64원 → 약 70,568원</li>
+      </ul>
+    </div>
+
+    <!-- 체크리스트 -->
+    <div class="section" id="checklist">
+      <h2 class="sec-title"><span class="badge">✓</span> 한눈에 체크리스트</h2>
+      <div class="check-item" onclick="toggleCheck(this)" data-key="unemployment-68480-2027-chk-v3-1">
+        <div class="check-box"></div>
+        <div class="check-text"><strong>① 2027년 이직자 하한액 하루 68,480원 — 8시간 기준(계산값)</strong>
+          <span>최저임금 10,700원(고시 제2026-60호) × 8시간 × 80% · 2026년 이직자 66,048원(공식)</span></div>
+      </div>
+      <div class="check-item" onclick="toggleCheck(this)" data-key="unemployment-68480-2027-chk-v3-2">
+        <div class="check-box"></div>
+        <div class="check-text"><strong>② 기준은 이직일 — 12/31 퇴사는 상실일이 1/1이어도 66,048원</strong>
+          <span>제45조 제4항 “이직일 당시 적용되던 최저임금” · 상실일은 이직일 다음 날(제14조) · 1월 신청해도 금액은 그대로</span></div>
+      </div>
+      <div class="check-item" onclick="toggleCheck(this)" data-key="unemployment-68480-2027-chk-v3-3">
+        <div class="check-box"></div>
+        <div class="check-text"><strong>③ 하루 소정근로시간에 비례 — 7시간 59,920 · 6시간 51,360 · 4시간 34,240원</strong>
+          <span>계산값 · 2026년 공식 금액: 8시간 66,048 · 7시간 57,792 · 6시간 49,536 · 4시간 33,024원</span></div>
+      </div>
+      <div class="check-item" onclick="toggleCheck(this)" data-key="unemployment-68480-2027-chk-v3-4">
+        <div class="check-box"></div>
+        <div class="check-text"><strong>④ 고임금 상한 적용자도 현행 조문이면 하루 +380원(270일 102,600원)</strong>
+          <span>하한 68,480원 > 현행 상한 68,100원 → 제46조 제2항에 따라 하한액 지급 구조(계산값)</span></div>
+      </div>
+      <div class="check-item" onclick="toggleCheck(this)" data-key="unemployment-68480-2027-chk-v3-5">
+        <div class="check-box"></div>
+        <div class="check-text"><strong>⑤ 미확정 개정안 3건은 확정 아님 — 상한 70,568원 · 주 6일 · 보험료율 2.0%</strong>
+          <span>[미확정] 시행령 공고 제2026-446호·제2026-450호 공포 전 · 의안 2223756 본회의 표결 전</span></div>
+      </div>
+      <div class="check-item" onclick="toggleCheck(this)" data-key="unemployment-68480-2027-chk-v3-6">
+        <div class="check-box"></div>
+        <div class="check-text"><strong>⑥ 서류 날짜만 1월로 바꿔 달라? 부정수급입니다</strong>
+          <span>반환 + 추가징수(단독 2배·사업주 공모 5배 이하) · 형사처벌(공모 5년·5천만 원 / 단독 3년·3천만 원 이하)</span></div>
+      </div>
+      <div class="check-item" onclick="toggleCheck(this)" data-key="unemployment-68480-2027-chk-v3-7">
+        <div class="check-box"></div>
+        <div class="check-text"><strong>⑦ 이직일을 넘기려면 1/1 신정 말고 1/4 이후 소정근로일에 연차</strong>
+          <span>1/1은 공휴일 · 연차는 소정근로일에만(고용노동부 상담) · 고용센터·이직확인서 날짜 확인</span></div>
+      </div>
+    </div>
+
+    <!-- 공식 사이트·문의처 -->
+    <div class="section" id="official-contact">
+      <h2 class="sec-title"><span class="badge">☎</span> 공식 사이트·문의처</h2>
+      <p class="sec-sub">실업급여 수급자격·실업인정은 관할 고용센터와 고용24에서, 제도 문의는 고용노동부 고객상담센터 1350에서 확인하세요.</p>
+      <h3 class="sub-h">공식 사이트</h3>
+      <div class="site-grid">
+        <a class="site-btn" href="https://www.moel.go.kr" target="_blank" rel="noopener">
+          <span class="site-ico">🏛️</span>
+          <span class="site-name">고용노동부</span>
+          <span class="site-host">moel.<wbr/>go.<wbr/>kr</span>
+        </a>
+        <a class="site-btn" href="https://www.work24.go.kr" target="_blank" rel="noopener">
+          <span class="site-ico">💼</span>
+          <span class="site-name">고용24</span>
+          <span class="site-host">work24.<wbr/>go.<wbr/>kr</span>
+        </a>
+        <a class="site-btn" href="https://www.law.go.kr/LSW/lsLinkCommonInfo.do?chrClsCd=010202&amp;lsJoLnkSeq=1033135859" target="_blank" rel="noopener">
+          <span class="site-ico">⚖️</span>
+          <span class="site-name">고용보험법<br/>제45·46조</span>
+          <span class="site-host">law.<wbr/>go.<wbr/>kr</span>
+        </a>
+        <a class="site-btn" href="https://www.minimumwage.go.kr" target="_blank" rel="noopener">
+          <span class="site-ico">📈</span>
+          <span class="site-name">최저임금<br/>위원회</span>
+          <span class="site-host">minimumwage.<wbr/>go.<wbr/>kr</span>
+        </a>
+      </div>
+      <h3 class="sub-h">전화 문의처</h3>
+      <div class="tel-grid">
+        <a class="tel-card" href="tel:1350">
+          <span class="tel-org">고용노동부 고객상담센터<br/>제도·상담</span>
+          <span class="tel-num">1350</span>
+        </a>
+        <a class="tel-card" href="tel:1577-7114">
+          <span class="tel-org">고용24 고객센터<br/>홈페이지 이용 문의</span>
+          <span class="tel-num">1577-7114</span>
+        </a>
+      </div>
+      <ul class="bullets">
+        <li><strong>최저임금 고시 원문</strong> — 고용노동부고시 제2026-60호 「2027년 적용 최저임금 고시」 · <a href="https://www.moel.go.kr/info/lawinfo/instruction/view.do?bbs_seq=20260800150" target="_blank" rel="noopener" style="color:var(--accent);font-weight:800">2027년 적용 최저임금 고시(고용노동부)</a> · <a href="https://www.moel.go.kr/news/enews/report/enewsView.do?news_seq=19744" target="_blank" rel="noopener" style="color:var(--accent);font-weight:800">고용노동부 보도자료(2026.8.5)</a></li>
+        <li><strong>하한액·상한액 조문</strong> — <a href="https://www.law.go.kr/LSW/lsLinkCommonInfo.do?chrClsCd=010202&amp;lsJoLnkSeq=1033135859" target="_blank" rel="noopener" style="color:var(--accent);font-weight:800">고용보험법 제45조(급여의 기초가 되는 임금일액)</a> · <a href="https://www.law.go.kr/LSW/lsLinkCommonInfo.do?chrClsCd=010202&amp;lsJoLnkSeq=1033120109" target="_blank" rel="noopener" style="color:var(--accent);font-weight:800">제46조(구직급여일액)</a> · <a href="https://www.law.go.kr/LSW/lsLinkCommonInfo.do?lspttninfSeq=106146" target="_blank" rel="noopener" style="color:var(--accent);font-weight:800">시행령 제68조(상한액)</a></li>
+        <li><strong>2026년 하한액 공식 답변</strong> — <a href="https://moel.go.kr/minwon/fastcounsel/fastcounselView.do?inetDcssMngId=202610271232442580617" target="_blank" rel="noopener" style="color:var(--accent);font-weight:800">고용노동부 빠른상담(2026.10.27)</a> · 연차는 소정근로일에만: <a href="https://moel.go.kr/minwon/fastcounsel/fastcounselView.do?inetDcssMngId=202610190322100170301" target="_blank" rel="noopener" style="color:var(--accent);font-weight:800">고용노동부 빠른상담(2026.10.19)</a></li>
+        <li><strong>미확정 개정안 입법예고</strong> — <a href="https://moel.go.kr/info/lawinfo/lawmaking/view.do?bbs_seq=20260900700" target="_blank" rel="noopener" style="color:var(--accent);font-weight:800">상한액 연동 시행령 개정안(공고 제2026-446호)</a> · <a href="https://moel.go.kr/info/lawinfo/lawmaking/view.do?bbs_seq=20260900688" target="_blank" rel="noopener" style="color:var(--accent);font-weight:800">보험료율 시행령 개정안(공고 제2026-450호)</a> · <a href="https://www.moel.go.kr/news/enews/report/enewsView.do?news_seq=19866" target="_blank" rel="noopener" style="color:var(--accent);font-weight:800">「고용보험 제도개편 방안」 보도자료(2026.9.1)</a></li>
+        <li><strong>부정수급 조문</strong> — <a href="https://www.law.go.kr/LSW/lsLinkProc.do?joNo=006100&amp;lsNm=%EA%B3%A0%EC%9A%A9%EB%B3%B4%ED%97%98%EB%B2%95&amp;mode=11" target="_blank" rel="noopener" style="color:var(--accent);font-weight:800">고용보험법 제61조(지급제한)</a> · <a href="https://law.go.kr/LSW/lsLinkCommonInfo.do?chrClsCd=010202&amp;lsJoLnkSeq=1029337501" target="_blank" rel="noopener" style="color:var(--accent);font-weight:800">제62조(반환명령 등)</a> · <a href="https://www.law.go.kr/LSW/lsLinkProc.do?joNo=011600&amp;lsNm=%EA%B3%A0%EC%9A%A9%EB%B3%B4%ED%97%98%EB%B2%95&amp;mode=11" target="_blank" rel="noopener" style="color:var(--accent);font-weight:800">제116조(벌칙)</a></li>
+        <li><strong>고용24 실업급여 안내</strong> — 수급자격·실업인정 신청, 이직확인서 확인 <span class="tag-unknown">[미확인]</span> 2027년 기준 반영 내용은 페이지 본문 확인 필요</li>
+      </ul>
+      <p class="tbl-note">☎ 고용노동부 고객상담센터 1350 (평일 09:00~18:00, 유료) ☎ 고용24 고객센터 1577-7114 (평일 09:00~18:00, 유료 · 홈페이지 전산 이용 문의)</p>
+    </div>
+
+    <div class="social-row">
+      <a class="social-btn" href="https://www.instagram.com/honey.tipbox/" target="_blank" rel="noopener">📸 인스타<em>@honey.<wbr/>tipbox</em></a>
+      <a class="social-btn" href="https://www.threads.com/@honey.tipbox" target="_blank" rel="noopener">🧵 스레드<em>@honey.<wbr/>tipbox</em></a>
+      <a class="social-btn" href="https://www.youtube.com/@honey.tipbox" target="_blank" rel="noopener">▶️ 유튜브<em>꿀팁왔숑</em></a>
+    </div>
+
+    <a class="cta-sub" href="https://honeytipbox.github.io/">🏠 꿀팁저장소 가이드 모음으로 돌아가기</a>
+
+    <p class="footnote">
+      2026년 12월 25일 기준 · 고용노동부고시 제2026-60호(2027년 적용 최저임금), 고용노동부 보도자료·입법예고·빠른상담 답변, 고용보험법·고용보험법 시행령, 국가법령정보센터, 「고용보험 제도개편 방안」(2026.9.1), 파이낸셜뉴스·머니투데이·이데일리 등 언론 보도에서 확인했습니다. <b>[미확정]</b> 항목(상한액 연동·주 6일 지급·보험료율 2.0%)과 <b>[미확인]</b> 항목은 공포·통과 전이거나 공식 자료로 확인되지 않아 단정하지 않았습니다. 68,480원 등 2027년 금액과 차이 금액은 명시한 산식에 따른 계산값입니다. 이 페이지는 정보 안내이며 정부·고용노동부 공식 페이지가 아닙니다.
+    </p>
+  </div>
+
+  <script>
+    (function () {
+      // 체크리스트: 이 기기 브라우저에만 저장
+      var items = document.querySelectorAll('.check-item');
+      items.forEach(function (el) {
+        var key = el.getAttribute('data-key');
+        var saved = null;
+        try { saved = localStorage.getItem(key); } catch (e) {}
+        if (saved === '1') {
+          el.classList.add('done');
+          el.querySelector('.check-box').textContent = '✓';
+        }
+      });
+      window.toggleCheck = function (el) {
+        el.classList.toggle('done');
+        var done = el.classList.contains('done');
+        el.querySelector('.check-box').textContent = done ? '✓' : '';
+        try { localStorage.setItem(el.getAttribute('data-key'), done ? '1' : '0'); } catch (e) {}
+      };
+    })();
+  
+  </script>
+  <!-- [v3 공통] 표 돋보기(확대) 모달 — 모바일(≤767px) 전용. 24개 가이드 공통 블록 -->
+  <script>
+    (function () {
+      function initTipTableZoom() {
+        var view = document.querySelector('.wrap');
+        if (!view) return;
+        var tables = view.querySelectorAll('table');
+        if (!tables.length) return;
+
+        var mq = window.matchMedia ? window.matchMedia('(max-width: 767px)') : null;
+        function isMobile() {
+          return mq ? mq.matches : window.innerWidth <= 767;
+        }
+
+        function decorateTables() {
+          var mobile = isMobile();
+          for (var i = 0; i < tables.length; i++) {
+            var tb = tables[i];
+            var prev = tb.previousElementSibling;
+            var hasHint = !!(prev && prev.className === 'tip-table-hint');
+            if (mobile) {
+              if (!tb.hasAttribute('tabindex')) tb.setAttribute('tabindex', '0');
+              tb.setAttribute('role', 'button');
+              tb.setAttribute('aria-label', '표 확대해서 보기');
+              if (!tb.getAttribute('title')) tb.setAttribute('title', '표를 누르면 크게 볼 수 있어요');
+              if (!hasHint) {
+                var hint = document.createElement('div');
+                hint.className = 'tip-table-hint';
+                hint.textContent = '🔍 표를 누르면 크게 볼 수 있어요';
+                tb.parentNode.insertBefore(hint, tb);
+              }
+            } else {
+              tb.removeAttribute('tabindex');
+              tb.removeAttribute('role');
+              tb.removeAttribute('aria-label');
+              if (tb.getAttribute('title') === '표를 누르면 크게 볼 수 있어요') tb.removeAttribute('title');
+              if (hasHint) prev.parentNode.removeChild(prev);
+            }
+          }
+        }
+
+        decorateTables();
+
+        var modal = document.getElementById('tipTableModal');
+        if (!modal) {
+          modal = document.createElement('div');
+          modal.id = 'tipTableModal';
+          modal.className = 'tip-table-modal';
+          modal.setAttribute('role', 'dialog');
+          modal.setAttribute('aria-modal', 'true');
+          modal.setAttribute('aria-labelledby', 'tipTableModalTitle');
+          modal.hidden = true;
+          modal.innerHTML =
+            '<div class="tip-table-modal-card" role="document">' +
+              '<div class="tip-table-modal-head">' +
+                '<strong class="tip-table-modal-title" id="tipTableModalTitle">🔍 표 확대 보기</strong>' +
+                '<div class="tip-table-modal-tools">' +
+                  '<button type="button" class="tip-table-modal-zoom" data-tip-zoom="-1" aria-label="글자 작게">A−</button>' +
+                  '<button type="button" class="tip-table-modal-zoom" data-tip-zoom="1" aria-label="글자 크게">A+</button>' +
+                  '<button type="button" class="tip-table-modal-close" aria-label="확대 보기 닫기">✕ 닫기</button>' +
+                '</div>' +
+              '</div>' +
+              '<div class="tip-table-modal-body" tabindex="0"></div>' +
+            '</div>';
+          document.body.appendChild(modal);
+        }
+
+        var body = modal.querySelector('.tip-table-modal-body');
+        var closeBtn = modal.querySelector('.tip-table-modal-close');
+        var zoomSteps = [1, 1.25, 1.5, 1.8];
+        var zoomIndex = 0;
+        var lastFocus = null;
+
+        function applyZoom() {
+          body.style.setProperty('--tip-zoom', String(zoomSteps[zoomIndex]));
+          var btns = modal.querySelectorAll('.tip-table-modal-zoom');
+          for (var i = 0; i < btns.length; i++) {
+            var dir = parseInt(btns[i].getAttribute('data-tip-zoom'), 10);
+            btns[i].disabled = (dir < 0 && zoomIndex === 0) || (dir > 0 && zoomIndex === zoomSteps.length - 1);
+          }
+        }
+
+        function openModal(srcTable) {
+          if (!isMobile()) return;
+          body.innerHTML = '';
+          body.scrollTop = 0;
+          body.scrollLeft = 0;
+          var clone = srcTable.cloneNode(true);
+          clone.removeAttribute('id');
+          clone.removeAttribute('title');
+          clone.removeAttribute('tabindex');
+          clone.removeAttribute('role');
+          clone.removeAttribute('aria-label');
+          if (clone.classList) clone.classList.remove('stack', 'oneline'); /* 모달 안에서는 카드형이 아닌 원본 표 그대로 */
+          body.appendChild(clone);
+          zoomIndex = 0;
+          applyZoom();
+          lastFocus = document.activeElement;
+          modal.hidden = false;
+          document.body.classList.add('tip-table-modal-open');
+          closeBtn.focus();
+        }
+
+        function closeModal() {
+          if (modal.hidden) return;
+          modal.hidden = true;
+          document.body.classList.remove('tip-table-modal-open');
+          body.innerHTML = '';
+          if (lastFocus && lastFocus.focus) lastFocus.focus();
+        }
+
+        view.addEventListener('click', function (e) {
+          if (!isMobile()) return;
+          var t = e.target;
+          if (e.target && e.target.closest && e.target.closest('a, button, input, select, textarea')) return;
+          while (t && t !== view && t.tagName !== 'TABLE') t = t.parentNode;
+          if (!t || t.tagName !== 'TABLE') return;
+          if (window.getSelection && String(window.getSelection()).length > 0) return;
+          e.preventDefault();
+          openModal(t);
+        });
+
+        view.addEventListener('keydown', function (e) {
+          if (!isMobile()) return;
+          if (e.key !== 'Enter' && e.key !== ' ') return;
+          if (e.target && e.target.tagName === 'TABLE') {
+            e.preventDefault();
+            openModal(e.target);
+          }
+        });
+
+        modal.addEventListener('click', function (e) {
+          if (e.target === modal) { closeModal(); return; }
+          var zb = e.target.closest ? e.target.closest('[data-tip-zoom]') : null;
+          if (zb) {
+            var dir = parseInt(zb.getAttribute('data-tip-zoom'), 10);
+            zoomIndex = Math.max(0, Math.min(zoomSteps.length - 1, zoomIndex + dir));
+            applyZoom();
+            return;
+          }
+          if (e.target.closest && e.target.closest('.tip-table-modal-close')) closeModal();
+        });
+
+        document.addEventListener('keydown', function (e) {
+          if (e.key === 'Escape' && !modal.hidden) {
+            e.preventDefault();
+            closeModal();
+          }
+        });
+
+        function onViewportChange() {
+          if (!isMobile()) closeModal();
+          decorateTables();
+        }
+
+        if (mq) {
+          if (mq.addEventListener) mq.addEventListener('change', onViewportChange);
+          else if (mq.addListener) mq.addListener(onViewportChange);
+        } else {
+          window.addEventListener('resize', onViewportChange);
+        }
+      }
+
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', initTipTableZoom);
+      } else {
+        initTipTableZoom();
+      }
+    })();
+  
+  </script>
+  <script src="/font-ctrl.js"></script>
+</body>
+</html>
