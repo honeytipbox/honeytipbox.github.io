@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>관세청 세관신고 웹 해킹 86만 명 유출 — 확인법·대처 총정리 | 꿀팁왔숑</title>
+  <meta name="description" content="2026년 12월 25일 관세청 공식 발표 기준, 여행자 휴대품 세관신고 웹 해킹으로 약 86만 명 정보 유출 추정. 유출 항목 6가지, 알림톡 확인법, 사칭 문자 차단 및 2차 피해 점검 방법." />
+  <meta property="og:title" content="관세청 세관신고 웹 해킹 86만 명 유출 — 내 정보 확인법·대처법" />
+  <meta property="og:description" content="여권번호 앞 3자리·이름·생년월일 등 6개 항목 유출 추정. 링크 클릭 금지, 관세청 125·스미싱 118 신고 방법 총정리." />
+  <meta property="og:image" content="https://honeytipbox.github.io/og/og-customs-hack-2026.png" />
+  <meta property="og:url" content="https://honeytipbox.github.io/customs-hack-2026/" />
+  <link rel="stylesheet" href="v3.css" />
+  <style>
+    .alert-box{background:#fff1f2;border:2px solid #e11d48;border-radius:14px;padding:16px 18px;margin:16px 0;color:#881337;font-weight:700;line-height:1.55;}
+    .safe-box{background:#eff6ff;border:2px solid #2563eb;border-radius:14px;padding:16px 18px;margin:16px 0;color:#1e3a8a;line-height:1.6;}
+    .btn-row{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0;}
+    .btn-link{display:inline-block;background:#0b2347;color:#fff !important;text-decoration:none;padding:12px 18px;border-radius:10px;font-weight:700;font-size:15px;}
+    .btn-link.red{background:#dc2626;}
+    table.stack{width:100%;border-collapse:collapse;margin:12px 0;}
+    table.stack th, table.stack td{border:1px solid #cbd5e1;padding:11px 12px;text-align:left;vertical-align:top;font-size:15px;line-height:1.5;}
+    table.stack th{background:#0b2347;color:#fff;}
+    @media (max-width:640px){
+      table.stack thead{display:none;}
+      table.stack tr{display:block;border:1px solid #cbd5e1;border-radius:10px;margin-bottom:10px;overflow:hidden;}
+      table.stack td{display:block;border:none;border-bottom:1px solid #e2e8f0;}
+      table.stack td:last-child{border-bottom:none;}
+      table.stack td::before{content:attr(data-label);display:block;font-weight:700;color:#0b2347;font-size:13px;margin-bottom:2px;}
+    }
+    main{max-width:780px;margin:0 auto;padding:20px 16px 48px;}
+    h1{font-size:26px;line-height:1.32;color:#0b2347;margin:8px 0 12px;}
+    h2{font-size:20px;color:#0b2347;margin:28px 0 10px;border-left:5px solid #dc2626;padding-left:10px;}
+    .badge{display:inline-block;background:#dc2626;color:#fff;font-size:13px;font-weight:700;padding:4px 10px;border-radius:99px;}
+    .meta{font-size:13px;color:#64748b;margin-bottom:14px;}
+    .footer{margin-top:36px;padding-top:16px;border-top:1px solid #cbd5e1;font-size:13px;color:#475569;line-height:1.6;}
+  </style>
+</head>
+<body>
+  <main>
+    <a href="https://honeytipbox.github.io/" style="font-size:14px;color:#2563eb;text-decoration:none;font-weight:700;">← 꿀팁왔숑 전체 안내 보기</a>
+    <div style="margin-top:12px;"><span class="badge">2026-12-25 관세청 공식 발표</span></div>
+    <h1>관세청 세관신고 웹 해킹<br/>86만 명 유출 — 확인법·대처 총정리</h1>
+    <p class="meta">기준: 2026년 12월 25일 관세청 보도자료 · 연합뉴스·동아일보·매일경제 교차 확인 (조사 중 변동 가능)</p>
+
+    <div class="alert-box">
+      ⚠️ 문자나 알림톡에 적힌 <strong>인터넷 주소(링크)는 절대 누르지 마세요.</strong><br/>
+      관세청은 문자 링크로 앱 설치·계좌이체·여권 전체 번호·비밀번호를 요구하지 않습니다.
+    </div>
+
+    <h2>1. 무슨 일이 있었나?</h2>
+    <table class="stack">
+      <thead><tr><th>구분</th><th>내용</th></tr></thead>
+      <tbody>
+        <tr><td data-label="구분">발생·인지</td><td data-label="내용">2026년 12월 22일, AI 활용 추정 비정상 접근 확인 → 긴급 차단</td></tr>
+        <tr><td data-label="구분">대상 서비스</td><td data-label="내용">관세청 여행자 휴대품 세관신고 웹(2021년 개설 · 약 5년 치 축적)</td></tr>
+        <tr><td data-label="구분">추정 규모</td><td data-label="내용"><strong>약 86만 명</strong> (정확한 규모·경위는 국정원·KISA와 조사 중)</td></tr>
+        <tr><td data-label="구분">안내 조치</td><td data-label="내용">12월 25일 유출 의심 대상자 전원에게 <strong>카카오톡 알림톡</strong> 안내문 발송 완료</td></tr>
+      </tbody>
+    </table>
+
+    <h2>2. 유출 추정 항목 vs 제외 항목</h2>
+    <table class="stack">
+      <thead><tr><th>구분</th><th>항목</th></tr></thead>
+      <tbody>
+        <tr><td data-label="구분">유출 추정 6가지</td><td data-label="내용"><strong>성명 · 생년월일 · 여권번호 앞 3자리</strong> · 일부 세관신고 내역 · 동반 가족 수 · 승무원 여부</td></tr>
+        <tr><td data-label="구분">가림 처리</td><td data-label="내용">여권번호 <strong>뒤 6자리는 마스킹 처리</strong> (전체 번호 노출 X)</td></tr>
+        <tr><td data-label="구분">발표 제외 항목</td><td data-label="내용">주민등록번호 · 휴대전화번호 · 카드번호 · <strong>개인통관고유부호</strong> (최종 조사 결과 확인 필요)</td></tr>
+      </tbody>
+    </table>
+
+    <h2>3. 내가 대상인지 확인하는 방법</h2>
+    <div class="safe-box">
+      <strong>별도 유출 여부 조회 사이트는 아직 없습니다.</strong><br/>
+      1. 2021년 이후 해외 입국 시 <strong>모바일 세관신고 웹·앱</strong>을 썼다면 <strong>카카오톡 알림톡·문자함</strong>을 확인하세요.<br/>
+      2. 종이 신고서만 작성했다면 이번 웹 유출 대상이 아닐 가능성이 높습니다.<br/>
+      3. 안내문이 없거나 헷갈리면 <strong>관세청 대표전화 125</strong> 또는 누리집(<code>customs.go.kr</code>)에 직접 문의하세요.
+    </div>
+
+    <h2>4. 지금 바로 해 둘 대처 & 신고처</h2>
+    <table class="stack">
+      <thead><tr><th>상황</th><th>할 일 / 번호</th></tr></thead>
+      <tbody>
+        <tr><td data-label="상황">관세청 문의</td><td data-label="할 일 / 번호">대표전화 <strong>125</strong> · 누리집 문의 <strong>1544-1285</strong></td></tr>
+        <tr><td data-label="상황">사칭·스미싱 문자</td><td data-label="할 일 / 번호">링크 클릭·앱 설치 금지 · 화면 캡처 후 <strong>118 (KISA)</strong> 신고</td></tr>
+        <tr><td data-label="상황">보이스피싱·금융 피해</td><td data-label="할 일 / 번호">보이스피싱 <strong>1394</strong> · 금융감독원 <strong>1332</strong> · 경찰 <strong>112</strong></td></tr>
+        <tr><td data-label="상황">2차 피해 무료 점검</td><td data-label="할 일 / 번호">엠세이퍼(휴대폰 가입 제한) · 어카운트인포(계좌·대출 조회) · 털린 내 정보 찾기</td></tr>
+      </tbody>
+    </table>
+
+    <div class="btn-row">
+      <a class="btn-link" href="https://www.customs.go.kr" target="_blank" rel="noopener">관세청 누리집 바로가기</a>
+      <a class="btn-link" href="https://www.msafer.or.kr" target="_blank" rel="noopener">엠세이퍼 (명의도용 방지)</a>
+      <a class="btn-link red" href="https://www.payinfo.or.kr" target="_blank" rel="noopener">어카운트인포 (계좌 조회)</a>
+    </div>
+
+    <div class="footer">
+      <strong>출처</strong><br/>
+      · 연합뉴스 (2026-12-25): <a href="https://www.yna.co.kr/view/AKR20261225038052002" target="_blank" rel="noopener">여행자 세관신고 웹 뚫렸다…86만명 유출 추정</a><br/>
+      · 동아일보 (2026-12-25): <a href="https://www.donga.com/news/Economy/article/all/20261225/135266522/1" target="_blank" rel="noopener">관세청 세관 신고 웹사이트 해킹</a><br/>
+      · 매일경제 (2026-12-25): <a href="https://www.mk.co.kr/news/it/12243031" target="_blank" rel="noopener">관세청 세관신고한 86만명 정보 털렸다</a><br/>
+      ※ 본 안내는 2026-12-25 공식 발표·보도 기준이며, 최종 조사 결과에 따라 규모·항목은 달라질 수 있습니다.
+    </div>
+  </main>
+</body>
+</html>
