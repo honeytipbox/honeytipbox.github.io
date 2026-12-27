@@ -1,0 +1,1010 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>2027년 1월 월급 실수령액 — 4대보험 월 8,320원 더 빠집니다(300만 원 기준) | 꿀팁저장소</title>
+  <meta name="description" content="2026.12.27 기준. 2027년 1월 1일부터 국민연금 9.5%→10.0%, 장기요양 0.9448%→0.9994%(건보료의 13.14%→13.90%), 건강보험 7.19% 동결, 고용보험 실업급여 1.8% 유지(2.0% 인상안은 공포 전). 월급 300만 원 직장인 본인 부담 291,521원→299,841원, 월 8,320원(국민연금 7,500·장기요양 820) 증가. 식대 20만 원 비과세 시 7,765원. 세금이 아니라 4대보험 본인 부담 증가분. 연말정산은 2월 급여 반영." />
+  <link rel="canonical" href="https://honeytipbox.github.io/paycheck-2027/" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="꿀팁저장소" />
+  <meta property="og:title" content="2027년 1월 월급 — 4대보험 월 8,320원 더 빠집니다" />
+  <meta property="og:description" content="국민연금 9.5%→10.0% · 장기요양 0.9448%→0.9994% · 건강보험 7.19% 동결 · 고용보험 0.9% 유지. 300만 원 기준 월 8,320원, 세금이 아니라 4대보험 본인 부담 증가분." />
+  <meta property="og:url" content="https://honeytipbox.github.io/paycheck-2027/" />
+  <meta property="og:image" content="https://honeytipbox.github.io/og/og-paycheck-2027.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="2027년 1월 월급 4대보험 월 8,320원 더 빠집니다 가이드 카드" />
+  <meta property="og:locale" content="ko_KR" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="2027년 1월 월급 — 4대보험 월 8,320원 더 빠집니다" />
+  <meta name="twitter:description" content="국민연금 9.5%→10.0% · 장기요양 0.9448%→0.9994% · 건강보험 7.19% 동결 · 고용보험 0.9% 유지. 300만 원 기준 월 8,320원, 세금이 아니라 4대보험 본인 부담 증가분." />
+  <meta name="twitter:image" content="https://honeytipbox.github.io/og/og-paycheck-2027.png" />
+  <link rel="stylesheet" href="v3.css" />
+  <style>
+    /* ════════════════════════════════════════════════════════════════
+       꿀팁저장소 웹가이드 v3 "다이어트" 공통 모듈
+       — hidden-money 시범 적용. 24개 가이드 일괄 적용용으로 모듈화.
+       ▶ 가이드별 교체 항목: :root 색상 토큰(강조색 등)과 본문 콘텐츠뿐.
+       ▶ 목차
+         1) 디자인 토큰 (색 · 타입 · 간격)
+         2) 공통 줄맞춤 (왼쪽 정렬 · word-break:keep-all · 1.65 · pretty/balance)
+         3) 간격 규칙 (섹션 18px · 제목-본문 · 박스)
+         4) 표 규칙 (숫자·금액 열 오른쪽 정렬 = .num)
+         5) 버튼 모듈 (공식 사이트 2×2 그리드 · 전화 카드 2열)
+         6) 본문 컴포넌트 (섹션·박스·스텝·KPI·요약·체크리스트)
+         7) 반응형 (≤400px / ≤480px 표 스택) · font-ctrl 확대 보정
+         8) 표 돋보기(확대) 모달 — 모바일(≤767px) 전용 · 24개 가이드 공통
+       ════════════════════════════════════════════════════════════════ */
+    :root {
+      /* ── 1) 색상 토큰 ── */
+      --bg: #0f172a;
+      --card: #1e293b;
+      --card-soft: #26334a;
+      --border: #3b4a63;
+      --text: #f8fafc;
+      --muted: #d5dde7;
+      --accent: #facc15;
+      --green: #22c55e;
+      --blue: #38bdf8;
+      --mint: #72f5b8;
+      --red: #fb7185;
+
+      /* ── 1) [v3 공통] 타입 토큰 ── */
+      --fs-body: 21px;        /* 본문 기본 (≤400px: 20px) */
+      --lh-body: 1.65;        /* 본문 행간 — 전 가이드 공통 */
+      --lh-title: 1.38;       /* 제목 행간 */
+      --lh-tight: 1.45;       /* 카드·목록 행간 */
+
+      /* ── 1) [v3 공통] 간격 토큰 ── */
+      --gap-section: 18px;    /* 섹션 사이 간격 (고정) */
+      --gap-title: 12px;      /* 섹션 제목 → 바로 아래 본문 */
+      --gap-sub-top: 22px;    /* 소제목(h3) 위 간격 */
+      --gap-sub-bottom: 10px; /* 소제목(h3) 아래 간격 */
+      --gap-box: 14px;        /* 문단·표·박스 사이 간격 */
+      --gap-item: 10px;       /* 카드·행 목록 사이 간격 */
+      --pad-section: 22px 19px;
+      --radius: 18px;
+      --radius-sm: 13px;
+      --radius-xs: 9px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { -webkit-text-size-adjust: 100%; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", "Noto Sans KR", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      font-size: var(--fs-body);
+      line-height: var(--lh-body);
+      padding: 26px 16px 60px;
+      -webkit-font-smoothing: antialiased;
+      word-break: keep-all;
+      overflow-wrap: break-word;
+    }
+    .wrap { max-width: 560px; margin: 0 auto; text-align: left; }
+
+    /* ── 2) [v3 공통] 줄맞춤 규칙 ────────────────────────────────────
+       모든 본문 왼쪽 정렬 · 어절 단위 줄바꿈(keep-all) · 행간 1.65
+       문단은 text-wrap:pretty, 제목은 text-wrap:balance */
+    .wrap p, .wrap li, .wrap td, .wrap th, .wrap .sum-meta, .wrap .cap,
+    .wrap .check-text strong, .wrap .check-text span, .wrap .tel-org,
+    .wrap .site-name, .wrap .site-host {
+      word-break: keep-all;
+      line-height: var(--lh-body);
+      text-wrap: pretty;
+    }
+    .wrap h1, .wrap h2, .wrap h3, .wrap .sec-title, .wrap .sub-h {
+      text-wrap: balance;
+    }
+
+    /* 상단 링크 */
+    .hub-top {
+      display: flex; width: fit-content; align-items: center; gap: 6px;
+      background: var(--card-soft); border: 1px solid var(--border);
+      color: var(--muted); font-size: 18px; font-weight: 800; text-decoration: none;
+      padding: 10px 16px; border-radius: 999px; margin-bottom: 16px;
+    }
+    .hub-top:active { background: #33425c; }
+    h1 { font-size: clamp(32px, 8.8vw, 40px); font-weight: 800; line-height: 1.34; letter-spacing: -0.02em; margin-bottom: 14px; }
+    h1 span { color: var(--accent); }
+    .lead { font-size: 21px; color: var(--muted); margin-bottom: 18px; }
+    .lead strong { color: #fff; }
+
+    .dday-pill {
+      display: inline-flex; align-items: center; gap: 9px;
+      background: rgba(250, 204, 21, 0.13); border: 1px solid rgba(250, 204, 21, 0.5);
+      color: #fef9c3; font-size: 19px; font-weight: 800; line-height: 1.4;
+      padding: 10px 17px; border-radius: 999px; margin-bottom: 18px;
+    }
+    .dday-pill .dot {
+      width: 9px; height: 9px; border-radius: 50%;
+      background: var(--accent); box-shadow: 0 0 0 4px rgba(250, 204, 21, 0.2); flex-shrink: 0;
+    }
+
+    /* 30초 요약 (hero-stat) */
+    .hero-stat {
+      background: linear-gradient(135deg, #1e293b 0%, #3b2a0e 100%);
+      border: 2px solid var(--accent); border-radius: var(--radius);
+      padding: 20px 18px; margin-bottom: var(--gap-section);
+    }
+    .hero-stat .label { font-size: 19px; color: var(--accent); font-weight: 900; margin-bottom: 10px; letter-spacing: 0.01em; }
+    .sum-list { display: flex; flex-direction: column; gap: var(--gap-item); }
+
+    /* ── 3) [v3 공통] 간격 규칙 ──────────────────────────────────── */
+    .section {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: var(--pad-section);
+      margin-bottom: var(--gap-section);
+    }
+    h2.sec-title {
+      font-size: 25px; font-weight: 800; line-height: var(--lh-title);
+      margin: 0 0 var(--gap-title); display: flex; align-items: flex-start; gap: 10px;
+    }
+    h2.sec-title + p.sec-sub { margin-top: 0; }
+    .sec-title .badge {
+      display: inline-flex; align-items: center; justify-content: center; min-width: 35px; height: 35px;
+      border-radius: var(--radius-xs); background: var(--accent); color: #0f172a; font-size: 19px; font-weight: 900; flex-shrink: 0; margin-top: 3px;
+    }
+    .sec-sub { font-size: 20px; color: var(--muted); margin: 0 0 var(--gap-box); }
+    .sec-sub strong { color: #fff; }
+    p { font-size: inherit; }
+
+    h3.sub-h {
+      font-size: 22px; font-weight: 800; color: #fff;
+      margin: var(--gap-sub-top) 0 var(--gap-sub-bottom);
+      line-height: var(--lh-title); display: flex; align-items: flex-start; gap: 9px;
+    }
+    .sub-h::before { content: ""; width: 5px; height: 21px; border-radius: 2px; background: var(--accent); flex-shrink: 0; margin-top: 8px; }
+
+    /* ── 6) 본문 컴포넌트 ── */
+    .sum-item {
+      background: var(--card-soft); border: 1px solid var(--border);
+      border-radius: var(--radius-sm); padding: 14px 14px;
+      display: flex; align-items: flex-start; gap: 10px;
+    }
+    .sum-num {
+      font-size: 19px; font-weight: 900; color: #0f172a; background: var(--accent);
+      border-radius: 7px; padding: 2px 9px; flex-shrink: 0; margin-top: 2px; line-height: 1.4;
+    }
+    .sum-body { min-width: 0; }
+    .sum-name { font-size: 21px; font-weight: 800; color: #fff; line-height: var(--lh-tight); margin-bottom: 3px; }
+    .sum-money { font-size: 24px; font-weight: 900; color: var(--accent); line-height: 1.35; }
+    .sum-meta { font-size: 19px; color: var(--muted); }
+    .sum-meta b { color: #fff; }
+
+    ul.bullets { list-style: none; display: flex; flex-direction: column; gap: 9px; }
+    ul.bullets li { font-size: 20px; padding-left: 20px; position: relative; }
+    ul.bullets li::before { content: "•"; color: var(--accent); font-weight: 900; position: absolute; left: 0; top: 0; }
+    ul.bullets strong { color: #fff; }
+
+    ol.steps { list-style: none; counter-reset: st; display: flex; flex-direction: column; gap: 9px; margin-bottom: var(--gap-box); }
+    ol.steps li { counter-increment: st; position: relative; padding-left: 43px; font-size: 20px; }
+    ol.steps li::before {
+      content: counter(st); position: absolute; left: 0; top: 2px;
+      width: 30px; height: 30px; border-radius: 8px;
+      background: rgba(250, 204, 21, 0.16); border: 1px solid rgba(250, 204, 21, 0.5);
+      color: var(--accent); font-size: 17px; font-weight: 900;
+      display: flex; align-items: center; justify-content: center;
+      line-height: 1;
+    }
+    ol.steps li strong { color: #fff; }
+
+    .kpi { background: var(--card-soft); border: 1px solid var(--border); border-radius: 14px; padding: 16px 15px; margin-bottom: var(--gap-box); }
+    .kpi .num { font-size: 31px; font-weight: 900; color: var(--accent); line-height: 1.3; letter-spacing: -0.02em; margin-bottom: 8px; text-wrap: balance; }
+    .kpi .num small { display: block; font-size: 21px; font-weight: 800; color: var(--text); margin: 4px 0 0 0; letter-spacing: 0; line-height: 1.4; }
+    .kpi .cap { font-size: 20px; color: var(--muted); font-weight: 600; }
+    .kpi .cap strong { color: #fff; }
+
+    /* ── 4) [v3 공통] 표 규칙 ───────────────────────────────────────
+       · 표 숫자·금액·시간 열은 th.num / td.num 으로 오른쪽 정렬(모바일 스택 시 왼쪽)
+       · 모바일(≤480px)에서는 .stack 표가 제목 위·내용 아래 카드형 행으로 쌓임 */
+    .tbl-wrap { overflow-x: auto; margin: 0 -4px var(--gap-box); }
+    table.tbl { width: 100%; border-collapse: collapse; font-size: 19px; }
+    table.tbl th, table.tbl td { padding: 12px 7px; border-bottom: 1px solid var(--border); text-align: left; vertical-align: top; }
+    table.tbl th { font-size: 18.5px; font-weight: 800; color: var(--muted); background: var(--card-soft); }
+    table.tbl td:first-child, table.tbl th:first-child { padding-left: 9px; padding-right: 4px; }
+    table.tbl th.num, table.tbl td.num { text-align: right; font-variant-numeric: tabular-nums; }
+    table.tbl td b { color: #fff; }
+    table.tbl td .gold { color: var(--accent); font-weight: 800; }
+    table.tbl td .cy { color: var(--blue); font-weight: 800; }
+    table.tbl td .kill { color: #fecdd3; font-weight: 800; }
+    table.tbl td .live { color: #86efac; font-weight: 800; }
+    table.tbl small { font-size: 17px; color: var(--muted); font-weight: 600; line-height: 1.5; display: inline-block; }
+    table.tbl tr:last-child td { border-bottom: none; }
+    .nw { white-space: nowrap; }
+    .tbl-note { font-size: 18px; color: #b9c5d4; margin-top: 10px; }
+
+    .warn-box { margin-top: var(--gap-box); background: rgba(251, 113, 133, 0.12); border: 1px solid rgba(251, 113, 133, 0.5); border-radius: 14px; padding: 16px 16px; font-size: 20px; }
+    .warn-box strong { color: #fecdd3; }
+    .amber-box { margin-top: var(--gap-box); background: rgba(250, 204, 21, 0.1); border: 1px solid rgba(250, 204, 21, 0.55); border-radius: 14px; padding: 16px 16px; font-size: 20px; }
+    .amber-box strong { color: #fef08a; }
+    .ok-box { margin-top: var(--gap-box); background: rgba(56, 189, 248, 0.1); border: 1px solid rgba(56, 189, 248, 0.5); border-radius: 14px; padding: 16px 16px; font-size: 20px; }
+    .ok-box strong { color: #bae6fd; }
+
+    .tag-unknown {
+      display: inline-block; font-size: 17px; font-weight: 800; line-height: 1.4;
+      color: #fde68a; background: rgba(250, 204, 21, 0.14);
+      border: 1px dashed rgba(250, 204, 21, 0.7); border-radius: 7px;
+      padding: 0 8px; white-space: nowrap; vertical-align: baseline;
+      margin-right: 4px;
+    }
+    .tag-confirmed {
+      display: inline-block; font-size: 17px; font-weight: 800; line-height: 1.4;
+      color: #bbf7d0; background: rgba(34, 197, 94, 0.14);
+      border: 1px solid rgba(34, 197, 94, 0.55); border-radius: 7px;
+      padding: 0 8px; white-space: nowrap; vertical-align: baseline;
+      margin-right: 4px;
+    }
+
+    .check-item {
+      display: flex; align-items: flex-start; gap: 14px; padding: 15px; border-radius: var(--radius-sm);
+      background: var(--card-soft); border: 1px solid var(--border); margin-bottom: var(--gap-item); cursor: pointer;
+      transition: all 0.15s ease; -webkit-tap-highlight-color: transparent;
+    }
+    .check-item:last-of-type { margin-bottom: 0; }
+    .check-item.done { border-color: var(--green); background: rgba(34, 197, 94, 0.12); }
+    .check-box {
+      width: 30px; height: 30px; border-radius: 8px; border: 2px solid var(--accent);
+      display: inline-flex; align-items: center; justify-content: center; font-weight: 900;
+      font-size: 18px; color: #0f172a; flex-shrink: 0; margin-top: 3px;
+    }
+    .check-item.done .check-box { background: var(--green); border-color: var(--green); color: #052e16; }
+    .check-text { min-width: 0; }
+    .check-text strong { display: block; font-size: 20px; margin-bottom: 3px; }
+    .check-text span { font-size: 18.5px; color: var(--muted); display: block; }
+    .check-text span b { color: var(--text); }
+
+    .cta-btn {
+      display: block; width: 100%; text-align: center; background: var(--accent); color: #0f172a;
+      font-size: 19px; font-weight: 900; text-decoration: none; padding: 13px 15px; border-radius: 12px; margin-top: 10px;
+    }
+    .cta-sub {
+      display: block; width: 100%; text-align: center; color: var(--text); font-size: 20px; font-weight: 800;
+      text-decoration: none; padding: 16px 18px; border-radius: 15px; margin-top: 10px; border: 1px solid var(--border);
+    }
+    .cta-btn:active { filter: brightness(0.94); }
+    .cta-sub:active { background: #33425c; }
+
+    /* ── 5) [v3 공통] 버튼 모듈 ─────────────────────────────────────
+       5-a) 공식 사이트 버튼 : 2열 그리드(2×2) · 진한 노란(#facc15) 버튼
+       5-b) 전화 문의처      : 2열 카드 (기관명 작게 위 · 번호 크게 아래) · 연노랑 재질(rgba(250,204,21,.12) 배경) 전화 카드
+       → 24개 가이드 공통. 가이드마다 항목만 교체해 그대로 재사용한다. */
+    .site-grid {
+      display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px; margin-bottom: var(--gap-box);
+    }
+    .site-btn {
+      box-sizing: border-box; word-break: keep-all; min-width: 0;
+      display: flex; flex-direction: column; align-items: flex-start; gap: 2px;
+      text-decoration: none; text-align: left;
+      background: var(--accent); color: #0f172a;
+      border: 1px solid var(--accent); border-radius: var(--radius-sm);
+      padding: 12px 13px;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .site-btn .site-ico { font-size: 20px; line-height: 1.25; }
+    .site-btn .site-name { font-size: var(--site-name-size, 19px); font-weight: 900; line-height: var(--lh-tight); }
+    .site-btn .site-host { font-size: var(--site-host-size, 15px); font-weight: 700; line-height: 1.35; color: #3f3206; overflow-wrap: anywhere; }
+    .site-btn:active { filter: brightness(0.94); }
+
+    .tel-grid {
+      display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px; margin-bottom: var(--gap-box);
+    }
+    .tel-card {
+      box-sizing: border-box; word-break: keep-all; min-width: 0;
+      display: flex; flex-direction: column; justify-content: center; gap: 3px;
+      text-decoration: none; text-align: left;
+      background: rgba(250, 204, 21, 0.12); border: 1px solid rgba(250, 204, 21, 0.4);
+      border-radius: var(--radius-sm); padding: 12px 13px;
+      -webkit-tap-highlight-color: transparent;
+      transition: background-color 0.15s ease, border-color 0.15s ease, filter 0.1s ease;
+    }
+    @media (hover: hover) {
+      .tel-card:hover { background: rgba(250,204,21,.18); border-color: rgba(250,204,21,.55); }
+    }
+    .tel-card:active { background: rgba(250,204,21,.24); border-color: var(--accent); }
+    .tel-card:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+    .tel-org { font-size: var(--tel-org-size, 16px); font-weight: 700; color: var(--muted); line-height: 1.35; }
+    .tel-num {
+      font-size: var(--tel-num-size, 22px); font-weight: 900; color: var(--accent);
+      line-height: 1.25; letter-spacing: -0.01em; white-space: nowrap; font-variant-numeric: tabular-nums;
+    }
+
+    /* 버튼 모듈 크기 변수: 기본(390~400px) → font-ctrl 모드별 보정 */
+    .wrap {
+      --site-name-size: 18.5px;
+      --site-host-size: 14.5px;
+      --tel-org-size: 15.5px;
+      --tel-num-size: 21px;
+    }
+    html[data-htb-font="md"] .wrap {
+      --site-name-size: 17.5px;
+      --site-host-size: 14px;
+      --tel-org-size: 15px;
+      --tel-num-size: 19px;
+    }
+    html[data-htb-font="lg"] .wrap {
+      --site-name-size: 15.5px;
+      --site-host-size: 13px;
+      --tel-org-size: 14px;
+      --tel-num-size: 16.5px;
+    }
+    html[data-htb-font="md"] .wrap .site-btn,
+    html[data-htb-font="lg"] .wrap .site-btn,
+    html[data-htb-font="md"] .wrap .tel-card,
+    html[data-htb-font="lg"] .wrap .tel-card { padding: 11px 10px; }
+
+    .social-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 14px; }
+    .social-btn {
+      display: block; text-align: center; padding: 13px 4px; border-radius: 13px; background: var(--card);
+      border: 1px solid var(--border); color: var(--text); font-size: 17px; font-weight: 800; text-decoration: none; line-height: 1.35;
+      min-width: 0;
+    }
+    .social-btn em { display: block; font-style: normal; font-size: 17px; letter-spacing: -0.01em; color: #b9c5d4; font-weight: 500; margin-top: 3px; overflow-wrap: normal; }
+    .footnote { margin-top: 24px; font-size: 17.5px; color: #b9c5d4; }
+
+    /* ── 7) 반응형 ── */
+    @media (max-width: 400px) {
+      body { padding: 22px 13px 52px; font-size: 20px; }
+      .lead { font-size: 20px; }
+      .hero-stat { padding: 18px 15px; }
+      .kpi { padding: 15px 14px; }
+      .kpi .num { font-size: 29px; }
+      .section { padding: 20px 15px; }
+      h2.sec-title { font-size: 24px; }
+      h3.sub-h { font-size: 21px; }
+      .sum-name { font-size: 20px; }
+      .sum-meta { font-size: 18.5px; }
+      table.tbl { font-size: 18.5px; }
+      table.tbl th { font-size: 18px; }
+      .wrap {
+        --site-name-size: 18px;
+        --site-host-size: 14px;
+        --tel-org-size: 15px;
+        --tel-num-size: 20px;
+      }
+      html[data-htb-font="md"] .wrap {
+        --site-name-size: 17px;
+        --site-host-size: 13.5px;
+        --tel-org-size: 14.5px;
+        --tel-num-size: 18.5px;
+      }
+      html[data-htb-font="lg"] .wrap {
+        --site-name-size: 15.5px;
+        --site-host-size: 13px;
+        --tel-org-size: 13.5px;
+        --tel-num-size: 16.5px;
+      }
+    }
+
+    /* ── 모바일(≤480px): 새 표준 최종본(2026-12-24, 커밋 95aecb6) — 오른쪽 잘림 방지 격자 표 유지 ── */
+    @media (max-width: 480px) {
+      .tbl-wrap { overflow-x: hidden; margin: 0 0 var(--gap-box); }
+      table.tbl.stack {
+        width: 100%; table-layout: auto; border-collapse: collapse;
+        font-size: 12.5px; border: 1px solid rgba(148, 163, 184, 0.35); border-radius: 10px; overflow: hidden;
+      }
+      table.tbl.stack th, table.tbl.stack td {
+        padding: 7px 4px; border: 1px solid rgba(148, 163, 184, 0.25);
+        font-size: 12.5px; line-height: 1.38; white-space: normal !important;
+        word-break: break-word; overflow-wrap: anywhere; vertical-align: top;
+      }
+      table.tbl.stack th { font-size: 11.5px; font-weight: 800; color: #f8fafc; background: rgba(30, 41, 59, 0.9); text-align: center; }
+      table.tbl.stack td:first-child { text-align: center; }
+      table.tbl.stack td:first-child, table.tbl.stack th:first-child { padding-left: 5px; padding-right: 4px; }
+      table.tbl.stack td.num, table.tbl.stack th.num, table.tbl.stack .nw { white-space: normal !important; font-size: 12px; }
+      table.tbl.stack small { font-size: 10.5px; line-height: 1.3; }
+    }
+
+    /* font-ctrl 확대(lg)에서 nowrap 해제 · 리드 2줄 유지 보정 */
+    html[data-htb-font="lg"] .wrap .nw { white-space: normal; }
+    html[data-htb-font="lg"] .wrap .lead { font-size: 19px; }
+
+    /* ── 8) [v3 공통] 표 돋보기(확대) 모달 ─────────────────────────────
+       · 모바일(≤767px): 표 위에 힌트가 보이고, 표를 누르면 원본 표를 모달로 크게 본다.
+       · 클래스: .tip-table-hint / .tip-table-modal / .tip-table-modal-card /
+         -head / -title / -tools / -zoom / -close / -body
+       · 배율: A− / A+ 로 1 → 1.25 → 1.5 → 1.8배 (body 의 --tip-zoom 변수)
+       · 24개 가이드 공통 블록 — 그대로 복사해 쓰고, 색은 :root 토큰을 따른다. */
+    .tip-table-hint { display: none; }
+    @media screen and (max-width: 767px) {
+      .tip-table-hint {
+        display: block; margin: 0 0 8px; padding-left: 2px;
+        color: #cbd5e1; font-size: 16px; font-weight: 700; line-height: 1.4; letter-spacing: -0.01em;
+      }
+      .wrap table.tbl { cursor: zoom-in; }
+      .wrap table.tbl:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+    }
+
+    .tip-table-modal {
+      position: fixed; inset: 0; z-index: 100000;
+      display: flex; align-items: center; justify-content: center;
+      box-sizing: border-box; padding: 12px;
+      background: rgba(2, 6, 23, 0.86);
+      -webkit-backdrop-filter: blur(3px); backdrop-filter: blur(3px);
+      font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", "Noto Sans KR", sans-serif;
+    }
+    .tip-table-modal[hidden] { display: none; }
+    .tip-table-modal *, .tip-table-modal *::before, .tip-table-modal *::after { box-sizing: border-box; }
+    .tip-table-modal-card {
+      display: flex; flex-direction: column; width: 100%; max-width: 920px;
+      max-height: calc(100vh - 24px); max-height: calc(100dvh - 24px);
+      overflow: hidden; background: var(--card);
+      border: 1px solid var(--border); border-radius: 16px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+    }
+    .tip-table-modal-head {
+      display: flex; align-items: center; justify-content: space-between; flex: 0 0 auto; gap: 8px;
+      padding: 10px 12px 10px 14px; background: #0f172a; color: #fff; border-bottom: 1px solid var(--border);
+    }
+    .tip-table-modal-title { font-size: 17px; font-weight: 800; line-height: 1.3; letter-spacing: -0.01em; white-space: nowrap; }
+    .tip-table-modal-tools { display: flex; align-items: center; gap: 6px; }
+    .tip-table-modal-tools button { font-family: inherit; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+    .tip-table-modal-zoom {
+      min-width: 44px; height: 38px; padding: 0 10px;
+      border: 1px solid rgba(255, 255, 255, 0.35); border-radius: 999px;
+      background: rgba(255, 255, 255, 0.08); color: #fff; font-size: 16px; font-weight: 800; line-height: 1;
+    }
+    .tip-table-modal-zoom[disabled] { opacity: 0.35; }
+    .tip-table-modal-close {
+      height: 38px; padding: 0 14px; border: 0; border-radius: 999px;
+      background: var(--accent); color: #111827; font-size: 15px; font-weight: 800; line-height: 1; white-space: nowrap;
+    }
+    .tip-table-modal-body {
+      flex: 1 1 auto; overflow: auto; -webkit-overflow-scrolling: touch; overscroll-behavior: contain;
+      padding: 14px 12px 20px; background: var(--bg);
+    }
+    .tip-table-modal-body table {
+      width: 100%; min-width: 100%; margin: 0 auto; border-collapse: collapse !important; table-layout: auto;
+      background: var(--card);
+    }
+    .tip-table-modal-body table col { width: auto !important; }
+    .tip-table-modal-body table th,
+    .tip-table-modal-body table td {
+      padding: calc(9px * var(--tip-zoom, 1)) 7px !important;
+      border: 1px solid var(--border) !important;
+      font-size: calc(16px * var(--tip-zoom, 1)) !important;
+      line-height: 1.5 !important; letter-spacing: -0.01em;
+      white-space: normal !important; word-break: keep-all; overflow-wrap: break-word;
+      vertical-align: top; text-align: left; background: transparent;
+    }
+    .tip-table-modal-body table th { background: var(--card-soft) !important; color: var(--muted) !important; font-weight: 800 !important; }
+    .tip-table-modal-body table td { color: var(--text) !important; }
+    .tip-table-modal-body table th.num,
+    .tip-table-modal-body table td.num { text-align: right; }
+    .tip-table-modal-body table small { font-size: calc(13px * var(--tip-zoom, 1)); color: var(--muted); font-weight: 600; line-height: 1.45; display: inline-block; }
+    body.tip-table-modal-open { overflow: hidden; }
+
+    @media screen and (max-width: 767px) {
+      .tip-table-modal { padding: 8px; }
+      .tip-table-modal-card { max-height: calc(100vh - 16px); max-height: calc(100dvh - 16px); border-radius: 14px; }
+      .tip-table-modal-head { padding: 9px 10px 9px 12px; }
+      .tip-table-modal-title { font-size: 16px; }
+      .tip-table-modal-body { padding: 12px 8px 18px; }
+    }
+  
+  </style>
+</head>
+
+<body>
+  <div class="wrap">
+    <a class="hub-top" href="https://honeytipbox.github.io/">← 꿀팁저장소 가이드 모음</a>
+
+    <h1>2027년 1월 월급<br/><span>4대보험 월 8,320원</span><br/>더 빠집니다</h1>
+    <p class="lead">2027년 1월 1일부터 <strong>국민연금 9.5% → 10.0%</strong>, <strong>장기요양 0.9448% → 0.9994%</strong>(건강보험료의 13.14% → 13.90%)로 오릅니다. 건강보험 7.19%는 동결, 고용보험도 0.9% 그대로입니다. 월급 300만 원 직장인은 4대보험 본인 부담이 <strong>291,521원 → 299,841원, 월 8,320원</strong> 늘어납니다. 세금이 아니라 4대보험 본인 부담이 늘어난 것입니다.</p>
+    <div class="dday-pill"><span class="dot"></span>2027.1.1 시행 · 2027년 1월분 보험료부터 · 2026.12.27 기준</div>
+
+    <div class="hero-stat" id="s0">
+      <div class="label">30초 요약</div>
+      <div class="sum-list">
+        <div class="sum-item">
+          <span class="sum-num">①</span>
+          <div class="sum-body">
+            <div class="sum-name">월급 300만 원 → 4대보험 본인 부담 <b>월 +8,320원</b></div>
+            <div class="sum-meta">291,521원 → 299,841원 · 연 +99,840원 · 국민연금 +7,500 · 장기요양 +820 · 건강보험 0 · 고용보험 0 (계산값)</div>
+          </div>
+        </div>
+        <div class="sum-item">
+          <span class="sum-num">②</span>
+          <div class="sum-body">
+            <div class="sum-name"><b>세금이 아닙니다</b> — 4대보험 요율 변화분</div>
+            <div class="sum-meta">소득세·지방소득세율은 이번에 바뀌지 않음 · 2027년용 간이세액표 공표는 <span class="tag-unknown">[미확인]</span></div>
+          </div>
+        </div>
+        <div class="sum-item">
+          <span class="sum-num">③</span>
+          <div class="sum-body">
+            <div class="sum-name">국민연금 <b>9.5% → 10.0%</b> · 장기요양 <b>0.9448% → 0.9994%</b></div>
+            <div class="sum-meta">근로자 몫은 국민연금 4.75% → 5.0%, 장기요양은 건강보험료의 13.14% → 13.90% · 건강보험 7.19% 동결</div>
+          </div>
+        </div>
+        <div class="sum-item">
+          <span class="sum-num">④</span>
+          <div class="sum-body">
+            <div class="sum-name">식대 20만 원 비과세가 있으면 <b>월 +7,765원</b></div>
+            <div class="sum-meta">보수월액 280만 원 기준 272,086원 → 279,851원 · 식대 비과세 한도는 2027년에도 월 20만 원</div>
+          </div>
+        </div>
+        <div class="sum-item">
+          <span class="sum-num">⑤</span>
+          <div class="sum-body">
+            <div class="sum-name">고용보험 <b>0.9% 유지</b> — 2.0% 인상안은 아직 확정 전</div>
+            <div class="sum-meta">실업급여 1.8% 유지 · 2.0%(각 1.0%) 개정안은 입법예고까지만, 2026.12.27 기준 공포 <span class="tag-unknown">[미확인]</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 1 · 2027년 1월부터 달라지는 요율 -->
+    <div class="section" id="s1">
+      <h2 class="sec-title"><span class="badge">1</span> 2027년 1월부터 달라지는 요율 — 3가지</h2>
+      <p class="sec-sub">2027년 1월 1일 시행입니다. 국민연금과 장기요양은 <strong>2027년 1월분 보험료부터</strong> 새 요율이 적용되고, 건강보험은 동결, 고용보험은 현행 1.8%가 유지됩니다.</p>
+      <div class="tbl-wrap">
+        <table class="tbl stack">
+          <colgroup><col style="width:22%" /><col style="width:26%" /><col style="width:27%" /><col style="width:25%" /></colgroup>
+          <thead>
+            <tr><th>보험</th><th>2026년</th><th>2027년</th><th>확인 상태</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><b>국민연금</b></td><td>9.5%<br/><small>본인 4.75%</small></td><td><b class="gold">10.0%</b><br/><small>본인 5.0%</small></td><td>확정<br/><small>법률 제20903호 부칙 제4조</small></td></tr>
+            <tr><td><b>건강보험</b></td><td>7.19%<br/><small>본인 3.595%</small></td><td><b>7.19% 동결</b><br/><small>본인 3.595%</small></td><td>확정<br/><small>건정심 2026.9.8</small></td></tr>
+            <tr><td><b>장기요양</b></td><td>0.9448%<br/><small>건보료의 13.14%</small></td><td><b class="gold">0.9994%</b><br/><small>건보료의 13.90%</small></td><td>국무회의 의결 12.22<br/><small>공포·게재 <span class="tag-unknown">[미확인]</span></small></td></tr>
+            <tr><td><b>고용보험</b><br/><small>실업급여</small></td><td>1.8%<br/><small>본인 0.9%</small></td><td><b>1.8% 유지</b><br/><small>본인 0.9%</small></td><td>현행 확정<br/><small>2.0% 인상안 <span class="tag-unknown">[미확인]</span></small></td></tr>
+            <tr><td><b>산재보험</b></td><td>사업주 전액</td><td>사업주 전액</td><td>근로자 공제 없음</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="tbl-note">※ 국민연금법 부칙 제4조(법률 제20903호, 2025.4.2 공포): 2027년 사업장가입자 기여금·사용자 부담금 각각 1만분의 500(5.0%), 지역가입자 1천분의 100(10.0%). 건강보험은 제15차 건강보험정책심의위원회(2026.9.8) 의결 · 시행령 제44조 1만분의 719 그대로. 장기요양은 2026.10.30 제5차 장기요양위원회 의결 → 2026.12.22 국무회의 의결(100만분의 9,994).</p>
+      <div class="warn-box">
+        <strong>“건강보험은 그대로”인데 급여명세서가 오르는 이유</strong><br/>
+        300만 원 기준 건강보험료 <b>107,850원은 그대로</b>인데, 바로 아래 <b>장기요양보험료</b>가 14,171원 → 14,991원으로 <b>820원</b> 오릅니다. 또 국민연금은 기준소득월액, 건강보험은 보수월액이 기준이라 요율이 같아도 4월 보수 정산·7월 기준 변경으로 금액이 또 달라질 수 있습니다.
+      </div>
+      <h3 class="sub-h">국민연금 기준소득월액 상·하한 (2026.7~2027.6 적용)</h3>
+      <ul class="bullets">
+        <li><strong>하한 410,000원 · 상한 6,590,000원</strong> — 보건복지부고시 제2026-31호. 2027년 1~6월 급여는 이 값 그대로이고, 2027년 7월분부터 새 고시(2027.3.31까지 고시 예정) <span class="tag-unknown">[미확인]</span></li>
+        <li><strong>상한 적용</strong> 313,025원 → 329,500원(+16,475원) / <strong>하한 적용</strong> 19,475원 → 20,500원(+1,025원) (계산값)</li>
+        <li><strong>납부기한</strong> — 2026년 12월분은 2027.1.11(월), 2027년 1월분(새 요율 첫 부과)은 2027.2.10(수)</li>
+      </ul>
+    </div>
+
+    <!-- 2 · 300만 원 기준 검산 -->
+    <div class="section" id="s2">
+      <h2 class="sec-title"><span class="badge">2</span> 월급 300만 원 — 월 8,320원, 어디서 늘었나</h2>
+      <p class="sec-sub">비과세 없음, 보수월액 = 기준소득월액 = 300만 원, 고용보험 1.8% 현행 기준입니다. 4대사회보험 정보연계센터 모의계산 산식(원 단위 절사)으로 계산했습니다.</p>
+      <div class="tbl-wrap">
+        <table class="tbl stack">
+          <colgroup><col style="width:19%" /><col style="width:17%" /><col style="width:17%" /><col style="width:14%" /><col style="width:33%" /></colgroup>
+          <thead>
+            <tr><th>항목</th><th class="num">2026년</th><th class="num">2027년</th><th class="num">증감</th><th>계산식 (2027년)</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><b>국민연금</b></td><td class="num">142,500</td><td class="num"><b>150,000</b></td><td class="num"><b class="gold">+7,500</b></td><td>3,000,000 × 5.0% <small>(2026년 4.75%)</small></td></tr>
+            <tr><td><b>건강보험</b></td><td class="num">107,850</td><td class="num"><b>107,850</b></td><td class="num">0</td><td>3,000,000 × 7.19% × 50%</td></tr>
+            <tr><td><b>장기요양</b></td><td class="num">14,171</td><td class="num"><b>14,991</b></td><td class="num"><b class="gold">+820</b></td><td>107,850 × 13.90% = 14,991.15 → 절사<br/><small>(2026년 107,850 × 13.14% = 14,171)</small></td></tr>
+            <tr><td><b>고용보험</b></td><td class="num">27,000</td><td class="num"><b>27,000</b></td><td class="num">0</td><td>3,000,000 × 0.9% <small>(현행)</small></td></tr>
+            <tr><td><b>합계</b></td><td class="num"><b>291,521</b></td><td class="num"><b>299,841</b></td><td class="num"><b class="gold">+8,320</b></td><td><b>연 +99,840원</b></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="tbl-note">※ 4대사회보험 정보연계센터 「4대사회보험료 모의계산」 산식(건강보험료·장기요양보험료 원 단위 절사) · 계산값</p>
+      <div class="kpi">
+        <div class="num">월 +8,320원<small>연 +99,840원 · 월급 300만 원 기준</small></div>
+        <div class="cap">국민연금 <strong>+7,500원(90.1%)</strong> · 장기요양 <strong>+820원(9.9%)</strong> · 건강보험·고용보험 0원</div>
+      </div>
+      <ul class="bullets">
+        <li><strong>증가분의 90.1%가 국민연금</strong>(7,500원), 9.9%가 장기요양(820원)입니다.</li>
+        <li><strong>끝수 처리</strong> — 공식 모의계산 산식은 원 단위 절사로 <b>8,320원</b>. 보수 × 0.4724% / 0.4997%를 직접 반올림하면 8,319원으로 1원 차이가 납니다. 표·안내는 8,320원으로 통일했고, 실제 고지액은 <b>±10원 이내</b> 차이가 날 수 있습니다 <span class="tag-unknown">[미확인]</span></li>
+      </ul>
+      <div class="warn-box">
+        <strong>세금이 아니라 4대보험 본인 부담 증가분입니다.</strong><br/>
+        2026.12.22 공포된 소득세법 개정(법률 제22151호)은 근로소득세율·근로소득공제를 바꾸지 않았고, 2027년용 근로소득 간이세액표 개정 공표도 확인되지 않아 <span class="tag-unknown">[미확인]</span> 2027년 1월 급여의 소득세는 2026.2.27 개정 표 그대로 계산될 가능성이 큽니다. → <b>1월 실수령액 변화 ≈ −8,320원/월</b>
+      </div>
+    </div>
+
+    <!-- 3 · 월급 구간별 비교 -->
+    <div class="section" id="s3">
+      <h2 class="sec-title"><span class="badge">3</span> 월급 구간별 비교 — 200·300·400·500·600만 원</h2>
+      <p class="sec-sub">비과세 없음, 보수월액 = 기준소득월액 = 표의 월급(상·하한 범위 안), 고용보험 1.8% 현행 기준입니다. 모두 계산값입니다.</p>
+      <h3 class="sub-h">4대보험 본인 부담 합계</h3>
+      <div class="tbl-wrap">
+        <table class="tbl stack">
+          <colgroup><col style="width:20%" /><col style="width:21%" /><col style="width:21%" /><col style="width:19%" /><col style="width:19%" /></colgroup>
+          <thead>
+            <tr><th>월급</th><th class="num">2026년</th><th class="num">2027년</th><th class="num">월 증가</th><th class="num">연 증가</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><b>200만 원</b></td><td class="num">194,347</td><td class="num">199,894</td><td class="num"><b>+5,547</b></td><td class="num">+66,564</td></tr>
+            <tr><td><b>300만 원</b></td><td class="num">291,521</td><td class="num">299,841</td><td class="num"><b class="gold">+8,320</b></td><td class="num"><b class="gold">+99,840</b></td></tr>
+            <tr><td><b>400만 원</b></td><td class="num">388,695</td><td class="num">399,788</td><td class="num"><b>+11,093</b></td><td class="num">+133,116</td></tr>
+            <tr><td><b>500만 원</b></td><td class="num">485,869</td><td class="num">499,735</td><td class="num"><b>+13,866</b></td><td class="num">+166,392</td></tr>
+            <tr><td><b>600만 원</b></td><td class="num">583,042</td><td class="num">599,682</td><td class="num"><b>+16,640</b></td><td class="num">+199,680</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <h3 class="sub-h">항목별 증가분만 보면</h3>
+      <div class="tbl-wrap">
+        <table class="tbl stack">
+          <colgroup><col style="width:22%" /><col style="width:31%" /><col style="width:29%" /><col style="width:18%" /></colgroup>
+          <thead>
+            <tr><th>월급</th><th class="num">국민연금<br/><small>4.75% → 5.0%</small></th><th class="num">장기요양<br/><small>13.14% → 13.90%</small></th><th class="num">월 합계</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><b>200만 원</b></td><td class="num">+5,000</td><td class="num">+547</td><td class="num"><b>+5,547</b></td></tr>
+            <tr><td><b>300만 원</b></td><td class="num">+7,500</td><td class="num">+820</td><td class="num"><b class="gold">+8,320</b></td></tr>
+            <tr><td><b>400만 원</b></td><td class="num">+10,000</td><td class="num">+1,093</td><td class="num"><b>+11,093</b></td></tr>
+            <tr><td><b>500만 원</b></td><td class="num">+12,500</td><td class="num">+1,366</td><td class="num"><b>+13,866</b></td></tr>
+            <tr><td><b>600만 원</b></td><td class="num">+15,000</td><td class="num">+1,640</td><td class="num"><b>+16,640</b></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="tbl-note">※ 건강보험(3.595% 동결)과 고용보험(0.9% 현행)은 다섯 구간 모두 증가분 0원입니다.</p>
+
+      <h3 class="sub-h">식대 20만 원이 비과세로 들어 있으면</h3>
+      <p class="sec-sub">비과세 식대는 소득세뿐 아니라 <strong>국민연금·건강보험·고용보험의 보수에서도 빠집니다</strong>. 세전 300만 원에 식대 20만 원이 있으면 보수월액 280만 원 기준입니다.</p>
+      <div class="tbl-wrap">
+        <table class="tbl stack">
+          <colgroup><col style="width:20%" /><col style="width:22%" /><col style="width:19%" /><col style="width:19%" /><col style="width:20%" /></colgroup>
+          <thead>
+            <tr><th>세전 월급</th><th class="num">보수월액</th><th class="num">2026년</th><th class="num">2027년</th><th class="num">월 증가</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><b>200만 원</b></td><td class="num">1,800,000</td><td class="num">174,912</td><td class="num">179,904</td><td class="num"><b>+4,992</b></td></tr>
+            <tr><td><b>300만 원</b></td><td class="num">2,800,000</td><td class="num">272,086</td><td class="num">279,851</td><td class="num"><b class="gold">+7,765</b></td></tr>
+            <tr><td><b>400만 원</b></td><td class="num">3,800,000</td><td class="num">369,260</td><td class="num">379,798</td><td class="num"><b>+10,538</b></td></tr>
+            <tr><td><b>500만 원</b></td><td class="num">4,800,000</td><td class="num">466,434</td><td class="num">479,745</td><td class="num"><b>+13,311</b></td></tr>
+            <tr><td><b>600만 원</b></td><td class="num">5,800,000</td><td class="num">563,608</td><td class="num">579,692</td><td class="num"><b>+16,084</b></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="tbl-note">※ 세전 300만 원·식대 20만 원 검산: 국민연금 133,000 → 140,000 · 건강보험 100,660 그대로 · 장기요양 13,226 → 13,991 · 고용보험 25,200 그대로 = 272,086 → 279,851원(연 +93,180원). 식대 비과세 한도는 2027년에도 월 20만 원 그대로입니다(소득세법 제12조 제3호 러목, 2027.1.1 시행 법률 제22151호).</p>
+
+      <div class="amber-box">
+        <strong>고용보험 2.0% 인상안은 아직 공포 전입니다 <span class="tag-unknown">[미확인]</span></strong><br/>
+        현행 실업급여 1.8%(근로자 0.9%)가 유지됩니다. 개정안(공고 제2026-450호)이 공포·시행되면 근로자 몫이 1.0%가 되어 300만 원 기준 <b>월 3,000원</b>이 더 빠집니다(2026년 대비 월 +11,320원 · 연 +36,000원). 판별법은 2027년 1월 급여명세서 고용보험 공제액이 월 보수의 <b>0.9%면 현행, 1.0%면 시행</b>된 것입니다.
+      </div>
+    </div>
+
+    <!-- 4 · 1월·2월 급여명세서 함정 -->
+    <div class="section" id="s4">
+      <h2 class="sec-title"><span class="badge">4</span> 1월·2월 급여명세서에서 헷갈리는 것</h2>
+      <div class="tbl-wrap">
+        <table class="tbl stack">
+          <colgroup><col style="width:28%" /><col style="width:72%" /></colgroup>
+          <thead>
+            <tr><th>항목</th><th>내용</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><b>연말정산 반영 시점</b></td><td><b class="gold">2027년 2월분 급여</b>에서 반영됩니다(소득세법 제137조 제1항). <b>2027년 1월 급여명세서에는 연말정산 환급·추가 납부가 없습니다.</b> 추가 납부세액이 10만 원을 넘으면 2월~4월분에 나눠 뗄 수 있습니다(제137조 제4항).</td></tr>
+            <tr><td><b>“1월분” 기준</b></td><td>장기요양은 <b>2027년 1월분 소득월액부터</b> 적용합니다. 2026년 12월분은 종전 요율로 2027.1.11(월)까지, 2027년 1월분은 새 요율로 2027.2.10(수)까지 냅니다. 회사가 12월 근무분을 1월에 지급하는 경우의 적용 기준은 해석이 갈립니다 <span class="tag-unknown">[미확인]</span> — 급여명세서의 귀속월 표기와 공단 고지서로 확인하세요.</td></tr>
+            <tr><td><b>1월 급여의 소득세</b></td><td>2027년용 근로소득 간이세액표 공표가 확인되지 않아 <span class="tag-unknown">[미확인]</span> 1~2월 급여는 2026.2.27 개정 표로 계산될 가능성이 큽니다. 늘어난 국민연금은 연말정산 때 연금보험료공제로 반영됩니다.</td></tr>
+            <tr><td><b>식대 20만 원</b></td><td>비과세 식대는 4대보험 보수에서도 빠져 보수월액이 280만 원이 됩니다 → 300만 원 기준 월 +7,765원(§3 표).</td></tr>
+            <tr><td><b>건강보험 동결의 함정</b></td><td>건강보험료 107,850원은 그대로, 그 아래 <b>장기요양보험료만</b> 14,171원 → 14,991원(+820원).</td></tr>
+            <tr><td><b>고용보험 0.9% vs 1.0%</b></td><td>공제액이 월 보수의 0.9%면 현행 1.8%, 1.0%면 2.0% 개정 시행령이 시행된 것입니다.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="tbl-note">※ 2027년 1~2월에 하는 연말정산은 2026년에 번 돈·쓴 돈 기준입니다. 2026.12.22 공포된 세법 개정(부양가족 소득요건 300만 원, 월세 세액공제 1,400만 원 등)은 2027년 귀속 → 2028년 초 정산에 처음 반영됩니다.</p>
+    </div>
+
+    <!-- 5 · 직장 vs 지역 -->
+    <div class="section" id="s5">
+      <h2 class="sec-title"><span class="badge">5</span> 직장가입자 vs 지역가입자 — 같은 300만 원이면</h2>
+      <p class="sec-sub">지역가입자는 사업소득만 월 300만 원, 재산 없음(재산점수 0), 세대원 없음 가정입니다. 지역가입자는 회사 몫이 없어 같은 소득이면 부담이 <strong>약 1.82배</strong>입니다.</p>
+      <div class="tbl-wrap">
+        <table class="tbl stack">
+          <colgroup><col style="width:40%" /><col style="width:20%" /><col style="width:20%" /><col style="width:20%" /></colgroup>
+          <thead>
+            <tr><th>구분</th><th class="num">2026년</th><th class="num">2027년</th><th class="num">증감</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><b>직장가입자 본인 부담</b></td><td class="num">291,521</td><td class="num">299,841</td><td class="num">+8,320</td></tr>
+            <tr><td><b>직장가입자 회사 부담</b><br/><small>실업급여 몫까지, 고용안정·산재 제외</small></td><td class="num">291,521</td><td class="num">299,841</td><td class="num">+8,320</td></tr>
+            <tr><td><b>직장 본인+회사 합계</b></td><td class="num">583,042</td><td class="num">599,682</td><td class="num">+16,640</td></tr>
+            <tr><td><b>지역가입자 본인 부담</b><br/><small>국민연금+건강보험 소득분+장기요양</small></td><td class="num">529,042</td><td class="num"><b>545,682</b></td><td class="num"><b class="gold">+16,640</b></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <ul class="bullets">
+        <li><strong>지역가입자 300만 원 구성</strong> — 국민연금 285,000 → 300,000원(10% 전액) + 건강보험 소득분 215,700원(7.19% 전액, 동일) + 장기요양 28,342 → 29,982원(13.90% 전액)</li>
+        <li>실제 지역가입자 건강보험료는 소득월액과 <b>재산 부과점수(점수당 211.5원 동결)·세대 구성</b>에 따라 더 커질 수 있습니다 → (가정 예시)</li>
+        <li>증가액이 같은 이유 — 직장가입자는 요율 인상분의 절반을 회사가 내고, 지역가입자는 전액 본인이 냅니다.</li>
+      </ul>
+    </div>
+
+    <!-- 체크리스트 -->
+    <div class="section" id="checklist">
+      <h2 class="sec-title"><span class="badge">✓</span> 한눈에 체크리스트</h2>
+      <div class="check-item" onclick="toggleCheck(this)" data-key="paycheck-2027-chk-v3-1">
+        <div class="check-box"></div>
+        <div class="check-text"><strong>① 300만 원 기준 4대보험 본인 부담 291,521 → 299,841원, 월 +8,320원</strong>
+          <span>연 +99,840원 · 국민연금 +7,500 · 장기요양 +820 · 건강보험 0 · 고용보험 0 (계산값)</span></div>
+      </div>
+      <div class="check-item" onclick="toggleCheck(this)" data-key="paycheck-2027-chk-v3-2">
+        <div class="check-box"></div>
+        <div class="check-text"><strong>② 세금이 아니라 4대보험 본인 부담 증가분</strong>
+          <span>소득세·지방소득세율 변화 없음 · 2027년용 간이세액표 공표 [미확인]</span></div>
+      </div>
+      <div class="check-item" onclick="toggleCheck(this)" data-key="paycheck-2027-chk-v3-3">
+        <div class="check-box"></div>
+        <div class="check-text"><strong>③ 국민연금 9.5% → 10.0%(본인 4.75% → 5.0%) · 장기요양 0.9448% → 0.9994%(13.14% → 13.90%)</strong>
+          <span>건강보험 7.19% 동결 · 2027년 1월분 보험료부터 적용</span></div>
+      </div>
+      <div class="check-item" onclick="toggleCheck(this)" data-key="paycheck-2027-chk-v3-4">
+        <div class="check-box"></div>
+        <div class="check-text"><strong>④ 건강보험은 그대로, 장기요양 줄이 14,171 → 14,991원(+820원)</strong>
+          <span>300만 원 기준 · 급여명세서에서 놓치기 쉬운 부분</span></div>
+      </div>
+      <div class="check-item" onclick="toggleCheck(this)" data-key="paycheck-2027-chk-v3-5">
+        <div class="check-box"></div>
+        <div class="check-text"><strong>⑤ 식대 20만 원 비과세면 보수월액 280만 원 → 월 +7,765원</strong>
+          <span>272,086 → 279,851원 · 식대 비과세 한도 2027년에도 월 20만 원</span></div>
+      </div>
+      <div class="check-item" onclick="toggleCheck(this)" data-key="paycheck-2027-chk-v3-6">
+        <div class="check-box"></div>
+        <div class="check-text"><strong>⑥ 고용보험 0.9% 유지 — 2.0% 인상안은 공포 전 [미확인]</strong>
+          <span>시행되면 300만 원 기준 월 +3,000원 더(2026년 대비 월 +11,320원) · 명세서 공제액 0.9%면 현행</span></div>
+      </div>
+      <div class="check-item" onclick="toggleCheck(this)" data-key="paycheck-2027-chk-v3-7">
+        <div class="check-box"></div>
+        <div class="check-text"><strong>⑦ 2026년 귀속 연말정산은 2027년 2월분 급여에서 반영</strong>
+          <span>1월 급여명세서에는 연말정산 환급·추납 없음(소득세법 제137조 제1항)</span></div>
+      </div>
+    </div>
+
+    <!-- 관련 영상 -->
+    <div class="section" id="video">
+      <h2 class="sec-title"><span class="badge">▶</span> 관련 영상</h2>
+      <p class="sec-sub">이 내용을 짧은 영상으로도 볼 수 있습니다. (꿀팁왔숑 유튜브 쇼츠 · 55초)</p>
+      <a class="cta-btn" href="https://www.youtube.com/shorts/3Rx7xryLdgU" target="_blank" rel="noopener">▶ 유튜브 쇼츠 보기 — 2027년 1월 월급, 4대보험 월 8,320원 더 빠집니다</a>
+    </div>
+
+    <!-- 공식 사이트·문의처 -->
+    <div class="section" id="official-contact">
+      <h2 class="sec-title"><span class="badge">☎</span> 공식 사이트·문의처</h2>
+      <p class="sec-sub">4대보험 요율은 국민연금공단·국민건강보험공단·4대사회보험 정보연계센터 공식 안내에서, 내 급여명세서의 정확한 공제액은 회사 급여 담당과 확인하세요.</p>
+      <h3 class="sub-h">공식 사이트</h3>
+      <div class="site-grid">
+        <a class="site-btn" href="https://nps.or.kr/pnsinfo/ntpsklg/getOHAF0038M0.do" target="_blank" rel="noopener">
+          <span class="site-ico">🏛️</span>
+          <span class="site-name">국민연금공단<br/>보험료율</span>
+          <span class="site-host">nps.<wbr/>or.<wbr/>kr</span>
+        </a>
+        <a class="site-btn" href="https://www.nhis.or.kr/_custom/nhis/_common/board/index/726.do?mode=view&amp;articleNo=11014997" target="_blank" rel="noopener">
+          <span class="site-ico">🏥</span>
+          <span class="site-name">건강보험공단<br/>2027 보험료 기준</span>
+          <span class="site-host">nhis.<wbr/>or.<wbr/>kr</span>
+        </a>
+        <a class="site-btn" href="https://www.4insure.or.kr/pbiz/feii/inscIntroView.do" target="_blank" rel="noopener">
+          <span class="site-ico">🧮</span>
+          <span class="site-name">4대보험<br/>정보연계센터</span>
+          <span class="site-host">4insure.<wbr/>or.<wbr/>kr</span>
+        </a>
+        <a class="site-btn" href="https://www.korea.kr/briefing/pressReleaseView.do?newsId=156794935" target="_blank" rel="noopener">
+          <span class="site-ico">📰</span>
+          <span class="site-name">보건복지부<br/>장기요양 보도자료</span>
+          <span class="site-host">korea.<wbr/>go.<wbr/>kr</span>
+        </a>
+      </div>
+      <h3 class="sub-h">공식 원문·계산기</h3>
+      <ul class="bullets">
+        <li><strong>국민연금 10%</strong> — <a href="https://www.law.go.kr/LSW/lsLinkProc.do?efYd=20270101&amp;joNo=008800&amp;lsNm=%EA%B5%AD%EB%AF%BC%EC%97%B0%EA%B8%88%EB%B2%95&amp;mode=11" target="_blank" rel="noopener" style="color:var(--accent);font-weight:800">국민연금법 제88조</a> · <a href="https://www.law.go.kr/LSW/lsRvsDocInfoR.do?chrClsCd=010202&amp;lsiSeq=270511" target="_blank" rel="noopener" style="color:var(--accent);font-weight:800">개정문·부칙 제4조(법률 제20903호)</a> · <a href="https://www.law.go.kr/LSW/admRulInfoR.do?admRulSeq=2100000274228" target="_blank" rel="noopener" style="color:var(--accent);font-weight:800">기준소득월액 고시(제2026-31호)</a></li>
+        <li><strong>건강보험·장기요양</strong> — <a href="https://www.law.go.kr/LSW/lsLinkProc.do?efYd=20270101&amp;joNo=004400&amp;lsNm=%EA%B5%AD%EB%AF%BC%EA%B1%B4%EA%B0%95%EB%B3%B4%ED%97%98%EB%B2%95+%EC%8B%9C%ED%96%89%EB%A0%B9&amp;mode=11" target="_blank" rel="noopener" style="color:var(--accent);font-weight:800">건강보험법 시행령 제44조</a> · <a href="https://www.korea.kr/briefing/policyBriefingView.do?newsId=156780681" target="_blank" rel="noopener" style="color:var(--accent);font-weight:800">건정심 결과 브리핑(2026.9.8)</a> · <a href="https://www.korea.kr/briefing/pressReleaseView.do?newsId=156794935" target="_blank" rel="noopener" style="color:var(--accent);font-weight:800">복지부 보도자료(2026.12.22)</a></li>
+        <li><strong>고용보험</strong> — <a href="https://www.law.go.kr/LSW/lsLinkProc.do?efYd=20270101&amp;joNo=001200&amp;lsNm=%EA%B3%A0%EC%9A%A9%EB%B3%B4%ED%97%98+%EB%B0%8F+%EC%82%B0%EC%97%85%EC%9E%AC%ED%95%B4%EB%B3%B4%EC%83%81%EB%B3%B4%ED%97%98%EC%9D%98+%EB%B3%B4%ED%97%98%EB%A3%8C%EC%A7%95%EC%88%98+%EB%93%B1%EC%97%90+%EA%B4%80%ED%95%9C+%EB%B2%95%EB%A5%A0+%EC%8B%9C%ED%96%89%EB%A0%B9&amp;mode=11" target="_blank" rel="noopener" style="color:var(--accent);font-weight:800">시행령 제12조(1천분의 18)</a> · <a href="https://moel.go.kr/news/enews/report/enewsView.do?news_seq=19866" target="_blank" rel="noopener" style="color:var(--accent);font-weight:800">고용노동부 보도자료(2026.9.1)</a> · <a href="https://www.moel.go.kr/info/lawinfo/lawmaking/view.do?bbs_seq=20260900688" target="_blank" rel="noopener" style="color:var(--accent);font-weight:800">입법예고(공고 제2026-450호)</a></li>
+        <li><strong>연말정산·식대</strong> — <a href="https://www.law.go.kr/LSW/lsLinkProc.do?efYd=20270101&amp;joNo=013700&amp;lsNm=%EC%86%8C%EB%93%9D%EC%84%B8%EB%B2%95&amp;mode=11" target="_blank" rel="noopener" style="color:var(--accent);font-weight:800">소득세법 제137조(다음 연도 2월분 급여)</a> · <a href="https://www.law.go.kr/LSW/lsLinkProc.do?joLnkStr=%EC%A0%9C12%EC%A1%B0&amp;lsNm=%EC%86%8C%EB%93%9D%EC%84%B8%EB%B2%95&amp;mode=11&amp;efYd=20270101" target="_blank" rel="noopener" style="color:var(--accent);font-weight:800">제12조(식대 월 20만 원)</a></li>
+        <li><strong>모의계산</strong> — <a href="https://www.4insure.or.kr/pbiz/ntcn/inscSmlCalcView.do" target="_blank" rel="noopener" style="color:var(--accent);font-weight:800">4대사회보험료 모의계산</a> (2026.12.27 확인 시 2026년 기준 표기) · 전화 상담 번호는 각 기관 홈페이지에서 확인</li>
+      </ul>
+      <p class="tbl-note">※ 이 페이지는 정보 안내이며 정부·국민연금공단·국민건강보험공단 공식 페이지가 아닙니다.</p>
+    </div>
+
+    <div class="social-row">
+      <a class="social-btn" href="https://www.instagram.com/honey.tipbox/" target="_blank" rel="noopener">📸 인스타<em>@honey.<wbr/>tipbox</em></a>
+      <a class="social-btn" href="https://www.threads.com/@honey.tipbox" target="_blank" rel="noopener">🧵 스레드<em>@honey.<wbr/>tipbox</em></a>
+      <a class="social-btn" href="https://www.youtube.com/@honey.tipbox" target="_blank" rel="noopener">▶️ 유튜브<em>꿀팁왔숑</em></a>
+    </div>
+
+    <a class="cta-sub" href="https://honeytipbox.github.io/">🏠 꿀팁저장소 가이드 모음으로 돌아가기</a>
+
+    <p class="footnote">
+      2026년 12월 27일 기준 · 국민연금법 제88조·부칙 제4조(법률 제20903호), 국민건강보험법 제76조·시행령 제44조, 노인장기요양보험법 제9조·시행령 제4조, 고용보험료징수법 제13조·시행령 제12조, 보건복지부 제15차 건정심 브리핑(2026.9.8)·보도자료(2026.12.22), 국민건강보험공단 「2027년도 보험료 기준 안내」(2026.11.11), 4대사회보험 정보연계센터 안내·모의계산, 소득세법 제12조·제137조, 고용노동부 보도자료·입법예고에서 확인했습니다. <b>[미확인]</b> 항목(장기요양 시행령 공포·게재, 고용보험 2.0% 공포, 2027년용 간이세액표, 12월 근무분 1월 지급 시 적용 기준, 2027년 7월 기준소득월액 등)은 공식 자료로 확인되지 않아 단정하지 않았습니다. 금액은 명시한 산식에 따른 계산값이며 실제 고지액은 ±10원 이내 차이가 날 수 있습니다.
+    </p>
+  </div>
+
+  <script>
+    (function () {
+      // 체크리스트: 이 기기 브라우저에만 저장
+      var items = document.querySelectorAll('.check-item');
+      items.forEach(function (el) {
+        var key = el.getAttribute('data-key');
+        var saved = null;
+        try { saved = localStorage.getItem(key); } catch (e) {}
+        if (saved === '1') {
+          el.classList.add('done');
+          el.querySelector('.check-box').textContent = '✓';
+        }
+      });
+      window.toggleCheck = function (el) {
+        el.classList.toggle('done');
+        var done = el.classList.contains('done');
+        el.querySelector('.check-box').textContent = done ? '✓' : '';
+        try { localStorage.setItem(el.getAttribute('data-key'), done ? '1' : '0'); } catch (e) {}
+      };
+    })();
+  
+  </script>
+  <!-- [v3 공통] 표 돋보기(확대) 모달 — 모바일(≤767px) 전용. 24개 가이드 공통 블록 -->
+  <script>
+    (function () {
+      function initTipTableZoom() {
+        var view = document.querySelector('.wrap');
+        if (!view) return;
+        var tables = view.querySelectorAll('table');
+        if (!tables.length) return;
+
+        var mq = window.matchMedia ? window.matchMedia('(max-width: 767px)') : null;
+        function isMobile() {
+          return mq ? mq.matches : window.innerWidth <= 767;
+        }
+
+        function decorateTables() {
+          var mobile = isMobile();
+          for (var i = 0; i < tables.length; i++) {
+            var tb = tables[i];
+            var prev = tb.previousElementSibling;
+            var hasHint = !!(prev && prev.className === 'tip-table-hint');
+            if (mobile) {
+              if (!tb.hasAttribute('tabindex')) tb.setAttribute('tabindex', '0');
+              tb.setAttribute('role', 'button');
+              tb.setAttribute('aria-label', '표 확대해서 보기');
+              if (!tb.getAttribute('title')) tb.setAttribute('title', '표를 누르면 크게 볼 수 있어요');
+              if (!hasHint) {
+                var hint = document.createElement('div');
+                hint.className = 'tip-table-hint';
+                hint.textContent = '🔍 표를 누르면 크게 볼 수 있어요';
+                tb.parentNode.insertBefore(hint, tb);
+              }
+            } else {
+              tb.removeAttribute('tabindex');
+              tb.removeAttribute('role');
+              tb.removeAttribute('aria-label');
+              if (tb.getAttribute('title') === '표를 누르면 크게 볼 수 있어요') tb.removeAttribute('title');
+              if (hasHint) prev.parentNode.removeChild(prev);
+            }
+          }
+        }
+
+        decorateTables();
+
+        var modal = document.getElementById('tipTableModal');
+        if (!modal) {
+          modal = document.createElement('div');
+          modal.id = 'tipTableModal';
+          modal.className = 'tip-table-modal';
+          modal.setAttribute('role', 'dialog');
+          modal.setAttribute('aria-modal', 'true');
+          modal.setAttribute('aria-labelledby', 'tipTableModalTitle');
+          modal.hidden = true;
+          modal.innerHTML =
+            '<div class="tip-table-modal-card" role="document">' +
+              '<div class="tip-table-modal-head">' +
+                '<strong class="tip-table-modal-title" id="tipTableModalTitle">🔍 표 확대 보기</strong>' +
+                '<div class="tip-table-modal-tools">' +
+                  '<button type="button" class="tip-table-modal-zoom" data-tip-zoom="-1" aria-label="글자 작게">A−</button>' +
+                  '<button type="button" class="tip-table-modal-zoom" data-tip-zoom="1" aria-label="글자 크게">A+</button>' +
+                  '<button type="button" class="tip-table-modal-close" aria-label="확대 보기 닫기">✕ 닫기</button>' +
+                '</div>' +
+              '</div>' +
+              '<div class="tip-table-modal-body" tabindex="0"></div>' +
+            '</div>';
+          document.body.appendChild(modal);
+        }
+
+        var body = modal.querySelector('.tip-table-modal-body');
+        var closeBtn = modal.querySelector('.tip-table-modal-close');
+        var zoomSteps = [1, 1.25, 1.5, 1.8];
+        var zoomIndex = 0;
+        var lastFocus = null;
+
+        function applyZoom() {
+          body.style.setProperty('--tip-zoom', String(zoomSteps[zoomIndex]));
+          var btns = modal.querySelectorAll('.tip-table-modal-zoom');
+          for (var i = 0; i < btns.length; i++) {
+            var dir = parseInt(btns[i].getAttribute('data-tip-zoom'), 10);
+            btns[i].disabled = (dir < 0 && zoomIndex === 0) || (dir > 0 && zoomIndex === zoomSteps.length - 1);
+          }
+        }
+
+        function openModal(srcTable) {
+          if (!isMobile()) return;
+          body.innerHTML = '';
+          body.scrollTop = 0;
+          body.scrollLeft = 0;
+          var clone = srcTable.cloneNode(true);
+          clone.removeAttribute('id');
+          clone.removeAttribute('title');
+          clone.removeAttribute('tabindex');
+          clone.removeAttribute('role');
+          clone.removeAttribute('aria-label');
+          if (clone.classList) clone.classList.remove('stack', 'oneline'); /* 모달 안에서는 카드형이 아닌 원본 표 그대로 */
+          body.appendChild(clone);
+          zoomIndex = 0;
+          applyZoom();
+          lastFocus = document.activeElement;
+          modal.hidden = false;
+          document.body.classList.add('tip-table-modal-open');
+          closeBtn.focus();
+        }
+
+        function closeModal() {
+          if (modal.hidden) return;
+          modal.hidden = true;
+          document.body.classList.remove('tip-table-modal-open');
+          body.innerHTML = '';
+          if (lastFocus && lastFocus.focus) lastFocus.focus();
+        }
+
+        view.addEventListener('click', function (e) {
+          if (!isMobile()) return;
+          var t = e.target;
+          if (e.target && e.target.closest && e.target.closest('a, button, input, select, textarea')) return;
+          while (t && t !== view && t.tagName !== 'TABLE') t = t.parentNode;
+          if (!t || t.tagName !== 'TABLE') return;
+          if (window.getSelection && String(window.getSelection()).length > 0) return;
+          e.preventDefault();
+          openModal(t);
+        });
+
+        view.addEventListener('keydown', function (e) {
+          if (!isMobile()) return;
+          if (e.key !== 'Enter' && e.key !== ' ') return;
+          if (e.target && e.target.tagName === 'TABLE') {
+            e.preventDefault();
+            openModal(e.target);
+          }
+        });
+
+        modal.addEventListener('click', function (e) {
+          if (e.target === modal) { closeModal(); return; }
+          var zb = e.target.closest ? e.target.closest('[data-tip-zoom]') : null;
+          if (zb) {
+            var dir = parseInt(zb.getAttribute('data-tip-zoom'), 10);
+            zoomIndex = Math.max(0, Math.min(zoomSteps.length - 1, zoomIndex + dir));
+            applyZoom();
+            return;
+          }
+          if (e.target.closest && e.target.closest('.tip-table-modal-close')) closeModal();
+        });
+
+        document.addEventListener('keydown', function (e) {
+          if (e.key === 'Escape' && !modal.hidden) {
+            e.preventDefault();
+            closeModal();
+          }
+        });
+
+        function onViewportChange() {
+          if (!isMobile()) closeModal();
+          decorateTables();
+        }
+
+        if (mq) {
+          if (mq.addEventListener) mq.addEventListener('change', onViewportChange);
+          else if (mq.addListener) mq.addListener(onViewportChange);
+        } else {
+          window.addEventListener('resize', onViewportChange);
+        }
+      }
+
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', initTipTableZoom);
+      } else {
+        initTipTableZoom();
+      }
+    })();
+  
+  </script>
+  <script src="/font-ctrl.js"></script>
+</body>
+</html>
+

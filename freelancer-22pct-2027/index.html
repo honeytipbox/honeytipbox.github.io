@@ -1,0 +1,981 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>2027년 1월 1일 프리랜서 3.3% → 2.2% 인하 — 지급일 기준·5월 정산 주의 총정리 | 꿀팁저장소</title>
+  <meta name="description" content="2026.12.26 기준. 소득세법 개정(법률 제22151호, 2026.12.22 공포, 2027.1.1 시행)으로 2027년 1월 1일 이후 지급분부터 원천징수 3.3% → 2.2%(소득세 2% + 개인지방소득세 0.2%). 월 100만 원 33,000→22,000원, 월 300만 원 99,000→66,000원, 연 5,000만 원 165만→110만 원. 기준은 지급일, 5월 종합소득세 정산에서는 1.1%p 불리. 예외 업종 4종·외국인 직업운동가 22% 유지, 음식 배달 라이더는 2.2%." />
+  <link rel="canonical" href="https://honeytipbox.github.io/freelancer-22pct-2027/" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="꿀팁저장소" />
+  <meta property="og:title" content="프리랜서 3.3% → 2.2% — 2027년 1월 1일 지급분부터" />
+  <meta property="og:description" content="소득세 2% + 지방소득세 0.2% = 2.2% · 지급일 기준 · 월 300만 원 99,000원 → 66,000원 · 5월 종합소득세 정산에서 1.1%p 불리 · 예외 업종 4종은 3.3% 유지." />
+  <meta property="og:url" content="https://honeytipbox.github.io/freelancer-22pct-2027/" />
+  <meta property="og:image" content="https://honeytipbox.github.io/og/og-freelancer-22pct-2027.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="프리랜서 원천징수 3.3% → 2.2% 2027년 1월 1일 지급분부터 가이드 카드" />
+  <meta property="og:locale" content="ko_KR" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="프리랜서 3.3% → 2.2% — 2027년 1월 1일 지급분부터" />
+  <meta name="twitter:description" content="소득세 2% + 지방소득세 0.2% = 2.2% · 지급일 기준 · 월 300만 원 99,000원 → 66,000원 · 5월 종합소득세 정산에서 1.1%p 불리 · 예외 업종 4종은 3.3% 유지." />
+  <meta name="twitter:image" content="https://honeytipbox.github.io/og/og-freelancer-22pct-2027.png" />
+  <link rel="stylesheet" href="v3.css" />
+  <style>
+    /* ════════════════════════════════════════════════════════════════
+       꿀팁저장소 웹가이드 v3 "다이어트" 공통 모듈
+       — hidden-money 시범 적용. 24개 가이드 일괄 적용용으로 모듈화.
+       ▶ 가이드별 교체 항목: :root 색상 토큰(강조색 등)과 본문 콘텐츠뿐.
+       ▶ 목차
+         1) 디자인 토큰 (색 · 타입 · 간격)
+         2) 공통 줄맞춤 (왼쪽 정렬 · word-break:keep-all · 1.65 · pretty/balance)
+         3) 간격 규칙 (섹션 18px · 제목-본문 · 박스)
+         4) 표 규칙 (숫자·금액 열 오른쪽 정렬 = .num)
+         5) 버튼 모듈 (공식 사이트 2×2 그리드 · 전화 카드 2열)
+         6) 본문 컴포넌트 (섹션·박스·스텝·KPI·요약·체크리스트)
+         7) 반응형 (≤400px / ≤480px 표 스택) · font-ctrl 확대 보정
+         8) 표 돋보기(확대) 모달 — 모바일(≤767px) 전용 · 24개 가이드 공통
+       ════════════════════════════════════════════════════════════════ */
+    :root {
+      /* ── 1) 색상 토큰 ── */
+      --bg: #0f172a;
+      --card: #1e293b;
+      --card-soft: #26334a;
+      --border: #3b4a63;
+      --text: #f8fafc;
+      --muted: #d5dde7;
+      --accent: #facc15;
+      --green: #22c55e;
+      --blue: #38bdf8;
+      --mint: #72f5b8;
+      --red: #fb7185;
+
+      /* ── 1) [v3 공통] 타입 토큰 ── */
+      --fs-body: 21px;        /* 본문 기본 (≤400px: 20px) */
+      --lh-body: 1.65;        /* 본문 행간 — 전 가이드 공통 */
+      --lh-title: 1.38;       /* 제목 행간 */
+      --lh-tight: 1.45;       /* 카드·목록 행간 */
+
+      /* ── 1) [v3 공통] 간격 토큰 ── */
+      --gap-section: 18px;    /* 섹션 사이 간격 (고정) */
+      --gap-title: 12px;      /* 섹션 제목 → 바로 아래 본문 */
+      --gap-sub-top: 22px;    /* 소제목(h3) 위 간격 */
+      --gap-sub-bottom: 10px; /* 소제목(h3) 아래 간격 */
+      --gap-box: 14px;        /* 문단·표·박스 사이 간격 */
+      --gap-item: 10px;       /* 카드·행 목록 사이 간격 */
+      --pad-section: 22px 19px;
+      --radius: 18px;
+      --radius-sm: 13px;
+      --radius-xs: 9px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { -webkit-text-size-adjust: 100%; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", "Noto Sans KR", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      font-size: var(--fs-body);
+      line-height: var(--lh-body);
+      padding: 26px 16px 60px;
+      -webkit-font-smoothing: antialiased;
+      word-break: keep-all;
+      overflow-wrap: break-word;
+    }
+    .wrap { max-width: 560px; margin: 0 auto; text-align: left; }
+
+    /* ── 2) [v3 공통] 줄맞춤 규칙 ────────────────────────────────────
+       모든 본문 왼쪽 정렬 · 어절 단위 줄바꿈(keep-all) · 행간 1.65
+       문단은 text-wrap:pretty, 제목은 text-wrap:balance */
+    .wrap p, .wrap li, .wrap td, .wrap th, .wrap .sum-meta, .wrap .cap,
+    .wrap .check-text strong, .wrap .check-text span, .wrap .tel-org,
+    .wrap .site-name, .wrap .site-host {
+      word-break: keep-all;
+      line-height: var(--lh-body);
+      text-wrap: pretty;
+    }
+    .wrap h1, .wrap h2, .wrap h3, .wrap .sec-title, .wrap .sub-h {
+      text-wrap: balance;
+    }
+
+    /* 상단 링크 */
+    .hub-top {
+      display: flex; width: fit-content; align-items: center; gap: 6px;
+      background: var(--card-soft); border: 1px solid var(--border);
+      color: var(--muted); font-size: 18px; font-weight: 800; text-decoration: none;
+      padding: 10px 16px; border-radius: 999px; margin-bottom: 16px;
+    }
+    .hub-top:active { background: #33425c; }
+    h1 { font-size: clamp(32px, 8.8vw, 40px); font-weight: 800; line-height: 1.34; letter-spacing: -0.02em; margin-bottom: 14px; }
+    h1 span { color: var(--accent); }
+    .lead { font-size: 21px; color: var(--muted); margin-bottom: 18px; }
+    .lead strong { color: #fff; }
+
+    .dday-pill {
+      display: inline-flex; align-items: center; gap: 9px;
+      background: rgba(250, 204, 21, 0.13); border: 1px solid rgba(250, 204, 21, 0.5);
+      color: #fef9c3; font-size: 19px; font-weight: 800; line-height: 1.4;
+      padding: 10px 17px; border-radius: 999px; margin-bottom: 18px;
+    }
+    .dday-pill .dot {
+      width: 9px; height: 9px; border-radius: 50%;
+      background: var(--accent); box-shadow: 0 0 0 4px rgba(250, 204, 21, 0.2); flex-shrink: 0;
+    }
+
+    /* 30초 요약 (hero-stat) */
+    .hero-stat {
+      background: linear-gradient(135deg, #1e293b 0%, #3b2a0e 100%);
+      border: 2px solid var(--accent); border-radius: var(--radius);
+      padding: 20px 18px; margin-bottom: var(--gap-section);
+    }
+    .hero-stat .label { font-size: 19px; color: var(--accent); font-weight: 900; margin-bottom: 10px; letter-spacing: 0.01em; }
+    .sum-list { display: flex; flex-direction: column; gap: var(--gap-item); }
+
+    /* ── 3) [v3 공통] 간격 규칙 ──────────────────────────────────── */
+    .section {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: var(--pad-section);
+      margin-bottom: var(--gap-section);
+    }
+    h2.sec-title {
+      font-size: 25px; font-weight: 800; line-height: var(--lh-title);
+      margin: 0 0 var(--gap-title); display: flex; align-items: flex-start; gap: 10px;
+    }
+    h2.sec-title + p.sec-sub { margin-top: 0; }
+    .sec-title .badge {
+      display: inline-flex; align-items: center; justify-content: center; min-width: 35px; height: 35px;
+      border-radius: var(--radius-xs); background: var(--accent); color: #0f172a; font-size: 19px; font-weight: 900; flex-shrink: 0; margin-top: 3px;
+    }
+    .sec-sub { font-size: 20px; color: var(--muted); margin: 0 0 var(--gap-box); }
+    .sec-sub strong { color: #fff; }
+    p { font-size: inherit; }
+
+    h3.sub-h {
+      font-size: 22px; font-weight: 800; color: #fff;
+      margin: var(--gap-sub-top) 0 var(--gap-sub-bottom);
+      line-height: var(--lh-title); display: flex; align-items: flex-start; gap: 9px;
+    }
+    .sub-h::before { content: ""; width: 5px; height: 21px; border-radius: 2px; background: var(--accent); flex-shrink: 0; margin-top: 8px; }
+
+    /* ── 6) 본문 컴포넌트 ── */
+    .sum-item {
+      background: var(--card-soft); border: 1px solid var(--border);
+      border-radius: var(--radius-sm); padding: 14px 14px;
+      display: flex; align-items: flex-start; gap: 10px;
+    }
+    .sum-num {
+      font-size: 19px; font-weight: 900; color: #0f172a; background: var(--accent);
+      border-radius: 7px; padding: 2px 9px; flex-shrink: 0; margin-top: 2px; line-height: 1.4;
+    }
+    .sum-body { min-width: 0; }
+    .sum-name { font-size: 21px; font-weight: 800; color: #fff; line-height: var(--lh-tight); margin-bottom: 3px; }
+    .sum-money { font-size: 24px; font-weight: 900; color: var(--accent); line-height: 1.35; }
+    .sum-meta { font-size: 19px; color: var(--muted); }
+    .sum-meta b { color: #fff; }
+
+    ul.bullets { list-style: none; display: flex; flex-direction: column; gap: 9px; }
+    ul.bullets li { font-size: 20px; padding-left: 20px; position: relative; }
+    ul.bullets li::before { content: "•"; color: var(--accent); font-weight: 900; position: absolute; left: 0; top: 0; }
+    ul.bullets strong { color: #fff; }
+
+    ol.steps { list-style: none; counter-reset: st; display: flex; flex-direction: column; gap: 9px; margin-bottom: var(--gap-box); }
+    ol.steps li { counter-increment: st; position: relative; padding-left: 43px; font-size: 20px; }
+    ol.steps li::before {
+      content: counter(st); position: absolute; left: 0; top: 2px;
+      width: 30px; height: 30px; border-radius: 8px;
+      background: rgba(250, 204, 21, 0.16); border: 1px solid rgba(250, 204, 21, 0.5);
+      color: var(--accent); font-size: 17px; font-weight: 900;
+      display: flex; align-items: center; justify-content: center;
+      line-height: 1;
+    }
+    ol.steps li strong { color: #fff; }
+
+    .kpi { background: var(--card-soft); border: 1px solid var(--border); border-radius: 14px; padding: 16px 15px; margin-bottom: var(--gap-box); }
+    .kpi .num { font-size: 31px; font-weight: 900; color: var(--accent); line-height: 1.3; letter-spacing: -0.02em; margin-bottom: 8px; text-wrap: balance; }
+    .kpi .num small { display: block; font-size: 21px; font-weight: 800; color: var(--text); margin: 4px 0 0 0; letter-spacing: 0; line-height: 1.4; }
+    .kpi .cap { font-size: 20px; color: var(--muted); font-weight: 600; }
+    .kpi .cap strong { color: #fff; }
+
+    /* ── 4) [v3 공통] 표 규칙 ───────────────────────────────────────
+       · 표 숫자·금액·시간 열은 th.num / td.num 으로 오른쪽 정렬(모바일 스택 시 왼쪽)
+       · 모바일(≤480px)에서는 .stack 표가 제목 위·내용 아래 카드형 행으로 쌓임 */
+    .tbl-wrap { overflow-x: auto; margin: 0 -4px var(--gap-box); }
+    table.tbl { width: 100%; border-collapse: collapse; font-size: 19px; }
+    table.tbl th, table.tbl td { padding: 12px 7px; border-bottom: 1px solid var(--border); text-align: left; vertical-align: top; }
+    table.tbl th { font-size: 18.5px; font-weight: 800; color: var(--muted); background: var(--card-soft); }
+    table.tbl td:first-child, table.tbl th:first-child { padding-left: 9px; padding-right: 4px; }
+    table.tbl th.num, table.tbl td.num { text-align: right; font-variant-numeric: tabular-nums; }
+    table.tbl td b { color: #fff; }
+    table.tbl td .gold { color: var(--accent); font-weight: 800; }
+    table.tbl td .cy { color: var(--blue); font-weight: 800; }
+    table.tbl td .kill { color: #fecdd3; font-weight: 800; }
+    table.tbl td .live { color: #86efac; font-weight: 800; }
+    table.tbl small { font-size: 17px; color: var(--muted); font-weight: 600; line-height: 1.5; display: inline-block; }
+    table.tbl tr:last-child td { border-bottom: none; }
+    .nw { white-space: nowrap; }
+    .tbl-note { font-size: 18px; color: #b9c5d4; margin-top: 10px; }
+
+    .warn-box { margin-top: var(--gap-box); background: rgba(251, 113, 133, 0.12); border: 1px solid rgba(251, 113, 133, 0.5); border-radius: 14px; padding: 16px 16px; font-size: 20px; }
+    .warn-box strong { color: #fecdd3; }
+    .amber-box { margin-top: var(--gap-box); background: rgba(250, 204, 21, 0.1); border: 1px solid rgba(250, 204, 21, 0.55); border-radius: 14px; padding: 16px 16px; font-size: 20px; }
+    .amber-box strong { color: #fef08a; }
+    .ok-box { margin-top: var(--gap-box); background: rgba(56, 189, 248, 0.1); border: 1px solid rgba(56, 189, 248, 0.5); border-radius: 14px; padding: 16px 16px; font-size: 20px; }
+    .ok-box strong { color: #bae6fd; }
+
+    .tag-unknown {
+      display: inline-block; font-size: 17px; font-weight: 800; line-height: 1.4;
+      color: #fde68a; background: rgba(250, 204, 21, 0.14);
+      border: 1px dashed rgba(250, 204, 21, 0.7); border-radius: 7px;
+      padding: 0 8px; white-space: nowrap; vertical-align: baseline;
+      margin-right: 4px;
+    }
+    .tag-confirmed {
+      display: inline-block; font-size: 17px; font-weight: 800; line-height: 1.4;
+      color: #bbf7d0; background: rgba(34, 197, 94, 0.14);
+      border: 1px solid rgba(34, 197, 94, 0.55); border-radius: 7px;
+      padding: 0 8px; white-space: nowrap; vertical-align: baseline;
+      margin-right: 4px;
+    }
+
+    .check-item {
+      display: flex; align-items: flex-start; gap: 14px; padding: 15px; border-radius: var(--radius-sm);
+      background: var(--card-soft); border: 1px solid var(--border); margin-bottom: var(--gap-item); cursor: pointer;
+      transition: all 0.15s ease; -webkit-tap-highlight-color: transparent;
+    }
+    .check-item:last-of-type { margin-bottom: 0; }
+    .check-item.done { border-color: var(--green); background: rgba(34, 197, 94, 0.12); }
+    .check-box {
+      width: 30px; height: 30px; border-radius: 8px; border: 2px solid var(--accent);
+      display: inline-flex; align-items: center; justify-content: center; font-weight: 900;
+      font-size: 18px; color: #0f172a; flex-shrink: 0; margin-top: 3px;
+    }
+    .check-item.done .check-box { background: var(--green); border-color: var(--green); color: #052e16; }
+    .check-text { min-width: 0; }
+    .check-text strong { display: block; font-size: 20px; margin-bottom: 3px; }
+    .check-text span { font-size: 18.5px; color: var(--muted); display: block; }
+    .check-text span b { color: var(--text); }
+
+    .cta-btn {
+      display: block; width: 100%; text-align: center; background: var(--accent); color: #0f172a;
+      font-size: 19px; font-weight: 900; text-decoration: none; padding: 13px 15px; border-radius: 12px; margin-top: 10px;
+    }
+    .cta-sub {
+      display: block; width: 100%; text-align: center; color: var(--text); font-size: 20px; font-weight: 800;
+      text-decoration: none; padding: 16px 18px; border-radius: 15px; margin-top: 10px; border: 1px solid var(--border);
+    }
+    .cta-btn:active { filter: brightness(0.94); }
+    .cta-sub:active { background: #33425c; }
+
+    /* ── 5) [v3 공통] 버튼 모듈 ─────────────────────────────────────
+       5-a) 공식 사이트 버튼 : 2열 그리드(2×2) · 진한 노란(#facc15) 버튼
+       5-b) 전화 문의처      : 2열 카드 (기관명 작게 위 · 번호 크게 아래) · 연노랑 재질(rgba(250,204,21,.12) 배경) 전화 카드
+       → 24개 가이드 공통. 가이드마다 항목만 교체해 그대로 재사용한다. */
+    .site-grid {
+      display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px; margin-bottom: var(--gap-box);
+    }
+    .site-btn {
+      box-sizing: border-box; word-break: keep-all; min-width: 0;
+      display: flex; flex-direction: column; align-items: flex-start; gap: 2px;
+      text-decoration: none; text-align: left;
+      background: var(--accent); color: #0f172a;
+      border: 1px solid var(--accent); border-radius: var(--radius-sm);
+      padding: 12px 13px;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .site-btn .site-ico { font-size: 20px; line-height: 1.25; }
+    .site-btn .site-name { font-size: var(--site-name-size, 19px); font-weight: 900; line-height: var(--lh-tight); }
+    .site-btn .site-host { font-size: var(--site-host-size, 15px); font-weight: 700; line-height: 1.35; color: #3f3206; overflow-wrap: anywhere; }
+    .site-btn:active { filter: brightness(0.94); }
+
+    .tel-grid {
+      display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px; margin-bottom: var(--gap-box);
+    }
+    .tel-card {
+      box-sizing: border-box; word-break: keep-all; min-width: 0;
+      display: flex; flex-direction: column; justify-content: center; gap: 3px;
+      text-decoration: none; text-align: left;
+      background: rgba(250, 204, 21, 0.12); border: 1px solid rgba(250, 204, 21, 0.4);
+      border-radius: var(--radius-sm); padding: 12px 13px;
+      -webkit-tap-highlight-color: transparent;
+      transition: background-color 0.15s ease, border-color 0.15s ease, filter 0.1s ease;
+    }
+    @media (hover: hover) {
+      .tel-card:hover { background: rgba(250,204,21,.18); border-color: rgba(250,204,21,.55); }
+    }
+    .tel-card:active { background: rgba(250,204,21,.24); border-color: var(--accent); }
+    .tel-card:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+    .tel-org { font-size: var(--tel-org-size, 16px); font-weight: 700; color: var(--muted); line-height: 1.35; }
+    .tel-num {
+      font-size: var(--tel-num-size, 22px); font-weight: 900; color: var(--accent);
+      line-height: 1.25; letter-spacing: -0.01em; white-space: nowrap; font-variant-numeric: tabular-nums;
+    }
+
+    /* 버튼 모듈 크기 변수: 기본(390~400px) → font-ctrl 모드별 보정 */
+    .wrap {
+      --site-name-size: 18.5px;
+      --site-host-size: 14.5px;
+      --tel-org-size: 15.5px;
+      --tel-num-size: 21px;
+    }
+    html[data-htb-font="md"] .wrap {
+      --site-name-size: 17.5px;
+      --site-host-size: 14px;
+      --tel-org-size: 15px;
+      --tel-num-size: 19px;
+    }
+    html[data-htb-font="lg"] .wrap {
+      --site-name-size: 15.5px;
+      --site-host-size: 13px;
+      --tel-org-size: 14px;
+      --tel-num-size: 16.5px;
+    }
+    html[data-htb-font="md"] .wrap .site-btn,
+    html[data-htb-font="lg"] .wrap .site-btn,
+    html[data-htb-font="md"] .wrap .tel-card,
+    html[data-htb-font="lg"] .wrap .tel-card { padding: 11px 10px; }
+
+    .social-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 14px; }
+    .social-btn {
+      display: block; text-align: center; padding: 13px 4px; border-radius: 13px; background: var(--card);
+      border: 1px solid var(--border); color: var(--text); font-size: 17px; font-weight: 800; text-decoration: none; line-height: 1.35;
+      min-width: 0;
+    }
+    .social-btn em { display: block; font-style: normal; font-size: 17px; letter-spacing: -0.01em; color: #b9c5d4; font-weight: 500; margin-top: 3px; overflow-wrap: normal; }
+    .footnote { margin-top: 24px; font-size: 17.5px; color: #b9c5d4; }
+
+    /* ── 7) 반응형 ── */
+    @media (max-width: 400px) {
+      body { padding: 22px 13px 52px; font-size: 20px; }
+      .lead { font-size: 20px; }
+      .hero-stat { padding: 18px 15px; }
+      .kpi { padding: 15px 14px; }
+      .kpi .num { font-size: 29px; }
+      .section { padding: 20px 15px; }
+      h2.sec-title { font-size: 24px; }
+      h3.sub-h { font-size: 21px; }
+      .sum-name { font-size: 20px; }
+      .sum-meta { font-size: 18.5px; }
+      table.tbl { font-size: 18.5px; }
+      table.tbl th { font-size: 18px; }
+      .wrap {
+        --site-name-size: 18px;
+        --site-host-size: 14px;
+        --tel-org-size: 15px;
+        --tel-num-size: 20px;
+      }
+      html[data-htb-font="md"] .wrap {
+        --site-name-size: 17px;
+        --site-host-size: 13.5px;
+        --tel-org-size: 14.5px;
+        --tel-num-size: 18.5px;
+      }
+      html[data-htb-font="lg"] .wrap {
+        --site-name-size: 15.5px;
+        --site-host-size: 13px;
+        --tel-org-size: 13.5px;
+        --tel-num-size: 16.5px;
+      }
+    }
+
+    /* ── 모바일(≤480px): 새 표준 최종본(2026-12-24, 커밋 95aecb6) — 오른쪽 잘림 방지 격자 표 유지 ── */
+    @media (max-width: 480px) {
+      .tbl-wrap { overflow-x: hidden; margin: 0 0 var(--gap-box); }
+      table.tbl.stack {
+        width: 100%; table-layout: auto; border-collapse: collapse;
+        font-size: 12.5px; border: 1px solid rgba(148, 163, 184, 0.35); border-radius: 10px; overflow: hidden;
+      }
+      table.tbl.stack th, table.tbl.stack td {
+        padding: 7px 4px; border: 1px solid rgba(148, 163, 184, 0.25);
+        font-size: 12.5px; line-height: 1.38; white-space: normal !important;
+        word-break: break-word; overflow-wrap: anywhere; vertical-align: top;
+      }
+      table.tbl.stack th { font-size: 11.5px; font-weight: 800; color: #f8fafc; background: rgba(30, 41, 59, 0.9); text-align: center; }
+      table.tbl.stack td:first-child { text-align: center; }
+      table.tbl.stack td:first-child, table.tbl.stack th:first-child { padding-left: 5px; padding-right: 4px; }
+      table.tbl.stack td.num, table.tbl.stack th.num, table.tbl.stack .nw { white-space: normal !important; font-size: 12px; }
+      table.tbl.stack small { font-size: 10.5px; line-height: 1.3; }
+    }
+
+    /* font-ctrl 확대(lg)에서 nowrap 해제 · 리드 2줄 유지 보정 */
+    html[data-htb-font="lg"] .wrap .nw { white-space: normal; }
+    html[data-htb-font="lg"] .wrap .lead { font-size: 19px; }
+
+    /* ── 8) [v3 공통] 표 돋보기(확대) 모달 ─────────────────────────────
+       · 모바일(≤767px): 표 위에 힌트가 보이고, 표를 누르면 원본 표를 모달로 크게 본다.
+       · 클래스: .tip-table-hint / .tip-table-modal / .tip-table-modal-card /
+         -head / -title / -tools / -zoom / -close / -body
+       · 배율: A− / A+ 로 1 → 1.25 → 1.5 → 1.8배 (body 의 --tip-zoom 변수)
+       · 24개 가이드 공통 블록 — 그대로 복사해 쓰고, 색은 :root 토큰을 따른다. */
+    .tip-table-hint { display: none; }
+    @media screen and (max-width: 767px) {
+      .tip-table-hint {
+        display: block; margin: 0 0 8px; padding-left: 2px;
+        color: #cbd5e1; font-size: 16px; font-weight: 700; line-height: 1.4; letter-spacing: -0.01em;
+      }
+      .wrap table.tbl { cursor: zoom-in; }
+      .wrap table.tbl:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+    }
+
+    .tip-table-modal {
+      position: fixed; inset: 0; z-index: 100000;
+      display: flex; align-items: center; justify-content: center;
+      box-sizing: border-box; padding: 12px;
+      background: rgba(2, 6, 23, 0.86);
+      -webkit-backdrop-filter: blur(3px); backdrop-filter: blur(3px);
+      font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", "Noto Sans KR", sans-serif;
+    }
+    .tip-table-modal[hidden] { display: none; }
+    .tip-table-modal *, .tip-table-modal *::before, .tip-table-modal *::after { box-sizing: border-box; }
+    .tip-table-modal-card {
+      display: flex; flex-direction: column; width: 100%; max-width: 920px;
+      max-height: calc(100vh - 24px); max-height: calc(100dvh - 24px);
+      overflow: hidden; background: var(--card);
+      border: 1px solid var(--border); border-radius: 16px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+    }
+    .tip-table-modal-head {
+      display: flex; align-items: center; justify-content: space-between; flex: 0 0 auto; gap: 8px;
+      padding: 10px 12px 10px 14px; background: #0f172a; color: #fff; border-bottom: 1px solid var(--border);
+    }
+    .tip-table-modal-title { font-size: 17px; font-weight: 800; line-height: 1.3; letter-spacing: -0.01em; white-space: nowrap; }
+    .tip-table-modal-tools { display: flex; align-items: center; gap: 6px; }
+    .tip-table-modal-tools button { font-family: inherit; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+    .tip-table-modal-zoom {
+      min-width: 44px; height: 38px; padding: 0 10px;
+      border: 1px solid rgba(255, 255, 255, 0.35); border-radius: 999px;
+      background: rgba(255, 255, 255, 0.08); color: #fff; font-size: 16px; font-weight: 800; line-height: 1;
+    }
+    .tip-table-modal-zoom[disabled] { opacity: 0.35; }
+    .tip-table-modal-close {
+      height: 38px; padding: 0 14px; border: 0; border-radius: 999px;
+      background: var(--accent); color: #111827; font-size: 15px; font-weight: 800; line-height: 1; white-space: nowrap;
+    }
+    .tip-table-modal-body {
+      flex: 1 1 auto; overflow: auto; -webkit-overflow-scrolling: touch; overscroll-behavior: contain;
+      padding: 14px 12px 20px; background: var(--bg);
+    }
+    .tip-table-modal-body table {
+      width: 100%; min-width: 100%; margin: 0 auto; border-collapse: collapse !important; table-layout: auto;
+      background: var(--card);
+    }
+    .tip-table-modal-body table col { width: auto !important; }
+    .tip-table-modal-body table th,
+    .tip-table-modal-body table td {
+      padding: calc(9px * var(--tip-zoom, 1)) 7px !important;
+      border: 1px solid var(--border) !important;
+      font-size: calc(16px * var(--tip-zoom, 1)) !important;
+      line-height: 1.5 !important; letter-spacing: -0.01em;
+      white-space: normal !important; word-break: keep-all; overflow-wrap: break-word;
+      vertical-align: top; text-align: left; background: transparent;
+    }
+    .tip-table-modal-body table th { background: var(--card-soft) !important; color: var(--muted) !important; font-weight: 800 !important; }
+    .tip-table-modal-body table td { color: var(--text) !important; }
+    .tip-table-modal-body table th.num,
+    .tip-table-modal-body table td.num { text-align: right; }
+    .tip-table-modal-body table small { font-size: calc(13px * var(--tip-zoom, 1)); color: var(--muted); font-weight: 600; line-height: 1.45; display: inline-block; }
+    body.tip-table-modal-open { overflow: hidden; }
+
+    @media screen and (max-width: 767px) {
+      .tip-table-modal { padding: 8px; }
+      .tip-table-modal-card { max-height: calc(100vh - 16px); max-height: calc(100dvh - 16px); border-radius: 14px; }
+      .tip-table-modal-head { padding: 9px 10px 9px 12px; }
+      .tip-table-modal-title { font-size: 16px; }
+      .tip-table-modal-body { padding: 12px 8px 18px; }
+    }
+  
+  </style>
+</head>
+
+<body>
+  <div class="wrap">
+    <a class="hub-top" href="https://honeytipbox.github.io/">← 꿀팁저장소 가이드 모음</a>
+
+    <h1>프리랜서 원천징수<br/><span>3.3% → 2.2%</span><br/>2027년 1월 1일 지급분부터</h1>
+    <p class="lead">2026년 12월 22일 공포된 소득세법 개정(법률 제22151호)이 <strong>2027년 1월 1일</strong> 시행됩니다. <strong>2027년 1월 1일 이후 지급분</strong>부터 원천징수세율이 <strong>3.3% → 2.2%</strong>(소득세 2% + 개인지방소득세 0.2%)로 내려갑니다. 기준은 일한 날이 아니라 <strong>지급일</strong>이고, 미리 떼는 세금이 줄어드는 것이지 최종 세금이 줄어드는 것은 아닙니다.</p>
+    <div class="dday-pill"><span class="dot"></span>2027.1.1 시행 · 지급일 기준 · 2026.12.26 기준</div>
+
+    <div class="hero-stat" id="s0">
+      <div class="label">30초 요약</div>
+      <div class="sum-list">
+        <div class="sum-item">
+          <span class="sum-num">①</span>
+          <div class="sum-body">
+            <div class="sum-name">3.3% → 2.2% = <b>소득세 2% + 지방소득세 0.2%</b></div>
+            <div class="sum-meta">소득세법 제129조 제1항 제3호 · 지방세법 제103조의13① · 2026.12.22 공포(법률 제22151호) · 2027.1.1 시행</div>
+          </div>
+        </div>
+        <div class="sum-item">
+          <span class="sum-num">②</span>
+          <div class="sum-body">
+            <div class="sum-name">기준은 <b>지급일</b> — 2027년 1월 1일 이후 지급분부터</div>
+            <div class="sum-meta">2026년 12월에 일했어도 1월 1일 이후 지급이면 2.2% · 12월 31일까지 지급분은 3.3%</div>
+          </div>
+        </div>
+        <div class="sum-item">
+          <span class="sum-num">③</span>
+          <div class="sum-body">
+            <div class="sum-name">월 100만 원 <b>33,000 → 22,000원</b> · 월 300만 원 <b>99,000 → 66,000원</b></div>
+            <div class="sum-meta">연 3,000만 원 33만 원↑ · 연 5,000만 원 55만 원↑ · 직장인 부업 연 1,000만 원 11만 원↑ (계산값)</div>
+          </div>
+        </div>
+        <div class="sum-item">
+          <span class="sum-num">④</span>
+          <div class="sum-body">
+            <div class="sum-name">원천징수 인하 ≠ 세금 인하 — <b>5월 정산에서 1.1%p 불리</b></div>
+            <div class="sum-meta">원천징수는 기납부세액 · 결정세액은 그대로 · 2028년 5월 정산에서 환급 감소 또는 추가 납부</div>
+          </div>
+        </div>
+        <div class="sum-item">
+          <span class="sum-num">⑤</span>
+          <div class="sum-body">
+            <div class="sum-name">예외 4종은 <b>3.3% 유지</b> · 음식 배달 라이더는 2.2%</div>
+            <div class="sum-meta">의료보건 용역 · 보험모집인 · 방문판매·후원방문판매원 · 음료품 계약배달 판매원 · 외국인 직업운동가 22%</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 1 · 무엇이 바뀌나 -->
+    <div class="section" id="s1">
+      <h2 class="sec-title"><span class="badge">1</span> 3.3% → 2.2%, 무엇이 바뀌나</h2>
+      <p class="sec-sub">조문에 '3.3%'라는 숫자가 직접 적혀 있는 것은 아닙니다. <strong>소득세 3% → 2%</strong>에 <strong>개인지방소득세(원천징수 소득세의 10%) 0.3% → 0.2%</strong>가 따라 내려간 합계가 2.2%입니다.</p>
+      <div class="tbl-wrap">
+        <table class="tbl stack">
+          <colgroup><col style="width:40%" /><col style="width:30%" /><col style="width:30%" /></colgroup>
+          <thead>
+            <tr><th>구분</th><th>2026.12.31까지 지급분</th><th>2027.1.1 이후 지급분</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><b>소득세</b></td><td>3%</td><td><b class="gold">2%</b></td></tr>
+            <tr><td><b>개인지방소득세</b><br/><small>원천징수 소득세의 10%</small></td><td>0.3%</td><td><b class="gold">0.2%</b></td></tr>
+            <tr><td><b>합계</b></td><td><b>3.3%</b></td><td><b class="gold">2.2%</b></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="tbl-note">※ 소득세법 제129조 제1항 제3호(시행 2027.1.1, 법률 제22151호) · 지방세법 제103조의13① · 예외 업종 4종은 3%, 외국인 직업운동가는 20%(지방세 포함 22%) 유지.</p>
+
+      <h3 class="sub-h">기준은 '일한 날'이 아니라 '지급일'</h3>
+      <ul class="bullets">
+        <li><strong>부칙 제16조</strong> — “제129조제1항제3호의 개정규정은 이 법 시행 이후 원천징수의무자가 소득을 <b>지급하는 경우</b>부터 적용한다”</li>
+        <li><strong>2026년 12월에 일했어도 2027년 1월 1일 이후 지급</strong>받으면 2.2%, 2026년 12월 31일까지 지급분은 3.3%입니다.</li>
+        <li><strong>소득 귀속연도는 별개</strong>입니다 — 인적용역 사업소득의 수입시기는 “지급받기로 한 날 또는 용역의 제공을 완료한 날 중 빠른 날”(시행령 제48조 제8호). 12월 완료·1월 지급이면 2.2%로 원천징수되더라도 2026년 귀속이 될 수 있고, 그 경우 <b>2027년 5월 신고</b>에서 기납부세액으로 정산합니다 <span class="tag-unknown">[미확인]</span></li>
+        <li><strong>2027년 귀속 소득은 2028년 5월 1~31일</strong>에 확정신고합니다(소득세법 제70조 제1항).</li>
+        <li><strong>28년 만의 인하</strong> — 1998년 외환위기 직후 법률 제5532호로 1% → 3%가 됐고(1998.5.1 지급분부터), 2027.1.1 지급분부터 2%로 내려갑니다. 취지는 배달라이더 등 영세 인적용역 사업자의 원천징수 부담 완화(재정경제부 2026.8.3 세제개편안).</li>
+      </ul>
+    </div>
+
+    <!-- 2 · 수령액별 비교표 -->
+    <div class="section" id="s2">
+      <h2 class="sec-title"><span class="badge">2</span> 얼마나 더 받나 — 수령액별 비교표</h2>
+      <p class="sec-sub">소득세 = 지급액 × 세율(10원 미만 절사), 개인지방소득세 = 소득세 × 10% · 차이 = 지급액 × 1.1%p. 아래 금액은 모두 10원 단위로 정확히 떨어지는 <strong>계산값</strong>입니다.</p>
+      <div class="tbl-wrap">
+        <table class="tbl stack">
+          <colgroup><col style="width:34%" /><col style="width:36%" /><col style="width:30%" /></colgroup>
+          <thead>
+            <tr><th>구분</th><th>원천징수 3.3% → 2.2%</th><th>더 받는 금액</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><b>월 100만 원</b><br/><small>1,000,000</small></td><td>33,000 → <b class="gold">22,000</b></td><td><b class="gold">11,000</b><br/><small>연 132,000</small></td></tr>
+            <tr><td><b>월 300만 원</b><br/><small>3,000,000</small></td><td>99,000 → <b class="gold">66,000</b></td><td><b class="gold">33,000</b><br/><small>연 396,000</small></td></tr>
+            <tr><td><b>연 3,000만 원</b><br/><small>30,000,000</small></td><td>990,000 → <b class="gold">660,000</b></td><td><b class="gold">330,000</b><br/><small>연</small></td></tr>
+            <tr><td><b>연 5,000만 원</b><br/><small>50,000,000</small></td><td>1,650,000 → <b class="gold">1,100,000</b></td><td><b class="gold">550,000</b><br/><small>연</small></td></tr>
+            <tr><td><b>직장인 부업<br/>연 1,000만 원</b><br/><small>10,000,000</small></td><td>330,000 → <b class="gold">220,000</b></td><td><b class="gold">110,000</b><br/><small>연</small></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="tbl-note">※ 일반 금액은 소득세·지방소득세 각각 10원 미만을 버려 단순 곱과 ±10원 이내 차이가 날 수 있습니다(국고금 관리법 제47조, 지방회계법 제55조 · 계산값).</p>
+      <ul class="bullets">
+        <li><strong>실수령액 3.3% → 2.2%</strong> — 월 100만 원 967,000 → 978,000원 · 월 300만 원 2,901,000 → 2,934,000원 · 연 3,000만 원 29,010,000 → 29,340,000원 · 연 5,000만 원 48,350,000 → 48,900,000원 · 부업 연 1,000만 원 9,670,000 → 9,780,000원</li>
+        <li><strong>구성</strong> — 예: 월 300만 원은 소득세 90,000 + 개인지방소득세 9,000 = 99,000원 → 소득세 60,000 + 개인지방소득세 6,000 = 66,000원</li>
+      </ul>
+      <div class="kpi">
+        <div class="num">월 300만 원 → 33,000원↑<small>연 3,000만 원 330,000원 · 연 5,000만 원 550,000원</small></div>
+        <div class="cap">늘어난 실수령액 중 <strong>지급액의 1.1%p</strong>는 5월 정산용으로 남겨 두는 것이 안전합니다.</div>
+      </div>
+    </div>
+
+    <!-- 3 · 5월 종합소득세 정산 -->
+    <div class="section" id="s3">
+      <h2 class="sec-title"><span class="badge">3</span> 5월 종합소득세 정산 — 원천징수 인하가 세금 인하는 아닙니다</h2>
+      <p class="sec-sub">원천징수는 미리 내는 <strong>기납부세액</strong>입니다. 소득·경비·공제가 같으면 결정세액은 그대로이고, 2028년 5월 정산에서 <strong>지급액의 1.1%p</strong>만큼 환급이 줄거나 추가 납부가 늘어납니다(소득세법 제76조 제3항 제4호).</p>
+      <div class="tbl-wrap">
+        <table class="tbl stack">
+          <colgroup><col style="width:31%" /><col style="width:39%" /><col style="width:30%" /></colgroup>
+          <thead>
+            <tr><th>연 지급액<br/><small>결정세액(국세+지방)</small></th><th>5월 정산: 3.3% → 2.2%</th><th>정산 변화</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><b>월 100만 원</b><br/><small>연 1,200만 · 결정 140,800</small></td><td>환급 255,200 → 123,200</td><td>환급 <b>132,000</b> 감소</td></tr>
+            <tr><td><b>월 300만 원</b><br/><small>연 3,600만 · 결정 774,400</small></td><td>환급 413,600 → 17,600</td><td>환급 <b>396,000</b> 감소</td></tr>
+            <tr><td><b>연 3,000만 원</b><br/><small>결정 616,000</small></td><td>환급 374,000 → 44,000</td><td>환급 <b>330,000</b> 감소</td></tr>
+            <tr><td><b>연 5,000만 원</b><br/><small>결정 1,589,500</small></td><td>환급 60,500 → <b class="gold">추가 납부 489,500</b></td><td>환급 → 추가 납부<br/><b>550,000</b> 변화</td></tr>
+            <tr><td><b>직장인 부업<br/>연 1,000만 원</b><br/><small>한계세율 15% 가정 · 부업분 660,000</small></td><td>추가 납부 330,000 → <b class="gold">440,000</b></td><td>추가 납부 <b>110,000</b> 증가</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="warn-box">
+        <strong>가정 예시입니다</strong> — 1인 가구·사업소득만 있음·필요경비율 60% 가정·본인 기본공제 150만 원만·표준세액공제 7만 원만 반영, 지방소득세는 소득세액의 10%, 2027년 제55조 기본세율 적용. 부업 사례만 근로소득과 합산한 한계세율 15% 구간을 가정했습니다. 실제 세액은 경비·공제에 따라 달라집니다.
+      </div>
+      <ul class="bullets">
+        <li><strong>2027년 5월 신고는 2026년 귀속분</strong>이라 종전 3.3% 기준 그대로입니다. 2.2%가 온전히 반영되는 첫 신고는 <b>2028년 5월</b>입니다.</li>
+        <li><strong>직장인 부업</strong>이 사업소득(인적용역)이면 ‘근로소득만 있는 자’가 아니어서(제73조 제1항 제1호) 5월 확정신고에서 근로소득과 합산 과세됩니다. 부업이 아르바이트 등 근로소득이거나 일회성 강연료·원고료(기타소득, 실효 8.8%)는 이번 인하와 무관합니다.</li>
+        <li><strong>소급 적용은 없습니다</strong> — 2026년에 3.3%로 뗀 세금은 그대로 2027년 5월 신고에서 정산합니다.</li>
+      </ul>
+    </div>
+
+    <!-- 4 · 예외 업종 -->
+    <div class="section" id="s4">
+      <h2 class="sec-title"><span class="badge">4</span> 예외 업종 — 3.3%를 그대로 떼는 곳</h2>
+      <p class="sec-sub">소득세법 제129조 제1항 제3호 가~다목. ‘프리랜서’라는 계약서 표기가 아니라 <strong>일의 종류·소득 구분</strong>으로 갈립니다.</p>
+      <div class="tbl-wrap">
+        <table class="tbl stack">
+          <colgroup><col style="width:34%" /><col style="width:15%" /><col style="width:51%" /></colgroup>
+          <thead>
+            <tr><th>구분</th><th>세율</th><th>대상</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><b>예외 ① 의료보건 용역</b><br/><small>가목</small></td><td><b>3.3%</b></td><td>의사·치과의사·한의사·간호사·조산사·약사·수의사·의료기사·접골사·침사·구사·안마사, 장의·묘지·화장, 응급환자 이송, 소독·폐기물, 보건관리, 장기요양기관, 산후조리원 등 <small>(현행 부가가치세법 시행령 제35조·국세청 안내 기준)</small></td></tr>
+            <tr><td><b>예외 ② 보험모집인</b><br/><small>나목 1)</small></td><td><b>3.3%</b></td><td>독립된 자격으로 보험가입자 모집, 실적에 따른 모집수당 — 보험설계사 포함, 간편장부 여부 불문</td></tr>
+            <tr><td><b>예외 ③ 방문판매·<br/>후원방문판매원</b><br/><small>나목 2)</small></td><td><b>3.3%</b></td><td>방문판매업자를 대신한 방문판매(판매수당), 후원방문판매조직 판매원(후원수당)</td></tr>
+            <tr><td><b>예외 ④ 음료품<br/>계약배달 판매원</b><br/><small>나목 3)</small></td><td><b>3.3%</b></td><td>사업장을 개설하지 아니하고 <b>음료품</b>을 배달하는 계약배달 판매 용역(판매수당) — 우유·음료 등</td></tr>
+            <tr><td><b>별도 · 외국인 직업운동가</b><br/><small>다목</small></td><td><b>22%</b><br/><small>소득세 20%</small></td><td>프로스포츠구단과 계약한 외국인 직업운동가</td></tr>
+            <tr><td><b>인하 대상 (원칙)</b></td><td><b class="gold">2.2%</b></td><td>학원·기업 강사(계속·반복), 방송작가·저술가·작곡가, 디자이너·번역·교정·속기, 프로그래머·IT 프리랜서, 배우·성우, 건축감독·학술, 작명·관상, 국내 직업운동가, <b>음식 배달 라이더·택배기사·대리운전기사·캐디</b> 등</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="amber-box">
+        <strong>음식 배달 라이더는 예외가 아닙니다.</strong><br/>
+        3.3%가 유지되는 ④는 ‘음료품 계약배달 판매원’만 규정합니다. 배달앱 <b>음식 배달 라이더·택배기사·대리운전기사·캐디</b>는 2.2% 대상입니다.
+      </div>
+      <div class="warn-box">
+        <strong>의료보건 용역의 범위는 아직 확정 전입니다 <span class="tag-unknown">[미확인]</span></strong><br/>
+        개정 조문은 “대통령령으로 정하는 의료보건 용역”이라고만 정하고, 이를 새로 정의한 2027년 소득세법 시행령은 2026.12.26 기준 공포가 확인되지 않았습니다. 2026-11-03 입법예고(공고 제2026-267호)는 다른 사항입니다. 병·의원과 거래한다면 <b>원천징수영수증의 소득 구분</b>을 확인하세요.
+      </div>
+      <ul class="bullets">
+        <li><strong>정부안(2026.8.3)과 달라진 점</strong> — 정부안은 연말정산 대상(간편장부대상 보험판매·방문판매·음료품배달로 해당 소득만 있는 자)만 3% 유지로 적었지만, 최종 공포 법률은 <b>간편장부 여부와 무관하게</b> 보험모집인·방문판매·후원방문판매·음료품 계약배달 소득을 3%로, 의료보건 용역도 3%로 유지합니다.</li>
+        <li><strong>지급처가 예외 업종에 2.2%만 떼면</strong> 덜 뗀 세액을 지급처가 부담하고 가산세가 붙습니다(제85조 제3항). 반대로 2.2% 대상에게 3.3%를 떼면 과다 원천징수(가산세 없음)이지만 5월에 정산합니다.</li>
+      </ul>
+    </div>
+
+    <!-- 5 · 자주 묻는 질문 -->
+    <div class="section" id="s5">
+      <h2 class="sec-title"><span class="badge">5</span> 자주 묻는 질문 3가지</h2>
+      <div class="tbl-wrap">
+        <table class="tbl stack">
+          <colgroup><col style="width:32%" /><col style="width:68%" /></colgroup>
+          <thead>
+            <tr><th>질문</th><th>답</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><b>12월에 일하고 1월에 받으면 3.3%인가요, 2.2%인가요?</b></td><td><b class="gold">2.2%</b>(2027.1.1 이후 지급분). 기준은 일한 날·계약일·세금계산서 발행일이 아니라 <b>지급일</b>입니다. 2026.12.31까지 지급되면 3.3%. 12월 완료·1월 지급이면 원천징수는 2.2%이나 2026년 귀속이 될 수 있어 2027년 5월 신고에서 정산합니다. 1월 지급분 원천세 신고·납부는 2027.2.10(수)까지, 간이지급명세서(1월 지급분)는 2027.3.2(화)까지입니다.</td></tr>
+            <tr><td><b>2.2%가 되면 세금이 실제로 줄어드나요?</b></td><td><b>아니오.</b> 미리 떼는 기납부세액만 줄고 결정세액은 그대로입니다(제76조 제3항 제4호). 2028년 5월 정산에서 지급액의 <b>1.1%p</b>만큼 환급이 줄거나 추가 납부가 늘어납니다. 환급을 받던 사람은 환급이 줄고, 경계선이면 추가 납부로 뒤집힙니다.</td></tr>
+            <tr><td><b>나도 2.2% 대상인가요? 3.3%로 떼 달라고 할 수 있나요?</b></td><td>원칙 2.2%, 예외 4종(위 §4)은 3.3%입니다. 본인이 선택하거나 세무서에 신청하는 제도가 아니라 <b>지급하는 사업자·법인이 법정 원천징수세율을 적용하는 의무</b>입니다(제129조 제1항 제3호·제144조). 더 뗀 세금은 기납부세액으로 5월에 정산됩니다. 공식 유권해석은 <span class="tag-unknown">[미확인]</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="tbl-note">※ 원천징수의무자는 사업자·법인세 납세의무자·국가·지방자치단체·법인 등입니다(시행령 제184조 제3항). 개인끼리 대금을 주고받는 거래는 원천징수 대상이 아니고, 근로소득·일용근로(6%)·기타소득(실효 8.8%)·세금계산서를 발행하는 과세사업자는 이번 인하와 무관합니다.</p>
+    </div>
+
+    <!-- 체크리스트 -->
+    <div class="section" id="checklist">
+      <h2 class="sec-title"><span class="badge">✓</span> 한눈에 체크리스트</h2>
+      <div class="check-item" onclick="toggleCheck(this)" data-key="freelancer-22pct-2027-chk-v3-1">
+        <div class="check-box"></div>
+        <div class="check-text"><strong>① 2027년 1월 1일 이후 지급분부터 3.3% → 2.2%</strong>
+          <span>소득세 2% + 개인지방소득세 0.2% · 법률 제22151호(2026.12.22 공포) · 부칙 제16조</span></div>
+      </div>
+      <div class="check-item" onclick="toggleCheck(this)" data-key="freelancer-22pct-2027-chk-v3-2">
+        <div class="check-box"></div>
+        <div class="check-text"><strong>② 기준은 지급일 — 2026.12.31까지 지급분은 3.3%</strong>
+          <span>12월에 일했어도 1월 1일 이후 지급이면 2.2% · 12월 완료·1월 지급은 2026년 귀속 가능</span></div>
+      </div>
+      <div class="check-item" onclick="toggleCheck(this)" data-key="freelancer-22pct-2027-chk-v3-3">
+        <div class="check-box"></div>
+        <div class="check-text"><strong>③ 월 100만 원 22,000원(월 11,000원↑) · 월 300만 원 66,000원(월 33,000원↑)</strong>
+          <span>연 3,000만 원 330,000원↑ · 연 5,000만 원 550,000원↑ · 부업 연 1,000만 원 110,000원↑ (계산값)</span></div>
+      </div>
+      <div class="check-item" onclick="toggleCheck(this)" data-key="freelancer-22pct-2027-chk-v3-4">
+        <div class="check-box"></div>
+        <div class="check-text"><strong>④ 원천징수 인하 ≠ 세금 인하 — 2028년 5월 정산에서 1.1%p 불리</strong>
+          <span>기납부세액만 감소 · 결정세액 불변 · 연 5,000만 원 예시: 환급 60,500원 → 추가 납부 489,500원</span></div>
+      </div>
+      <div class="check-item" onclick="toggleCheck(this)" data-key="freelancer-22pct-2027-chk-v3-5">
+        <div class="check-box"></div>
+        <div class="check-text"><strong>⑤ 예외 4종은 3.3% 유지 · 외국인 직업운동가 22%</strong>
+          <span>의료보건 용역 · 보험모집인 · 방문판매·후원방문판매원 · 음료품 계약배달 판매원</span></div>
+      </div>
+      <div class="check-item" onclick="toggleCheck(this)" data-key="freelancer-22pct-2027-chk-v3-6">
+        <div class="check-box"></div>
+        <div class="check-text"><strong>⑥ 음식 배달 라이더·택배기사·대리운전기사·캐디는 2.2% 대상</strong>
+          <span>3.3% 유지 ④는 ‘음료품 계약배달 판매원’만 규정</span></div>
+      </div>
+      <div class="check-item" onclick="toggleCheck(this)" data-key="freelancer-22pct-2027-chk-v3-7">
+        <div class="check-box"></div>
+        <div class="check-text"><strong>⑦ 2027년 5월 신고는 2026년 귀속분 — 2.2% 반영 첫 신고는 2028년 5월</strong>
+          <span>2026년에 3.3%로 뗀 세금은 그대로 정산 · 소급 적용 없음</span></div>
+      </div>
+    </div>
+
+    <!-- 관련 영상 -->
+    <div class="section" id="video">
+      <h2 class="sec-title"><span class="badge">▶</span> 관련 영상</h2>
+      <p class="sec-sub">이 내용을 짧은 영상으로도 볼 수 있습니다. (꿀팁왔숑 유튜브 쇼츠 · 57초)</p>
+      <a class="cta-btn" href="https://www.youtube.com/shorts/UWR6gdAWdZA" target="_blank" rel="noopener">▶ 유튜브 쇼츠 보기 — 2027년 1월 1일 프리랜서 3.3% → 2.2% 인하</a>
+    </div>
+
+    <!-- 공식 사이트·문의처 -->
+    <div class="section" id="official-contact">
+      <h2 class="sec-title"><span class="badge">☎</span> 공식 사이트·문의처</h2>
+      <p class="sec-sub">원천징수세율은 국가법령정보센터 조문에서, 신고·납부는 홈택스에서 확인하세요. 세법 상담은 국세청 상담전화 126입니다.</p>
+      <h3 class="sub-h">공식 사이트</h3>
+      <div class="site-grid">
+        <a class="site-btn" href="https://www.nts.go.kr/nts/cm/cntnts/cntntsView.do?cntntsId=7900&amp;mi=2312" target="_blank" rel="noopener">
+          <span class="site-ico">🏛️</span>
+          <span class="site-name">국세청<br/>세율 안내</span>
+          <span class="site-host">nts.<wbr/>go.<wbr/>kr</span>
+        </a>
+        <a class="site-btn" href="https://www.hometax.go.kr" target="_blank" rel="noopener">
+          <span class="site-ico">💻</span>
+          <span class="site-name">홈택스<br/>신고·납부</span>
+          <span class="site-host">hometax.<wbr/>go.<wbr/>kr</span>
+        </a>
+        <a class="site-btn" href="https://www.law.go.kr/LSW/lsLinkProc.do?efYd=20270101&amp;joNo=012900&amp;lsNm=%EC%86%8C%EB%93%9D%EC%84%B8%EB%B2%95&amp;mode=11" target="_blank" rel="noopener">
+          <span class="site-ico">⚖️</span>
+          <span class="site-name">소득세법<br/>제129조</span>
+          <span class="site-host">law.<wbr/>go.<wbr/>kr</span>
+        </a>
+        <a class="site-btn" href="https://www.korea.kr/briefing/pressReleaseView.do?newsId=156773219" target="_blank" rel="noopener">
+          <span class="site-ico">📰</span>
+          <span class="site-name">재정경제부<br/>2026 세제개편안</span>
+          <span class="site-host">korea.<wbr/>go.<wbr/>kr</span>
+        </a>
+      </div>
+      <h3 class="sub-h">전화 문의처</h3>
+      <div class="tel-grid">
+        <a class="tel-card" href="tel:126">
+          <span class="tel-org">국세청 상담전화<br/>세법 문의</span>
+          <span class="tel-num">126</span>
+        </a>
+      </div>
+      <h3 class="sub-h">공식 원문·해설</h3>
+      <ul class="bullets">
+        <li><strong>개정 조문</strong> — <a href="https://www.law.go.kr/LSW/lsLinkProc.do?efYd=20270101&amp;joNo=012900&amp;lsNm=%EC%86%8C%EB%93%9D%EC%84%B8%EB%B2%95&amp;mode=11" target="_blank" rel="noopener" style="color:var(--accent);font-weight:800">소득세법 제129조(시행 2027.1.1)</a> · <a href="https://law.go.kr/LSW/lsRvsDocListP.do?lsId=001565&amp;lsRvsGubun=all" target="_blank" rel="noopener" style="color:var(--accent);font-weight:800">법률 제22151호 개정문·부칙</a> · <a href="https://www.law.go.kr/lsLinkProc.do?joNo=010313&amp;lsNm=%EC%A7%80%EB%B0%A9%EC%84%B8%EB%B2%95&amp;mode=10" target="_blank" rel="noopener" style="color:var(--accent);font-weight:800">지방세법 제103조의13①</a></li>
+        <li><strong>지급일 기준·정산</strong> — <a href="https://www.law.go.kr/LSW/lsLinkProc.do?efYd=20270101&amp;joNo=014400&amp;lsNm=%EC%86%8C%EB%93%9D%EC%84%B8%EB%B2%95&amp;mode=11" target="_blank" rel="noopener" style="color:var(--accent);font-weight:800">소득세법 제144조(지급할 때)</a> · <a href="https://www.law.go.kr/LSW/lsLinkProc.do?efYd=20270101&amp;joNo=007600&amp;lsNm=%EC%86%8C%EB%93%9D%EC%84%B8%EB%B2%95&amp;mode=11" target="_blank" rel="noopener" style="color:var(--accent);font-weight:800">제76조(기납부세액 공제)</a> · <a href="https://www.law.go.kr/LSW/lsLinkProc.do?efYd=20270101&amp;joNo=007000&amp;lsNm=%EC%86%8C%EB%93%9D%EC%84%B8%EB%B2%95&amp;mode=11" target="_blank" rel="noopener" style="color:var(--accent);font-weight:800">제70조(5월 1~31일 신고)</a></li>
+        <li><strong>예외 업종 범위</strong> — <a href="https://www.law.go.kr/LSW/lsLinkProc.do?efYd=20261216&amp;joNo=003500&amp;lsNm=%EB%B6%80%EA%B0%80%EA%B0%80%EC%B9%98%EC%84%B8%EB%B2%95+%EC%8B%9C%ED%96%89%EB%A0%B9&amp;mode=11" target="_blank" rel="noopener" style="color:var(--accent);font-weight:800">부가가치세법 시행령 제35조(의료보건 용역)</a> · <a href="https://www.nts.go.kr/nts/cm/cntnts/cntntsView.do?cntntsId=7900&amp;mi=2312" target="_blank" rel="noopener" style="color:var(--accent);font-weight:800">국세청 「세율」 안내</a> · <a href="https://www.law.go.kr/LSW/lsLinkProc.do?efYd=20261216&amp;joNo=004200&amp;lsNm=%EB%B6%80%EA%B0%80%EA%B0%80%EC%B9%98%EC%84%B8%EB%B2%95+%EC%8B%9C%ED%96%89%EB%A0%B9&amp;mode=11" target="_blank" rel="noopener" style="color:var(--accent);font-weight:800">시행령 제42조(인적용역 범위)</a></li>
+        <li><strong>배경</strong> — <a href="https://mofe.go.kr/com/cmm/fms/FileDown.do?atchFileId=ATCH_000000000032335&amp;fileSn=4" target="_blank" rel="noopener" style="color:var(--accent);font-weight:800">재정경제부 「2026년 세제개편안」(2026.8.3)</a> · <a href="https://www.korea.kr/briefing/pressReleaseView.do?newsId=156773219" target="_blank" rel="noopener" style="color:var(--accent);font-weight:800">대한민국 정책브리핑</a></li>
+      </ul>
+      <p class="tbl-note">※ 이 페이지는 정보 안내이며 국세청 공식 페이지가 아닙니다.</p>
+    </div>
+
+    <div class="social-row">
+      <a class="social-btn" href="https://www.instagram.com/honey.tipbox/" target="_blank" rel="noopener">📸 인스타<em>@honey.<wbr/>tipbox</em></a>
+      <a class="social-btn" href="https://www.threads.com/@honey.tipbox" target="_blank" rel="noopener">🧵 스레드<em>@honey.<wbr/>tipbox</em></a>
+      <a class="social-btn" href="https://www.youtube.com/@honey.tipbox" target="_blank" rel="noopener">▶️ 유튜브<em>꿀팁왔숑</em></a>
+    </div>
+
+    <a class="cta-sub" href="https://honeytipbox.github.io/">🏠 꿀팁저장소 가이드 모음으로 돌아가기</a>
+
+    <p class="footnote">
+      2026년 12월 26일 기준 · 소득세법 제129조 제1항 제3호·제144조·제70조·제76조 및 부칙 제1조·제16조(법률 제22151호, 2026.12.22 공포), 지방세법 제103조의13①, 소득세법 시행령 제48조 제8호·제184조, 부가가치세법 시행령 제35조·제42조, 재정경제부 「2026년 세제개편안」, 국세청 「세율」 안내, 국고금 관리법 제47조·지방회계법 제55조에서 확인했습니다. <b>[미확인]</b> 항목(2027년 시행령의 의료보건 용역 범위, 지급일·귀속연도 판단의 홈택스 처리 실무, ‘3.3%로 떼 달라’는 요청의 공식 유권해석)은 공식 자료로 확인되지 않아 단정하지 않았습니다. 5월 정산 표는 경비율·공제·한계세율을 가정한 예시이며, 원천징수·증감 금액은 명시한 산식에 따른 계산값입니다.
+    </p>
+  </div>
+
+  <script>
+    (function () {
+      // 체크리스트: 이 기기 브라우저에만 저장
+      var items = document.querySelectorAll('.check-item');
+      items.forEach(function (el) {
+        var key = el.getAttribute('data-key');
+        var saved = null;
+        try { saved = localStorage.getItem(key); } catch (e) {}
+        if (saved === '1') {
+          el.classList.add('done');
+          el.querySelector('.check-box').textContent = '✓';
+        }
+      });
+      window.toggleCheck = function (el) {
+        el.classList.toggle('done');
+        var done = el.classList.contains('done');
+        el.querySelector('.check-box').textContent = done ? '✓' : '';
+        try { localStorage.setItem(el.getAttribute('data-key'), done ? '1' : '0'); } catch (e) {}
+      };
+    })();
+  
+  </script>
+  <!-- [v3 공통] 표 돋보기(확대) 모달 — 모바일(≤767px) 전용. 24개 가이드 공통 블록 -->
+  <script>
+    (function () {
+      function initTipTableZoom() {
+        var view = document.querySelector('.wrap');
+        if (!view) return;
+        var tables = view.querySelectorAll('table');
+        if (!tables.length) return;
+
+        var mq = window.matchMedia ? window.matchMedia('(max-width: 767px)') : null;
+        function isMobile() {
+          return mq ? mq.matches : window.innerWidth <= 767;
+        }
+
+        function decorateTables() {
+          var mobile = isMobile();
+          for (var i = 0; i < tables.length; i++) {
+            var tb = tables[i];
+            var prev = tb.previousElementSibling;
+            var hasHint = !!(prev && prev.className === 'tip-table-hint');
+            if (mobile) {
+              if (!tb.hasAttribute('tabindex')) tb.setAttribute('tabindex', '0');
+              tb.setAttribute('role', 'button');
+              tb.setAttribute('aria-label', '표 확대해서 보기');
+              if (!tb.getAttribute('title')) tb.setAttribute('title', '표를 누르면 크게 볼 수 있어요');
+              if (!hasHint) {
+                var hint = document.createElement('div');
+                hint.className = 'tip-table-hint';
+                hint.textContent = '🔍 표를 누르면 크게 볼 수 있어요';
+                tb.parentNode.insertBefore(hint, tb);
+              }
+            } else {
+              tb.removeAttribute('tabindex');
+              tb.removeAttribute('role');
+              tb.removeAttribute('aria-label');
+              if (tb.getAttribute('title') === '표를 누르면 크게 볼 수 있어요') tb.removeAttribute('title');
+              if (hasHint) prev.parentNode.removeChild(prev);
+            }
+          }
+        }
+
+        decorateTables();
+
+        var modal = document.getElementById('tipTableModal');
+        if (!modal) {
+          modal = document.createElement('div');
+          modal.id = 'tipTableModal';
+          modal.className = 'tip-table-modal';
+          modal.setAttribute('role', 'dialog');
+          modal.setAttribute('aria-modal', 'true');
+          modal.setAttribute('aria-labelledby', 'tipTableModalTitle');
+          modal.hidden = true;
+          modal.innerHTML =
+            '<div class="tip-table-modal-card" role="document">' +
+              '<div class="tip-table-modal-head">' +
+                '<strong class="tip-table-modal-title" id="tipTableModalTitle">🔍 표 확대 보기</strong>' +
+                '<div class="tip-table-modal-tools">' +
+                  '<button type="button" class="tip-table-modal-zoom" data-tip-zoom="-1" aria-label="글자 작게">A−</button>' +
+                  '<button type="button" class="tip-table-modal-zoom" data-tip-zoom="1" aria-label="글자 크게">A+</button>' +
+                  '<button type="button" class="tip-table-modal-close" aria-label="확대 보기 닫기">✕ 닫기</button>' +
+                '</div>' +
+              '</div>' +
+              '<div class="tip-table-modal-body" tabindex="0"></div>' +
+            '</div>';
+          document.body.appendChild(modal);
+        }
+
+        var body = modal.querySelector('.tip-table-modal-body');
+        var closeBtn = modal.querySelector('.tip-table-modal-close');
+        var zoomSteps = [1, 1.25, 1.5, 1.8];
+        var zoomIndex = 0;
+        var lastFocus = null;
+
+        function applyZoom() {
+          body.style.setProperty('--tip-zoom', String(zoomSteps[zoomIndex]));
+          var btns = modal.querySelectorAll('.tip-table-modal-zoom');
+          for (var i = 0; i < btns.length; i++) {
+            var dir = parseInt(btns[i].getAttribute('data-tip-zoom'), 10);
+            btns[i].disabled = (dir < 0 && zoomIndex === 0) || (dir > 0 && zoomIndex === zoomSteps.length - 1);
+          }
+        }
+
+        function openModal(srcTable) {
+          if (!isMobile()) return;
+          body.innerHTML = '';
+          body.scrollTop = 0;
+          body.scrollLeft = 0;
+          var clone = srcTable.cloneNode(true);
+          clone.removeAttribute('id');
+          clone.removeAttribute('title');
+          clone.removeAttribute('tabindex');
+          clone.removeAttribute('role');
+          clone.removeAttribute('aria-label');
+          if (clone.classList) clone.classList.remove('stack', 'oneline'); /* 모달 안에서는 카드형이 아닌 원본 표 그대로 */
+          body.appendChild(clone);
+          zoomIndex = 0;
+          applyZoom();
+          lastFocus = document.activeElement;
+          modal.hidden = false;
+          document.body.classList.add('tip-table-modal-open');
+          closeBtn.focus();
+        }
+
+        function closeModal() {
+          if (modal.hidden) return;
+          modal.hidden = true;
+          document.body.classList.remove('tip-table-modal-open');
+          body.innerHTML = '';
+          if (lastFocus && lastFocus.focus) lastFocus.focus();
+        }
+
+        view.addEventListener('click', function (e) {
+          if (!isMobile()) return;
+          var t = e.target;
+          if (e.target && e.target.closest && e.target.closest('a, button, input, select, textarea')) return;
+          while (t && t !== view && t.tagName !== 'TABLE') t = t.parentNode;
+          if (!t || t.tagName !== 'TABLE') return;
+          if (window.getSelection && String(window.getSelection()).length > 0) return;
+          e.preventDefault();
+          openModal(t);
+        });
+
+        view.addEventListener('keydown', function (e) {
+          if (!isMobile()) return;
+          if (e.key !== 'Enter' && e.key !== ' ') return;
+          if (e.target && e.target.tagName === 'TABLE') {
+            e.preventDefault();
+            openModal(e.target);
+          }
+        });
+
+        modal.addEventListener('click', function (e) {
+          if (e.target === modal) { closeModal(); return; }
+          var zb = e.target.closest ? e.target.closest('[data-tip-zoom]') : null;
+          if (zb) {
+            var dir = parseInt(zb.getAttribute('data-tip-zoom'), 10);
+            zoomIndex = Math.max(0, Math.min(zoomSteps.length - 1, zoomIndex + dir));
+            applyZoom();
+            return;
+          }
+          if (e.target.closest && e.target.closest('.tip-table-modal-close')) closeModal();
+        });
+
+        document.addEventListener('keydown', function (e) {
+          if (e.key === 'Escape' && !modal.hidden) {
+            e.preventDefault();
+            closeModal();
+          }
+        });
+
+        function onViewportChange() {
+          if (!isMobile()) closeModal();
+          decorateTables();
+        }
+
+        if (mq) {
+          if (mq.addEventListener) mq.addEventListener('change', onViewportChange);
+          else if (mq.addListener) mq.addListener(onViewportChange);
+        } else {
+          window.addEventListener('resize', onViewportChange);
+        }
+      }
+
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', initTipTableZoom);
+      } else {
+        initTipTableZoom();
+      }
+    })();
+  
+  </script>
+  <script src="/font-ctrl.js"></script>
+</body>
+</html>
+
