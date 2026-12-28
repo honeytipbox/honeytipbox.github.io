@@ -1,0 +1,999 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>사진 1장으로 움직이는 2027 새해 연하장 무료 만들기 (제미나이) | 꿀팁저장소</title>
+  <meta name="description" content="2026.12.28 실제로 만들어 본 결과. 컴퓨터 없이 무료 Gemini 앱 하나로 내 얼굴·부모님·손주 사진 1장 → 3D 한복 캐릭터 연하장 카드 → 움직이는 연하장(GIF) → 카카오톡에 올리면 따로 재생 안 눌러도 바로 움직입니다. 복사하기 버튼이 달린 명령문 2개, 막혔을 때 꿀팁 3가지, Google Flow 보너스 팁까지." />
+  <link rel="canonical" href="https://honeytipbox.github.io/newyear-card-2027/" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="꿀팁저장소" />
+  <meta property="og:title" content="사진 1장으로 움직이는 2027 새해 연하장 무료 만들기 (제미나이)" />
+  <meta property="og:description" content="사진 1장 → 3D 한복 연하장 카드 → 움직이는 GIF 연하장 → 카톡 자동 재생 전송. 무료 Gemini 앱으로 1분 만에!" />
+  <meta property="og:url" content="https://honeytipbox.github.io/newyear-card-2027/" />
+  <meta property="og:image" content="https://honeytipbox.github.io/newyear-card-2027/og-newyear-card-2027.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="2027 움직이는 새해 연하장 무료로 만들기!" />
+  <meta property="og:locale" content="ko_KR" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="사진 1장으로 움직이는 2027 새해 연하장 무료 만들기 (제미나이)" />
+  <meta name="twitter:description" content="사진 1장 → 3D 한복 연하장 카드 → 움직이는 GIF 연하장 → 카톡 자동 재생 전송. 무료 Gemini 앱으로 1분 만에!" />
+  <meta name="twitter:image" content="https://honeytipbox.github.io/newyear-card-2027/og-newyear-card-2027.png" />
+  <link rel="stylesheet" href="v3.css" />
+  <style>
+/* ════════════════════════════════════════════════════════════════
+       꿀팁저장소 웹가이드 v3 "다이어트" 공통 모듈
+       — hidden-money 시범 적용. 24개 가이드 일괄 적용용으로 모듈화.
+       ▶ 가이드별 교체 항목: :root 색상 토큰(강조색 등)과 본문 콘텐츠뿐.
+       ▶ 목차
+         1) 디자인 토큰 (색 · 타입 · 간격)
+         2) 공통 줄맞춤 (왼쪽 정렬 · word-break:keep-all · 1.65 · pretty/balance)
+         3) 간격 규칙 (섹션 18px · 제목-본문 · 박스)
+         4) 표 규칙 (숫자·금액 열 오른쪽 정렬 = .num)
+         5) 버튼 모듈 (공식 사이트 2×2 그리드 · 전화 카드 2열)
+         6) 본문 컴포넌트 (섹션·박스·스텝·KPI·요약·체크리스트)
+         7) 반응형 (≤400px / ≤480px 표 스택) · font-ctrl 확대 보정
+         8) 표 돋보기(확대) 모달 — 모바일(≤767px) 전용 · 24개 가이드 공통
+       ════════════════════════════════════════════════════════════════ */
+    :root {
+      /* ── 1) 색상 토큰 ── */
+      --bg: #0f172a;
+      --card: #1e293b;
+      --card-soft: #26334a;
+      --border: #3b4a63;
+      --text: #f8fafc;
+      --muted: #d5dde7;
+      --accent: #facc15;
+      --green: #22c55e;
+      --blue: #38bdf8;
+      --mint: #72f5b8;
+      --red: #fb7185;
+
+      /* ── 1) [v3 공통] 타입 토큰 ── */
+      --fs-body: 21px;        /* 본문 기본 (≤400px: 20px) */
+      --lh-body: 1.65;        /* 본문 행간 — 전 가이드 공통 */
+      --lh-title: 1.38;       /* 제목 행간 */
+      --lh-tight: 1.45;       /* 카드·목록 행간 */
+
+      /* ── 1) [v3 공통] 간격 토큰 ── */
+      --gap-section: 18px;    /* 섹션 사이 간격 (고정) */
+      --gap-title: 12px;      /* 섹션 제목 → 바로 아래 본문 */
+      --gap-sub-top: 22px;    /* 소제목(h3) 위 간격 */
+      --gap-sub-bottom: 10px; /* 소제목(h3) 아래 간격 */
+      --gap-box: 14px;        /* 문단·표·박스 사이 간격 */
+      --gap-item: 10px;       /* 카드·행 목록 사이 간격 */
+      --pad-section: 22px 19px;
+      --radius: 18px;
+      --radius-sm: 13px;
+      --radius-xs: 9px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { -webkit-text-size-adjust: 100%; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", "Noto Sans KR", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      font-size: var(--fs-body);
+      line-height: var(--lh-body);
+      padding: 26px 16px 60px;
+      -webkit-font-smoothing: antialiased;
+      word-break: keep-all;
+      overflow-wrap: break-word;
+    }
+    .wrap { max-width: 560px; margin: 0 auto; text-align: left; }
+
+    /* ── 2) [v3 공통] 줄맞춤 규칙 ────────────────────────────────────
+       모든 본문 왼쪽 정렬 · 어절 단위 줄바꿈(keep-all) · 행간 1.65
+       문단은 text-wrap:pretty, 제목은 text-wrap:balance */
+    .wrap p, .wrap li, .wrap td, .wrap th, .wrap .sum-meta, .wrap .cap,
+    .wrap .check-text strong, .wrap .check-text span, .wrap .tel-org,
+    .wrap .site-name, .wrap .site-host {
+      word-break: keep-all;
+      line-height: var(--lh-body);
+      text-wrap: pretty;
+    }
+    .wrap h1, .wrap h2, .wrap h3, .wrap .sec-title, .wrap .sub-h {
+      text-wrap: balance;
+    }
+
+    /* 상단 링크 */
+    .hub-top {
+      display: flex; width: fit-content; align-items: center; gap: 6px;
+      background: var(--card-soft); border: 1px solid var(--border);
+      color: var(--muted); font-size: 18px; font-weight: 800; text-decoration: none;
+      padding: 10px 16px; border-radius: 999px; margin-bottom: 16px;
+    }
+    .hub-top:active { background: #33425c; }
+    h1 { font-size: clamp(32px, 8.8vw, 40px); font-weight: 800; line-height: 1.34; letter-spacing: -0.02em; margin-bottom: 14px; }
+    h1 span { color: var(--accent); }
+    .lead { font-size: 21px; color: var(--muted); margin-bottom: 18px; }
+    .lead strong { color: #fff; }
+
+    .dday-pill {
+      display: inline-flex; align-items: center; gap: 9px;
+      background: rgba(250, 204, 21, 0.13); border: 1px solid rgba(250, 204, 21, 0.5);
+      color: #fef9c3; font-size: 19px; font-weight: 800; line-height: 1.4;
+      padding: 10px 17px; border-radius: 999px; margin-bottom: 18px;
+    }
+    .dday-pill .dot {
+      width: 9px; height: 9px; border-radius: 50%;
+      background: var(--accent); box-shadow: 0 0 0 4px rgba(250, 204, 21, 0.2); flex-shrink: 0;
+    }
+
+    /* 30초 요약 (hero-stat) */
+    .hero-stat {
+      background: linear-gradient(135deg, #1e293b 0%, #3b2a0e 100%);
+      border: 2px solid var(--accent); border-radius: var(--radius);
+      padding: 20px 18px; margin-bottom: var(--gap-section);
+    }
+    .hero-stat .label { font-size: 19px; color: var(--accent); font-weight: 900; margin-bottom: 10px; letter-spacing: 0.01em; }
+    .sum-list { display: flex; flex-direction: column; gap: var(--gap-item); }
+
+    /* ── 3) [v3 공통] 간격 규칙 ──────────────────────────────────── */
+    .section {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: var(--pad-section);
+      margin-bottom: var(--gap-section);
+    }
+    h2.sec-title {
+      font-size: 25px; font-weight: 800; line-height: var(--lh-title);
+      margin: 0 0 var(--gap-title); display: flex; align-items: flex-start; gap: 10px;
+    }
+    h2.sec-title + p.sec-sub { margin-top: 0; }
+    .sec-title .badge {
+      display: inline-flex; align-items: center; justify-content: center; min-width: 35px; height: 35px;
+      border-radius: var(--radius-xs); background: var(--accent); color: #0f172a; font-size: 19px; font-weight: 900; flex-shrink: 0; margin-top: 3px;
+    }
+    .sec-sub { font-size: 20px; color: var(--muted); margin: 0 0 var(--gap-box); }
+    .sec-sub strong { color: #fff; }
+    p { font-size: inherit; }
+
+    h3.sub-h {
+      font-size: 22px; font-weight: 800; color: #fff;
+      margin: var(--gap-sub-top) 0 var(--gap-sub-bottom);
+      line-height: var(--lh-title); display: flex; align-items: flex-start; gap: 9px;
+    }
+    .sub-h::before { content: ""; width: 5px; height: 21px; border-radius: 2px; background: var(--accent); flex-shrink: 0; margin-top: 8px; }
+
+    /* ── 6) 본문 컴포넌트 ── */
+    .sum-item {
+      background: var(--card-soft); border: 1px solid var(--border);
+      border-radius: var(--radius-sm); padding: 14px 14px;
+      display: flex; align-items: flex-start; gap: 10px;
+    }
+    .sum-num {
+      font-size: 19px; font-weight: 900; color: #0f172a; background: var(--accent);
+      border-radius: 7px; padding: 2px 9px; flex-shrink: 0; margin-top: 2px; line-height: 1.4;
+    }
+    .sum-body { min-width: 0; }
+    .sum-name { font-size: 21px; font-weight: 800; color: #fff; line-height: var(--lh-tight); margin-bottom: 3px; }
+    .sum-money { font-size: 24px; font-weight: 900; color: var(--accent); line-height: 1.35; }
+    .sum-meta { font-size: 19px; color: var(--muted); }
+    .sum-meta b { color: #fff; }
+
+    ul.bullets { list-style: none; display: flex; flex-direction: column; gap: 9px; }
+    ul.bullets li { font-size: 20px; padding-left: 20px; position: relative; }
+    ul.bullets li::before { content: "•"; color: var(--accent); font-weight: 900; position: absolute; left: 0; top: 0; }
+    ul.bullets strong { color: #fff; }
+
+    ol.steps { list-style: none; counter-reset: st; display: flex; flex-direction: column; gap: 9px; margin-bottom: var(--gap-box); }
+    ol.steps li { counter-increment: st; position: relative; padding-left: 43px; font-size: 20px; }
+    ol.steps li::before {
+      content: counter(st); position: absolute; left: 0; top: 2px;
+      width: 30px; height: 30px; border-radius: 8px;
+      background: rgba(250, 204, 21, 0.16); border: 1px solid rgba(250, 204, 21, 0.5);
+      color: var(--accent); font-size: 17px; font-weight: 900;
+      display: flex; align-items: center; justify-content: center;
+      line-height: 1;
+    }
+    ol.steps li strong { color: #fff; }
+
+    .kpi { background: var(--card-soft); border: 1px solid var(--border); border-radius: 14px; padding: 16px 15px; margin-bottom: var(--gap-box); }
+    .kpi .num { font-size: 31px; font-weight: 900; color: var(--accent); line-height: 1.3; letter-spacing: -0.02em; margin-bottom: 8px; text-wrap: balance; }
+    .kpi .num small { display: block; font-size: 21px; font-weight: 800; color: var(--text); margin: 4px 0 0 0; letter-spacing: 0; line-height: 1.4; }
+    .kpi .cap { font-size: 20px; color: var(--muted); font-weight: 600; }
+    .kpi .cap strong { color: #fff; }
+
+    /* ── 4) [v3 공통] 표 규칙 ───────────────────────────────────────
+       · 표 숫자·금액·시간 열은 th.num / td.num 으로 오른쪽 정렬(모바일 스택 시 왼쪽)
+       · 모바일(≤480px)에서는 .stack 표가 제목 위·내용 아래 카드형 행으로 쌓임 */
+    .tbl-wrap { overflow-x: auto; margin: 0 -4px var(--gap-box); }
+    table.tbl { width: 100%; border-collapse: collapse; font-size: 19px; }
+    table.tbl th, table.tbl td { padding: 12px 7px; border-bottom: 1px solid var(--border); text-align: left; vertical-align: top; }
+    table.tbl th { font-size: 18.5px; font-weight: 800; color: var(--muted); background: var(--card-soft); }
+    table.tbl td:first-child, table.tbl th:first-child { padding-left: 9px; padding-right: 4px; }
+    table.tbl th.num, table.tbl td.num { text-align: right; font-variant-numeric: tabular-nums; }
+    table.tbl td b { color: #fff; }
+    table.tbl td .gold { color: var(--accent); font-weight: 800; }
+    table.tbl td .cy { color: var(--blue); font-weight: 800; }
+    table.tbl td .kill { color: #fecdd3; font-weight: 800; }
+    table.tbl td .live { color: #86efac; font-weight: 800; }
+    table.tbl small { font-size: 17px; color: var(--muted); font-weight: 600; line-height: 1.5; display: inline-block; }
+    table.tbl tr:last-child td { border-bottom: none; }
+    .nw { white-space: nowrap; }
+    .tbl-note { font-size: 18px; color: #b9c5d4; margin-top: 10px; }
+
+    .warn-box { margin-top: var(--gap-box); background: rgba(251, 113, 133, 0.12); border: 1px solid rgba(251, 113, 133, 0.5); border-radius: 14px; padding: 16px 16px; font-size: 20px; }
+    .warn-box strong { color: #fecdd3; }
+    .amber-box { margin-top: var(--gap-box); background: rgba(250, 204, 21, 0.1); border: 1px solid rgba(250, 204, 21, 0.55); border-radius: 14px; padding: 16px 16px; font-size: 20px; }
+    .amber-box strong { color: #fef08a; }
+    .ok-box { margin-top: var(--gap-box); background: rgba(56, 189, 248, 0.1); border: 1px solid rgba(56, 189, 248, 0.5); border-radius: 14px; padding: 16px 16px; font-size: 20px; }
+    .ok-box strong { color: #bae6fd; }
+
+    .tag-unknown {
+      display: inline-block; font-size: 17px; font-weight: 800; line-height: 1.4;
+      color: #fde68a; background: rgba(250, 204, 21, 0.14);
+      border: 1px dashed rgba(250, 204, 21, 0.7); border-radius: 7px;
+      padding: 0 8px; white-space: nowrap; vertical-align: baseline;
+      margin-right: 4px;
+    }
+    .tag-confirmed {
+      display: inline-block; font-size: 17px; font-weight: 800; line-height: 1.4;
+      color: #bbf7d0; background: rgba(34, 197, 94, 0.14);
+      border: 1px solid rgba(34, 197, 94, 0.55); border-radius: 7px;
+      padding: 0 8px; white-space: nowrap; vertical-align: baseline;
+      margin-right: 4px;
+    }
+
+    .check-item {
+      display: flex; align-items: flex-start; gap: 14px; padding: 15px; border-radius: var(--radius-sm);
+      background: var(--card-soft); border: 1px solid var(--border); margin-bottom: var(--gap-item); cursor: pointer;
+      transition: all 0.15s ease; -webkit-tap-highlight-color: transparent;
+    }
+    .check-item:last-of-type { margin-bottom: 0; }
+    .check-item.done { border-color: var(--green); background: rgba(34, 197, 94, 0.12); }
+    .check-box {
+      width: 30px; height: 30px; border-radius: 8px; border: 2px solid var(--accent);
+      display: inline-flex; align-items: center; justify-content: center; font-weight: 900;
+      font-size: 18px; color: #0f172a; flex-shrink: 0; margin-top: 3px;
+    }
+    .check-item.done .check-box { background: var(--green); border-color: var(--green); color: #052e16; }
+    .check-text { min-width: 0; }
+    .check-text strong { display: block; font-size: 20px; margin-bottom: 3px; }
+    .check-text span { font-size: 18.5px; color: var(--muted); display: block; }
+    .check-text span b { color: var(--text); }
+
+    .cta-btn {
+      display: block; width: 100%; text-align: center; background: var(--accent); color: #0f172a;
+      font-size: 19px; font-weight: 900; text-decoration: none; padding: 13px 15px; border-radius: 12px; margin-top: 10px;
+    }
+    .cta-sub {
+      display: block; width: 100%; text-align: center; color: var(--text); font-size: 20px; font-weight: 800;
+      text-decoration: none; padding: 16px 18px; border-radius: 15px; margin-top: 10px; border: 1px solid var(--border);
+    }
+    .cta-btn:active { filter: brightness(0.94); }
+    .cta-sub:active { background: #33425c; }
+
+    /* ── 5) [v3 공통] 버튼 모듈 ─────────────────────────────────────
+       5-a) 공식 사이트 버튼 : 2열 그리드(2×2) · 진한 노란(#facc15) 버튼
+       5-b) 전화 문의처      : 2열 카드 (기관명 작게 위 · 번호 크게 아래) · 연노랑 재질(rgba(250,204,21,.12) 배경) 전화 카드
+       → 24개 가이드 공통. 가이드마다 항목만 교체해 그대로 재사용한다. */
+    .site-grid {
+      display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px; margin-bottom: var(--gap-box);
+    }
+    .site-btn {
+      box-sizing: border-box; word-break: keep-all; min-width: 0;
+      display: flex; flex-direction: column; align-items: flex-start; gap: 2px;
+      text-decoration: none; text-align: left;
+      background: var(--accent); color: #0f172a;
+      border: 1px solid var(--accent); border-radius: var(--radius-sm);
+      padding: 12px 13px;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .site-btn .site-ico { font-size: 20px; line-height: 1.25; }
+    .site-btn .site-name { font-size: var(--site-name-size, 19px); font-weight: 900; line-height: var(--lh-tight); }
+    .site-btn .site-host { font-size: var(--site-host-size, 15px); font-weight: 700; line-height: 1.35; color: #3f3206; overflow-wrap: anywhere; }
+    .site-btn:active { filter: brightness(0.94); }
+
+    .tel-grid {
+      display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px; margin-bottom: var(--gap-box);
+    }
+    .tel-card {
+      box-sizing: border-box; word-break: keep-all; min-width: 0;
+      display: flex; flex-direction: column; justify-content: center; gap: 3px;
+      text-decoration: none; text-align: left;
+      background: rgba(250, 204, 21, 0.12); border: 1px solid rgba(250, 204, 21, 0.4);
+      border-radius: var(--radius-sm); padding: 12px 13px;
+      -webkit-tap-highlight-color: transparent;
+      transition: background-color 0.15s ease, border-color 0.15s ease, filter 0.1s ease;
+    }
+    @media (hover: hover) {
+      .tel-card:hover { background: rgba(250,204,21,.18); border-color: rgba(250,204,21,.55); }
+    }
+    .tel-card:active { background: rgba(250,204,21,.24); border-color: var(--accent); }
+    .tel-card:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+    .tel-org { font-size: var(--tel-org-size, 16px); font-weight: 700; color: var(--muted); line-height: 1.35; }
+    .tel-num {
+      font-size: var(--tel-num-size, 22px); font-weight: 900; color: var(--accent);
+      line-height: 1.25; letter-spacing: -0.01em; white-space: nowrap; font-variant-numeric: tabular-nums;
+    }
+
+    /* 버튼 모듈 크기 변수: 기본(390~400px) → font-ctrl 모드별 보정 */
+    .wrap {
+      --site-name-size: 18.5px;
+      --site-host-size: 14.5px;
+      --tel-org-size: 15.5px;
+      --tel-num-size: 21px;
+    }
+    html[data-htb-font="md"] .wrap {
+      --site-name-size: 17.5px;
+      --site-host-size: 14px;
+      --tel-org-size: 15px;
+      --tel-num-size: 19px;
+    }
+    html[data-htb-font="lg"] .wrap {
+      --site-name-size: 15.5px;
+      --site-host-size: 13px;
+      --tel-org-size: 14px;
+      --tel-num-size: 16.5px;
+    }
+    html[data-htb-font="md"] .wrap .site-btn,
+    html[data-htb-font="lg"] .wrap .site-btn,
+    html[data-htb-font="md"] .wrap .tel-card,
+    html[data-htb-font="lg"] .wrap .tel-card { padding: 11px 10px; }
+
+    .social-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 14px; }
+    .social-btn {
+      display: block; text-align: center; padding: 13px 4px; border-radius: 13px; background: var(--card);
+      border: 1px solid var(--border); color: var(--text); font-size: 17px; font-weight: 800; text-decoration: none; line-height: 1.35;
+      min-width: 0;
+    }
+    .social-btn em { display: block; font-style: normal; font-size: 17px; letter-spacing: -0.01em; color: #b9c5d4; font-weight: 500; margin-top: 3px; overflow-wrap: normal; }
+    .footnote { margin-top: 24px; font-size: 17.5px; color: #b9c5d4; }
+
+    /* ── 7) 반응형 ── */
+    @media (max-width: 400px) {
+      body { padding: 22px 13px 52px; font-size: 20px; }
+      .lead { font-size: 20px; }
+      .hero-stat { padding: 18px 15px; }
+      .kpi { padding: 15px 14px; }
+      .kpi .num { font-size: 29px; }
+      .section { padding: 20px 15px; }
+      h2.sec-title { font-size: 24px; }
+      h3.sub-h { font-size: 21px; }
+      .sum-name { font-size: 20px; }
+      .sum-meta { font-size: 18.5px; }
+      table.tbl { font-size: 18.5px; }
+      table.tbl th { font-size: 18px; }
+      .wrap {
+        --site-name-size: 18px;
+        --site-host-size: 14px;
+        --tel-org-size: 15px;
+        --tel-num-size: 20px;
+      }
+      html[data-htb-font="md"] .wrap {
+        --site-name-size: 17px;
+        --site-host-size: 13.5px;
+        --tel-org-size: 14.5px;
+        --tel-num-size: 18.5px;
+      }
+      html[data-htb-font="lg"] .wrap {
+        --site-name-size: 15.5px;
+        --site-host-size: 13px;
+        --tel-org-size: 13.5px;
+        --tel-num-size: 16.5px;
+      }
+    }
+
+    /* ── 모바일(≤480px): 새 표준 최종본(2026-12-24, 커밋 95aecb6) — 오른쪽 잘림 방지 격자 표 유지 ── */
+    @media (max-width: 480px) {
+      .tbl-wrap { overflow-x: hidden; margin: 0 0 var(--gap-box); }
+      table.tbl.stack {
+        width: 100%; table-layout: auto; border-collapse: collapse;
+        font-size: 12.5px; border: 1px solid rgba(148, 163, 184, 0.35); border-radius: 10px; overflow: hidden;
+      }
+      table.tbl.stack th, table.tbl.stack td {
+        padding: 7px 4px; border: 1px solid rgba(148, 163, 184, 0.25);
+        font-size: 12.5px; line-height: 1.38; white-space: normal !important;
+        word-break: break-word; overflow-wrap: anywhere; vertical-align: top;
+      }
+      table.tbl.stack th { font-size: 11.5px; font-weight: 800; color: #f8fafc; background: rgba(30, 41, 59, 0.9); text-align: center; }
+      table.tbl.stack td:first-child { text-align: center; }
+      table.tbl.stack td:first-child, table.tbl.stack th:first-child { padding-left: 5px; padding-right: 4px; }
+      table.tbl.stack td.num, table.tbl.stack th.num, table.tbl.stack .nw { white-space: normal !important; font-size: 12px; }
+      table.tbl.stack small { font-size: 10.5px; line-height: 1.3; }
+    }
+
+    /* font-ctrl 확대(lg)에서 nowrap 해제 · 리드 2줄 유지 보정 */
+    html[data-htb-font="lg"] .wrap .nw { white-space: normal; }
+    html[data-htb-font="lg"] .wrap .lead { font-size: 19px; }
+
+    /* ── 8) [v3 공통] 표 돋보기(확대) 모달 ─────────────────────────────
+       · 모바일(≤767px): 표 위에 힌트가 보이고, 표를 누르면 원본 표를 모달로 크게 본다.
+       · 클래스: .tip-table-hint / .tip-table-modal / .tip-table-modal-card /
+         -head / -title / -tools / -zoom / -close / -body
+       · 배율: A− / A+ 로 1 → 1.25 → 1.5 → 1.8배 (body 의 --tip-zoom 변수)
+       · 24개 가이드 공통 블록 — 그대로 복사해 쓰고, 색은 :root 토큰을 따른다. */
+    .tip-table-hint { display: none; }
+    @media screen and (max-width: 767px) {
+      .tip-table-hint {
+        display: block; margin: 0 0 8px; padding-left: 2px;
+        color: #cbd5e1; font-size: 16px; font-weight: 700; line-height: 1.4; letter-spacing: -0.01em;
+      }
+      .wrap table.tbl { cursor: zoom-in; }
+      .wrap table.tbl:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+    }
+
+    .tip-table-modal {
+      position: fixed; inset: 0; z-index: 100000;
+      display: flex; align-items: center; justify-content: center;
+      box-sizing: border-box; padding: 12px;
+      background: rgba(2, 6, 23, 0.86);
+      -webkit-backdrop-filter: blur(3px); backdrop-filter: blur(3px);
+      font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", "Noto Sans KR", sans-serif;
+    }
+    .tip-table-modal[hidden] { display: none; }
+    .tip-table-modal *, .tip-table-modal *::before, .tip-table-modal *::after { box-sizing: border-box; }
+    .tip-table-modal-card {
+      display: flex; flex-direction: column; width: 100%; max-width: 920px;
+      max-height: calc(100vh - 24px); max-height: calc(100dvh - 24px);
+      overflow: hidden; background: var(--card);
+      border: 1px solid var(--border); border-radius: 16px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+    }
+    .tip-table-modal-head {
+      display: flex; align-items: center; justify-content: space-between; flex: 0 0 auto; gap: 8px;
+      padding: 10px 12px 10px 14px; background: #0f172a; color: #fff; border-bottom: 1px solid var(--border);
+    }
+    .tip-table-modal-title { font-size: 17px; font-weight: 800; line-height: 1.3; letter-spacing: -0.01em; white-space: nowrap; }
+    .tip-table-modal-tools { display: flex; align-items: center; gap: 6px; }
+    .tip-table-modal-tools button { font-family: inherit; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+    .tip-table-modal-zoom {
+      min-width: 44px; height: 38px; padding: 0 10px;
+      border: 1px solid rgba(255, 255, 255, 0.35); border-radius: 999px;
+      background: rgba(255, 255, 255, 0.08); color: #fff; font-size: 16px; font-weight: 800; line-height: 1;
+    }
+    .tip-table-modal-zoom[disabled] { opacity: 0.35; }
+    .tip-table-modal-close {
+      height: 38px; padding: 0 14px; border: 0; border-radius: 999px;
+      background: var(--accent); color: #111827; font-size: 15px; font-weight: 800; line-height: 1; white-space: nowrap;
+    }
+    .tip-table-modal-body {
+      flex: 1 1 auto; overflow: auto; -webkit-overflow-scrolling: touch; overscroll-behavior: contain;
+      padding: 14px 12px 20px; background: var(--bg);
+    }
+    .tip-table-modal-body table {
+      width: 100%; min-width: 100%; margin: 0 auto; border-collapse: collapse !important; table-layout: auto;
+      background: var(--card);
+    }
+    .tip-table-modal-body table col { width: auto !important; }
+    .tip-table-modal-body table th,
+    .tip-table-modal-body table td {
+      padding: calc(9px * var(--tip-zoom, 1)) 7px !important;
+      border: 1px solid var(--border) !important;
+      font-size: calc(16px * var(--tip-zoom, 1)) !important;
+      line-height: 1.5 !important; letter-spacing: -0.01em;
+      white-space: normal !important; word-break: keep-all; overflow-wrap: break-word;
+      vertical-align: top; text-align: left; background: transparent;
+    }
+    .tip-table-modal-body table th { background: var(--card-soft) !important; color: var(--muted) !important; font-weight: 800 !important; }
+    .tip-table-modal-body table td { color: var(--text) !important; }
+    .tip-table-modal-body table th.num,
+    .tip-table-modal-body table td.num { text-align: right; }
+    .tip-table-modal-body table small { font-size: calc(13px * var(--tip-zoom, 1)); color: var(--muted); font-weight: 600; line-height: 1.45; display: inline-block; }
+    body.tip-table-modal-open { overflow: hidden; }
+
+    @media screen and (max-width: 767px) {
+      .tip-table-modal { padding: 8px; }
+      .tip-table-modal-card { max-height: calc(100vh - 16px); max-height: calc(100dvh - 16px); border-radius: 14px; }
+      .tip-table-modal-head { padding: 9px 10px 9px 12px; }
+      .tip-table-modal-title { font-size: 16px; }
+      .tip-table-modal-body { padding: 12px 8px 18px; }
+    }
+    /* ── 2027 새해 연하장 페이지 전용: 결과 사진 · 명령문 복사 카드 · 팁 카드 ── */
+    .shot { margin: 0 0 20px; }
+    .shot:last-of-type { margin-bottom: 0; }
+    .shot img { display: block; width: 100%; height: auto; border-radius: 14px; border: 1px solid var(--border); background: #0b1424; }
+    .shot.tall img { max-width: 300px; margin: 0 auto; border-radius: 16px; }
+    .shot figcaption { margin-top: 9px; font-size: 19px; color: var(--muted); line-height: 1.55; word-break: keep-all; text-wrap: pretty; }
+    .shot figcaption b { color: var(--accent); font-weight: 900; }
+    .shot figcaption strong { color: #fff; }
+
+    .prompt-card { margin-top: var(--gap-box); background: #0b1424; border: 2px solid var(--accent); border-radius: 16px; padding: 15px 14px; }
+    .prompt-head { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 11px; }
+    .prompt-num { display: inline-block; font-size: 18px; font-weight: 900; color: #0f172a; background: var(--accent); border-radius: 8px; padding: 3px 10px; line-height: 1.4; white-space: nowrap; }
+    .prompt-name { font-size: 21px; font-weight: 800; color: #fff; line-height: 1.35; word-break: keep-all; }
+    .prompt-text { background: var(--card-soft); border: 1px solid var(--border); border-radius: 12px; padding: 14px 13px; font-size: 20px; line-height: 1.72; color: #fff; word-break: keep-all; text-wrap: pretty; user-select: text; -webkit-user-select: text; }
+    .copy-btn { display: block; width: 100%; margin-top: 12px; padding: 15px 12px; border: 0; border-radius: 12px; background: var(--accent); color: #0f172a; font-family: inherit; font-size: 22px; font-weight: 900; line-height: 1.3; cursor: pointer; -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
+    .copy-btn:active { filter: brightness(0.92); }
+    .copy-btn.copied { background: var(--green); color: #052e16; }
+    .prompt-note { margin-top: 11px; font-size: 19px; color: #fef08a; font-weight: 700; line-height: 1.55; word-break: keep-all; text-wrap: pretty; }
+    .prompt-note b { color: #fff; }
+    .copy-fallback { margin-top: 10px; font-size: 19px; color: #fecdd3; font-weight: 800; line-height: 1.5; }
+
+    .tip-item { display: flex; align-items: flex-start; gap: 12px; background: var(--card-soft); border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 15px 14px; margin-bottom: var(--gap-item); }
+    .tip-item:last-of-type { margin-bottom: 0; }
+    .tip-num { display: inline-flex; align-items: center; justify-content: center; min-width: 36px; height: 36px; border-radius: 9px; background: var(--accent); color: #0f172a; font-size: 21px; font-weight: 900; flex-shrink: 0; margin-top: 1px; }
+    .tip-body { min-width: 0; }
+    .tip-title { font-size: 21px; font-weight: 900; color: #fff; line-height: 1.42; margin-bottom: 4px; word-break: keep-all; text-wrap: pretty; }
+    .tip-body p { font-size: 20px; color: var(--muted); line-height: 1.6; word-break: keep-all; text-wrap: pretty; }
+    .tip-body p strong { color: #fff; }
+
+    .site-grid.one { grid-template-columns: 1fr; }
+
+    @media (max-width: 400px) {
+      .shot figcaption { font-size: 18.5px; }
+      .prompt-name { font-size: 20px; }
+      .prompt-text { font-size: 19.5px; padding: 13px 12px; }
+      .prompt-note { font-size: 18.5px; }
+      .copy-btn { font-size: 21px; }
+      .tip-title { font-size: 20px; }
+      .tip-body p { font-size: 19.5px; }
+    }
+
+  </style>
+</head>
+
+<body>
+<div class="wrap">
+    <a class="hub-top" href="https://honeytipbox.github.io/">← 꿀팁저장소 가이드 모음</a>
+
+    <h1>사진 1장으로<br/>움직이는 2027<br/><span>새해 연하장</span><br/>무료 만들기 (제미나이)</h1>
+    <p class="lead">컴퓨터 없이 <strong>무료 Gemini 앱 하나</strong>면 됩니다. 내 얼굴·부모님·손주 <strong>사진 1장</strong>만 넣으면 <strong>3D 한복 캐릭터 연하장 카드</strong>가 뚝딱 나오고, 명령문을 한 번 더 보내면 <strong>움직이는 연하장(GIF)</strong>이 됩니다. 카카오톡에 올리면 <strong>따로 재생을 누르지 않아도 바로 움직입니다.</strong></p>
+    <div class="dday-pill"><span class="dot"></span>2026.12.28 실제로 만들어 본 결과 · 스마트폰만 있으면 무료</div>
+
+    <div class="hero-stat" id="s0">
+      <div class="label">30초 요약</div>
+      <div class="sum-list">
+        <div class="sum-item">
+          <span class="sum-num">①</span>
+          <div class="sum-body">
+            <div class="sum-name">사진 <b>1장</b>만 준비하세요</div>
+            <div class="sum-meta">내 얼굴, 부모님, 손주 사진 모두 똑같이 됩니다</div>
+          </div>
+        </div>
+        <div class="sum-item">
+          <span class="sum-num">②</span>
+          <div class="sum-body">
+            <div class="sum-name">무료 <b>Gemini 앱</b>에 사진을 올리고 <b>1번 명령문</b> 붙여 넣기</div>
+            <div class="sum-meta">3D 한복 캐릭터 연하장 카드가 바로 완성됩니다</div>
+          </div>
+        </div>
+        <div class="sum-item">
+          <span class="sum-num">③</span>
+          <div class="sum-body">
+            <div class="sum-name"><b>2번 명령문</b>을 한 번 더 보내면 <b>움직이는 GIF 연하장</b> 완성</div>
+            <div class="sum-meta">천천히 인사하고, 꽃잎이 흩날리고, 청사초롱이 살짝 흔들립니다</div>
+          </div>
+        </div>
+        <div class="sum-item">
+          <span class="sum-num">④</span>
+          <div class="sum-body">
+            <div class="sum-name">카카오톡에 올리면 <b>따로 재생 안 눌러도 바로 움직입니다</b></div>
+            <div class="sum-meta">받는 분이 누르지 않아도 카톡방에서 자동으로 움직여요</div>
+          </div>
+        </div>
+        <div class="sum-item">
+          <span class="sum-num">⑤</span>
+          <div class="sum-body">
+            <div class="sum-name">컴퓨터는 필요 없어요 — <b>스마트폰 하나면 끝</b></div>
+            <div class="sum-meta">비용은 0원 · 무료 Gemini 앱으로 전부 됩니다</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 1 · 실제로 만들어 본 결과 -->
+    <div class="section" id="s1">
+      <h2 class="sec-title"><span class="badge">1</span> 실제로 만들어 본 결과 — 사진 1장이 이렇게 바뀝니다</h2>
+      <p class="sec-sub">2026년 12월 28일 <strong>무료 Gemini 앱</strong>으로 직접 만들어 본 결과입니다. 사진 1장이 3D 한복 카드가 되고, 움직이는 연하장이 되어 카카오톡으로 전송됩니다.</p>
+
+      <figure class="shot">
+        <img src="before.jpg" alt="준비한 사진 1장 — 밝게 웃는 중년 남성의 인물 사진" width="864" height="1152" loading="lazy" decoding="async" />
+        <figcaption><b>① 시작은 사진 1장</b> — 얼굴이 또렷하게 나온 사진이면 됩니다. 내 얼굴, 부모님, 손주 사진 모두 됩니다.</figcaption>
+      </figure>
+
+      <figure class="shot">
+        <img src="after-3d.jpg" alt="명령문 1번으로 만든 3D 한복 캐릭터 연하장 카드 — 한옥 기와지붕과 해돋이 배경, 남색과 금색 한복을 입고 두 손을 모은 캐릭터, 왼쪽에 2027년 정미년 새해 복 많이 받으세요 홍길동 올림 문구" width="1200" height="675" loading="lazy" decoding="async" />
+        <figcaption><b>② 명령문 1번 → 3D 한복 연하장 카드</b> — 얼굴과 표정, 헤어스타일은 그대로 살리고 한복 입은 3D 캐릭터로 바꿔 줍니다.</figcaption>
+      </figure>
+
+      <figure class="shot">
+        <img src="after-moving.gif" alt="명령문 2번으로 만든 움직이는 연하장 — 한복 입은 3D 캐릭터가 천천히 허리를 숙여 인사하고 꽃잎이 흩날리는 장면" width="640" height="360" loading="lazy" decoding="async" />
+        <figcaption><b>③ 명령문 2번 → 움직이는 GIF 연하장</b> — 천천히 인사하고, 꽃잎이 흩날리고, 청사초롱이 살짝 흔들립니다. <strong>지금 이 그림도 실제로 움직이고 있어요!</strong></figcaption>
+      </figure>
+
+      <figure class="shot tall">
+        <img src="kakao-preview.jpg" alt="카카오톡 대화방에 보낸 연하장 — 대화방 맨 아래에 GIF 표시가 붙은 연하장 카드가 보이는 화면" width="800" height="1687" loading="lazy" decoding="async" />
+        <figcaption><b>④ 카카오톡에 보내면 이렇게</b> — 맨 아래 <b>GIF</b> 표시가 붙은 카드가 연하장입니다. 받는 분은 따로 재생을 누르지 않아도 바로 움직이는 연하장을 봅니다.</figcaption>
+      </figure>
+    </div>
+
+    <!-- 2 · 따라하기 -->
+    <div class="section" id="s2">
+      <h2 class="sec-title"><span class="badge">2</span> 따라하기 — 명령문만 복사해서 붙여 넣으면 끝</h2>
+      <p class="sec-sub">순서는 딱 세 가지입니다. <strong>사진 올리기 → 1번 명령문 → 2번 명령문.</strong> 명령문은 한 글자도 바꾸지 말고 그대로 복사해서 쓰세요.</p>
+
+      <h3 class="sub-h">준비물 — 딱 3가지</h3>
+      <ul class="bullets">
+        <li><strong>스마트폰</strong> — Google Play 또는 App Store에서 <strong>Gemini(제미나이)</strong> 앱을 무료로 설치</li>
+        <li><strong>사진 1장</strong> — 얼굴이 또렷하게 나온 사진 (본인·부모님·손주)</li>
+        <li><strong>무료 Google 계정</strong> — Gemini 앱에 로그인만 하면 됩니다</li>
+      </ul>
+
+      <h3 class="sub-h">1단계 · Gemini 앱에 사진 1장 올리기</h3>
+      <ol class="steps">
+        <li><strong>Gemini 앱을 엽니다.</strong> 처음이면 Google 계정으로 로그인하세요.</li>
+        <li>입력창 왼쪽 아래 <strong>+ 버튼</strong>을 눌러 <strong>사진 1장</strong>을 고릅니다.</li>
+        <li>아래 <strong>1번 명령문</strong>을 <strong>복사하기</strong> 버튼으로 복사해 사진과 함께 그대로 보냅니다.</li>
+      </ol>
+
+      <div class="prompt-card">
+        <div class="prompt-head">
+          <span class="prompt-num">1번 명령문</span>
+          <span class="prompt-name">3D 한복 연하장 카드 만들기</span>
+        </div>
+        <p class="prompt-text" id="prompt-text-1">이 사진의 얼굴과 표정, 헤어스타일을 그대로 살려서 귀여운 픽사 스타일 3D 전신 캐릭터로 바꾸고, 단정한 남색·금색 한복을 입혀서 밝은 눈으로 온화하게 웃으며 두 손을 공손히 모은 모습으로 만들어 주세요. 배경은 16:9 비율의 2027년 새해 연하장으로, 전통 한옥 기와지붕 위로 황금빛 해돋이와 매화, 은은한 청사초롱이 보이게 하고 캐릭터는 오른쪽에 배치해 주세요. 왼쪽에는 한글로 또렷하게 "2027년 정미년", 그 아래 크게 "새해 복 많이 받으세요", 맨 아래 작게 "홍길동 올림"이라고 넣어 주세요.</p>
+        <button type="button" class="copy-btn" data-copy="prompt-text-1" aria-label="1번 명령문 복사하기">📋 복사하기</button>
+        <p class="prompt-note">💡 <b>“홍길동 올림”</b> 부분을 본인 이름으로 바꿔서 보내세요!</p>
+      </div>
+
+      <h3 class="sub-h">2단계 · 움직이는 연하장(GIF) 만들기</h3>
+      <p class="sec-sub">1번 명령문으로 카드가 나오면, 이어서 <strong>2번 명령문</strong>을 복사해 그대로 한 번 더 보냅니다. 방금 만든 캐릭터 그대로 천천히 인사하는 움직이는 연하장이 나옵니다.</p>
+
+      <div class="prompt-card">
+        <div class="prompt-head">
+          <span class="prompt-num">2번 명령문</span>
+          <span class="prompt-name">움직이는 연하장 GIF 만들기</span>
+        </div>
+        <p class="prompt-text" id="prompt-text-2">지금 만든 3D 캐릭터 모습과 얼굴을 그대로 유지하면서, 두 손을 공손히 모은 채 온화한 미소로 아주 천천히 허리를 숙여 정중히 새해 인사를 하고 다시 부드럽게 일어나는 자연스러운 반복 움직임의 GIF 연하장으로 만들어 주세요. 배경의 황금빛 해돋이 구름은 아주 느리게 흐르고 매화 꽃잎이 은은하게 흩날리며 청사초롱이 살짝 흔들리게 해 주세요. 왼쪽 한글 문구 "2027년 정미년 / 새해 복 많이 받으세요 / 홍길동 올림"은 오타 없이("올림" 정확히!) 선명하게 그대로 유지해 주세요.</p>
+        <button type="button" class="copy-btn" data-copy="prompt-text-2" aria-label="2번 명령문 복사하기">📋 복사하기</button>
+      </div>
+
+      <h3 class="sub-h">3단계 · 저장해서 카카오톡으로 보내기</h3>
+      <ol class="steps">
+        <li>완성된 움직이는 연하장을 <strong>저장(다운로드)</strong>합니다.</li>
+        <li>카카오톡 대화방에서 <strong>사진 첨부</strong>로 방금 저장한 연하장을 골라 보냅니다.</li>
+        <li>받는 분은 <strong>따로 재생을 누르지 않아도</strong> 카톡방에서 바로 움직이는 연하장을 봅니다.</li>
+      </ol>
+    </div>
+
+    <!-- 3 · 막혔을 때 꿀팁 3가지 -->
+    <div class="section" id="s3">
+      <h2 class="sec-title"><span class="badge">3</span> 막혔을 때 꿀팁 3가지</h2>
+      <p class="sec-sub">처음 해도 걱정 없습니다. 막히면 아래 세 가지만 기억하세요.</p>
+
+      <div class="tip-item">
+        <div class="tip-num">①</div>
+        <div class="tip-body">
+          <div class="tip-title">동영상이 아니라 GIF로 나와요?</div>
+          <p>무료 <strong>Gemini</strong>는 동영상 대신 <strong>GIF(자동 반복 움짤)</strong>로 만들어 줍니다. 그런데 <strong>카톡방에선 따로 재생 안 눌러도 바로 움직입니다!</strong></p>
+        </div>
+      </div>
+
+      <div class="tip-item">
+        <div class="tip-num">②</div>
+        <div class="tip-body">
+          <div class="tip-title">작은 글씨에 오타가 났어요</div>
+          <p><strong>“올림 글자가 틀렸어. '올림'으로 정확히 고쳐줘”</strong> 한 줄만 더 보내세요!</p>
+        </div>
+      </div>
+
+      <div class="tip-item">
+        <div class="tip-num">③</div>
+        <div class="tip-body">
+          <div class="tip-title">사진은 누구 것을 써도 되나요?</div>
+          <p><strong>본인 사진 또는 허락받은 가족 사진만</strong> 사용해 주세요.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- 체크리스트 -->
+    <div class="section" id="checklist">
+      <h2 class="sec-title"><span class="badge">✓</span> 한눈에 체크리스트</h2>
+      <div class="check-item" onclick="toggleCheck(this)" data-key="newyear-card-2027-chk-1">
+        <div class="check-box"></div>
+        <div class="check-text"><strong>① 사진 1장 준비 — 본인·부모님·손주, 얼굴이 또렷한 사진</strong>
+          <span>본인 사진 또는 허락받은 가족 사진만 사용</span></div>
+      </div>
+      <div class="check-item" onclick="toggleCheck(this)" data-key="newyear-card-2027-chk-2">
+        <div class="check-box"></div>
+        <div class="check-text"><strong>② Gemini 앱을 열고 + 버튼으로 사진 1장 올리기</strong>
+          <span>Google Play / App Store에서 Gemini(제미나이) 검색 · 무료</span></div>
+      </div>
+      <div class="check-item" onclick="toggleCheck(this)" data-key="newyear-card-2027-chk-3">
+        <div class="check-box"></div>
+        <div class="check-text"><strong>③ 1번 명령문 복사·붙여넣기 → 3D 한복 연하장 카드</strong>
+          <span>“홍길동 올림” 부분만 본인 이름으로 바꾸기</span></div>
+      </div>
+      <div class="check-item" onclick="toggleCheck(this)" data-key="newyear-card-2027-chk-4">
+        <div class="check-box"></div>
+        <div class="check-text"><strong>④ 2번 명령문 복사·붙여넣기 → 움직이는 GIF 연하장</strong>
+          <span>천천히 인사하고 꽃잎·청사초롱이 움직이는 반복 연하장</span></div>
+      </div>
+      <div class="check-item" onclick="toggleCheck(this)" data-key="newyear-card-2027-chk-5">
+        <div class="check-box"></div>
+        <div class="check-text"><strong>⑤ 저장해서 카카오톡으로 보내기</strong>
+          <span>카톡방에서 따로 재생 안 눌러도 바로 움직입니다</span></div>
+      </div>
+    </div>
+
+    <!-- 바로가기 · 공식 사이트 -->
+    <div class="section" id="official-contact">
+      <h2 class="sec-title"><span class="badge">🌐</span> 바로가기 · 공식 사이트</h2>
+      <p class="sec-sub"><strong>Gemini</strong>는 새 탭에서 열립니다. 스마트폰 앱은 <strong>Google Play</strong> 또는 <strong>App Store</strong>에서 <strong>Gemini</strong>를 검색해 무료로 설치하세요.</p>
+      <div class="site-grid one">
+        <a class="site-btn" href="https://gemini.google.com" target="_blank" rel="noopener">
+          <span class="site-ico">✨</span>
+          <span class="site-name">Gemini 열기 (새 탭)</span>
+          <span class="site-host">gemini.<wbr/>google.<wbr/>com</span>
+        </a>
+      </div>
+      <div class="ok-box">
+        <strong>보너스 팁 — 더 긴 8초 영상 + 음악이 필요하면 Google Flow</strong><br/>
+        <a href="https://labs.google/flow" target="_blank" rel="noopener" style="color:var(--blue);font-weight:800;overflow-wrap:anywhere">https://labs.google/flow</a> · 무료 하루 50크레딧
+      </div>
+      <h3 class="sub-h">공식 사이트·앱</h3>
+      <ul class="bullets">
+        <li><strong>Gemini 웹</strong> — <a href="https://gemini.google.com" target="_blank" rel="noopener" style="color:var(--accent);font-weight:800">gemini.google.com</a> (새 탭)</li>
+        <li><strong>Gemini 앱 (무료)</strong> — <a href="https://play.google.com/store/apps/details?id=com.google.android.apps.bard&amp;hl=ko" target="_blank" rel="noopener" style="color:var(--accent);font-weight:800">Google Play</a> · <a href="https://apps.apple.com/kr/app/google-gemini/id6477489729" target="_blank" rel="noopener" style="color:var(--accent);font-weight:800">App Store</a>에서 <strong>Gemini</strong> 검색</li>
+        <li><strong>Google Flow</strong> — <a href="https://labs.google/flow" target="_blank" rel="noopener" style="color:var(--accent);font-weight:800">labs.google/flow</a> (더 긴 8초 영상 + 음악 · 무료 하루 50크레딧)</li>
+      </ul>
+      <p class="tbl-note">※ 이 페이지는 Google 공식 페이지가 아닙니다. 앱 화면과 메뉴 이름은 휴대폰·앱 버전에 따라 조금 다를 수 있습니다.</p>
+    </div>
+
+    <div class="social-row">
+      <a class="social-btn" href="https://www.instagram.com/honey.tipbox/" target="_blank" rel="noopener">📸 인스타<em>@honey.<wbr/>tipbox</em></a>
+      <a class="social-btn" href="https://www.threads.com/@honey.tipbox" target="_blank" rel="noopener">🧵 스레드<em>@honey.<wbr/>tipbox</em></a>
+      <a class="social-btn" href="https://www.youtube.com/@honey.tipbox" target="_blank" rel="noopener">▶️ 유튜브<em>꿀팁왔숑</em></a>
+    </div>
+
+    <a class="cta-sub" href="https://honeytipbox.github.io/">🏠 꿀팁저장소 가이드 모음으로 돌아가기</a>
+
+    <p class="footnote">
+      2026년 12월 28일 기준 · 무료 Gemini 앱으로 실제로 만들어 본 결과(사진 1장 → 3D 한복 카드 → 움직이는 GIF 연하장)와 카카오톡 전송 화면을 그대로 담았습니다. 예시 속 이름 “홍길동”은 안내용입니다. 화면과 메뉴 이름은 앱 버전에 따라 조금 다를 수 있습니다.
+    </p>
+  </div>
+
+  <script>
+    (function () {
+      // 체크리스트: 이 기기 브라우저에만 저장
+      var items = document.querySelectorAll('.check-item');
+      items.forEach(function (el) {
+        var key = el.getAttribute('data-key');
+        var saved = null;
+        try { saved = localStorage.getItem(key); } catch (e) {}
+        if (saved === '1') {
+          el.classList.add('done');
+          el.querySelector('.check-box').textContent = '✓';
+        }
+      });
+      window.toggleCheck = function (el) {
+        el.classList.toggle('done');
+        var done = el.classList.contains('done');
+        el.querySelector('.check-box').textContent = done ? '✓' : '';
+        try { localStorage.setItem(el.getAttribute('data-key'), done ? '1' : '0'); } catch (e) {}
+      };
+    })();
+  
+  </script>
+  <!-- [v3 공통] 표 돋보기(확대) 모달 — 모바일(≤767px) 전용. 24개 가이드 공통 블록 -->
+  <script>
+    (function () {
+      function initTipTableZoom() {
+        var view = document.querySelector('.wrap');
+        if (!view) return;
+        var tables = view.querySelectorAll('table');
+        if (!tables.length) return;
+
+        var mq = window.matchMedia ? window.matchMedia('(max-width: 767px)') : null;
+        function isMobile() {
+          return mq ? mq.matches : window.innerWidth <= 767;
+        }
+
+        function decorateTables() {
+          var mobile = isMobile();
+          for (var i = 0; i < tables.length; i++) {
+            var tb = tables[i];
+            var prev = tb.previousElementSibling;
+            var hasHint = !!(prev && prev.className === 'tip-table-hint');
+            if (mobile) {
+              if (!tb.hasAttribute('tabindex')) tb.setAttribute('tabindex', '0');
+              tb.setAttribute('role', 'button');
+              tb.setAttribute('aria-label', '표 확대해서 보기');
+              if (!tb.getAttribute('title')) tb.setAttribute('title', '표를 누르면 크게 볼 수 있어요');
+              if (!hasHint) {
+                var hint = document.createElement('div');
+                hint.className = 'tip-table-hint';
+                hint.textContent = '🔍 표를 누르면 크게 볼 수 있어요';
+                tb.parentNode.insertBefore(hint, tb);
+              }
+            } else {
+              tb.removeAttribute('tabindex');
+              tb.removeAttribute('role');
+              tb.removeAttribute('aria-label');
+              if (tb.getAttribute('title') === '표를 누르면 크게 볼 수 있어요') tb.removeAttribute('title');
+              if (hasHint) prev.parentNode.removeChild(prev);
+            }
+          }
+        }
+
+        decorateTables();
+
+        var modal = document.getElementById('tipTableModal');
+        if (!modal) {
+          modal = document.createElement('div');
+          modal.id = 'tipTableModal';
+          modal.className = 'tip-table-modal';
+          modal.setAttribute('role', 'dialog');
+          modal.setAttribute('aria-modal', 'true');
+          modal.setAttribute('aria-labelledby', 'tipTableModalTitle');
+          modal.hidden = true;
+          modal.innerHTML =
+            '<div class="tip-table-modal-card" role="document">' +
+              '<div class="tip-table-modal-head">' +
+                '<strong class="tip-table-modal-title" id="tipTableModalTitle">🔍 표 확대 보기</strong>' +
+                '<div class="tip-table-modal-tools">' +
+                  '<button type="button" class="tip-table-modal-zoom" data-tip-zoom="-1" aria-label="글자 작게">A−</button>' +
+                  '<button type="button" class="tip-table-modal-zoom" data-tip-zoom="1" aria-label="글자 크게">A+</button>' +
+                  '<button type="button" class="tip-table-modal-close" aria-label="확대 보기 닫기">✕ 닫기</button>' +
+                '</div>' +
+              '</div>' +
+              '<div class="tip-table-modal-body" tabindex="0"></div>' +
+            '</div>';
+          document.body.appendChild(modal);
+        }
+
+        var body = modal.querySelector('.tip-table-modal-body');
+        var closeBtn = modal.querySelector('.tip-table-modal-close');
+        var zoomSteps = [1, 1.25, 1.5, 1.8];
+        var zoomIndex = 0;
+        var lastFocus = null;
+
+        function applyZoom() {
+          body.style.setProperty('--tip-zoom', String(zoomSteps[zoomIndex]));
+          var btns = modal.querySelectorAll('.tip-table-modal-zoom');
+          for (var i = 0; i < btns.length; i++) {
+            var dir = parseInt(btns[i].getAttribute('data-tip-zoom'), 10);
+            btns[i].disabled = (dir < 0 && zoomIndex === 0) || (dir > 0 && zoomIndex === zoomSteps.length - 1);
+          }
+        }
+
+        function openModal(srcTable) {
+          if (!isMobile()) return;
+          body.innerHTML = '';
+          body.scrollTop = 0;
+          body.scrollLeft = 0;
+          var clone = srcTable.cloneNode(true);
+          clone.removeAttribute('id');
+          clone.removeAttribute('title');
+          clone.removeAttribute('tabindex');
+          clone.removeAttribute('role');
+          clone.removeAttribute('aria-label');
+          if (clone.classList) clone.classList.remove('stack', 'oneline'); /* 모달 안에서는 카드형이 아닌 원본 표 그대로 */
+          body.appendChild(clone);
+          zoomIndex = 0;
+          applyZoom();
+          lastFocus = document.activeElement;
+          modal.hidden = false;
+          document.body.classList.add('tip-table-modal-open');
+          closeBtn.focus();
+        }
+
+        function closeModal() {
+          if (modal.hidden) return;
+          modal.hidden = true;
+          document.body.classList.remove('tip-table-modal-open');
+          body.innerHTML = '';
+          if (lastFocus && lastFocus.focus) lastFocus.focus();
+        }
+
+        view.addEventListener('click', function (e) {
+          if (!isMobile()) return;
+          var t = e.target;
+          if (e.target && e.target.closest && e.target.closest('a, button, input, select, textarea')) return;
+          while (t && t !== view && t.tagName !== 'TABLE') t = t.parentNode;
+          if (!t || t.tagName !== 'TABLE') return;
+          if (window.getSelection && String(window.getSelection()).length > 0) return;
+          e.preventDefault();
+          openModal(t);
+        });
+
+        view.addEventListener('keydown', function (e) {
+          if (!isMobile()) return;
+          if (e.key !== 'Enter' && e.key !== ' ') return;
+          if (e.target && e.target.tagName === 'TABLE') {
+            e.preventDefault();
+            openModal(e.target);
+          }
+        });
+
+        modal.addEventListener('click', function (e) {
+          if (e.target === modal) { closeModal(); return; }
+          var zb = e.target.closest ? e.target.closest('[data-tip-zoom]') : null;
+          if (zb) {
+            var dir = parseInt(zb.getAttribute('data-tip-zoom'), 10);
+            zoomIndex = Math.max(0, Math.min(zoomSteps.length - 1, zoomIndex + dir));
+            applyZoom();
+            return;
+          }
+          if (e.target.closest && e.target.closest('.tip-table-modal-close')) closeModal();
+        });
+
+        document.addEventListener('keydown', function (e) {
+          if (e.key === 'Escape' && !modal.hidden) {
+            e.preventDefault();
+            closeModal();
+          }
+        });
+
+        function onViewportChange() {
+          if (!isMobile()) closeModal();
+          decorateTables();
+        }
+
+        if (mq) {
+          if (mq.addEventListener) mq.addEventListener('change', onViewportChange);
+          else if (mq.addListener) mq.addListener(onViewportChange);
+        } else {
+          window.addEventListener('resize', onViewportChange);
+        }
+      }
+
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', initTipTableZoom);
+      } else {
+        initTipTableZoom();
+      }
+    })();
+  
+  </script>
+  
+  <!-- 원클릭 복사하기 버튼 (명령문 2개) -->
+  <script>
+    (function () {
+      function legacyCopy(text) {
+        var ta = document.createElement('textarea');
+        ta.value = text;
+        ta.setAttribute('readonly', '');
+        ta.style.position = 'fixed';
+        ta.style.top = '-1000px';
+        ta.style.left = '-1000px';
+        document.body.appendChild(ta);
+        ta.focus();
+        ta.select();
+        var ok = false;
+        try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+        document.body.removeChild(ta);
+        return ok;
+      }
+      var buttons = document.querySelectorAll('.copy-btn');
+      for (var k = 0; k < buttons.length; k++) {
+        (function (btn) {
+          var timer = null;
+          btn.addEventListener('click', function () {
+            var src = document.getElementById(btn.getAttribute('data-copy'));
+            if (!src) return;
+            var text = src.textContent.replace(/^\s+|\s+$/g, '');
+            function done(ok) {
+              if (timer) clearTimeout(timer);
+              if (ok) {
+                btn.classList.add('copied');
+                btn.textContent = '✅ 복사됐어요! 붙여넣기 하세요';
+              } else {
+                btn.textContent = '복사가 안 되면 명령문을 길게 눌러 복사하세요';
+              }
+              timer = setTimeout(function () {
+                btn.classList.remove('copied');
+                btn.textContent = '📋 복사하기';
+              }, 2600);
+            }
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+              navigator.clipboard.writeText(text).then(function () { done(true); }, function () { done(legacyCopy(text)); });
+            } else {
+              done(legacyCopy(text));
+            }
+          });
+        })(buttons[k]);
+      }
+    })();
+  </script>
+
+  <script src="/font-ctrl.js"></script>
+</body>
+</html>
+
