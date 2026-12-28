@@ -1,0 +1,1326 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>2027년 장기요양등급 — 재가급여 월 한도 2,891,400원·장기요양보험료 0.9994%·신청 방법 총정리 | 꿀팁저장소</title>
+  <meta name="description" content="2026.12.29 04시 기준. 2027년 장기요양보험료율은 0.9448%→0.9994%(시행령 의결·2027년 1월분부터), 재가급여 월 한도는 1등급 2,891,400원·2등급 2,682,300원 등 6개 등급 모두 인상(장기요양위원회 의결안, 2027년 급여비용 고시 전 [미확정]). 3시간 방문요양 월 최대 1등급 44→48회, 재가급여 본인부담 15%, 1등급 한도 전액 사용 시 433,710원(계산값). 신청 창구·준비 서류·대리 신청·30일 이내 판정·유효기간·갱신, 65세 미만 노인성 질병 24개 코드, FAQ 5개, 미확정 항목 모아 보기." />
+  <link rel="canonical" href="https://honeytipbox.github.io/longterm-care-2027/" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="꿀팁저장소" />
+  <meta property="og:title" content="2027년 장기요양등급 — 재가급여 한도·보험료·신청 방법" />
+  <meta property="og:description" content="2027년 장기요양보험료율 0.9994%(1월분부터) · 재가급여 월 한도 1등급 2,891,400원(의결안·고시 전) · 3시간 방문요양 44→48회 · 본인부담 15% · 30일 이내 판정." />
+  <meta property="og:url" content="https://honeytipbox.github.io/longterm-care-2027/" />
+  <meta property="og:image" content="https://honeytipbox.github.io/longterm-care-2027/og-800x420.png" />
+  <meta property="og:image:width" content="800" />
+  <meta property="og:image:height" content="420" />
+  <meta property="og:image:alt" content="2027년 장기요양등급 재가급여 월 한도·보험료 가이드 카드" />
+  <meta property="og:locale" content="ko_KR" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="2027년 장기요양등급 — 재가급여 한도·보험료·신청 방법" />
+  <meta name="twitter:description" content="2027년 장기요양보험료율 0.9994%(1월분부터) · 재가급여 월 한도 1등급 2,891,400원(의결안·고시 전) · 3시간 방문요양 44→48회 · 본인부담 15% · 30일 이내 판정." />
+  <meta name="twitter:image" content="https://honeytipbox.github.io/longterm-care-2027/og-800x420.png" />
+  
+  <style>
+    /* ════════════════════════════════════════════════════════════════
+       꿀팁저장소 웹가이드 v3 "다이어트" 공통 모듈
+       — hidden-money 시범 적용. 24개 가이드 일괄 적용용으로 모듈화.
+       ▶ 가이드별 교체 항목: :root 색상 토큰(강조색 등)과 본문 콘텐츠뿐.
+       ▶ 목차
+         1) 디자인 토큰 (색 · 타입 · 간격)
+         2) 공통 줄맞춤 (왼쪽 정렬 · word-break:keep-all · 1.65 · pretty/balance)
+         3) 간격 규칙 (섹션 18px · 제목-본문 · 박스)
+         4) 표 규칙 (숫자·금액 열 오른쪽 정렬 = .num)
+         5) 버튼 모듈 (공식 사이트 2×2 그리드 · 전화 카드 2열)
+         6) 본문 컴포넌트 (섹션·박스·스텝·KPI·요약·체크리스트)
+         7) 반응형 (≤400px / ≤480px 표 스택) · font-ctrl 확대 보정
+         8) 표 돋보기(확대) 모달 — 모바일(≤767px) 전용 · 24개 가이드 공통
+       ════════════════════════════════════════════════════════════════ */
+    :root {
+      /* ── 1) 색상 토큰 ── */
+      --bg: #0f172a;
+      --card: #1e293b;
+      --card-soft: #26334a;
+      --border: #3b4a63;
+      --text: #f8fafc;
+      --muted: #d5dde7;
+      --accent: #facc15;
+      --green: #22c55e;
+      --blue: #38bdf8;
+      --mint: #72f5b8;
+      --red: #fb7185;
+
+      /* ── 1) [v3 공통] 타입 토큰 ── */
+      --fs-body: 21px;        /* 본문 기본 (≤400px: 20px) */
+      --lh-body: 1.65;        /* 본문 행간 — 전 가이드 공통 */
+      --lh-title: 1.38;       /* 제목 행간 */
+      --lh-tight: 1.45;       /* 카드·목록 행간 */
+
+      /* ── 1) [v3 공통] 간격 토큰 ── */
+      --gap-section: 18px;    /* 섹션 사이 간격 (고정) */
+      --gap-title: 12px;      /* 섹션 제목 → 바로 아래 본문 */
+      --gap-sub-top: 22px;    /* 소제목(h3) 위 간격 */
+      --gap-sub-bottom: 10px; /* 소제목(h3) 아래 간격 */
+      --gap-box: 14px;        /* 문단·표·박스 사이 간격 */
+      --gap-item: 10px;       /* 카드·행 목록 사이 간격 */
+      --pad-section: 22px 19px;
+      --radius: 18px;
+      --radius-sm: 13px;
+      --radius-xs: 9px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { -webkit-text-size-adjust: 100%; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", "Noto Sans KR", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      font-size: var(--fs-body);
+      line-height: var(--lh-body);
+      padding: 26px 16px 60px;
+      -webkit-font-smoothing: antialiased;
+      word-break: keep-all;
+      overflow-wrap: break-word;
+    }
+    .wrap { max-width: 560px; margin: 0 auto; text-align: left; }
+
+    /* ── 2) [v3 공통] 줄맞춤 규칙 ────────────────────────────────────
+       모든 본문 왼쪽 정렬 · 어절 단위 줄바꿈(keep-all) · 행간 1.65
+       문단은 text-wrap:pretty, 제목은 text-wrap:balance */
+    .wrap p, .wrap li, .wrap td, .wrap th, .wrap .sum-meta, .wrap .cap,
+    .wrap .check-text strong, .wrap .check-text span, .wrap .tel-org,
+    .wrap .site-name, .wrap .site-host {
+      word-break: keep-all;
+      line-height: var(--lh-body);
+      text-wrap: pretty;
+    }
+    .wrap h1, .wrap h2, .wrap h3, .wrap .sec-title, .wrap .sub-h {
+      text-wrap: balance;
+    }
+
+    /* 상단 링크 */
+    .hub-top {
+      display: flex; width: fit-content; align-items: center; gap: 6px;
+      background: var(--card-soft); border: 1px solid var(--border);
+      color: var(--muted); font-size: 18px; font-weight: 800; text-decoration: none;
+      padding: 10px 16px; border-radius: 999px; margin-bottom: 16px;
+    }
+    .hub-top:active { background: #33425c; }
+    h1 { font-size: clamp(32px, 8.8vw, 40px); font-weight: 800; line-height: 1.34; letter-spacing: -0.02em; margin-bottom: 14px; }
+    h1 span { color: var(--accent); }
+    .lead { font-size: 21px; color: var(--muted); margin-bottom: 18px; }
+    .lead strong { color: #fff; }
+
+    .dday-pill {
+      display: inline-flex; align-items: center; gap: 9px;
+      background: rgba(250, 204, 21, 0.13); border: 1px solid rgba(250, 204, 21, 0.5);
+      color: #fef9c3; font-size: 19px; font-weight: 800; line-height: 1.4;
+      padding: 10px 17px; border-radius: 999px; margin-bottom: 18px;
+    }
+    .dday-pill .dot {
+      width: 9px; height: 9px; border-radius: 50%;
+      background: var(--accent); box-shadow: 0 0 0 4px rgba(250, 204, 21, 0.2); flex-shrink: 0;
+    }
+
+    /* 30초 요약 (hero-stat) */
+    .hero-stat {
+      background: linear-gradient(135deg, #1e293b 0%, #3b2a0e 100%);
+      border: 2px solid var(--accent); border-radius: var(--radius);
+      padding: 20px 18px; margin-bottom: var(--gap-section);
+    }
+    .hero-stat .label { font-size: 19px; color: var(--accent); font-weight: 900; margin-bottom: 10px; letter-spacing: 0.01em; }
+    .sum-list { display: flex; flex-direction: column; gap: var(--gap-item); }
+
+    /* ── 3) [v3 공통] 간격 규칙 ──────────────────────────────────── */
+    .section {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: var(--pad-section);
+      margin-bottom: var(--gap-section);
+    }
+    h2.sec-title {
+      font-size: 25px; font-weight: 800; line-height: var(--lh-title);
+      margin: 0 0 var(--gap-title); display: flex; align-items: flex-start; gap: 10px;
+    }
+    h2.sec-title + p.sec-sub { margin-top: 0; }
+    .sec-title .badge {
+      display: inline-flex; align-items: center; justify-content: center; min-width: 35px; height: 35px;
+      border-radius: var(--radius-xs); background: var(--accent); color: #0f172a; font-size: 19px; font-weight: 900; flex-shrink: 0; margin-top: 3px;
+    }
+    .sec-sub { font-size: 20px; color: var(--muted); margin: 0 0 var(--gap-box); }
+    .sec-sub strong { color: #fff; }
+    p { font-size: inherit; }
+
+    h3.sub-h {
+      font-size: 22px; font-weight: 800; color: #fff;
+      margin: var(--gap-sub-top) 0 var(--gap-sub-bottom);
+      line-height: var(--lh-title); display: flex; align-items: flex-start; gap: 9px;
+    }
+    .sub-h::before { content: ""; width: 5px; height: 21px; border-radius: 2px; background: var(--accent); flex-shrink: 0; margin-top: 8px; }
+
+    /* ── 6) 본문 컴포넌트 ── */
+    .sum-item {
+      background: var(--card-soft); border: 1px solid var(--border);
+      border-radius: var(--radius-sm); padding: 14px 14px;
+      display: flex; align-items: flex-start; gap: 10px;
+    }
+    .sum-num {
+      font-size: 19px; font-weight: 900; color: #0f172a; background: var(--accent);
+      border-radius: 7px; padding: 2px 9px; flex-shrink: 0; margin-top: 2px; line-height: 1.4;
+    }
+    .sum-body { min-width: 0; }
+    .sum-name { font-size: 21px; font-weight: 800; color: #fff; line-height: var(--lh-tight); margin-bottom: 3px; }
+    .sum-money { font-size: 24px; font-weight: 900; color: var(--accent); line-height: 1.35; }
+    .sum-meta { font-size: 19px; color: var(--muted); }
+    .sum-meta b { color: #fff; }
+
+    ul.bullets { list-style: none; display: flex; flex-direction: column; gap: 9px; }
+    ul.bullets li { font-size: 20px; padding-left: 20px; position: relative; }
+    ul.bullets li::before { content: "•"; color: var(--accent); font-weight: 900; position: absolute; left: 0; top: 0; }
+    ul.bullets strong { color: #fff; }
+
+    ol.steps { list-style: none; counter-reset: st; display: flex; flex-direction: column; gap: 9px; margin-bottom: var(--gap-box); }
+    ol.steps li { counter-increment: st; position: relative; padding-left: 43px; font-size: 20px; }
+    ol.steps li::before {
+      content: counter(st); position: absolute; left: 0; top: 2px;
+      width: 30px; height: 30px; border-radius: 8px;
+      background: rgba(250, 204, 21, 0.16); border: 1px solid rgba(250, 204, 21, 0.5);
+      color: var(--accent); font-size: 17px; font-weight: 900;
+      display: flex; align-items: center; justify-content: center;
+      line-height: 1;
+    }
+    ol.steps li strong { color: #fff; }
+
+    .kpi { background: var(--card-soft); border: 1px solid var(--border); border-radius: 14px; padding: 16px 15px; margin-bottom: var(--gap-box); }
+    .kpi .num { font-size: 31px; font-weight: 900; color: var(--accent); line-height: 1.3; letter-spacing: -0.02em; margin-bottom: 8px; text-wrap: balance; }
+    .kpi .num small { display: block; font-size: 21px; font-weight: 800; color: var(--text); margin: 4px 0 0 0; letter-spacing: 0; line-height: 1.4; }
+    .kpi .cap { font-size: 20px; color: var(--muted); font-weight: 600; }
+    .kpi .cap strong { color: #fff; }
+
+    /* ── 4) [v3 공통] 표 규칙 ───────────────────────────────────────
+       · 표 숫자·금액·시간 열은 th.num / td.num 으로 오른쪽 정렬(모바일 스택 시 왼쪽)
+       · 모바일(≤480px)에서는 .stack 표가 제목 위·내용 아래 카드형 행으로 쌓임 */
+    .tbl-wrap { overflow-x: auto; margin: 0 -4px var(--gap-box); }
+    table.tbl { width: 100%; border-collapse: collapse; font-size: 19px; }
+    table.tbl th, table.tbl td { padding: 12px 7px; border-bottom: 1px solid var(--border); text-align: left; vertical-align: top; }
+    table.tbl th { font-size: 18.5px; font-weight: 800; color: var(--muted); background: var(--card-soft); }
+    table.tbl td:first-child, table.tbl th:first-child { padding-left: 9px; padding-right: 4px; }
+    table.tbl th.num, table.tbl td.num { text-align: right; font-variant-numeric: tabular-nums; }
+    table.tbl td b { color: #fff; }
+    table.tbl td .gold { color: var(--accent); font-weight: 800; }
+    table.tbl td .cy { color: var(--blue); font-weight: 800; }
+    table.tbl td .kill { color: #fecdd3; font-weight: 800; }
+    table.tbl td .live { color: #86efac; font-weight: 800; }
+    table.tbl small { font-size: 17px; color: var(--muted); font-weight: 600; line-height: 1.5; display: inline-block; }
+    table.tbl tr:last-child td { border-bottom: none; }
+    .nw { white-space: nowrap; }
+    .tbl-note { font-size: 18px; color: #b9c5d4; margin-top: 10px; }
+
+    .warn-box { margin-top: var(--gap-box); background: rgba(251, 113, 133, 0.12); border: 1px solid rgba(251, 113, 133, 0.5); border-radius: 14px; padding: 16px 16px; font-size: 20px; }
+    .warn-box strong { color: #fecdd3; }
+    .amber-box { margin-top: var(--gap-box); background: rgba(250, 204, 21, 0.1); border: 1px solid rgba(250, 204, 21, 0.55); border-radius: 14px; padding: 16px 16px; font-size: 20px; }
+    .amber-box strong { color: #fef08a; }
+    .ok-box { margin-top: var(--gap-box); background: rgba(56, 189, 248, 0.1); border: 1px solid rgba(56, 189, 248, 0.5); border-radius: 14px; padding: 16px 16px; font-size: 20px; }
+    .ok-box strong { color: #bae6fd; }
+
+    .tag-unknown {
+      display: inline-block; font-size: 17px; font-weight: 800; line-height: 1.4;
+      color: #fde68a; background: rgba(250, 204, 21, 0.14);
+      border: 1px dashed rgba(250, 204, 21, 0.7); border-radius: 7px;
+      padding: 0 8px; white-space: nowrap; vertical-align: baseline;
+      margin-right: 4px;
+    }
+    .tag-confirmed {
+      display: inline-block; font-size: 17px; font-weight: 800; line-height: 1.4;
+      color: #bbf7d0; background: rgba(34, 197, 94, 0.14);
+      border: 1px solid rgba(34, 197, 94, 0.55); border-radius: 7px;
+      padding: 0 8px; white-space: nowrap; vertical-align: baseline;
+      margin-right: 4px;
+    }
+
+    .check-item {
+      display: flex; align-items: flex-start; gap: 14px; padding: 15px; border-radius: var(--radius-sm);
+      background: var(--card-soft); border: 1px solid var(--border); margin-bottom: var(--gap-item); cursor: pointer;
+      transition: all 0.15s ease; -webkit-tap-highlight-color: transparent;
+    }
+    .check-item:last-of-type { margin-bottom: 0; }
+    .check-item.done { border-color: var(--green); background: rgba(34, 197, 94, 0.12); }
+    .check-box {
+      width: 30px; height: 30px; border-radius: 8px; border: 2px solid var(--accent);
+      display: inline-flex; align-items: center; justify-content: center; font-weight: 900;
+      font-size: 18px; color: #0f172a; flex-shrink: 0; margin-top: 3px;
+    }
+    .check-item.done .check-box { background: var(--green); border-color: var(--green); color: #052e16; }
+    .check-text { min-width: 0; }
+    .check-text strong { display: block; font-size: 20px; margin-bottom: 3px; }
+    .check-text span { font-size: 18.5px; color: var(--muted); display: block; }
+    .check-text span b { color: var(--text); }
+
+    .cta-btn {
+      display: block; width: 100%; text-align: center; background: var(--accent); color: #0f172a;
+      font-size: 19px; font-weight: 900; text-decoration: none; padding: 13px 15px; border-radius: 12px; margin-top: 10px;
+    }
+    .cta-sub {
+      display: block; width: 100%; text-align: center; color: var(--text); font-size: 20px; font-weight: 800;
+      text-decoration: none; padding: 16px 18px; border-radius: 15px; margin-top: 10px; border: 1px solid var(--border);
+    }
+    .cta-btn:active { filter: brightness(0.94); }
+    .cta-sub:active { background: #33425c; }
+
+    /* ── 5) [v3 공통] 버튼 모듈 ─────────────────────────────────────
+       5-a) 공식 사이트 버튼 : 2열 그리드(2×2) · 진한 노란(#facc15) 버튼
+       5-b) 전화 문의처      : 2열 카드 (기관명 작게 위 · 번호 크게 아래) · 연노랑 재질(rgba(250,204,21,.12) 배경) 전화 카드
+       → 24개 가이드 공통. 가이드마다 항목만 교체해 그대로 재사용한다. */
+    .site-grid {
+      display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px; margin-bottom: var(--gap-box);
+    }
+    .site-btn {
+      box-sizing: border-box; word-break: keep-all; min-width: 0;
+      display: flex; flex-direction: column; align-items: flex-start; gap: 2px;
+      text-decoration: none; text-align: left;
+      background: var(--accent); color: #0f172a;
+      border: 1px solid var(--accent); border-radius: var(--radius-sm);
+      padding: 12px 13px;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .site-btn .site-ico { font-size: 20px; line-height: 1.25; }
+    .site-btn .site-name { font-size: var(--site-name-size, 19px); font-weight: 900; line-height: var(--lh-tight); }
+    .site-btn .site-host { font-size: var(--site-host-size, 15px); font-weight: 700; line-height: 1.35; color: #3f3206; overflow-wrap: anywhere; }
+    .site-btn:active { filter: brightness(0.94); }
+
+    .tel-grid {
+      display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px; margin-bottom: var(--gap-box);
+    }
+    .tel-card {
+      box-sizing: border-box; word-break: keep-all; min-width: 0;
+      display: flex; flex-direction: column; justify-content: center; gap: 3px;
+      text-decoration: none; text-align: left;
+      background: rgba(250, 204, 21, 0.12); border: 1px solid rgba(250, 204, 21, 0.4);
+      border-radius: var(--radius-sm); padding: 12px 13px;
+      -webkit-tap-highlight-color: transparent;
+      transition: background-color 0.15s ease, border-color 0.15s ease, filter 0.1s ease;
+    }
+    @media (hover: hover) {
+      .tel-card:hover { background: rgba(250,204,21,.18); border-color: rgba(250,204,21,.55); }
+    }
+    .tel-card:active { background: rgba(250,204,21,.24); border-color: var(--accent); }
+    .tel-card:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+    .tel-org { font-size: var(--tel-org-size, 16px); font-weight: 700; color: var(--muted); line-height: 1.35; }
+    .tel-num {
+      font-size: var(--tel-num-size, 22px); font-weight: 900; color: var(--accent);
+      line-height: 1.25; letter-spacing: -0.01em; white-space: nowrap; font-variant-numeric: tabular-nums;
+    }
+
+    /* 버튼 모듈 크기 변수: 기본(390~400px) → font-ctrl 모드별 보정 */
+    .wrap {
+      --site-name-size: 18.5px;
+      --site-host-size: 14.5px;
+      --tel-org-size: 15.5px;
+      --tel-num-size: 21px;
+    }
+    html[data-htb-font="md"] .wrap {
+      --site-name-size: 17.5px;
+      --site-host-size: 14px;
+      --tel-org-size: 15px;
+      --tel-num-size: 19px;
+    }
+    html[data-htb-font="lg"] .wrap {
+      --site-name-size: 15.5px;
+      --site-host-size: 13px;
+      --tel-org-size: 14px;
+      --tel-num-size: 16.5px;
+    }
+    html[data-htb-font="md"] .wrap .site-btn,
+    html[data-htb-font="lg"] .wrap .site-btn,
+    html[data-htb-font="md"] .wrap .tel-card,
+    html[data-htb-font="lg"] .wrap .tel-card { padding: 11px 10px; }
+
+    .social-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 14px; }
+    .social-btn {
+      display: block; text-align: center; padding: 13px 4px; border-radius: 13px; background: var(--card);
+      border: 1px solid var(--border); color: var(--text); font-size: 17px; font-weight: 800; text-decoration: none; line-height: 1.35;
+      min-width: 0;
+    }
+    .social-btn em { display: block; font-style: normal; font-size: 17px; letter-spacing: -0.01em; color: #b9c5d4; font-weight: 500; margin-top: 3px; overflow-wrap: normal; }
+    .footnote { margin-top: 24px; font-size: 17.5px; color: #b9c5d4; }
+
+    /* ── 7) 반응형 ── */
+    @media (max-width: 400px) {
+      body { padding: 22px 13px 52px; font-size: 20px; }
+      .lead { font-size: 20px; }
+      .hero-stat { padding: 18px 15px; }
+      .kpi { padding: 15px 14px; }
+      .kpi .num { font-size: 29px; }
+      .section { padding: 20px 15px; }
+      h2.sec-title { font-size: 24px; }
+      h3.sub-h { font-size: 21px; }
+      .sum-name { font-size: 20px; }
+      .sum-meta { font-size: 18.5px; }
+      table.tbl { font-size: 18.5px; }
+      table.tbl th { font-size: 18px; }
+      .wrap {
+        --site-name-size: 18px;
+        --site-host-size: 14px;
+        --tel-org-size: 15px;
+        --tel-num-size: 20px;
+      }
+      html[data-htb-font="md"] .wrap {
+        --site-name-size: 17px;
+        --site-host-size: 13.5px;
+        --tel-org-size: 14.5px;
+        --tel-num-size: 18.5px;
+      }
+      html[data-htb-font="lg"] .wrap {
+        --site-name-size: 15.5px;
+        --site-host-size: 13px;
+        --tel-org-size: 13.5px;
+        --tel-num-size: 16.5px;
+      }
+    }
+
+    /* ── 모바일(≤480px): 새 표준 최종본(2026-12-24, 커밋 95aecb6) — 오른쪽 잘림 방지 격자 표 유지 ── */
+    @media (max-width: 480px) {
+      .tbl-wrap { overflow-x: hidden; margin: 0 0 var(--gap-box); }
+      table.tbl.stack {
+        width: 100%; table-layout: auto; border-collapse: collapse;
+        font-size: 12.5px; border: 1px solid rgba(148, 163, 184, 0.35); border-radius: 10px; overflow: hidden;
+      }
+      table.tbl.stack th, table.tbl.stack td {
+        padding: 7px 4px; border: 1px solid rgba(148, 163, 184, 0.25);
+        font-size: 12.5px; line-height: 1.38; white-space: normal !important;
+        word-break: break-word; overflow-wrap: anywhere; vertical-align: top;
+      }
+      table.tbl.stack th { font-size: 11.5px; font-weight: 800; color: #f8fafc; background: rgba(30, 41, 59, 0.9); text-align: center; }
+      table.tbl.stack td:first-child { text-align: center; }
+      table.tbl.stack td:first-child, table.tbl.stack th:first-child { padding-left: 5px; padding-right: 4px; }
+      table.tbl.stack td.num, table.tbl.stack th.num, table.tbl.stack .nw { white-space: normal !important; font-size: 12px; }
+      table.tbl.stack small { font-size: 10.5px; line-height: 1.3; }
+    }
+
+    /* font-ctrl 확대(lg)에서 nowrap 해제 · 리드 2줄 유지 보정 */
+    html[data-htb-font="lg"] .wrap .nw { white-space: normal; }
+    html[data-htb-font="lg"] .wrap .lead { font-size: 19px; }
+
+    /* ── 8) [v3 공통] 표 돋보기(확대) 모달 ─────────────────────────────
+       · 모바일(≤767px): 표 위에 힌트가 보이고, 표를 누르면 원본 표를 모달로 크게 본다.
+       · 클래스: .tip-table-hint / .tip-table-modal / .tip-table-modal-card /
+         -head / -title / -tools / -zoom / -close / -body
+       · 배율: A− / A+ 로 1 → 1.25 → 1.5 → 1.8배 (body 의 --tip-zoom 변수)
+       · 24개 가이드 공통 블록 — 그대로 복사해 쓰고, 색은 :root 토큰을 따른다. */
+    .tip-table-hint { display: none; }
+    @media screen and (max-width: 767px) {
+      .tip-table-hint {
+        display: block; margin: 0 0 8px; padding-left: 2px;
+        color: #cbd5e1; font-size: 16px; font-weight: 700; line-height: 1.4; letter-spacing: -0.01em;
+      }
+      .wrap table.tbl { cursor: zoom-in; }
+      .wrap table.tbl:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+    }
+
+    .tip-table-modal {
+      position: fixed; inset: 0; z-index: 100000;
+      display: flex; align-items: center; justify-content: center;
+      box-sizing: border-box; padding: 12px;
+      background: rgba(2, 6, 23, 0.86);
+      -webkit-backdrop-filter: blur(3px); backdrop-filter: blur(3px);
+      font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", "Noto Sans KR", sans-serif;
+    }
+    .tip-table-modal[hidden] { display: none; }
+    .tip-table-modal *, .tip-table-modal *::before, .tip-table-modal *::after { box-sizing: border-box; }
+    .tip-table-modal-card {
+      display: flex; flex-direction: column; width: 100%; max-width: 920px;
+      max-height: calc(100vh - 24px); max-height: calc(100dvh - 24px);
+      overflow: hidden; background: var(--card);
+      border: 1px solid var(--border); border-radius: 16px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+    }
+    .tip-table-modal-head {
+      display: flex; align-items: center; justify-content: space-between; flex: 0 0 auto; gap: 8px;
+      padding: 10px 12px 10px 14px; background: #0f172a; color: #fff; border-bottom: 1px solid var(--border);
+    }
+    .tip-table-modal-title { font-size: 17px; font-weight: 800; line-height: 1.3; letter-spacing: -0.01em; white-space: nowrap; }
+    .tip-table-modal-tools { display: flex; align-items: center; gap: 6px; }
+    .tip-table-modal-tools button { font-family: inherit; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+    .tip-table-modal-zoom {
+      min-width: 44px; height: 38px; padding: 0 10px;
+      border: 1px solid rgba(255, 255, 255, 0.35); border-radius: 999px;
+      background: rgba(255, 255, 255, 0.08); color: #fff; font-size: 16px; font-weight: 800; line-height: 1;
+    }
+    .tip-table-modal-zoom[disabled] { opacity: 0.35; }
+    .tip-table-modal-close {
+      height: 38px; padding: 0 14px; border: 0; border-radius: 999px;
+      background: var(--accent); color: #111827; font-size: 15px; font-weight: 800; line-height: 1; white-space: nowrap;
+    }
+    .tip-table-modal-body {
+      flex: 1 1 auto; overflow: auto; -webkit-overflow-scrolling: touch; overscroll-behavior: contain;
+      padding: 14px 12px 20px; background: var(--bg);
+    }
+    .tip-table-modal-body table {
+      width: 100%; min-width: 100%; margin: 0 auto; border-collapse: collapse !important; table-layout: auto;
+      background: var(--card);
+    }
+    .tip-table-modal-body table col { width: auto !important; }
+    .tip-table-modal-body table th,
+    .tip-table-modal-body table td {
+      padding: calc(9px * var(--tip-zoom, 1)) 7px !important;
+      border: 1px solid var(--border) !important;
+      font-size: calc(16px * var(--tip-zoom, 1)) !important;
+      line-height: 1.5 !important; letter-spacing: -0.01em;
+      white-space: normal !important; word-break: keep-all; overflow-wrap: break-word;
+      vertical-align: top; text-align: left; background: transparent;
+    }
+    .tip-table-modal-body table th { background: var(--card-soft) !important; color: var(--muted) !important; font-weight: 800 !important; }
+    .tip-table-modal-body table td { color: var(--text) !important; }
+    .tip-table-modal-body table th.num,
+    .tip-table-modal-body table td.num { text-align: right; }
+    .tip-table-modal-body table small { font-size: calc(13px * var(--tip-zoom, 1)); color: var(--muted); font-weight: 600; line-height: 1.45; display: inline-block; }
+    body.tip-table-modal-open { overflow: hidden; }
+
+    @media screen and (max-width: 767px) {
+      .tip-table-modal { padding: 8px; }
+      .tip-table-modal-card { max-height: calc(100vh - 16px); max-height: calc(100dvh - 16px); border-radius: 14px; }
+      .tip-table-modal-head { padding: 9px 10px 9px 12px; }
+      .tip-table-modal-title { font-size: 16px; }
+      .tip-table-modal-body { padding: 12px 8px 18px; }
+    }
+  
+  </style>
+</head>
+
+<body>
+  <div class="wrap">
+    <a class="hub-top" href="https://honeytipbox.github.io/">← 꿀팁저장소 가이드 모음</a>
+
+    <h1>2027년 부모님<br/><span>장기요양등급</span><br/>재가급여 한도·보험료</h1>
+    <p class="lead">2027년 1월 1일부터 장기요양보험료율이 소득 대비 <strong>0.9994%</strong>(2026년 0.9448%)로 오르고, 재가급여 월 한도액은 장기요양위원회 의결안 기준으로 <strong>1등급 2,891,400원</strong>·<strong>2등급 2,682,300원</strong> 등 6개 등급 모두 인상됩니다. 보험료율은 시행령 개정으로 확정됐고, 급여비용·월 한도액은 2027년 고시 전이라 <strong>[미확정]</strong>입니다.</p>
+    <div class="dday-pill"><span class="dot"></span>2027. 1. 1. 시행(보험료율) · 2026. 12. 29. 04:00 기준 · 급여비용·월 한도액은 고시 전(의결안)</div>
+
+    <div class="hero-stat" id="s0">
+      <div class="label">30초 요약</div>
+      <div class="sum-list">
+        <div class="sum-item">
+          <span class="sum-num">①</span>
+          <div class="sum-body">
+            <div class="sum-name">2027년 장기요양보험료율 <b>0.9448% → 0.9994%</b> (5.78% 인상)</div>
+            <div class="sum-meta">시행령 개정 의결(2026-12-22 국무회의) · 2027.1.1 시행 · 2027년 1월분부터 직장·지역 모두 적용 · +0.0546%p · 공포일·공포번호는 <span class="tag-unknown">[미확인]</span></div>
+          </div>
+        </div>
+        <div class="sum-item">
+          <span class="sum-num">②</span>
+          <div class="sum-body">
+            <div class="sum-name">재가급여 월 한도액 <b>6개 등급 모두 인상</b> — 1등급 <b>2,891,400원</b> · 2등급 <b>2,682,300원</b></div>
+            <div class="sum-meta">3~5등급·인지지원등급 3.5~3.8% 인상 · <span class="tag-unknown">[미확정]</span> 2026-10-30 장기요양위원회 의결안, 2027년 급여비용 고시 전</div>
+          </div>
+        </div>
+        <div class="sum-item">
+          <span class="sum-num">③</span>
+          <div class="sum-body">
+            <div class="sum-name">3시간 방문요양 월 최대 <b>1등급 44 → 48회</b> · 2등급 <b>40 → 45회</b></div>
+            <div class="sum-meta">2027년 180분 방문요양 수가 59,190원 · 본인부담 8,879원(15%) · 1·2등급 한도는 시설급여 월 최대 이용료와 같은 수준</div>
+          </div>
+        </div>
+        <div class="sum-item">
+          <span class="sum-num">④</span>
+          <div class="sum-body">
+            <div class="sum-name">보험료 계산 — 건강보험료 대비 <b>13.90%</b> · 세대 월평균 <b>20,129원</b>(+1,100원)</div>
+            <div class="sum-meta">건강보험료 월 10만 원이면 장기요양보험료 13,900원 · 직장 보수월액은 사업주·근로자 각 50% · 두 비율은 더하는 숫자 아님</div>
+          </div>
+        </div>
+        <div class="sum-item">
+          <span class="sum-num">⑤</span>
+          <div class="sum-body">
+            <div class="sum-name">본인부담 <b>재가 15%</b> · 40% 감경 9% · 60% 감경 6% · 의료급여 면제</div>
+            <div class="sum-meta">1등급 한도 전액 사용 시 433,710원(계산값) · 한도 넘긴 부분은 전액 본인부담 · 한도액은 본인부담액이 아님</div>
+          </div>
+        </div>
+        <div class="sum-item">
+          <span class="sum-num">⑥</span>
+          <div class="sum-body">
+            <div class="sum-name">신청은 공단 지사·홈페이지·앱·정부24 · <b>30일 이내</b> 판정</div>
+            <div class="sum-meta">65세 미만(최초·재신청)과 외국인은 인터넷·앱 불가 · 의사소견서 기한 내 미제출 시 각하 · 유효기간 최초 2년</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 1 · 2027년 장기요양보험료율 0.9994% — 확정 내용과 시행 시점 -->
+    <div class="section" id="s1">
+      <h2 class="sec-title"><span class="badge">1</span> 2027년 장기요양보험료율 0.9994% — 확정 내용과 시행 시점</h2>
+      <p class="sec-sub">2026년 <strong>0.9448%</strong>(100만분의 9,448)에서 2027년 <strong>0.9994%</strong>(100만분의 9,994)로 <strong>+0.0546%p</strong>, 전년 대비 <strong>5.78% 인상</strong>됩니다. 2026-10-30 제5차 장기요양위원회 의결 → 2026-12-22 국무회의에서 「노인장기요양보험법 시행령」 일부개정령안이 의결됐고, <strong>2027년 1월 1일 시행</strong>되어 직장·지역가입자 모두 2027년 1월분 소득월액(보험료)부터 적용됩니다.</p>
+      <div class="kpi">
+        <div class="num">0.9994%<small>2027년 소득 대비 장기요양보험료율 (100만분의 9,994)</small></div>
+        <div class="cap">2026년 <b>0.9448%</b>에서 <b>+0.0546%p</b> · 전년 대비 <b>5.78% 인상</b> · 2027년 1월 1일 시행, 2027년 1월분 보험료부터 적용(직장·지역가입자 동일).</div>
+      </div>
+      <div class="tbl-wrap">
+        <table class="tbl stack">
+          <colgroup><col style="width:26%" /><col style="width:24%" /><col style="width:24%" /><col style="width:26%" /></colgroup>
+          <thead>
+            <tr><th>구분</th><th class="num">2026년</th><th class="num">2027년</th><th>비고</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><b>소득 대비<br/>장기요양보험료율</b></td><td class="num">0.9448%<br/><small>100만분의 9,448</small></td><td class="num"><b class="gold">0.9994%</b><br/><small>100만분의 9,994</small></td><td>+0.0546%p<br/><b>5.78% 인상</b></td></tr>
+            <tr><td><b>건강보험료 대비<br/>장기요양보험료율</b></td><td class="num">13.14%<br/><small>계산값</small></td><td class="num"><b>13.90%</b></td><td>보도자료 원문</td></tr>
+            <tr><td><b>가입자 세대당<br/>월평균 보험료</b></td><td class="num">19,029원</td><td class="num"><b>20,129원</b></td><td><b>+1,100원</b><br/><small>월평균 예상액</small></td></tr>
+            <tr><td><b>건강보험료가<br/>월 10만 원이면</b></td><td class="num">13,140원<br/><small>계산값</small></td><td class="num"><b class="gold">13,900원</b></td><td>보도자료 예시</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="tbl-note">※ 보건복지부 보도자료(2026-10-30 · 2026-12-22)와 붙임·별첨 자료. 2026년 13.14%·13,140원은 0.9448 ÷ 7.19로 계산한 계산값입니다.</p>
+
+      <h3 class="sub-h">계산 방법 — 두 비율은 더하는 숫자가 아닙니다</h3>
+      <ul class="bullets">
+        <li><strong>산식</strong> — 장기요양보험료 = (건강보험료에서 경감·면제되는 금액을 공제한 금액) × (장기요양보험료율 ÷ 건강보험료율). 2027년은 0.9994 ÷ 7.19 = 0.1390으로 <b>13.90%</b>입니다.</li>
+        <li><strong>0.9994%와 13.90%는 같은 요율의 다른 표현</strong> — 0.9994%는 소득 대비 요율, 13.90%는 건강보험료에 곱하는 비율입니다. 두 숫자를 더하지 않습니다.</li>
+        <li><strong>부담 주체</strong> — 직장가입자의 보수월액 보험료는 근로자와 사업주가 각각 50%씩 부담합니다(「노인장기요양보험법」 제11조, 「국민건강보험법」 제76조 준용). 소득월액 보험료와 지역가입자 보험료는 본인이 전액 부담합니다.</li>
+        <li><strong>월평균 +1,100원은 평균</strong> — 세대당 월평균 예상 인상액입니다. 모든 가입자에게 똑같이 1,100원이 오르는 것은 아닙니다. 실제 고지액은 공단(1577-1000)이나 고지서로 확인하세요.</li>
+        <li><strong>인상 배경(보도자료)</strong> — 2024~2025년 2년간 장기요양보험 수입 약 1.3조 원 증가, 지출 약 2.4조 원 증가. 재정 지속가능성과 국민 부담 여력을 함께 고려해 전년 대비 5.78% 인상했습니다.</li>
+        <li><strong>최근 연도 보험료율</strong> — 2021 0.7903% · 2022 0.8577% · 2023 0.9082% · 2024 0.9182% · 2025 0.9182% · 2026 0.9448% · 2027 0.9994%</li>
+      </ul>
+
+      <h3 class="sub-h">시행 시점 — 시행령 부칙 원문</h3>
+      <ul class="bullets">
+        <li><strong>부칙</strong> — “이 영은 2027년 1월 1일부터 시행한다”</li>
+        <li><strong>부칙 제2조</strong> — “제4조의 개정규정은 이 영 시행일이 속하는 달의 월별 보험료를 산정하는 경우부터 적용한다”</li>
+      </ul>
+      <div class="amber-box">
+        <strong>공포 상태는 <span class="tag-unknown">[미확인]</span></strong> — 2026-12-29 04시 기준 국가법령정보센터의 현행 시행령은 대통령령 제36325호(시행 2026-05-12) 제4조 “100만분의 9,448” 그대로입니다. 12-22 국무회의 의결분의 공포일·공포번호는 확인되지 않았습니다.
+      </div>
+    </div>
+
+    <!-- 2 · 2027년 등급별 재가급여 월 한도액 — 6개 등급 전부 -->
+    <div class="section" id="s2">
+      <h2 class="sec-title"><span class="badge">2</span> 2027년 등급별 재가급여 월 한도액 — 6개 등급 전부</h2>
+      <p class="sec-sub">2026년 금액과 나란히 두었습니다. 2027년 금액은 <strong>2026-10-30 장기요양위원회 의결안</strong> 기준이고, 2027년 급여비용 고시는 2026-12-29 04시 기준 아직 게시되지 않았습니다 <span class="tag-unknown">[미확정]</span>.</p>
+      <div class="tbl-wrap">
+        <table class="tbl stack">
+          <colgroup><col style="width:22%" /><col style="width:25%" /><col style="width:27%" /><col style="width:26%" /></colgroup>
+          <thead>
+            <tr><th>등급</th><th class="num">2026년 한도액</th><th class="num">2027년 한도액<br/><small>의결안</small></th><th class="num">인상</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><b>1등급</b></td><td class="num">2,512,900원</td><td class="num"><b class="gold">2,891,400원</b></td><td class="num"><b>+378,500원</b><br/><small>15.1%</small></td></tr>
+            <tr><td><b>2등급</b></td><td class="num">2,331,200원</td><td class="num"><b class="gold">2,682,300원</b></td><td class="num"><b>+351,100원</b><br/><small>15.1%</small></td></tr>
+            <tr><td><b>3등급</b></td><td class="num">1,528,200원</td><td class="num"><b>1,586,300원</b></td><td class="num">+58,100원<br/><small>3.8%</small></td></tr>
+            <tr><td><b>4등급</b></td><td class="num">1,409,700원</td><td class="num"><b>1,462,000원</b></td><td class="num">+52,300원<br/><small>3.7%</small></td></tr>
+            <tr><td><b>5등급</b></td><td class="num">1,208,900원</td><td class="num"><b>1,254,900원</b></td><td class="num">+46,000원<br/><small>3.8%</small></td></tr>
+            <tr><td><b>인지지원<br/>등급</b></td><td class="num">676,320원</td><td class="num"><b>700,200원</b></td><td class="num">+23,880원<br/><small>3.5%</small></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="tbl-note">※ 출처: 보건복지부 보도자료(2026-10-30) 붙임2 「2027년도 등급별 재가이용 월 한도액 및 급여유형별 수가」. 인상률은 공식 표 값, 3~5등급·인지지원등급 인상액은 두 해 금액 차이로 계산한 계산값입니다(보도자료 본문 “2만 3,880 ~ 37만 8,500원” 범위와 일치).</p>
+
+      <div class="kpi">
+        <div class="num">2,891,400원<small>2027년 1등급 재가급여 월 한도액 — 2026년보다 +378,500원 (15.1%)</small></div>
+        <div class="cap">1·2등급 한도는 중증(1·2등급) 재가급여 월 한도액을 <b>시설급여 월 최대 이용료와 같은 수준</b>까지 올린 것입니다. 1등급 96,380원 × 30일 = 2,891,400원, 2등급 89,410원 × 30일 = 2,682,300원으로 원 단위까지 같습니다(계산값).</div>
+      </div>
+
+      <h3 class="sub-h">1·2등급은 왜 크게 올랐나</h3>
+      <ul class="bullets">
+        <li><strong>1·2등급</strong> — 시설급여 월 최대 이용료와 같은 수준까지 인상 → 인상률 <b>15.1%</b>.</li>
+        <li><strong>3~5등급·인지지원등급</strong> — 인상률 <b>3.5~3.8%</b>. 3~5등급은 원칙적으로 재가급여만 이용합니다.</li>
+        <li><strong>3시간 방문요양(180분) 월 최대 이용 횟수</strong> — 1등급 44회 → <b>48회</b>(2,891,400 ÷ 59,190 = 48.8), 2등급 40회 → <b>45회</b>(2,682,300 ÷ 59,190 = 45.3). 2027년 180분 방문요양 수가는 59,190원, 본인부담은 8,879원(15%)입니다.</li>
+        <li><strong>같은 등급이라도 실제 부담은 다름</strong> — 한도액은 한 달에 쓸 수 있는 급여비용의 상한입니다. 이용한 만큼 본인부담률(재가급여 일반 대상자 15%)을 곱해 냅니다.</li>
+      </ul>
+      <div class="amber-box">
+        <strong>2027년 월 한도액·수가는 아직 고시 전입니다 <span class="tag-unknown">[미확정]</span></strong> — 2026-10-30 장기요양위원회 의결안이고, 고시 개정안은 행정예고(2026-12-16~12-23) 단계입니다. 2026-12-29 04시 기준 공단 급여기준조회의 최신 고시는 제2026-189호(시행 2026-10-01)이며 2027년 고시는 게시되지 않았습니다. 최종 금액은 고시에서 한 번 더 확인하세요.
+      </div>
+    </div>
+
+    <!-- 3 · 월 한도액의 뜻과 적용 규칙 — 본인부담액이 아닙니다 -->
+    <div class="section" id="s3">
+      <h2 class="sec-title"><span class="badge">3</span> 월 한도액의 뜻과 적용 규칙 — 본인부담액이 아닙니다</h2>
+      <p class="sec-sub">월 한도액은 한 달 동안 장기요양기관에서 받은 <strong>급여비용의 상한</strong>입니다. 내가 내는 돈(본인부담액)이 아닙니다.</p>
+      <ul class="bullets">
+        <li><strong>대상 급여</strong> — 방문요양·방문목욕·방문간호·주야간보호·단기보호를 합쳐 한 달에 쓸 수 있는 급여비용의 상한입니다. 복지용구는 한도액 계산에서 빠집니다.</li>
+        <li><strong>적용 기간</strong> — 매월 1일부터 말일까지입니다.</li>
+        <li><strong>한도 초과분</strong> — 한도를 넘겨 이용한 비용은 수급자 전액 부담입니다.</li>
+        <li><strong>급여 범위 밖</strong> — 급여 범위 밖 서비스, 인정서 기재와 다르게 선택한 차액도 전액 본인부담입니다.</li>
+      </ul>
+      <div class="warn-box">
+        <strong>월 한도액 ≠ 본인부담액</strong> — 한도액은 이용할 수 있는 급여비용의 상한이고, 실제로 내는 돈은 이용한 급여량 × 본인부담률(재가급여 일반 대상자 15%)입니다. 1등급 한도를 전부 쓰면 본인부담은 <b>433,710원</b>(2,891,400 × 15%, 계산값)입니다.
+      </div>
+
+      <h3 class="sub-h">월 한도액에서 빠지는 비용(예)</h3>
+      <ul class="bullets">
+        <li>원거리 교통비</li>
+        <li>방문간호 가산금 일부</li>
+        <li>주·야간보호 이동서비스비용, 목욕서비스 가산금</li>
+        <li>가족휴가제 급여비용</li>
+        <li>의사소견서 발급비용 등</li>
+      </ul>
+
+      <h3 class="sub-h">한도액 추가 산정 — 현행 고시 기준</h3>
+      <div class="tbl-wrap">
+        <table class="tbl stack">
+          <colgroup><col style="width:56%" /><col style="width:44%" /></colgroup>
+          <thead>
+            <tr><th>이용 조건</th><th>추가 범위</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>주·야간보호 치매전담실<br/>월 15일(1일 8시간 이상) 이상 이용</td><td><b>한도액의 50% 범위</b> 추가</td></tr>
+            <tr><td>주·야간보호 월 15일 이상 이용</td><td><b>1·2등급 10% · 3~5등급 20%</b> 범위 추가</td></tr>
+            <tr><td>인지지원등급이 치매전담실<br/>월 9일 이상 이용</td><td><b>30% 범위</b> 추가</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="tbl-note">※ 현행 고시(보건복지부고시 제2026-189호) 제13조 기준입니다. 2027년 개정 고시에서 수치가 바뀔 수 있습니다 <span class="tag-unknown">[미확정]</span>.</p>
+    </div>
+
+    <!-- 4 · 본인부담률·감경과 계산 예시 -->
+    <div class="section" id="s4">
+      <h2 class="sec-title"><span class="badge">4</span> 본인부담률·감경과 계산 예시</h2>
+      <p class="sec-sub">재가급여 본인부담률은 일반 대상자 <strong>15%</strong>입니다. 40% 감경 대상자는 9%, 60% 감경 대상자는 6%, 의료급여 수급자는 면제입니다.</p>
+      <div class="tbl-wrap">
+        <table class="tbl stack">
+          <colgroup><col style="width:31%" /><col style="width:23%" /><col style="width:23%" /><col style="width:23%" /></colgroup>
+          <thead>
+            <tr><th>구분</th><th class="num">일반 대상자</th><th class="num">40% 감경</th><th class="num">60% 감경</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><b>재가급여</b></td><td class="num"><b class="gold">15%</b></td><td class="num">9%</td><td class="num">6%</td></tr>
+            <tr><td><b>시설급여</b></td><td class="num"><b class="gold">20%</b></td><td class="num">12%</td><td class="num">8%</td></tr>
+            <tr><td><b>복지용구</b><br/><small>기타재가급여</small></td><td class="num"><b class="gold">15%</b></td><td class="num">9%</td><td class="num">6%</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="tbl-note">※ 의료급여 수급자는 세 급여 모두 면제입니다. 2027년 본인부담률·감경 기준의 변경 내용은 이번 보도자료에 없어 <span class="tag-unknown">[미확인]</span>입니다.</p>
+
+      <h3 class="sub-h">한도를 전부 쓰면 내 돈은 얼마?</h3>
+      <div class="tbl-wrap">
+        <table class="tbl stack">
+          <colgroup><col style="width:34%" /><col style="width:34%" /><col style="width:32%" /></colgroup>
+          <thead>
+            <tr><th>상황</th><th class="num">계산</th><th class="num">본인부담</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><b>1등급 한도 전액 사용</b></td><td class="num">2,891,400원 × 15%</td><td class="num"><b class="gold">433,710원</b><br/><small>계산값</small></td></tr>
+            <tr><td><b>2등급 한도 전액 사용</b></td><td class="num">2,682,300원 × 15%</td><td class="num"><b>402,345원</b><br/><small>계산값</small></td></tr>
+            <tr><td><b>3시간 방문요양 1회</b></td><td class="num">59,190원 × 15%</td><td class="num"><b>8,879원</b><br/><small>공식 표</small></td></tr>
+            <tr><td>참고) 2026년 1등급 한도 전액</td><td class="num">2,512,900원 × 15%</td><td class="num">376,935원<br/><small>계산값</small></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="tbl-note">※ 2027년 금액은 의결안 기준입니다. 실제 부담은 이용한 급여량에 따라 달라집니다.</p>
+
+      <h3 class="sub-h">감경 대상은 누구인가요?</h3>
+      <ul class="bullets">
+        <li><strong>60% 감경</strong> — ① 「의료급여법」 제3조제1항제2호~제9호 수급권자(재해구호법 이재민, 의사상자, 입양아동, 독립·국가유공자 등, 국가무형유산 보유자, 북한이탈주민, 5·18 관련자, 노숙인 등) ② 건강보험 본인부담액 경감 인정자 ③ 천재지변 등 생계곤란자 ④ 보험료 순위 0~25% 이하이면서 직장가입자는 재산 기준 충족자</li>
+        <li><strong>40% 감경</strong> — 보험료 순위 25% 초과~50% 이하이면서 직장가입자는 재산 기준 충족자</li>
+        <li><strong>감경 제외·신청</strong> — 감경 기준을 충족해도 「장기요양 본인부담금 감경에 관한 고시」 제2조의2에 해당하면 감경에서 제외됩니다. 공단이 확인해 감경하며, 확인되지 않으면 감경신청서를 내면 됩니다.</li>
+        <li><strong>기관의 면제·현금 제공은 불법</strong> — 법정 감경·면제 외에 기관이 본인부담금을 면제하거나 현금·선물을 제공하는 것은 불법입니다(「노인장기요양보험법」 제35조).</li>
+      </ul>
+    </div>
+
+    <!-- 5 · 2027년 수가와 그 밖의 변화 — 고시 전 의결안 -->
+    <div class="section" id="s5">
+      <h2 class="sec-title"><span class="badge">5</span> 2027년 수가와 그 밖의 변화 — 고시 전 의결안</h2>
+      <p class="sec-sub">보도자료 붙임2에 실린 2027년 수가입니다. 급여비용 고시 전이라 <span class="tag-unknown">[미확정]</span> 상태이고, 의결안 기준 금액입니다.</p>
+      <h3 class="sub-h">방문요양 — 1회 방문당 (2027년 의결안)</h3>
+      <div class="tbl-wrap">
+        <table class="tbl stack">
+          <colgroup><col style="width:28%" /><col style="width:38%" /><col style="width:34%" /></colgroup>
+          <thead>
+            <tr><th>이용 시간</th><th class="num">2027년 수가</th><th class="num">본인부담 15%</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><b>30분</b></td><td class="num">18,110원</td><td class="num">2,717원</td></tr>
+            <tr><td><b>60분</b></td><td class="num">26,280원</td><td class="num">3,942원</td></tr>
+            <tr><td><b>90분</b></td><td class="num">35,420원</td><td class="num">5,313원</td></tr>
+            <tr><td><b>120분</b></td><td class="num">45,080원</td><td class="num">6,762원</td></tr>
+            <tr><td><b>150분</b></td><td class="num">52,560원</td><td class="num">7,884원</td></tr>
+            <tr><td><b>180분</b></td><td class="num"><b class="gold">59,190원</b></td><td class="num"><b>8,879원</b></td></tr>
+            <tr><td><b>210분</b></td><td class="num">65,940원</td><td class="num">9,891원</td></tr>
+            <tr><td><b>240분</b></td><td class="num">72,740원</td><td class="num">10,911원</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="tbl-note">※ 본인부담은 일반 대상자 15% 기준입니다. 붙임2 표 원문(180분 59,190원·본인부담 8,879원)입니다.</p>
+
+      <h3 class="sub-h">노인요양시설·공동생활가정 — 1일당 (2027년 의결안)</h3>
+      <div class="tbl-wrap">
+        <table class="tbl stack">
+          <colgroup><col style="width:22%" /><col style="width:39%" /><col style="width:39%" /></colgroup>
+          <thead>
+            <tr><th>등급</th><th class="num">노인요양시설<br/><small>본인부담 20%</small></th><th class="num">공동생활가정<br/><small>본인부담 15%</small></th></tr>
+          </thead>
+          <tbody>
+            <tr><td><b>1등급</b></td><td class="num"><b>96,380원</b><br/><small>19,276원</small></td><td class="num"><b>77,260원</b><br/><small>15,452원</small></td></tr>
+            <tr><td><b>2등급</b></td><td class="num"><b>89,410원</b><br/><small>17,882원</small></td><td class="num"><b>71,690원</b><br/><small>14,338원</small></td></tr>
+            <tr><td><b>3·4·5등급</b></td><td class="num"><b>84,440원</b><br/><small>16,888원</small></td><td class="num"><b>66,080원</b><br/><small>13,216원</small></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="tbl-note">※ 2026년 수가는 노인요양시설 93,070 / 86,340 / 81,540원, 공동생활가정 74,590 / 69,210 / 63,800원이었습니다.</p>
+
+      <h3 class="sub-h">주야간보호 — 1일당 · 본인부담 15%</h3>
+      <p style="margin-bottom:10px;">등급 순은 1·2·3·4·5등급·인지지원등급이고, 단위는 원(괄호는 본인부담 15%)입니다.</p>
+      <ul class="bullets">
+        <li><strong>3시간 이상~6시간 미만</strong> — 1등급 43,300(6,495) · 2등급 40,090(6,014) · 3등급 37,000(5,550) · 4등급 35,320(5,298) · 5등급 33,640(5,046) · 인지지원 33,640(5,046)</li>
+        <li><strong>6시간 이상~8시간 미만</strong> — 58,040(8,706) · 53,760(8,064) · 49,630(7,445) · 47,930(7,190) · 46,230(6,935) · 인지지원 46,230(6,935)</li>
+        <li><strong>8시간 이상~10시간 미만</strong> — 72,190(10,829) · 66,870(10,031) · 61,750(9,263) · 60,060(9,009) · 58,350(8,753) · 인지지원 58,350(8,753)</li>
+        <li><strong>10시간 이상~13시간 이하</strong> — 79,530(11,930) · 73,670(11,051) · 68,070(10,211) · 66,350(9,953) · 64,660(9,699) · 인지지원 58,350(8,753)</li>
+        <li><strong>13시간 초과</strong> — 85,280(12,792) · 79,000(11,850) · 72,990(10,949) · 71,290(10,694) · 69,610(10,442) · 인지지원 58,350(8,753)</li>
+      </ul>
+
+      <h3 class="sub-h">그 밖의 급여 — 2027년 의결안</h3>
+      <ul class="bullets">
+        <li><strong>단기보호(1일당)</strong> — 1등급 76,700(11,505) · 2등급 71,030(10,655) · 3등급 65,610(9,842) · 4등급 63,880(9,582) · 5등급 62,140(9,321)</li>
+        <li><strong>방문목욕</strong> — 차량이용(차량 내) 92,140(13,821) · 차량이용(가정 내) 83,070(12,461) · 차량 미이용 51,870(7,781)</li>
+        <li><strong>방문간호</strong> — 15~30분 미만 44,300(6,645) · 30~60분 미만 55,560(8,334) · 60분 이상 66,840(10,026)</li>
+        <li><strong>종일방문요양</strong> — 177,680원 → <b>206,030원</b> (+28,350원, 주휴수당 반영)</li>
+      </ul>
+
+      <h3 class="sub-h">그 밖의 2027년 변화 (보도자료)</h3>
+      <ul class="bullets">
+        <li><strong>통합재가서비스 제공기관</strong> — 2026년 7월 418개소 → 2027년 <b>700개소</b></li>
+        <li><strong>방문간호 간호사 방문당 가산</strong> — 3,000원 → <b>5,000원</b> (수급자 본인부담금은 늘지 않음)</li>
+        <li><strong>재택의료센터</strong> — 2026년 8월 463개소 → 500개소 · 재택자립훈련 시범사업 50개소 · 방문영양 시범사업 20개소</li>
+        <li><strong>원거리 교통비용</strong> — 2014년 이후 동결된 비용을 전 구간 <b>30% 인상</b></li>
+        <li><strong>전문요양실 시범사업</strong> — 95개소 → 130개소</li>
+        <li><strong>가산</strong> — 유급휴일 방문요양·종일방문요양 가산율 60%로 상향 · 노인요양시설 요양보호사 한시가산 2027년 말까지 연장</li>
+        <li><strong>그 외</strong> — 낙상예방 재가환경지원 대상 주택기준 완화(아파트·일부 임차주택 포함), 병원동행 시범사업 확대, 정기순회·수시대응형 시범사업, 단기돌봄 특례 도입 추진</li>
+        <li><strong>장기요양위원회 부대의견</strong>(국비 20% 이상 지원 촉구 등)은 제도 변경 확정이 아닙니다.</li>
+      </ul>
+    </div>
+
+    <!-- 6 · 신청 자격·창구·준비 서류 — 대리 신청 포함 -->
+    <div class="section" id="s6">
+      <h2 class="sec-title"><span class="badge">6</span> 신청 자격·창구·준비 서류 — 대리 신청 포함</h2>
+      <p class="sec-sub">장기요양인정은 <strong>65세 이상</strong>, 또는 <strong>65세 미만이라도 노인성 질병</strong>이 있는 사람이 신청할 수 있습니다. 가족이 대리 신청할 수 있습니다.</p>
+      <ul class="bullets">
+        <li><strong>두 가지를 모두 갖춰야 합니다</strong> — ① 65세 이상, 또는 65세 미만으로서 시행령 별표1의 노인성 질병이 있는 사람 ② 장기요양보험가입자·피부양자 또는 「의료급여법」 제3조제1항에 따른 의료급여수급권자</li>
+        <li><strong>신청인</strong> — 본인 또는 대리인. 대리인은 가족, 친족, 이해관계인 / 사회복지전담공무원 / 치매안심센터의 장(치매환자인 경우) / 시장·군수·구청장이 지정하는 사람입니다.</li>
+      </ul>
+
+      <h3 class="sub-h">어디로 신청하나요?</h3>
+      <div class="tbl-wrap">
+        <table class="tbl stack">
+          <colgroup><col style="width:30%" /><col style="width:70%" /></colgroup>
+          <thead>
+            <tr><th>방법</th><th>내용</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><b>공단 지사 방문</b></td><td>전국 국민건강보험공단 지사(노인장기요양보험 운영센터)</td></tr>
+            <tr><td><b>우편·팩스</b></td><td>신청서와 서류를 보내거나 팩스로 제출</td></tr>
+            <tr><td><b>인터넷</b></td><td>노인장기요양보험 홈페이지(www.longtermcare.or.kr)</td></tr>
+            <tr><td><b>「건강보험25시」 앱</b></td><td>모바일 앱에서 신청</td></tr>
+            <tr><td><b>정부24</b></td><td>생애 최초 신청</td></tr>
+            <tr><td><b>유선</b></td><td>갱신신청만 · 통화자 신분확인 절차를 거쳐 가능</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="warn-box">
+        <strong>65세 미만(최초·재신청)과 외국인은 인터넷·앱으로 신청할 수 없습니다.</strong> 공단 지사로 방문하거나 우편·팩스로 내야 합니다.
+      </div>
+
+      <h3 class="sub-h">준비 서류</h3>
+      <div class="tbl-wrap">
+        <table class="tbl stack">
+          <colgroup><col style="width:30%" /><col style="width:70%" /></colgroup>
+          <thead>
+            <tr><th>서류</th><th>내용</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><b>장기요양인정신청서</b></td><td>시행규칙 별지 제1호의2 서식</td></tr>
+            <tr><td><b>의사소견서</b></td><td>별지 제2호 서식 · 원칙적으로 신청서와 함께 제출</td></tr>
+            <tr><td><b>신분증</b></td><td>방문은 제시, 우편·팩스는 사본</td></tr>
+            <tr><td><b>대리 신청 시</b></td><td>대리인지정서와 대리인 신분증, 가족·친족·이해관계인 신분증, 공무원·치매안심센터장 증명서류</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3 class="sub-h">의사소견서, 언제까지 내야 하나요?</h3>
+      <ul class="bullets">
+        <li><strong>원칙</strong> — 신청서와 함께 냅니다. 65세 이상은 등급판정위원회에 심의자료를 제출하기 전까지 내면 됩니다.</li>
+        <li><strong>65세 미만</strong> — 신청할 때 의사소견서를 내지 않으면 노인성 질병을 확인할 수 있는 진단서 등 증명서류를 신청서에 첨부해야 합니다.</li>
+        <li><strong>기한</strong> — 인정조사 뒤 공단이 안내한 의사소견서 발급의뢰서에 따라 정해진 기한 안에 반드시 제출해야 합니다. 기한 안에 내지 않으면 등급판정 자체가 되지 않습니다(각하).</li>
+        <li><strong>제출 제외자</strong> — 시행령 제6조에 따른 거동불편자(인정조사 결과 1·2등급 예상 + 고시 요건), 보건복지부장관이 고시하는 도서·벽지 지역 거주자</li>
+        <li><strong>발급비용</strong> — 공단의 발급의뢰서를 받아 의료기관에 내면 일반 본인부담 20%(공단 80%), 저소득·생계곤란 경감대상자 10%, 의료급여 수급권자 등은 10% 또는 면제입니다. 의뢰서 없이 발급받으면 전액 본인이 부담합니다.</li>
+      </ul>
+    </div>
+
+    <!-- 7 · 신청부터 급여 개시까지 3단계 — 30일 이내 판정 -->
+    <div class="section" id="s7">
+      <h2 class="sec-title"><span class="badge">7</span> 신청부터 급여 개시까지 3단계 — 30일 이내 판정</h2>
+      <p class="sec-sub">신청서를 내면 공단 직원이 집으로 와서 조사하고, 신청일부터 <strong>30일 이내</strong>에 등급을 판정합니다.</p>
+      <ol class="steps">
+        <li><strong>신청</strong> — 공단 지사 방문·우편·팩스·노인장기요양보험 홈페이지·「건강보험25시」 앱·정부24(생애 최초)</li>
+        <li><strong>방문조사</strong> — 공단 직원(간호사·사회복지사 등)이 거주지를 방문해 12개 영역 90개 항목을 조사하고, 이 가운데 52개 항목으로 장기요양인정점수를 냅니다. 신체기능·인지기능·행동변화는 최근 한 달, 간호처치는 최근 2주 상태 기준입니다. 방문 일정은 미리 연락하며, 원하는 장소·시간은 협의해 조정할 수 있습니다.</li>
+        <li><strong>등급판정</strong> — 신청서 제출일부터 30일 이내. 부득이한 사유가 있으면 30일 이내 범위에서 연장됩니다.</li>
+      </ol>
+
+      <h3 class="sub-h">장기요양인정점수 기준</h3>
+      <div class="tbl-wrap">
+        <table class="tbl stack">
+          <colgroup><col style="width:36%" /><col style="width:64%" /></colgroup>
+          <thead>
+            <tr><th>등급</th><th>기준</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><b>1등급</b></td><td>95점 이상</td></tr>
+            <tr><td><b>2등급</b></td><td>75점 이상 95점 미만</td></tr>
+            <tr><td><b>3등급</b></td><td>60점 이상 75점 미만</td></tr>
+            <tr><td><b>4등급</b></td><td>51점 이상 60점 미만</td></tr>
+            <tr><td><b>5등급</b></td><td><b>치매환자</b>로서 45점 이상 51점 미만</td></tr>
+            <tr><td><b>인지지원등급</b></td><td><b>치매환자</b>로서 45점 미만</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <ul class="bullets">
+        <li><strong>결과</strong> — 등급판정 후 장기요양인정서와 개인별장기요양이용계획서를 받습니다. 급여는 <b>인정서가 도달한 날</b>부터 이용할 수 있습니다.</li>
+        <li><strong>등급외</strong> — 등급을 받지 못한 경우에도 결과와 사유를 통보합니다.</li>
+        <li><strong>기본 판단</strong> — 6개월 이상 혼자서 일상생활을 수행하기 어렵다고 판단되어야 인정됩니다.</li>
+      </ul>
+    </div>
+
+    <!-- 8 · 등급별 이용 가능 급여·유효기간·갱신 -->
+    <div class="section" id="s8">
+      <h2 class="sec-title"><span class="badge">8</span> 등급별 이용 가능 급여·유효기간·갱신</h2>
+      <p class="sec-sub">등급마다 이용할 수 있는 급여와 인정 유효기간이 다릅니다.</p>
+      <div class="tbl-wrap">
+        <table class="tbl stack">
+          <colgroup><col style="width:28%" /><col style="width:72%" /></colgroup>
+          <thead>
+            <tr><th>등급</th><th>이용 가능 급여</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><b>1·2등급</b></td><td>재가급여 또는 시설급여</td></tr>
+            <tr><td><b>3·4·5등급</b></td><td><b>재가급여만</b> (주수발자 가족의 수발 곤란, 주거환경 열악, 치매 등 문제행동으로 재가급여 이용이 어려워 등급판정위원회로부터 시설급여가 필요하다고 인정받은 경우에는 시설급여 가능)</td></tr>
+            <tr><td><b>인지지원등급</b></td><td>주·야간보호(치매전담실 포함), 단기보호(장기요양 가족휴가제), 종일 방문요양, 기타재가급여(복지용구), 가족요양비 — 일반 방문요양·방문목욕·방문간호는 해당 없음</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3 class="sub-h">인정 유효기간</h3>
+      <div class="tbl-wrap">
+        <table class="tbl stack">
+          <colgroup><col style="width:38%" /><col style="width:62%" /></colgroup>
+          <thead>
+            <tr><th>구분</th><th>유효기간</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><b>최초 인정</b></td><td><b>2년</b></td></tr>
+            <tr><td><b>갱신 1등급</b></td><td><b>5년</b></td></tr>
+            <tr><td><b>갱신 2~4등급</b></td><td><b>4년</b></td></tr>
+            <tr><td><b>갱신 5등급·인지지원등급</b></td><td><b>2년</b></td></tr>
+            <tr><td>등급판정위원회 조정</td><td>심신상태를 고려해 <b>6개월 범위</b>에서 늘리거나 줄일 수 있음</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <ul class="bullets">
+        <li><strong>기산일</strong> — 유효기간은 장기요양인정서가 수급자에게 도달한 날부터 셉니다. 돌볼 가족이 없는 경우 등은 신청서 제출일부터 셉니다.</li>
+        <li><strong>갱신 신청</strong> — 유효기간 만료 <b>90일 전부터 30일 전까지</b>입니다. 갱신할 때도 의사소견서를 냅니다.</li>
+        <li><strong>등급 변경 신청</strong> — 급여를 받는 동안 상태가 달라지면 수시로 신청할 수 있습니다(의사소견서 첨부).</li>
+      </ul>
+    </div>
+
+    <!-- 9 · 65세 미만 노인성 질병 24개 코드 요약 -->
+    <div class="section" id="s9">
+      <h2 class="sec-title"><span class="badge">9</span> 65세 미만 노인성 질병 24개 코드 요약</h2>
+      <p class="sec-sub">65세 미만은 시행령 별표1의 <strong>노인성 질병</strong>이 있어야 신청할 수 있습니다. 해당 여부는 등급판정위원회 심의로 최종 결정됩니다.</p>
+      <div class="tbl-wrap">
+        <table class="tbl stack">
+          <colgroup><col style="width:20%" /><col style="width:22%" /><col style="width:58%" /></colgroup>
+          <thead>
+            <tr><th>질환군</th><th>코드</th><th>질병명</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><b>치매</b></td><td>F00*, F01,<br/>F02*, F03</td><td>알츠하이머병에서의 치매(F00*), 혈관성 치매(F01), 달리 분류된 기타 질환에서의 치매(F02*), 상세불명의 치매(F03)</td></tr>
+            <tr><td><b>알츠하이머병</b></td><td>G30</td><td>알츠하이머병</td></tr>
+            <tr><td><b>뇌혈관질환</b></td><td>I60~I69*<br/>중풍후유증</td><td>지주막하출혈(I60)·뇌내출혈(I61)·기타 비외상성 두개내출혈(I62)·뇌경색증(I63)·출혈·경색증으로 명시되지 않은 뇌졸중(I64)·뇌전동맥의 폐쇄 및 협착(I65)·대뇌동맥의 폐쇄 및 협착(I66)·기타 뇌혈관질환(I67)·달리 분류된 질환에서의 뇌혈관장애(I68*)·뇌혈관질환의 후유증(I69), 중풍후유증</td></tr>
+            <tr><td><b>파킨슨병<br/>·기저핵</b></td><td>G20, G21,<br/>G22*, G23</td><td>파킨슨병(G20), 이차성 파킨슨증(G21), 달리 분류된 질환에서의 파킨슨증(G22*), 기저핵의 기타 퇴행성 질환(G23)</td></tr>
+            <tr><td><b>진전</b></td><td>R25.1</td><td>진전</td></tr>
+            <tr><td><b>척수성 근위축</b></td><td>G12</td><td>척수성 근위축 및 관련 증후군</td></tr>
+            <tr><td><b>중추신경계<br/>위축</b></td><td>G13*</td><td>달리 분류된 질환에서의 일차적으로 중추신경계통에 영향을 주는 계통성 위축</td></tr>
+            <tr><td><b>다발경화증</b></td><td>G35</td><td>다발경화증</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="tbl-note">※ 「노인장기요양보험법 시행령」 별표1 원문 표기를 그대로 옮겼습니다. 코드 뒤 *는 해당 코드의 세부 분류를 포함합니다.</p>
+      <ul class="bullets">
+        <li><strong>온라인 신청 불가</strong> — 65세 미만은 최초·재신청 모두 인터넷·앱으로 신청할 수 없습니다.</li>
+        <li><strong>증빙 첨부</strong> — 의사소견서를 내지 않으면 노인성 질병을 확인할 수 있는 진단서 등 증명서류를 신청서에 첨부합니다.</li>
+        <li><strong>최종 결정</strong> — 병명만으로 등급이 정해지지 않습니다. 노인성 질병에 해당하는지는 등급판정위원회 심의로 최종 결정됩니다.</li>
+      </ul>
+    </div>
+
+    <!-- 10 · 자주 묻는 질문 (FAQ 5) -->
+    <div class="section" id="s10">
+      <h2 class="sec-title"><span class="badge">10</span> 자주 묻는 질문 (FAQ 5)</h2>
+      <p class="sec-sub">많이 묻는 내용 5가지를 모았습니다.</p>
+      <h3 class="sub-h">Q1. 2027년 재가급여 월 한도액, 1·2등급은 얼마인가요?</h3>
+      <p style="margin-bottom:var(--gap-box);">1등급 <strong>2,891,400원</strong>, 2등급 <strong>2,682,300원</strong>입니다(2026년 2,512,900원·2,331,200원에서 각각 378,500원·351,100원, 15.1% 인상). 3등급 1,586,300원, 4등급 1,462,000원, 5등급 1,254,900원, 인지지원등급 700,200원입니다. 이 금액은 2026-10-30 장기요양위원회 의결안이고 2027년 급여비용 고시는 아직 게시되지 않아 <span class="tag-unknown">[미확정]</span>입니다. 최종 금액은 고시에서 확인하시면 됩니다. 한도액은 급여비용의 상한이지 본인부담액이 아니고요, 재가급여 본인부담률은 일반 대상자 15%입니다.</p>
+
+      <h3 class="sub-h">Q2. 부모님 대신 자녀가 신청할 수 있나요? 어디로 하면 되나요?</h3>
+      <p style="margin-bottom:var(--gap-box);">네, 가족·친족·이해관계인이 대리 신청할 수 있습니다. 신청서(장기요양인정신청서)와 의사소견서, 신분증을 챙겨 전국 국민건강보험공단 지사(노인장기요양보험 운영센터)에 방문하거나 우편·팩스로 내면 되고, 노인장기요양보험 홈페이지나 「건강보험25시」 앱, 정부24로도 신청할 수 있습니다. 대리 신청 시에는 대리인지정서와 대리인 신분증이 추가로 필요합니다. 다만 65세 미만의 최초·재신청은 온라인·앱 신청이 안 되니 지사로 가셔야 합니다. 접수 뒤 공단 직원이 방문조사를 하고, 신청일부터 30일 이내에 등급을 판정합니다(부득이한 경우 연장 가능).</p>
+
+      <h3 class="sub-h">Q3. 등급외 판정을 받았어요. 다시 신청할 수 있나요?</h3>
+      <p style="margin-bottom:var(--gap-box);">네, 상태가 달라지면 다시 신청할 수 있습니다. 법령상 기다려야 하는 기간은 따로 없고, 국가건강정보포털은 대체로 3~6개월 후 재신청을 권장하고 있습니다. 판정에 이의가 있다면 결과를 안 날부터 90일 이내에 공단에 심사청구를 할 수 있고요. 다만 최근 6개월 이내 입원·수술·골절 치료처럼 급성기 질환 상태라면 등급판정위원회에서 심의가 보류되거나 기각될 수 있으니, 상태가 안정된 뒤에 신청하는 게 좋습니다. 의사소견서는 기한 안에 꼭 내주셔야 하고요.</p>
+
+      <h3 class="sub-h">Q4. 월 한도를 다 쓰면 본인부담금은 얼마인가요?</h3>
+      <p style="margin-bottom:var(--gap-box);">재가급여 본인부담률은 일반 대상자 15%입니다. 예를 들어 2027년 1등급 한도인 2,891,400원을 전부 쓰면 본인부담은 약 433,710원입니다(계산값). 40% 감경 대상자는 9%, 60% 감경 대상자는 6%, 의료급여 수급자는 면제입니다. 반대로 한도를 넘겨 쓰거나 급여 범위 밖 서비스는 전액 본인이 부담합니다. 감경 대상 여부는 공단이 확인하며, 확인되지 않으면 감경신청서를 내면 됩니다.</p>
+
+      <h3 class="sub-h">Q5. 장기요양보험료는 얼마나 오르나요?</h3>
+      <p style="margin-bottom:var(--gap-box);">2027년 장기요양보험료율은 소득 대비 0.9994%로, 2026년 0.9448%에서 5.78% 오릅니다. 건강보험료에 곱하는 비율은 13.90%이고요(2026년 13.14%, 계산값). 가입자 세대당 월평균 장기요양보험료는 19,029원에서 20,129원으로 1,100원 늘어날 예상입니다. 건강보험료가 월 10만 원이면 장기요양보험료는 13,900원입니다. 2026-12-22 국무회의에서 시행령 개정안이 의결돼 2027년 1월 1일 시행, 2027년 1월분 보험료부터 적용됩니다. 직장가입자의 보수월액 보험료는 사업주와 근로자가 절반씩 부담합니다. 실제 고지액은 공단(1577-1000)이나 고지서로 확인해 주세요.</p>
+    </div>
+
+    <!-- 11 · 신청 전 주의사항 — 탈락·불이익·놓치기 쉬운 점 -->
+    <div class="section" id="s11">
+      <h2 class="sec-title"><span class="badge">11</span> 신청 전 주의사항 — 탈락·불이익·놓치기 쉬운 점</h2>
+      <p class="sec-sub">신청한다고 모두 등급이 나오는 것은 아닙니다. 아래 내용을 미리 확인하세요.</p>
+      <ul class="bullets">
+        <li><strong>급성기 질환</strong> — 최근 6개월 이내 입·퇴원 또는 수술 등으로 기능상태 변화가 있는 경우(최근 골절 치료 중, 최근 입원·수술 이력, 갑작스러운 건강 악화, 의료진으로부터 단기간 호전 가능 설명 등)는 6개월 이상 혼자 일상생활 수행 가능 여부를 예측하기 어려워 등급판정위원회에서 심의를 보류하거나 기각될 수 있습니다. 상태가 안정된 뒤에 신청하는 것이 좋습니다.</li>
+        <li><strong>의사소견서 미제출</strong> — 기한 안에 내지 않으면 등급판정이 되지 않습니다(각하).</li>
+        <li><strong>65세 미만</strong> — 인터넷·앱 신청 불가, 노인성 질병 증빙 첨부 필수, 해당 여부는 등급판정위원회가 최종 결정합니다.</li>
+        <li><strong>점수는 병명이 아니라 기능상태</strong> — 52개 항목 조사이고 최근 한 달(간호처치 2주) 상태를 봅니다. 조사 당일 컨디션과 평소 상태 설명이 결과에 영향을 줄 수 있습니다.</li>
+        <li><strong>판단 기준</strong> — “6개월 이상 혼자서 일상생활 수행이 어렵다”는 판단을 통과해야 인정됩니다.</li>
+        <li><strong>등급외 뒤 재신청</strong> — 법령상 대기기간 제한은 없습니다. 질병관리청 국가건강정보포털은 대체로 3~6개월 후 재신청을 권장합니다(권장 사항이며 법정 제한이 아닙니다).</li>
+        <li><strong>이의신청</strong> — 공단 처분에 이의가 있으면 처분이 있음을 안 날부터 90일 이내(처분일부터 180일이 지나면 불가)에 공단에 심사청구. 결정에 불복하면 결정통지를 받은 날부터 90일 이내에 보건복지부 장기요양재심사위원회에 재심사 청구.</li>
+        <li><strong>장애인 활동지원</strong> — 장애인 활동지원 급여를 이용 중이거나 희망하는 경우, 장기요양등급을 받으면 장애인 활동지원 신청이 제한될 수 있고, 장기요양등급을 취소해도 장애인 활동지원 신청이 불가하니 미리 확인이 필요합니다.</li>
+        <li><strong>인지지원등급은 급여 제한</strong> — 주·야간보호(치매전담실 포함), 단기보호(가족휴가제), 종일 방문요양, 복지용구, 가족요양비만 이용할 수 있습니다.</li>
+        <li><strong>3~5등급 시설급여는 예외적</strong> — 원칙적으로 재가급여만 가능하고, 등급판정위원회가 시설급여가 필요하다고 인정한 경우에만 시설급여를 이용할 수 있습니다.</li>
+        <li><strong>적용 시점</strong> — 2027년 수가는 2027-01-01 이후 제공한 급여분부터 적용 예정(고시 확정 전)이고, 2026년 12월 이용분은 2026년 수가입니다. <span class="tag-unknown">[미확정]</span></li>
+        <li><strong>등급 포기 제도</strong> — 다른 법령의 사회복지서비스 이용 등의 목적으로 기존에 인정받은 등급을 포기 신청할 수 있습니다(신청일부터 30일 이내 취소 1회 가능).</li>
+      </ul>
+    </div>
+
+    <!-- 12 · 헷갈리기 쉬운 14가지 — 오해 방지 안내 -->
+    <div class="section" id="s12">
+      <h2 class="sec-title"><span class="badge">12</span> 헷갈리기 쉬운 14가지 — 오해 방지 안내</h2>
+      <p class="sec-sub">많이 헷갈리는 부분을 하나씩 짚어 드립니다.</p>
+      <ol class="steps">
+        <li><strong>한도액 ≠ 본인부담액</strong> — 월 한도액은 한 달에 쓸 수 있는 급여비용의 상한입니다. 실제로 내는 돈은 재가급여 일반 대상자 15%, 감경 대상자 9%·6%, 의료급여 수급자는 면제입니다. 한도 전액 사용 시 1등급 433,710원(계산값)입니다.</li>
+        <li><strong>인상률이 등급마다 다른 이유</strong> — 1·2등급은 시설급여 월 최대 이용료와 같은 수준까지 올려 15.1%, 3~5등급·인지지원등급은 3.5~3.8% 인상입니다.</li>
+        <li><strong>확정과 의결안 구분</strong> — 보험료율 0.9994%는 시행령 개정으로 확정(2027년 1월분부터)입니다. 급여비용·월 한도액은 장기요양위원회 의결안이며 연말 고시로 확정되므로, 고시 전에는 ‘예정’ 금액으로 안내합니다.</li>
+        <li><strong>보험료 두 숫자는 더하지 않음</strong> — 0.9994%는 소득 대비 요율, 13.90%는 건강보험료에 곱하는 비율입니다. 같은 요율을 두 기준으로 표현한 것입니다.</li>
+        <li><strong>월평균 1,100원은 평균</strong> — 세대당 월평균 예상 인상액이며, 모든 가입자에게 똑같이 1,100원이 오르는 것은 아닙니다.</li>
+        <li><strong>등급외 = 끝 아님</strong> — 상태가 달라지면 다시 신청할 수 있고 법정 대기기간은 없습니다. 판정에 이의가 있으면 안 날부터 90일 이내 심사청구.</li>
+        <li><strong>병명이 아니라 기능상태</strong> — 진단명만으로 등급이 정해지지 않습니다. 최근 한 달(간호처치는 2주) 기능상태를 52개 항목으로 평가한 점수 기준입니다.</li>
+        <li><strong>급성기 질환</strong> — 최근 6개월 입원·수술·골절 치료 등 급성기 질환 상태라면 상태가 안정된 뒤에 신청하는 것이 좋습니다.</li>
+        <li><strong>치매와 등급</strong> — 5등급과 인지지원등급은 치매환자 중에서 점수로 나뉩니다. 치매 진단만으로 5등급이 되는 것은 아닙니다.</li>
+        <li><strong>인지지원등급의 급여 범위</strong> — 주·야간보호(치매전담실 포함), 단기보호(가족휴가제), 종일 방문요양, 복지용구, 가족요양비를 이용할 수 있고 일반 방문요양은 해당 없습니다.</li>
+        <li><strong>시설급여</strong> — 3~5등급은 원칙적으로 재가급여만 이용하고, 등급판정위원회가 시설급여가 필요하다고 인정한 경우에만 시설급여를 이용할 수 있습니다.</li>
+        <li><strong>적용 시점</strong> — 2027년 수가는 2027년 1월 1일 이후 제공분부터, 보험료는 2027년 1월분부터 적용됩니다(수가는 고시 확정 전).</li>
+        <li><strong>기관의 부담금 면제·현금 제공</strong> — 법정 감경·면제 외에 기관이 본인부담금을 면제하거나 현금·선물을 주는 것은 불법입니다.</li>
+        <li><strong>장애인 활동지원</strong> — 장기요양등급을 받으면 활동지원 신청이 제한될 수 있고, 등급을 취소해도 활동지원 신청이 불가하니 미리 확인이 필요합니다.</li>
+      </ol>
+    </div>
+
+    <!-- 13 · [미확정]·[미확인] 항목 모아 보기 -->
+    <div class="section" id="s13">
+      <h2 class="sec-title"><span class="badge">13</span> [미확정]·[미확인] 항목 모아 보기</h2>
+      <p class="sec-sub">2026-12-29 04시 기준으로 공식 확인이 되지 않은 항목입니다. 확정된 것처럼 안내하지 않습니다.</p>
+      <div class="tbl-wrap">
+        <table class="tbl stack">
+          <colgroup><col style="width:36%" /><col style="width:16%" /><col style="width:48%" /></colgroup>
+          <thead>
+            <tr><th>항목</th><th>상태</th><th>근거·확인 시점</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><b>시행령 일부개정령<br/>공포일·공포번호</b></td><td><span class="tag-unknown">[미확인]</span></td><td>국가법령정보센터 현행 시행령은 대통령령 제36325호(시행 2026-05-12) 제4조 100만분의 9,448 그대로 · 12-22 국무회의 의결</td></tr>
+            <tr><td><b>2027년 급여비용 고시<br/>(월 한도액·수가) 발령·시행일</b></td><td><span class="tag-unknown">[미확정]</span></td><td>공단 급여기준조회 최신 고시는 제2026-189호(공고 2026-10-02) · 2027년 고시 미게시 · 고시 개정안 행정예고 2026-12-16~12-23</td></tr>
+            <tr><td><b>치매전담실·치매전담형 공동생활가정 등 표에 없는 급여유형의 2027년 수가</b></td><td><span class="tag-unknown">[미확인]</span></td><td>보도자료 붙임2 표에 없음</td></tr>
+            <tr><td><b>2027년 본인부담률·감경 기준 변경 여부</b></td><td><span class="tag-unknown">[미확인]</span></td><td>이번 보도자료에 변경 내용 없음 · 고시 확정 후 확인 필요</td></tr>
+            <tr><td><b>고시 개정안 행정예고<br/>보건복지부 원문 페이지 URL</b></td><td><span class="tag-unknown">[미확인]</span></td><td>대한의사협회 공문을 인용한 강서구의사회 게시글만 확인</td></tr>
+            <tr><td>2026년 건강보험료 대비 장기요양보험료율 13.14%</td><td>계산값</td><td>0.9448 ÷ 7.19 (보도자료는 2027년 13.90%만 명시)</td></tr>
+            <tr><td>3~5등급·인지지원등급 인상액<br/>(58,100 / 52,300 / 46,000 / 23,880원)</td><td>계산값</td><td>공식 표는 인상률만 제시</td></tr>
+            <tr><td><b>개별 세대·개인의 실제 보험료 고지액, 개별 수급자의 등급·본인부담금</b></td><td><span class="tag-unknown">[미확인]</span></td><td>개별 조건에 따라 다름 · 공단 1577-1000 문의</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- 체크리스트 -->
+    <div class="section" id="checklist">
+      <h2 class="sec-title"><span class="badge">✓</span> 신청 전 체크리스트</h2>
+      <div class="check-item" onclick="toggleCheck(this)" data-key="longterm-care-2027-chk-v3-1">
+        <div class="check-box"></div>
+        <div class="check-text"><strong>① 최근 6개월 이내 입원·수술·골절 치료 여부 확인</strong>
+          <span>급성기 질환 상태라면 상태가 안정된 뒤에 신청 · 심의 보류·기각 가능</span></div>
+      </div>
+      <div class="check-item" onclick="toggleCheck(this)" data-key="longterm-care-2027-chk-v3-2">
+        <div class="check-box"></div>
+        <div class="check-text"><strong>② 의사소견서 발급 가능 여부 확인</strong>
+          <span>공단 발급의뢰서를 받아가면 본인부담 20% · 기한 안에 내지 않으면 각하</span></div>
+      </div>
+      <div class="check-item" onclick="toggleCheck(this)" data-key="longterm-care-2027-chk-v3-3">
+        <div class="check-box"></div>
+        <div class="check-text"><strong>③ 65세 미만이면 노인성 질병 진단서 등 증빙 준비</strong>
+          <span>인터넷·앱 신청 불가 · 해당 여부는 등급판정위원회가 최종 결정</span></div>
+      </div>
+      <div class="check-item" onclick="toggleCheck(this)" data-key="longterm-care-2027-chk-v3-4">
+        <div class="check-box"></div>
+        <div class="check-text"><strong>④ 본인부담 감경 대상 여부 확인</strong>
+          <span>보험료 순위 0~25%(60% 감경)·25~50%(40% 감경) · 공단 확인, 감경신청서 제출</span></div>
+      </div>
+      <div class="check-item" onclick="toggleCheck(this)" data-key="longterm-care-2027-chk-v3-5">
+        <div class="check-box"></div>
+        <div class="check-text"><strong>⑤ 2027년 급여비용 고시 게시 여부 확인</strong>
+          <span>월 한도액·수가는 2026-10-30 의결안 · 공단 급여기준조회에서 최신 고시 확인</span></div>
+      </div>
+      <div class="check-item" onclick="toggleCheck(this)" data-key="longterm-care-2027-chk-v3-6">
+        <div class="check-box"></div>
+        <div class="check-text"><strong>⑥ 장애인 활동지원 이용 중이거나 희망하는지 확인</strong>
+          <span>장기요양등급을 받으면 활동지원 신청이 제한될 수 있고, 등급을 취소해도 활동지원 신청 불가</span></div>
+      </div>
+    </div>
+
+    <!-- 공식 사이트·문의처 -->
+    <div class="section" id="official-contact">
+      <h2 class="sec-title"><span class="badge">☎</span> 공식 사이트·문의처</h2>
+      <p class="sec-sub">장기요양인정 신청·등급·본인부담은 국민건강보험공단(노인장기요양보험)에서, 제도·정책 문의는 보건복지부에서 확인하세요.</p>
+      <h3 class="sub-h">공식 사이트</h3>
+      <div class="site-grid">
+        <a class="site-btn" href="https://www.mohw.go.kr" target="_blank" rel="noopener">
+          <span class="site-ico">🏛️</span>
+          <span class="site-name">보건복지부</span>
+          <span class="site-host">mohw.<wbr/>go.<wbr/>kr</span>
+        </a>
+        <a class="site-btn" href="https://www.longtermcare.or.kr" target="_blank" rel="noopener">
+          <span class="site-ico">🧓</span>
+          <span class="site-name">노인장기요양<br/>보험</span>
+          <span class="site-host">longtermcare.<wbr/>or.<wbr/>kr</span>
+        </a>
+        <a class="site-btn" href="https://www.gov.kr" target="_blank" rel="noopener">
+          <span class="site-ico">🏠</span>
+          <span class="site-name">정부24</span>
+          <span class="site-host">gov.<wbr/>kr</span>
+        </a>
+        <a class="site-btn" href="https://www.easylaw.go.kr" target="_blank" rel="noopener">
+          <span class="site-ico">⚖️</span>
+          <span class="site-name">찾기 쉬운<br/>생활법령</span>
+          <span class="site-host">easylaw.<wbr/>go.<wbr/>kr</span>
+        </a>
+      </div>
+      <h3 class="sub-h">전화 문의처</h3>
+      <div class="tel-grid">
+        <a class="tel-card" href="tel:1577-1000">
+          <span class="tel-org">국민건강보험<br/>노인장기요양보험</span>
+          <span class="tel-num">1577-1000</span>
+        </a>
+        <a class="tel-card" href="tel:129">
+          <span class="tel-org">보건복지부<br/>보건복지상담센터</span>
+          <span class="tel-num">129</span>
+        </a>
+      </div>
+      <ul class="bullets">
+        <li><strong>보험료율 보도자료(2026-12-22)</strong> — <a href="https://www.mohw.go.kr/board.es?mid=a10503010100&amp;bid=0027&amp;act=view&amp;list_no=1493144" target="_blank" rel="noopener" style="color:var(--accent);font-weight:800">「내년도 장기요양보험료율 0.9994% 확정, 초고령사회 대비 재정 안정성 확보」</a> · 별첨 시행령 개정령안 PDF 포함</li>
+        <li><strong>월 한도액·수가 보도자료(2026-10-30)</strong> — <a href="https://www.mohw.go.kr/board.es?mid=a10503010100&amp;bid=0027&amp;act=view&amp;list_no=1492396" target="_blank" rel="noopener" style="color:var(--accent);font-weight:800">「중증 어르신 재가 돌봄 월 이용 한도액 최대 37만 원 인상… “살던 집에서 더 충분하게”」</a> · <a href="https://www.mohw.go.kr/boardDownload.es?bid=0027&amp;list_no=1492396&amp;seq=2" target="_blank" rel="noopener" style="color:var(--accent);font-weight:800">붙임2 PDF(2027년도 등급별 재가이용 월 한도액 및 급여유형별 수가)</a></li>
+        <li><strong>신청 절차</strong> — <a href="https://www.longtermcare.or.kr/npbs/e/b/201/npeb201m01.web" target="_blank" rel="noopener" style="color:var(--accent);font-weight:800">노인장기요양보험 누리집 「인정절차 — 장기요양인정 신청」</a> · <a href="https://www.nhis.or.kr/static/html/wbda/c/wbdac02.html" target="_blank" rel="noopener" style="color:var(--accent);font-weight:800">국민건강보험 「장기요양인정 신청절차」</a></li>
+        <li><strong>법령·고시</strong> — <a href="https://law.go.kr/LSW/lsInfoP.do?ancYnChk=0&amp;lsId=010526" target="_blank" rel="noopener" style="color:var(--accent);font-weight:800">국가법령정보센터 「노인장기요양보험법 시행령」(현행, 시행 2026-05-12)</a> · <a href="https://www.law.go.kr/LSW/admRulInfoR.do?admRulSeq=2100000285470" target="_blank" rel="noopener" style="color:var(--accent);font-weight:800">「장기요양급여 제공기준 및 급여비용 산정방법 등에 관한 고시」(현행, 보건복지부고시 제2026-189호)</a> · <a href="https://www.longtermcare.or.kr/npbs/r/h/101/openPaymtStdInq.web?menuId=npe0000000880" target="_blank" rel="noopener" style="color:var(--accent);font-weight:800">공단 급여기준조회</a></li>
+        <li><strong>생활법령 해설</strong> — <a href="https://www.easylaw.go.kr/CSP/FileDownload.do?csmfldSeq=2038&amp;flType=pdf&amp;onhunqnaYn=N" target="_blank" rel="noopener" style="color:var(--accent);font-weight:800">법제처 찾기 쉬운 생활법령 「노인장기요양보험」(2026-11-15 기준·PDF)</a></li>
+        <li><strong>참고</strong> — <a href="https://health.kdca.go.kr/healthinfo/biz/health/gnrlzHealthInfo/gnrlzHealthInfo/gnrlzHealthInfoView.do?cntnts_sn=6751" target="_blank" rel="noopener" style="color:var(--accent);font-weight:800">질병관리청 국가건강정보포털 「장기요양등급결정과 이용」</a> · <a href="https://www.nhis.or.kr/lm/lmxsrv/data/commentaryDataRoomView.do?seqJomun=0&amp;seqJomunData=69110" target="_blank" rel="noopener" style="color:var(--accent);font-weight:800">국민건강보험공단 해설자료실(직장가입자 보수월액 보험료 50:50, 과거 문서·비율 부분만 인용)</a> · <a href="https://gma.or.kr/cmnt/34116/boardInfo.do?bidx=1030608" target="_blank" rel="noopener" style="color:var(--accent);font-weight:800">강서구의사회 게시글(2026-12-17, 대한의사협회 공문 인용 — 공식 원문 아님, 보조 근거)</a></li>
+      </ul>
+      <p class="tbl-note">☎ 국민건강보험 대표전화 1577-1000 (노인장기요양보험 문의) · ☎ 보건복지상담센터 129</p>
+    </div>
+
+    <div class="social-row">
+      <a class="social-btn" href="https://www.instagram.com/honey.tipbox/" target="_blank" rel="noopener">📸 인스타<em>@honey.<wbr/>tipbox</em></a>
+      <a class="social-btn" href="https://www.threads.com/@honey.tipbox" target="_blank" rel="noopener">🧵 스레드<em>@honey.<wbr/>tipbox</em></a>
+      <a class="social-btn" href="https://www.youtube.com/@honey.tipbox" target="_blank" rel="noopener">▶️ 유튜브<em>꿀팁왔숑</em></a>
+    </div>
+
+    <a class="cta-sub" href="https://honeytipbox.github.io/">🏠 꿀팁저장소 가이드 모음으로 돌아가기</a>
+
+    <p class="footnote">
+      2026년 12월 29일 04시 기준 · 보건복지부 보도자료(2026-10-30·2026-12-22)와 붙임2, 국민건강보험공단 노인장기요양보험 누리집, 법제처 찾기 쉬운 생활법령(2026-11-15 기준), 국가법령정보센터(현행 시행령·고시 제2026-189호), 질병관리청 국가건강정보포털에서 확인했습니다. <b>[미확정]</b> 항목(2027년 급여비용 고시·월 한도액·수가)과 <b>[미확인]</b> 항목은 확정 전이거나 공식 원문으로 확인되지 않아 단정하지 않았습니다. 표시한 계산값은 명시한 산식에 따른 계산값입니다. 이 페이지는 정보 안내이며 정부·공공기관의 공식 페이지가 아닙니다.
+    </p>
+  </div>
+
+  <script>
+    (function () {
+      // 체크리스트: 이 기기 브라우저에만 저장
+      var items = document.querySelectorAll('.check-item');
+      items.forEach(function (el) {
+        var key = el.getAttribute('data-key');
+        var saved = null;
+        try { saved = localStorage.getItem(key); } catch (e) {}
+        if (saved === '1') {
+          el.classList.add('done');
+          el.querySelector('.check-box').textContent = '✓';
+        }
+      });
+      window.toggleCheck = function (el) {
+        el.classList.toggle('done');
+        var done = el.classList.contains('done');
+        el.querySelector('.check-box').textContent = done ? '✓' : '';
+        try { localStorage.setItem(el.getAttribute('data-key'), done ? '1' : '0'); } catch (e) {}
+      };
+    })();
+  
+  </script>
+  <!-- [v3 공통] 표 돋보기(확대) 모달 — 모바일(≤767px) 전용. 24개 가이드 공통 블록 -->
+  <script>
+    (function () {
+      function initTipTableZoom() {
+        var view = document.querySelector('.wrap');
+        if (!view) return;
+        var tables = view.querySelectorAll('table');
+        if (!tables.length) return;
+
+        var mq = window.matchMedia ? window.matchMedia('(max-width: 767px)') : null;
+        function isMobile() {
+          return mq ? mq.matches : window.innerWidth <= 767;
+        }
+
+        function decorateTables() {
+          var mobile = isMobile();
+          for (var i = 0; i < tables.length; i++) {
+            var tb = tables[i];
+            var prev = tb.previousElementSibling;
+            var hasHint = !!(prev && prev.className === 'tip-table-hint');
+            if (mobile) {
+              if (!tb.hasAttribute('tabindex')) tb.setAttribute('tabindex', '0');
+              tb.setAttribute('role', 'button');
+              tb.setAttribute('aria-label', '표 확대해서 보기');
+              if (!tb.getAttribute('title')) tb.setAttribute('title', '표를 누르면 크게 볼 수 있어요');
+              if (!hasHint) {
+                var hint = document.createElement('div');
+                hint.className = 'tip-table-hint';
+                hint.textContent = '🔍 표를 누르면 크게 볼 수 있어요';
+                tb.parentNode.insertBefore(hint, tb);
+              }
+            } else {
+              tb.removeAttribute('tabindex');
+              tb.removeAttribute('role');
+              tb.removeAttribute('aria-label');
+              if (tb.getAttribute('title') === '표를 누르면 크게 볼 수 있어요') tb.removeAttribute('title');
+              if (hasHint) prev.parentNode.removeChild(prev);
+            }
+          }
+        }
+
+        decorateTables();
+
+        var modal = document.getElementById('tipTableModal');
+        if (!modal) {
+          modal = document.createElement('div');
+          modal.id = 'tipTableModal';
+          modal.className = 'tip-table-modal';
+          modal.setAttribute('role', 'dialog');
+          modal.setAttribute('aria-modal', 'true');
+          modal.setAttribute('aria-labelledby', 'tipTableModalTitle');
+          modal.hidden = true;
+          modal.innerHTML =
+            '<div class="tip-table-modal-card" role="document">' +
+              '<div class="tip-table-modal-head">' +
+                '<strong class="tip-table-modal-title" id="tipTableModalTitle">🔍 표 확대 보기</strong>' +
+                '<div class="tip-table-modal-tools">' +
+                  '<button type="button" class="tip-table-modal-zoom" data-tip-zoom="-1" aria-label="글자 작게">A−</button>' +
+                  '<button type="button" class="tip-table-modal-zoom" data-tip-zoom="1" aria-label="글자 크게">A+</button>' +
+                  '<button type="button" class="tip-table-modal-close" aria-label="확대 보기 닫기">✕ 닫기</button>' +
+                '</div>' +
+              '</div>' +
+              '<div class="tip-table-modal-body" tabindex="0"></div>' +
+            '</div>';
+          document.body.appendChild(modal);
+        }
+
+        var body = modal.querySelector('.tip-table-modal-body');
+        var closeBtn = modal.querySelector('.tip-table-modal-close');
+        var zoomSteps = [1, 1.25, 1.5, 1.8];
+        var zoomIndex = 0;
+        var lastFocus = null;
+
+        function applyZoom() {
+          body.style.setProperty('--tip-zoom', String(zoomSteps[zoomIndex]));
+          var btns = modal.querySelectorAll('.tip-table-modal-zoom');
+          for (var i = 0; i < btns.length; i++) {
+            var dir = parseInt(btns[i].getAttribute('data-tip-zoom'), 10);
+            btns[i].disabled = (dir < 0 && zoomIndex === 0) || (dir > 0 && zoomIndex === zoomSteps.length - 1);
+          }
+        }
+
+        function openModal(srcTable) {
+          if (!isMobile()) return;
+          body.innerHTML = '';
+          body.scrollTop = 0;
+          body.scrollLeft = 0;
+          var clone = srcTable.cloneNode(true);
+          clone.removeAttribute('id');
+          clone.removeAttribute('title');
+          clone.removeAttribute('tabindex');
+          clone.removeAttribute('role');
+          clone.removeAttribute('aria-label');
+          if (clone.classList) clone.classList.remove('stack', 'oneline'); /* 모달 안에서는 카드형이 아닌 원본 표 그대로 */
+          body.appendChild(clone);
+          zoomIndex = 0;
+          applyZoom();
+          lastFocus = document.activeElement;
+          modal.hidden = false;
+          document.body.classList.add('tip-table-modal-open');
+          closeBtn.focus();
+        }
+
+        function closeModal() {
+          if (modal.hidden) return;
+          modal.hidden = true;
+          document.body.classList.remove('tip-table-modal-open');
+          body.innerHTML = '';
+          if (lastFocus && lastFocus.focus) lastFocus.focus();
+        }
+
+        view.addEventListener('click', function (e) {
+          if (!isMobile()) return;
+          var t = e.target;
+          if (e.target && e.target.closest && e.target.closest('a, button, input, select, textarea')) return;
+          while (t && t !== view && t.tagName !== 'TABLE') t = t.parentNode;
+          if (!t || t.tagName !== 'TABLE') return;
+          if (window.getSelection && String(window.getSelection()).length > 0) return;
+          e.preventDefault();
+          openModal(t);
+        });
+
+        view.addEventListener('keydown', function (e) {
+          if (!isMobile()) return;
+          if (e.key !== 'Enter' && e.key !== ' ') return;
+          if (e.target && e.target.tagName === 'TABLE') {
+            e.preventDefault();
+            openModal(e.target);
+          }
+        });
+
+        modal.addEventListener('click', function (e) {
+          if (e.target === modal) { closeModal(); return; }
+          var zb = e.target.closest ? e.target.closest('[data-tip-zoom]') : null;
+          if (zb) {
+            var dir = parseInt(zb.getAttribute('data-tip-zoom'), 10);
+            zoomIndex = Math.max(0, Math.min(zoomSteps.length - 1, zoomIndex + dir));
+            applyZoom();
+            return;
+          }
+          if (e.target.closest && e.target.closest('.tip-table-modal-close')) closeModal();
+        });
+
+        document.addEventListener('keydown', function (e) {
+          if (e.key === 'Escape' && !modal.hidden) {
+            e.preventDefault();
+            closeModal();
+          }
+        });
+
+        function onViewportChange() {
+          if (!isMobile()) closeModal();
+          decorateTables();
+        }
+
+        if (mq) {
+          if (mq.addEventListener) mq.addEventListener('change', onViewportChange);
+          else if (mq.addListener) mq.addListener(onViewportChange);
+        } else {
+          window.addEventListener('resize', onViewportChange);
+        }
+      }
+
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', initTipTableZoom);
+      } else {
+        initTipTableZoom();
+      }
+    })();
+  
+  </script>
+  <script src="font-ctrl.js"></script>
+</body>
+</html>
