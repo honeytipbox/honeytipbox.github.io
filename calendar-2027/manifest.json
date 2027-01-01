@@ -1,0 +1,19 @@
+{
+  "name": "2027 큰글씨 달력",
+  "short_name": "2027달력",
+  "description": "어르신도 쉽게 읽는 2027년 큰글씨 달력 — 음력 · 공휴일 · 손 없는 날 · 메모",
+  "lang": "ko",
+  "dir": "ltr",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#FFFFFF",
+  "theme_color": "#C81E1E",
+  "categories": ["calendar", "utilities"],
+  "icons": [
+    { "src": "./icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "./icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "./icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

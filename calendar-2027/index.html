@@ -1,0 +1,1329 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#C81E1E">
+<title>2027년 1월 · 2027 큰글씨 달력</title>
+<meta name="description" content="어르신도 쉽게 읽는 2027년 큰글씨 달력. 음력·공휴일·손 없는 날·메모까지 한눈에.">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" type="image/png" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="2027달력">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta property="og:title" content="2027 큰글씨 달력">
+<meta property="og:description" content="음력 · 공휴일 · 손 없는 날 — 어르신도 쉽게 읽는 큰 글씨 달력">
+<meta property="og:image" content="og-800x420.png">
+<meta property="og:type" content="website">
+<style>
+:root{
+  --paper:#FFFFFF; --ink:#111827; --ink2:#374151; --muted:#4B5563;
+  --red:#C81E1E; --red-dk:#A31515;
+  --sun-bg:#FEF2F2; --sun-line:#F9C9C9;
+  --hol-bg:#FEE2E2; --hol-line:#F87171;
+  --blue:#1D4ED8; --sat-bg:#EFF6FF; --sat-line:#BFDBFE;
+  --teal:#0F766E;
+  --gold:#D97706; --gold-soft:#FEF3C7; --gold-ink:#92400E;
+  --memo:#2563EB;
+  --line:#E5E7EB; --line2:#CBD5E1;
+  --num:30px; --lun:16px; --lab:13px; --cell-h:70px;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0; background:var(--paper); color:var(--ink);
+  font-family:'Pretendard Variable','Pretendard','Noto Sans KR','Noto Sans CJK KR','Apple SD Gothic Neo','Malgun Gothic','맑은 고딕',system-ui,sans-serif;
+  padding-bottom:86px;
+  overflow-x:hidden;
+}
+body.locked{overflow:hidden}
+body[data-size="normal"]{ --num:24px; --lun:13.5px; --lab:11.5px; --cell-h:60px; }
+body[data-size="large"]{ --num:30px; --lun:16px; --lab:13px; --cell-h:70px; }
+body[data-size="xlarge"]{ --num:37px; --lun:18.5px; --lab:14.5px; --cell-h:82px; }
+button{font-family:inherit}
+[hidden]{display:none !important}
+
+/* ── Header ─────────────────────────────── */
+.app-header{padding:6px 8px 0;max-width:600px;margin:0 auto}
+.title-row{display:flex;align-items:center;justify-content:space-between;gap:6px;min-height:44px}
+#monthTitle{margin:0;font-size:36px;line-height:1.05;font-weight:800;letter-spacing:-1px;color:var(--ink);white-space:nowrap}
+.guide-top-btn{flex:0 0 auto;height:44px;padding:0 10px;border-radius:12px;border:2px solid #1D4ED8;background:#EFF6FF;color:#1E3A8A;font-size:14.5px;font-weight:800;white-space:nowrap;display:inline-flex;align-items:center;gap:2px}
+.guide-top-btn:active{filter:brightness(.96)}
+.nav-row{display:flex;gap:6px;margin-top:4px}
+.nav-btn{flex:1;height:48px;border-radius:12px;border:2px solid var(--line2);background:#fff;font-size:19px;font-weight:800;color:var(--ink);display:flex;align-items:center;justify-content:center}
+.nav-btn:disabled{opacity:.35}
+.nav-btn:active{background:#F1F5F9}
+.today-btn{width:72px;height:48px;border-radius:12px;border:2px solid #F59E0B;background:var(--gold-soft);color:var(--gold-ink);font-weight:800;font-size:19px;flex:0 0 auto}
+.today-btn:active{filter:brightness(.96)}
+
+/* ── Month quick-jump strip ─────────────── */
+.month-strip{display:flex;gap:5px;overflow-x:auto;padding:5px 8px 3px;scrollbar-width:none;max-width:600px;margin:0 auto}
+.month-strip::-webkit-scrollbar{display:none}
+.mchip{flex:0 0 auto;min-width:52px;height:46px;padding:0 9px;border-radius:10px;border:1.5px solid var(--line2);background:#fff;font-size:18px;font-weight:800;color:#1F2937}
+.mchip.active{background:var(--ink);color:#fff;border-color:var(--ink)}
+@media (min-width:560px){
+  .month-strip{flex-wrap:wrap;overflow:visible}
+  .mchip{flex:1 1 auto}
+}
+
+/* ── Controls (size + toggles) ──────────── */
+.controls{padding:3px 8px 0;display:flex;flex-direction:column;gap:5px;max-width:600px;margin:0 auto}
+.size-seg{display:flex;align-items:center;gap:4px;background:#F1F5F9;padding:3px;border-radius:13px}
+.seg-label{flex:0 0 auto;font-size:14px;font-weight:800;color:#475569;padding:0 4px 0 6px;white-space:nowrap}
+.size-seg button{flex:1;height:42px;border:0;border-radius:10px;background:transparent;font-size:17px;font-weight:800;color:#475569;white-space:nowrap}
+.size-seg button.active{background:var(--ink);color:#fff;box-shadow:0 1px 3px rgba(0,0,0,.25)}
+.toggles{display:flex;gap:5px}
+.chip{flex:1;height:46px;border-radius:12px;border:2px solid var(--line2);background:#fff;font-size:17px;font-weight:800;color:#475569;display:flex;align-items:center;justify-content:center;gap:5px;padding:0 2px;white-space:nowrap}
+.chip .ind{width:17px;height:17px;border-radius:5px;border:2px solid #94A3B8;background:#fff;display:inline-flex;align-items:center;justify-content:center;font-size:12px;line-height:1;color:#fff;flex:0 0 auto}
+.chip.active{background:var(--ink);color:#fff;border-color:var(--ink)}
+.chip.active .ind{background:#F59E0B;border-color:#F59E0B}
+.chip.active .ind::after{content:'✓';font-weight:900}
+
+/* ── Calendar grid ──────────────────────── */
+main{max-width:600px;margin:0 auto}
+.cal{padding-top:4px}
+.weekdays{display:grid;grid-template-columns:repeat(7,1fr);padding:0 2px;height:30px;align-items:center;text-align:center;font-size:17px;font-weight:800;color:#374151}
+.weekdays .sun{color:var(--red)}
+.weekdays .sat{color:var(--blue)}
+.grid{display:grid;grid-template-columns:repeat(7,1fr);gap:2px;padding:0 2px}
+.cell{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;min-height:var(--cell-h);padding:3px 0 4px;border-radius:9px;border:1.5px solid var(--line);background:#fff;color:var(--ink);cursor:pointer;appearance:none;overflow:visible}
+.cell:active{filter:brightness(.96)}
+.cell--out{border-color:transparent;background:transparent;color:#9CA3AF;opacity:.6;pointer-events:none;cursor:default;padding-top:6px}
+.cell--out .num{font-size:calc(var(--num)*.7);font-weight:600}
+.cell--sun{background:var(--sun-bg);border-color:var(--sun-line)}
+.cell--sat{background:var(--sat-bg);border-color:var(--sat-line)}
+.cell--hol{background:var(--hol-bg);border-color:var(--hol-line);border-width:2px}
+.cell--today{box-shadow:inset 0 0 0 3px #F59E0B;border-color:#F59E0B}
+.cell--today:not(.cell--hol):not(.cell--sun):not(.cell--sat){background:#FFFBEB}
+.cell .num{position:relative;display:inline-flex;align-items:flex-start;font-size:var(--num);font-weight:800;line-height:1.02;letter-spacing:-.02em;color:var(--ink)}
+.cell--sat .num{color:var(--blue)}
+.cell--sun .num,.cell--hol .num{color:var(--red)}
+.memo-dot{width:9px;height:9px;margin-left:2px;margin-top:1px;border-radius:50%;background:var(--memo);box-shadow:0 0 0 1.5px #fff;flex:0 0 auto}
+.label{display:flex;flex-direction:column;align-items:center;margin-top:1px;font-size:var(--lab);font-weight:800;line-height:1.12;letter-spacing:-.02em}
+.label--hol{color:var(--red)}
+.label--ev{color:var(--teal)}
+.label--today{color:#B45309}
+.label-line{display:inline-block;white-space:nowrap}
+.lunar{display:inline-flex;align-items:center;margin-top:1px;font-size:var(--lun);font-weight:600;line-height:1.15;color:var(--ink2);white-space:nowrap;letter-spacing:-.01em}
+.cell--sun .lunar,.cell--hol .lunar{color:#4B1113}
+.cell .lunar--key{font-weight:800;color:#111827;background:linear-gradient(to top,#FDE68A 46%,transparent 46%);border-radius:2px;padding:0 1px}
+.son-dot{width:6px;height:6px;border-radius:50%;background:#F59E0B;box-shadow:0 0 0 1.5px #fff;margin-right:2px;flex:0 0 auto;align-self:center}
+.eum{font-size:.78em;font-weight:800;margin-right:1.5px}
+
+.legend{display:flex;flex-wrap:wrap;justify-content:center;gap:2px 10px;margin:6px 8px 0;font-size:12px;font-weight:600;color:#4B5563}
+.legend span{display:inline-flex;align-items:center;gap:4px;white-space:nowrap}
+.lg-dot{width:8px;height:8px;border-radius:50%;display:inline-block}
+.lg-swatch{width:14px;height:10px;border-radius:3px;display:inline-block;border:1px solid #F87171;background:#FEE2E2}
+.lg-hl{width:16px;height:5px;border-radius:2px;background:#FDE68A;display:inline-block}
+
+/* ── Yearly overview ────────────────────── */
+.yearly{margin:10px 8px 0;border:1.5px solid var(--line);border-radius:14px;background:#fff;overflow:hidden}
+.yearly summary{list-style:none;padding:12px 44px 12px 14px;cursor:pointer;display:flex;flex-direction:column;gap:3px;position:relative}
+.yearly summary::-webkit-details-marker{display:none}
+.yearly summary::after{content:'▾';position:absolute;right:14px;top:12px;font-size:22px;font-weight:800;color:#374151;transition:transform .15s}
+.yearly[open] summary::after{transform:rotate(180deg)}
+.yearly-title{font-size:19px;font-weight:800;letter-spacing:-.3px}
+.yearly-sub{font-size:13.5px;font-weight:700;color:#4B5563}
+.yearly-body{padding:0 10px 10px}
+.yearly-body h3{font-size:16px;font-weight:800;margin:12px 4px 4px;color:#111827}
+.ymonth{font-size:13px;font-weight:800;color:#6B7280;margin:8px 6px 2px}
+.yitem{width:100%;display:flex;align-items:center;gap:8px;min-height:48px;padding:6px 8px;border:0;border-bottom:1px solid #F1F5F9;background:#fff;text-align:left;font-size:17px;font-weight:700;color:#111827;cursor:pointer}
+.yitem:active{background:#F8FAFC}
+.ydate{flex:0 0 56px;font-size:17px;font-weight:800;display:flex;align-items:baseline;gap:2px}
+.ydate small{font-size:13px;font-weight:800}
+.ydate.sat{color:var(--blue)}
+.ydate.sun,.ydate.hol{color:var(--red)}
+.yname{flex:0 0 auto;font-weight:800}
+.yname.ev{color:var(--teal)}
+.ynote{margin-left:auto;font-size:13.5px;font-weight:600;color:#4B5563;text-align:right}
+.lw-list{display:flex;flex-wrap:wrap;gap:6px;padding:2px 4px 4px}
+.lw{font-size:15px;font-weight:700;padding:7px 10px;border-radius:10px;background:#F8FAFC;border:1px solid var(--line);color:#111827}
+.lw b{font-weight:800}
+.foot{margin:14px 12px 4px;font-size:12px;line-height:1.5;color:#6B7280;text-align:center}
+
+/* ── Bottom action bar ──────────────────── */
+.actionbar{position:fixed;left:0;right:0;bottom:0;z-index:40;display:flex;gap:6px;padding:6px 8px calc(6px + env(safe-area-inset-bottom));background:rgba(255,255,255,.97);border-top:1.5px solid var(--line);box-shadow:0 -4px 14px rgba(0,0,0,.06);max-width:600px;margin:0 auto}
+.actionbar button{flex:1;height:54px;border-radius:12px;border:2px solid var(--line2);background:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.1;color:var(--ink);font-weight:800;font-size:12.5px;padding:0 2px;white-space:nowrap}
+.actionbar .ico{font-size:19px;line-height:1.15}
+.actionbar button:first-child{border-color:#F59E0B;background:#FFFBEB}
+.actionbar button:active{filter:brightness(.96)}
+
+/* ── Sheets / backdrop ──────────────────── */
+.backdrop{position:fixed;inset:0;background:rgba(17,24,39,.5);z-index:50}
+.sheet{position:fixed;left:0;right:0;bottom:0;z-index:60;background:#fff;border-radius:22px 22px 0 0;box-shadow:0 -8px 30px rgba(0,0,0,.28);max-height:92vh;overflow-y:auto;padding:8px 16px calc(16px + env(safe-area-inset-bottom));max-width:600px;margin:0 auto;animation:sheetUp .18s ease-out}
+@keyframes sheetUp{from{transform:translateY(24px);opacity:.6}to{transform:translateY(0);opacity:1}}
+.sheet-handle{width:44px;height:5px;border-radius:3px;background:#CBD5E1;margin:2px auto 4px}
+.sheet-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:2px}
+.sheet-kicker{font-size:15px;font-weight:800;color:#6B7280}
+.sheet-close{height:44px;padding:0 12px;border-radius:10px;border:2px solid var(--line2);background:#fff;font-size:17px;font-weight:800;color:#111827;flex:0 0 auto}
+
+/* day detail */
+.d-solar{font-size:30px;font-weight:800;letter-spacing:-.5px;line-height:1.2;margin-top:2px}
+.d-solar .dow{font-size:24px;margin-left:3px;color:#374151}
+.d-solar .dow.sun{color:var(--red)}
+.d-solar .dow.sat{color:var(--blue)}
+.d-lunar{display:flex;align-items:center;gap:7px;flex-wrap:wrap;margin-top:8px}
+.eum-badge{font-size:18px;font-weight:800;color:#fff;background:var(--ink);border-radius:8px;padding:3px 8px}
+.lunar-big{font-size:27px;font-weight:800;letter-spacing:-.4px;color:#111827}
+.d-badges{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.badge{display:inline-flex;align-items:center;gap:5px;font-size:16.5px;font-weight:800;padding:6px 10px;border-radius:10px;border:2px solid transparent}
+.badge--hol{background:var(--hol-bg);color:#B91C1C;border-color:var(--hol-line)}
+.badge--ev{background:#E6FFFA;color:#0F766E;border-color:#5EEAD4}
+.badge--son{background:var(--gold-soft);color:var(--gold-ink);border-color:#F59E0B}
+.badge--key{background:#FEF9C3;color:#713F12;border-color:#FDE047}
+.badge--today{background:#F59E0B;color:#fff;border-color:#D97706}
+.son-dot-inline{width:9px;height:9px;border-radius:50%;background:#D97706;display:inline-block}
+.d-fact{display:flex;gap:8px;align-items:baseline;margin-top:12px;font-size:17px;font-weight:700;flex-wrap:wrap}
+.fact-k{flex:0 0 auto;font-size:14.5px;font-weight:800;color:#fff;background:#6B7280;padding:2px 8px;border-radius:6px}
+.fact-k.yes{background:#F59E0B;color:#fff}
+.fact-v.yes{color:#92400E;font-weight:800}
+.fact-v.no{color:#4B5563}
+.d-desc{margin-top:8px}
+.d-desc p{margin:4px 0;font-size:17.5px;line-height:1.55;color:#374151;font-weight:500;word-break:keep-all}
+.memo-box{margin-top:14px;border-top:1.5px dashed #CBD5E1;padding-top:12px}
+.memo-label{display:block;font-size:19px;font-weight:800;margin-bottom:6px}
+.memo-input{width:100%;min-height:84px;font-family:inherit;font-size:20px;font-weight:600;line-height:1.4;padding:10px 12px;border-radius:12px;border:2px solid var(--line2);color:var(--ink);resize:none}
+.memo-input:focus{outline:none;border-color:var(--blue);box-shadow:0 0 0 3px rgba(29,78,216,.15)}
+.memo-actions{display:flex;gap:8px;margin-top:8px}
+.btn-primary{flex:1;height:52px;border-radius:12px;background:var(--ink);color:#fff;border:0;font-size:20px;font-weight:800}
+.btn-outline{flex:1;height:52px;border-radius:12px;background:#fff;color:var(--ink);border:2px solid var(--line2);font-size:20px;font-weight:800}
+.btn-ghost{width:96px;height:52px;border-radius:12px;background:#fff;border:2px solid var(--line2);font-size:18px;font-weight:800;color:#374151}
+.btn-primary:active,.btn-outline:active,.btn-ghost:active{filter:brightness(.95)}
+
+/* guide modal (사용법 · 앱 설치) */
+.install-lead{font-size:16.5px;line-height:1.55;color:#374151;font-weight:600;margin:6px 0 10px;word-break:keep-all}
+.btn-install{width:100%;height:56px;border-radius:14px;background:var(--red);color:#fff;border:0;font-size:21px;font-weight:800;margin:2px 0 10px}
+.guide-tabs{display:flex;gap:5px;background:#F1F5F9;padding:3px;border-radius:13px;margin:2px 0 6px}
+.gtab{flex:1;height:42px;border:0;border-radius:10px;background:transparent;font-size:16px;font-weight:800;color:#475569;white-space:nowrap}
+.gtab.active{background:var(--ink);color:#fff;box-shadow:0 1px 3px rgba(0,0,0,.25)}
+.safe-banner{display:flex;flex-wrap:wrap;gap:3px 12px;justify-content:center;background:#ECFDF5;border:1.5px solid #6EE7B7;border-radius:12px;padding:6px 10px;font-size:14.5px;font-weight:800;color:#065F46;margin-bottom:5px}
+.warn-card{background:#FFFBEB;border:2px solid #F59E0B;border-radius:14px;padding:6px 9px}
+.warn-head{font-size:16px;font-weight:800;color:#92400E;margin-bottom:3px;line-height:1.3}
+.warn-badge{display:inline-block;background:#D97706;color:#fff;font-size:12.5px;font-weight:800;padding:2px 7px;border-radius:6px;margin-right:4px;vertical-align:2px}
+.guide{border:1.5px solid var(--line);border-radius:14px;padding:6px 9px;margin-top:7px}
+.guide-head{display:flex;align-items:center;gap:6px;margin-bottom:2px}
+.guide-head h3{margin:0;font-size:18px;font-weight:800}
+.guide-body{display:flex;gap:9px;align-items:center}
+.phone-svg{flex:0 0 56px;width:56px;height:80px}
+.steps{margin:0;padding:0;list-style:none;flex:1}
+.steps li{display:flex;align-items:flex-start;gap:6px;font-size:15.5px;line-height:1.28;font-weight:600;color:#374151;margin-bottom:5px;word-break:keep-all}
+.steps li:last-child{margin-bottom:0}
+.step-n{flex:0 0 22px;width:22px;height:22px;border-radius:50%;background:var(--ink);color:#fff;font-size:13px;font-weight:800;display:inline-flex;align-items:center;justify-content:center;margin-top:1px}
+.steps b{font-weight:800;color:#111827}
+
+/* how-to cards (달력 쓰는 법) */
+.how-card{display:flex;gap:10px;align-items:flex-start;border:1.5px solid var(--line);border-radius:14px;padding:10px;margin-top:8px}
+.how-num{flex:0 0 30px;width:30px;height:30px;border-radius:50%;background:var(--red);color:#fff;font-size:17px;font-weight:800;display:flex;align-items:center;justify-content:center;margin-top:1px}
+.how-body{flex:1;min-width:0}
+.how-title{font-size:18.5px;font-weight:800;margin-bottom:5px}
+.how-mock{display:flex;flex-wrap:wrap;gap:5px;align-items:center;padding:6px;border:2.5px solid #DC2626;border-radius:12px;background:#fff;margin-bottom:6px}
+.mk{display:inline-flex;align-items:center;justify-content:center;height:34px;padding:0 8px;border-radius:8px;border:1.5px solid var(--line2);font-size:14px;font-weight:800;color:var(--ink);white-space:nowrap}
+.mk.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.mk.today{background:var(--gold-soft);border-color:#F59E0B;color:var(--gold-ink)}
+.mk-day{display:inline-flex;flex-direction:column;align-items:center;justify-content:center;width:52px;min-height:58px;border-radius:9px;border:2px solid #F59E0B;background:#FFFBEB;font-size:22px;font-weight:800;line-height:1.05;color:#111827}
+.mk-day small{font-size:11.5px;font-weight:700;color:var(--ink2);margin-top:2px}
+.mk-memo{display:inline-flex;align-items:center;height:34px;padding:0 10px;border-radius:9px;border:2px solid var(--blue);background:#EFF6FF;font-size:14px;font-weight:800;color:#1E3A8A;white-space:nowrap}
+.how-line{margin:0;font-size:16px;line-height:1.5;font-weight:600;color:#374151;word-break:keep-all}
+.how-line b{color:#111827;font-weight:800}
+.print-actions{display:flex;flex-direction:column;gap:8px;margin-top:8px}
+.print-actions button{flex:none;height:56px;font-size:20px;border-radius:13px}
+
+/* toast */
+.toast{position:fixed;left:50%;bottom:88px;transform:translateX(-50%);background:#111827;color:#fff;font-size:16.5px;font-weight:700;padding:11px 18px;border-radius:999px;z-index:80;box-shadow:0 6px 18px rgba(0,0,0,.25);max-width:90vw;text-align:center}
+
+/* ── Print area (screen hidden, print shown) ── */
+#printArea{display:none}
+@media print{
+  @page{size:A4 portrait;margin:10mm}
+  html,body{background:#fff !important;padding:0 !important}
+  body{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  #app{display:none !important}
+  #printArea{display:block !important}
+  .pm{page-break-after:always;break-after:page}
+  .pm:last-child{page-break-after:auto;break-after:auto}
+  .pm-head{display:flex;align-items:baseline;justify-content:space-between;border-bottom:2.5px solid #111827;padding-bottom:1.5mm;margin-bottom:1.5mm}
+  .pm-title{font-size:28pt;font-weight:800;letter-spacing:-1px}
+  .pm-sub{font-size:10pt;font-weight:700;color:#374151}
+  .pm-week{display:grid;grid-template-columns:repeat(7,1fr);text-align:center;font-size:14pt;font-weight:800;padding:0.6mm 0}
+  .pm-week .sun{color:#C81E1E}
+  .pm-week .sat{color:#1D4ED8}
+  .pm-grid{display:grid;grid-template-columns:repeat(7,1fr);border-top:2px solid #111827;border-left:2px solid #111827}
+  .pm-cell{min-height:30mm;border-right:1.5px solid #111827;border-bottom:1.5px solid #111827;padding:1mm 0.4mm;display:flex;flex-direction:column;align-items:center;text-align:center;position:relative}
+  .pm-cell.pm-out{background:#F8FAFC}
+  .pm-cell.pm-sun{background:#FEF2F2}
+  .pm-cell.pm-sat{background:#EFF6FF}
+  .pm-cell.pm-hol{background:#FEE2E2}
+  .pm-num{font-size:26pt;font-weight:800;line-height:1;color:#111827}
+  .pm-sun .pm-num,.pm-hol .pm-num{color:#C81E1E}
+  .pm-sat .pm-num{color:#1D4ED8}
+  .pm-lab{font-size:9.5pt;font-weight:800;line-height:1.1;margin-top:0.5mm}
+  .pm-lab.hol{color:#C81E1E}
+  .pm-lab.ev{color:#0F766E}
+  .pm-lun{font-size:10.5pt;font-weight:700;color:#374151;margin-top:0.3mm;line-height:1.15}
+  .pm-sun .pm-lun,.pm-hol .pm-lun{color:#4B1113}
+  .pm-key{background:linear-gradient(to top,#FDE68A 46%,transparent 46%);font-weight:800;color:#111827}
+  .pm-dot{display:inline-block;width:2mm;height:2mm;border-radius:50%;background:#F59E0B;margin-right:0.7mm;vertical-align:middle}
+  .pm-memo{display:inline-block;width:2mm;height:2mm;border-radius:50%;background:#2563EB;margin-left:0.7mm;vertical-align:top}
+  .pm-memo-txt{display:block;max-width:100%;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;font-size:8.5pt;font-weight:800;color:#1D4ED8;margin-top:0.4mm;padding:0 0.5mm}
+  .pm-foot{margin-top:2mm;font-size:9pt;color:#374151;text-align:center;font-weight:600}
+}
+</style>
+</head>
+<body data-size="large">
+<div id="app">
+  <header class="app-header">
+    <div class="title-row">
+      <h1 id="monthTitle">2027년 1월</h1>
+      <button type="button" id="btnGuideTop" class="guide-top-btn">❓ 사용법 · 앱 설치</button>
+    </div>
+    <nav class="nav-row" aria-label="달 이동">
+      <button type="button" id="prevBtn" class="nav-btn">◀ 이전 달</button>
+      <button type="button" id="todayBtn" class="today-btn">오늘</button>
+      <button type="button" id="nextBtn" class="nav-btn">다음 달 ▶</button>
+    </nav>
+  </header>
+
+  <div class="month-strip" id="monthStrip" role="group" aria-label="월 바로가기"></div>
+
+  <div class="controls">
+    <div class="size-seg" role="group" aria-label="글씨 크기">
+      <span class="seg-label" aria-hidden="true">글씨 크기</span>
+      <button type="button" data-size="normal">보통</button>
+      <button type="button" data-size="large" class="active">크게</button>
+      <button type="button" data-size="xlarge">아주 크게</button>
+    </div>
+    <div class="toggles" role="group" aria-label="화면 표시 설정">
+      <button type="button" class="chip active" data-toggle="lunar" aria-pressed="true"><span class="ind" aria-hidden="true"></span>음력</button>
+      <button type="button" class="chip active" data-toggle="son" aria-pressed="true"><span class="ind" aria-hidden="true"></span>손 없는 날</button>
+      <button type="button" class="chip active" data-toggle="anniv" aria-pressed="true"><span class="ind" aria-hidden="true"></span>기념일</button>
+    </div>
+  </div>
+
+  <main>
+    <section class="cal" aria-label="월간 달력">
+      <div class="weekdays" aria-hidden="true">
+        <span class="sun">일</span><span>월</span><span>화</span><span>수</span><span>목</span><span>금</span><span class="sat">토</span>
+      </div>
+      <div class="grid" id="grid" role="grid" aria-label="날짜"></div>
+      <div class="legend" aria-hidden="true">
+        <span><i class="lg-swatch"></i>빨간 날 = 일요일·공휴일</span>
+        <span><i class="lg-dot" style="background:#1D4ED8"></i>토요일</span>
+        <span><i class="lg-dot" style="background:#F59E0B"></i>손 없는 날</span>
+        <span><i class="lg-dot" style="background:#2563EB"></i>메모</span>
+        <span><i class="lg-hl"></i>음력 1일·15일</span>
+      </div>
+    </section>
+
+    <details class="yearly" id="yearly">
+      <summary>
+        <span class="yearly-title">2027년 공휴일·명절 한눈에 보기</span>
+        <span class="yearly-sub">공휴일 72일 · 대체공휴일 7일 · 주 5일제 휴일 119일</span>
+      </summary>
+      <div class="yearly-body">
+        <h3>🎉 빨간 날 · 공휴일 (일요일 포함 72일)</h3>
+        <div id="yHolidays"></div>
+        <h3>🌾 명절 · 절기 · 기념일</h3>
+        <div id="yEvents"></div>
+        <h3>🏖️ 길게 쉬는 연휴 (3일 이상 · 10번)</h3>
+        <div class="lw-list" id="yLong"></div>
+      </div>
+    </details>
+
+    <footer class="foot">공휴일·절기: 우주항공청 「2027년 월력요항」(2026. 6. 29. 발표) 기준 · 음력: 한국천문연구원 음양력 기준</footer>
+    <div style="height:10px"></div>
+  </main>
+
+  <nav class="actionbar" aria-label="주요 기능">
+    <button type="button" id="btnInstall"><span class="ico" aria-hidden="true">📱</span>앱처럼 쓰기</button>
+    <button type="button" id="btnCard"><span class="ico" aria-hidden="true">🖼️</span>이번 달 사진 저장</button>
+    <button type="button" id="btnPrint"><span class="ico" aria-hidden="true">🖨️</span>큰 글씨 인쇄</button>
+  </nav>
+
+  <div class="backdrop" id="backdrop" hidden></div>
+
+  <section class="sheet" id="daySheet" role="dialog" aria-modal="true" aria-labelledby="sheetSolar" hidden>
+    <div class="sheet-handle" aria-hidden="true"></div>
+    <div class="sheet-head">
+      <span class="sheet-kicker">날짜 자세히 보기</span>
+      <button type="button" class="sheet-close" data-close>✕ 닫기</button>
+    </div>
+    <div class="d-solar" id="sheetSolar"></div>
+    <div class="d-lunar" id="sheetLunar"></div>
+    <div class="d-badges" id="sheetBadges"></div>
+    <div class="d-fact" id="sheetFact"></div>
+    <div class="d-desc" id="sheetDesc"></div>
+    <div class="memo-box">
+      <label class="memo-label" for="memoInput">📝 메모</label>
+      <textarea class="memo-input" id="memoInput" rows="2" maxlength="120" placeholder="예) 병원 예약 오전 10시, 손주 생일"></textarea>
+      <div class="memo-actions">
+        <button type="button" class="btn-primary" id="memoSave">메모 저장</button>
+        <button type="button" class="btn-ghost" id="memoDelete">삭제</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="sheet" id="guideSheet" role="dialog" aria-modal="true" aria-labelledby="guideTitle" hidden>
+    <div class="sheet-handle" aria-hidden="true"></div>
+    <div class="sheet-head">
+      <span class="sheet-kicker" id="guideTitle">사용법 · 앱 설치</span>
+      <button type="button" class="sheet-close" data-close>✕ 닫기</button>
+    </div>
+
+    <div class="guide-tabs" role="tablist" aria-label="사용법 목차">
+      <button type="button" class="gtab active" role="tab" data-tab="install" aria-selected="true">📲 앱처럼 설치</button>
+      <button type="button" class="gtab" role="tab" data-tab="howto" aria-selected="false">📖 달력 쓰는 법</button>
+    </div>
+
+    <!-- TAB 1 : 설치 -->
+    <div class="gtab-panel" id="gpanel-install" role="tabpanel">
+      <div class="safe-banner">
+        <span>✓ 인터넷 없이 열림</span><span>✓ 돈 안 듦</span><span>✓ 광고 없음</span>
+      </div>
+      <button type="button" class="btn-install" id="installNowBtn" hidden>지금 홈 화면에 추가하기</button>
+
+      <div class="warn-card">
+        <div class="warn-head"><span class="warn-badge">먼저 확인!</span>카카오톡에서 링크를 열었다면?</div>
+        <div class="guide-body">
+          <svg class="phone-svg" viewBox="0 0 76 108" aria-hidden="true">
+            <rect x="7" y="2" width="62" height="104" rx="11" fill="#fff" stroke="#111827" stroke-width="3"/>
+            <rect x="12" y="8" width="52" height="14" rx="5" fill="#FEE500"/>
+            <circle cx="23" cy="15" r="4" fill="#3C1E1E"/><rect x="30" y="12" width="26" height="6" rx="3" fill="#fff" opacity=".7"/>
+            <rect x="12" y="30" width="52" height="7" rx="3" fill="#E5E7EB"/>
+            <rect x="12" y="43" width="24" height="23" rx="5" fill="#FEE2E2" stroke="#F87171"/>
+            <rect x="40" y="43" width="24" height="23" rx="5" fill="#EFF6FF" stroke="#BFDBFE"/>
+            <rect x="7" y="82" width="62" height="24" rx="11" fill="#fff" stroke="#111827" stroke-width="3"/>
+            <rect x="15" y="89" width="10" height="9" rx="2" fill="none" stroke="#111827" stroke-width="2"/>
+            <path d="M20 86 v6 M17.6 88.2 L20 86 L22.4 88.2" fill="none" stroke="#111827" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            <circle cx="56" cy="94" r="11.5" fill="#FEE2E2" stroke="#DC2626" stroke-width="3"/>
+            <circle cx="51.5" cy="94" r="1.9" fill="#111827"/><circle cx="56" cy="94" r="1.9" fill="#111827"/><circle cx="60.5" cy="94" r="1.9" fill="#111827"/>
+            <path d="M38 76 L50 85" stroke="#DC2626" stroke-width="2.6" stroke-linecap="round"/>
+            <polygon points="52,86.6 45.5,85.4 48.9,80.6" fill="#DC2626"/>
+          </svg>
+          <ol class="steps">
+            <li><span class="step-n">1</span><span>오른쪽 아래 <b>⋮</b>(갤럭시) 또는 <b>공유</b>(아이폰)를 누르세요</span></li>
+            <li><span class="step-n">2</span><span><b>다른 브라우저로 열기</b>를 누르세요</span></li>
+            <li><span class="step-n">3</span><span>갤럭시는 <b>크롬</b>·<b>삼성 인터넷</b>, 아이폰은 <b>사파리</b></span></li>
+          </ol>
+        </div>
+      </div>
+
+      <div class="guide">
+        <div class="guide-head"><h3>🌐 갤럭시 · 크롬</h3></div>
+        <div class="guide-body">
+          <svg class="phone-svg" viewBox="0 0 76 108" aria-hidden="true">
+            <rect x="7" y="2" width="62" height="104" rx="11" fill="#fff" stroke="#111827" stroke-width="3"/>
+            <rect x="12" y="12" width="40" height="12" rx="6" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1.5"/>
+            <rect x="12" y="34" width="52" height="7" rx="3" fill="#E5E7EB"/>
+            <rect x="12" y="47" width="24" height="22" rx="5" fill="#FEE2E2" stroke="#F87171"/>
+            <rect x="40" y="47" width="24" height="22" rx="5" fill="#EFF6FF" stroke="#BFDBFE"/>
+            <rect x="12" y="77" width="52" height="7" rx="3" fill="#E5E7EB"/>
+            <circle cx="59" cy="18" r="11.5" fill="#FEE2E2" stroke="#DC2626" stroke-width="3"/>
+            <circle cx="54.5" cy="18" r="1.9" fill="#111827"/><circle cx="59" cy="18" r="1.9" fill="#111827"/><circle cx="63.5" cy="18" r="1.9" fill="#111827"/>
+            <path d="M31 7 L45 13.5" stroke="#DC2626" stroke-width="2.6" stroke-linecap="round"/>
+            <polygon points="47.5,14.5 40.4,13.8 44.1,8.6" fill="#DC2626"/>
+          </svg>
+          <ol class="steps">
+            <li><span class="step-n">1</span><span>오른쪽 위 <b>⋮</b> 점 3개를 누르세요</span></li>
+            <li><span class="step-n">2</span><span><b>홈 화면에 추가</b>(또는 <b>앱 설치</b>) 누르세요</span></li>
+            <li><span class="step-n">3</span><span><b>추가</b>를 누르면 바탕화면에 빨간 <b>2027달력</b> 아이콘이 생겨요!</span></li>
+          </ol>
+        </div>
+      </div>
+
+      <div class="guide">
+        <div class="guide-head"><h3>🌐 갤럭시 · 삼성 인터넷</h3></div>
+        <div class="guide-body">
+          <svg class="phone-svg" viewBox="0 0 76 108" aria-hidden="true">
+            <rect x="7" y="2" width="62" height="104" rx="11" fill="#fff" stroke="#111827" stroke-width="3"/>
+            <rect x="12" y="11" width="52" height="12" rx="6" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1.5"/>
+            <rect x="12" y="32" width="52" height="7" rx="3" fill="#E5E7EB"/>
+            <rect x="12" y="45" width="24" height="22" rx="5" fill="#FEE2E2" stroke="#F87171"/>
+            <rect x="40" y="45" width="24" height="22" rx="5" fill="#EFF6FF" stroke="#BFDBFE"/>
+            <rect x="7" y="82" width="62" height="24" rx="11" fill="#fff" stroke="#111827" stroke-width="3"/>
+            <rect x="16" y="90" width="10" height="8" rx="2" fill="none" stroke="#111827" stroke-width="2"/>
+            <circle cx="57" cy="94" r="11.5" fill="#FEE2E2" stroke="#DC2626" stroke-width="3"/>
+            <line x1="52" y1="89.5" x2="62" y2="89.5" stroke="#111827" stroke-width="2.4" stroke-linecap="round"/>
+            <line x1="52" y1="94" x2="62" y2="94" stroke="#111827" stroke-width="2.4" stroke-linecap="round"/>
+            <line x1="52" y1="98.5" x2="62" y2="98.5" stroke="#111827" stroke-width="2.4" stroke-linecap="round"/>
+            <path d="M37 77 L49 85.5" stroke="#DC2626" stroke-width="2.6" stroke-linecap="round"/>
+            <polygon points="51.4,87.2 44.7,85.9 48.2,81" fill="#DC2626"/>
+          </svg>
+          <ol class="steps">
+            <li><span class="step-n">1</span><span>오른쪽 아래 <b>≡</b> 줄 3개를 누르세요</span></li>
+            <li><span class="step-n">2</span><span><b>현재 페이지 추가</b>를 누르세요</span></li>
+            <li><span class="step-n">3</span><span><b>홈 화면</b>을 누르고 <b>추가</b>하면 끝!</span></li>
+          </ol>
+        </div>
+      </div>
+
+      <div class="guide">
+        <div class="guide-head"><h3>🍎 아이폰 · 사파리</h3></div>
+        <div class="guide-body">
+          <svg class="phone-svg" viewBox="0 0 76 108" aria-hidden="true">
+            <rect x="7" y="2" width="62" height="104" rx="11" fill="#fff" stroke="#111827" stroke-width="3"/>
+            <rect x="12" y="11" width="52" height="12" rx="6" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1.5"/>
+            <rect x="12" y="32" width="52" height="7" rx="3" fill="#E5E7EB"/>
+            <rect x="12" y="45" width="24" height="22" rx="5" fill="#FEE2E2" stroke="#F87171"/>
+            <rect x="40" y="45" width="24" height="22" rx="5" fill="#EFF6FF" stroke="#BFDBFE"/>
+            <rect x="7" y="82" width="62" height="24" rx="11" fill="#F8FAFC" stroke="#111827" stroke-width="3"/>
+            <circle cx="38" cy="94" r="11.5" fill="#FEE2E2" stroke="#DC2626" stroke-width="3"/>
+            <path d="M38 87.5 v7.5" stroke="#111827" stroke-width="2.4" stroke-linecap="round"/>
+            <path d="M34.8 90.4 L38 87.2 L41.2 90.4" fill="none" stroke="#111827" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M33 94 v4.2 h10 V94" fill="none" stroke="#111827" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M38 72 L38 79.5" stroke="#DC2626" stroke-width="2.6" stroke-linecap="round"/>
+            <polygon points="38,82 34.6,76.3 41.4,76.3" fill="#DC2626"/>
+          </svg>
+          <ol class="steps">
+            <li><span class="step-n">1</span><span>맨 아래 가운데 <b>공유</b>(네모+위화살표)를 누르세요</span></li>
+            <li><span class="step-n">2</span><span>아래로 살짝 내려 <b>홈 화면에 추가</b>를 누르세요</span></li>
+            <li><span class="step-n">3</span><span>오른쪽 위 <b>추가</b>를 누르면 끝!</span></li>
+          </ol>
+        </div>
+      </div>
+    </div>
+
+    <!-- TAB 2 : 사용법 -->
+    <div class="gtab-panel" id="gpanel-howto" role="tabpanel" hidden>
+      <div class="how-card">
+        <div class="how-num">1</div>
+        <div class="how-body">
+          <div class="how-title">달을 옮길 때</div>
+          <div class="how-mock"><span class="mk">◀ 이전 달</span><span class="mk today">오늘</span><span class="mk">다음 달 ▶</span></div>
+          <p class="how-line"><b>◀ 이전 달</b>·<b>다음 달 ▶</b>을 누르면 달이 넘어가고, <b>오늘</b>을 누르면 이번 달로 돌아와요. 아래 <b>1월~12월</b>을 눌러 바로 갈 수도 있어요.</p>
+        </div>
+      </div>
+      <div class="how-card">
+        <div class="how-num">2</div>
+        <div class="how-body">
+          <div class="how-title">글씨를 키울 때</div>
+          <div class="how-mock"><span class="mk">보통</span><span class="mk on">크게</span><span class="mk">아주 크게</span></div>
+          <p class="how-line"><b>글씨 크기</b>에서 <b>크게</b>나 <b>아주 크게</b>를 누르면 날짜·음력·글씨가 한 번에 커져요.</p>
+        </div>
+      </div>
+      <div class="how-card">
+        <div class="how-num">3</div>
+        <div class="how-body">
+          <div class="how-title">빨간 날 · 음력 · 손 없는 날</div>
+          <div class="how-mock"><span class="mk on">✓ 음력</span><span class="mk on">✓ 손 없는 날</span><span class="mk on">✓ 기념일</span></div>
+          <p class="how-line"><b>빨간 날</b>(일요일·공휴일·대체공휴일)은 항상 빨갛게 보여요. <b>음력</b>·<b>손 없는 날</b>·<b>기념일</b>은 눌러서 켜고 끌 수 있어요.</p>
+        </div>
+      </div>
+      <div class="how-card">
+        <div class="how-num">4</div>
+        <div class="how-body">
+          <div class="how-title">날짜를 누르면 자세히 + 메모</div>
+          <div class="how-mock"><span class="mk-day">15<small>음 1.9</small></span><span class="mk-memo">📝 병원 예약 오전 10시</span></div>
+          <p class="how-line">아무 날짜나 한 번 누르면 <b>큰 글씨 상세</b>가 열려요. 병원 예약·생일 같은 <b>메모</b>를 저장하면 그 날짜에 파란 점이 생겨요. 메모는 <b>내 폰에만</b> 저장돼요.</p>
+        </div>
+      </div>
+      <div class="how-card">
+        <div class="how-num">5</div>
+        <div class="how-body">
+          <div class="how-title">사진 저장 · 인쇄</div>
+          <div class="how-mock"><span class="mk">🖼️ 이번 달 사진 저장</span><span class="mk">🖨️ 큰 글씨 인쇄</span></div>
+          <p class="how-line"><b>이번 달 사진 저장</b>은 이번 달 달력을 사진으로 저장해 갤러리·카톡으로 보낼 수 있고, <b>큰 글씨 인쇄</b>는 A4로 인쇄해 냉장고에 붙일 수 있어요.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sheet" id="printSheet" role="dialog" aria-modal="true" aria-labelledby="printTitle" hidden>
+    <div class="sheet-handle" aria-hidden="true"></div>
+    <div class="sheet-head">
+      <span class="sheet-kicker">큰 글씨 인쇄 / PDF</span>
+      <button type="button" class="sheet-close" data-close>✕ 닫기</button>
+    </div>
+    <h2 class="d-solar" id="printTitle" style="font-size:26px">무엇을 인쇄할까요?</h2>
+    <p class="install-lead">A4 한 장에 한 달씩, 어르신도 잘 보이는 큰 글씨로 인쇄합니다. 인쇄 창에서 <b>‘PDF로 저장’</b>을 고르면 파일로도 받을 수 있어요.</p>
+    <div class="print-actions">
+      <button type="button" class="btn-primary" data-print="month" id="printMonthBtn">이번 달만 크게 인쇄</button>
+      <button type="button" class="btn-outline" data-print="year" id="printYearBtn">2027년 12개월 모두 인쇄</button>
+    </div>
+  </section>
+
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+</div>
+
+<div id="printArea" aria-hidden="true"></div>
+
+<script>
+(function(){
+'use strict';
+
+/* ─────────────────────────────────────────────
+   2027 큰글씨 달력 — data
+   음력: 한국천문연구원 음양력 기준 (korean-lunar-calendar)
+   공휴일·절기: 우주항공청 「2027년 월력요항」(2026-06-29 발표)
+   ───────────────────────────────────────────── */
+const YEAR = 2027;
+const LUNAR_2027 = [[11,24],[11,25],[11,26],[11,27],[11,28],[11,29],[11,30],[12,1],[12,2],[12,3],[12,4],[12,5],[12,6],[12,7],[12,8],[12,9],[12,10],[12,11],[12,12],[12,13],[12,14],[12,15],[12,16],[12,17],[12,18],[12,19],[12,20],[12,21],[12,22],[12,23],[12,24],[12,25],[12,26],[12,27],[12,28],[12,29],[12,30],[1,1],[1,2],[1,3],[1,4],[1,5],[1,6],[1,7],[1,8],[1,9],[1,10],[1,11],[1,12],[1,13],[1,14],[1,15],[1,16],[1,17],[1,18],[1,19],[1,20],[1,21],[1,22],[1,23],[1,24],[1,25],[1,26],[1,27],[1,28],[1,29],[2,1],[2,2],[2,3],[2,4],[2,5],[2,6],[2,7],[2,8],[2,9],[2,10],[2,11],[2,12],[2,13],[2,14],[2,15],[2,16],[2,17],[2,18],[2,19],[2,20],[2,21],[2,22],[2,23],[2,24],[2,25],[2,26],[2,27],[2,28],[2,29],[2,30],[3,1],[3,2],[3,3],[3,4],[3,5],[3,6],[3,7],[3,8],[3,9],[3,10],[3,11],[3,12],[3,13],[3,14],[3,15],[3,16],[3,17],[3,18],[3,19],[3,20],[3,21],[3,22],[3,23],[3,24],[3,25],[3,26],[3,27],[3,28],[3,29],[4,1],[4,2],[4,3],[4,4],[4,5],[4,6],[4,7],[4,8],[4,9],[4,10],[4,11],[4,12],[4,13],[4,14],[4,15],[4,16],[4,17],[4,18],[4,19],[4,20],[4,21],[4,22],[4,23],[4,24],[4,25],[4,26],[4,27],[4,28],[4,29],[4,30],[5,1],[5,2],[5,3],[5,4],[5,5],[5,6],[5,7],[5,8],[5,9],[5,10],[5,11],[5,12],[5,13],[5,14],[5,15],[5,16],[5,17],[5,18],[5,19],[5,20],[5,21],[5,22],[5,23],[5,24],[5,25],[5,26],[5,27],[5,28],[5,29],[6,1],[6,2],[6,3],[6,4],[6,5],[6,6],[6,7],[6,8],[6,9],[6,10],[6,11],[6,12],[6,13],[6,14],[6,15],[6,16],[6,17],[6,18],[6,19],[6,20],[6,21],[6,22],[6,23],[6,24],[6,25],[6,26],[6,27],[6,28],[6,29],[7,1],[7,2],[7,3],[7,4],[7,5],[7,6],[7,7],[7,8],[7,9],[7,10],[7,11],[7,12],[7,13],[7,14],[7,15],[7,16],[7,17],[7,18],[7,19],[7,20],[7,21],[7,22],[7,23],[7,24],[7,25],[7,26],[7,27],[7,28],[7,29],[7,30],[8,1],[8,2],[8,3],[8,4],[8,5],[8,6],[8,7],[8,8],[8,9],[8,10],[8,11],[8,12],[8,13],[8,14],[8,15],[8,16],[8,17],[8,18],[8,19],[8,20],[8,21],[8,22],[8,23],[8,24],[8,25],[8,26],[8,27],[8,28],[8,29],[9,1],[9,2],[9,3],[9,4],[9,5],[9,6],[9,7],[9,8],[9,9],[9,10],[9,11],[9,12],[9,13],[9,14],[9,15],[9,16],[9,17],[9,18],[9,19],[9,20],[9,21],[9,22],[9,23],[9,24],[9,25],[9,26],[9,27],[9,28],[9,29],[10,1],[10,2],[10,3],[10,4],[10,5],[10,6],[10,7],[10,8],[10,9],[10,10],[10,11],[10,12],[10,13],[10,14],[10,15],[10,16],[10,17],[10,18],[10,19],[10,20],[10,21],[10,22],[10,23],[10,24],[10,25],[10,26],[10,27],[10,28],[10,29],[10,30],[11,1],[11,2],[11,3],[11,4],[11,5],[11,6],[11,7],[11,8],[11,9],[11,10],[11,11],[11,12],[11,13],[11,14],[11,15],[11,16],[11,17],[11,18],[11,19],[11,20],[11,21],[11,22],[11,23],[11,24],[11,25],[11,26],[11,27],[11,28],[11,29],[11,30],[12,1],[12,2],[12,3],[12,4]];   /* 365 pairs [month, day] for 2027-01-01 .. 2027-12-31 */
+const DOW_KR = ['일','월','화','수','목','금','토'];
+const DOW_FULL = ['일요일','월요일','화요일','수요일','목요일','금요일','토요일'];
+const SON_DAYS = [9,10,19,20,29,30];
+const STORE_KEY = 'cal2027.v1';
+const MEMO_KEY  = 'cal2027.memos.v1';
+
+/* 24 statutory holidays incl. 7 substitute holidays (우주항공청 2027 월력요항) */
+const HOLIDAYS = {
+  '2027-01-01': { name:'신정', lines:['신정'], desc:'새해 첫날을 기념하는 관공서 공휴일입니다.' },
+  '2027-02-06': { name:'설날 연휴', lines:['설 연휴'], desc:'설날 전날인 음력 12월 30일(그믐)로, 설 연휴 첫째 날입니다.' },
+  '2027-02-07': { name:'설날', lines:['설날'], desc:'음력 1월 1일. 한 해가 시작되는 날로, 떡국을 먹으며 새해를 맞이하는 우리나라의 가장 큰 명절입니다.' },
+  '2027-02-08': { name:'설날 연휴', lines:['설 연휴'], desc:'설날 다음 날인 음력 1월 2일로, 설 연휴 마지막 날입니다.' },
+  '2027-02-09': { name:'대체공휴일', altOf:'설날', lines:['대체','공휴일'], desc:'설날(2월 7일)이 일요일과 겹치면서, 다음 평일인 2월 9일이 대체공휴일이 되었습니다.' },
+  '2027-03-01': { name:'3·1절', lines:['3·1절'], desc:'1919년 3월 1일 독립운동을 기념하는 국경일입니다.' },
+  '2027-05-01': { name:'노동절', lines:['노동절'], desc:'근로자의 노고를 위로하는 날로, 관공서 공휴일입니다.' },
+  '2027-05-03': { name:'대체공휴일', altOf:'노동절', lines:['대체','공휴일'], desc:'노동절(5월 1일)이 토요일과 겹쳐, 다음 평일인 5월 3일이 대체공휴일이 되었습니다.' },
+  '2027-05-05': { name:'어린이날', lines:['어린이날'], desc:'어린이를 사랑하고 건강하게 자라도록 기원하는 날입니다.' },
+  '2027-05-13': { name:'부처님 오신 날', lines:['부처님','오신 날'], desc:'음력 4월 8일. 석가모니가 태어난 날을 기념하는 관공서 공휴일입니다.' },
+  '2027-06-06': { name:'현충일', lines:['현충일'], desc:'순국선열과 호국영령을 추모하는 날입니다. 현충일은 대체공휴일이 없습니다.' },
+  '2027-07-17': { name:'제헌절', lines:['제헌절'], desc:'대한민국 헌법이 만들어진 날을 기념하는 국경일입니다.' },
+  '2027-07-19': { name:'대체공휴일', altOf:'제헌절', lines:['대체','공휴일'], desc:'제헌절(7월 17일)이 토요일과 겹쳐, 다음 평일인 7월 19일이 대체공휴일이 되었습니다.' },
+  '2027-08-15': { name:'광복절', lines:['광복절'], desc:'1945년 8월 15일 광복을 기념하는 국경일입니다.' },
+  '2027-08-16': { name:'대체공휴일', altOf:'광복절', lines:['대체','공휴일'], desc:'광복절(8월 15일)이 일요일과 겹쳐, 다음 평일인 8월 16일이 대체공휴일이 되었습니다.' },
+  '2027-09-14': { name:'추석 연휴', lines:['추석','연휴'], desc:'추석 전날인 음력 8월 14일로, 추석 연휴 첫째 날입니다.' },
+  '2027-09-15': { name:'추석', lines:['추석'], desc:'음력 8월 15일. 한 해 농사의 결실에 감사하며 차례를 지내는 우리나라 명절입니다.' },
+  '2027-09-16': { name:'추석 연휴', lines:['추석','연휴'], desc:'추석 다음 날인 음력 8월 16일로, 추석 연휴 마지막 날입니다.' },
+  '2027-10-03': { name:'개천절', lines:['개천절'], desc:'단군이 고조선을 세운 날을 기념하는 국경일입니다.' },
+  '2027-10-04': { name:'대체공휴일', altOf:'개천절', lines:['대체','공휴일'], desc:'개천절(10월 3일)이 일요일과 겹쳐, 다음 평일인 10월 4일이 대체공휴일이 되었습니다.' },
+  '2027-10-09': { name:'한글날', lines:['한글날'], desc:'한글의 우수성과 세종대왕의 업적을 기리는 국경일입니다.' },
+  '2027-10-11': { name:'대체공휴일', altOf:'한글날', lines:['대체','공휴일'], desc:'한글날(10월 9일)이 토요일과 겹쳐, 다음 평일인 10월 11일이 대체공휴일이 되었습니다.' },
+  '2027-12-25': { name:'성탄절', lines:['성탄절'], desc:'기독교의 예수 탄생을 기념하는 관공서 공휴일입니다.' },
+  '2027-12-27': { name:'대체공휴일', altOf:'성탄절', lines:['대체','공휴일'], desc:'성탄절(12월 25일)이 토요일과 겹쳐, 다음 평일인 12월 27일이 대체공휴일이 되었습니다.' }
+};
+
+/* 명절 · 절기 · 기념일 (기념일 토글에 표시) */
+const EVENTS = {
+  '2027-02-21': { name:'정월대보름', lines:['정월','대보름'], desc:'음력 1월 15일. 한 해의 첫 보름달이 뜨는 날로, 오곡밥과 부럼을 나누었습니다.' },
+  '2027-04-05': { name:'식목일', lines:['식목일'], desc:'나무를 심고 가꾸는 날입니다.' },
+  '2027-04-06': { name:'한식', lines:['한식'], desc:'동지로부터 105일째 되는 날로, 조상의 묘를 찾아 성묘하던 전통 명절입니다.' },
+  '2027-05-08': { name:'어버이날', lines:['어버이날'], desc:'부모님의 은혜에 감사하는 마음을 전하는 날입니다.' },
+  '2027-05-15': { name:'스승의날', lines:['스승의날'], desc:'스승의 은혜에 감사하는 마음을 전하는 날입니다.' },
+  '2027-06-09': { name:'단오', lines:['단오'], desc:'음력 5월 5일. 창포물에 머리를 감고 그네를 뛰던 전통 명절입니다.' },
+  '2027-07-20': { name:'초복', lines:['초복'], desc:'삼복 가운데 첫 번째 날로, 여름 더위를 이기려 보양식을 먹는 날입니다.' },
+  '2027-07-30': { name:'중복', lines:['중복'], desc:'삼복 가운데 두 번째 날입니다.' },
+  '2027-08-08': { name:'칠석', lines:['칠석'], desc:'음력 7월 7일. 견우와 직녀가 만난다는 전설이 있는 날입니다.' },
+  '2027-08-09': { name:'말복', lines:['말복'], desc:'삼복 가운데 마지막 날입니다.' },
+  '2027-12-22': { name:'동지', lines:['동지'], desc:'한 해에서 밤이 가장 긴 날로, 팥죽을 나누어 먹던 전통 명절입니다.' }
+};
+
+/* 주 5일제 3일 이상 연휴 10번 (우주항공청 월력요항) */
+const LONG_WEEKENDS = [
+  { label:'1.1~1.3', days:'신정 · 3일' },
+  { label:'2.6~2.9', days:'설 연휴 · 4일' },
+  { label:'2.27~3.1', days:'3·1절 · 3일' },
+  { label:'5.1~5.3', days:'노동절 · 3일' },
+  { label:'7.17~7.19', days:'제헌절 · 3일' },
+  { label:'8.14~8.16', days:'광복절 · 3일' },
+  { label:'9.14~9.16', days:'추석 · 3일' },
+  { label:'10.2~10.4', days:'개천절 · 3일' },
+  { label:'10.9~10.11', days:'한글날 · 3일' },
+  { label:'12.25~12.27', days:'성탄절 · 3일' }
+];
+
+/* ── helpers ── */
+const $ = (sel, root) => (root || document).querySelector(sel);
+const $$ = (sel, root) => Array.prototype.slice.call((root || document).querySelectorAll(sel));
+const pad2 = n => (n < 10 ? '0' + n : '' + n);
+const escHtml = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const isoOf = (y, m, d) => y + '-' + pad2(m) + '-' + pad2(d);
+const DIM = [31,28,31,30,31,30,31,31,30,31,30,31];
+const CUML = [0,31,59,90,120,151,181,212,243,273,304,334];
+function daysInMonth(m){ return DIM[m-1]; }
+function firstDow(m){ return new Date(YEAR, m-1, 1).getDay(); }
+function lunarOf(m, d){ return LUNAR_2027[CUML[m-1] + (d-1)]; }
+function lunarYearOf(iso){ return iso < '2027-02-07' ? 2026 : 2027; }
+function isSon(lunar){ return !!lunar && SON_DAYS.indexOf(lunar[1]) !== -1; }
+function todayInfo(){
+  const t = new Date();
+  return { y: t.getFullYear(), m: t.getMonth()+1, d: t.getDate(), iso: isoOf(t.getFullYear(), t.getMonth()+1, t.getDate()) };
+}
+const TODAY = todayInfo();
+
+function safeGet(k){ try { return localStorage.getItem(k); } catch(e){ return null; } }
+function safeSet(k, v){ try { localStorage.setItem(k, v); } catch(e){} }
+
+/* ── state ── */
+const defaults = { month: null, size:'large', lunar:true, son:true, anniv:true };
+function loadState(){
+  const s = Object.assign({}, defaults);
+  const raw = safeGet(STORE_KEY);
+  if (raw) {
+    try {
+      const j = JSON.parse(raw);
+      if (['normal','large','xlarge'].indexOf(j.size) !== -1) s.size = j.size;
+      ['lunar','son','anniv'].forEach(k => { if (typeof j[k] === 'boolean') s[k] = j[k]; });
+      if (typeof j.month === 'number' && j.month >= 1 && j.month <= 12) s.month = j.month;
+    } catch(e){}
+  }
+  if (!s.month) s.month = (TODAY.y === YEAR) ? TODAY.m : 1;
+  return s;
+}
+let state = loadState();
+function saveState(){ safeSet(STORE_KEY, JSON.stringify({ month: state.month, size: state.size, lunar: state.lunar, son: state.son, anniv: state.anniv })); }
+
+let memos = (function(){
+  try { const j = JSON.parse(safeGet(MEMO_KEY) || '{}'); return (j && typeof j === 'object') ? j : {}; } catch(e){ return {}; }
+})();
+function saveMemos(){ safeSet(MEMO_KEY, JSON.stringify(memos)); }
+
+let selectedIso = null;
+let deferredPrompt = null;
+let toastTimer = 0;
+
+/* ── DOM refs ── */
+const els = {
+  body: document.body,
+  monthTitle: $('#monthTitle'),
+  prevBtn: $('#prevBtn'), nextBtn: $('#nextBtn'), todayBtn: $('#todayBtn'),
+  monthStrip: $('#monthStrip'),
+  sizeSeg: $('.size-seg'),
+  toggles: $('.toggles'),
+  grid: $('#grid'),
+  yearly: $('#yearly'), yHolidays: $('#yHolidays'), yEvents: $('#yEvents'), yLong: $('#yLong'),
+  backdrop: $('#backdrop'),
+  daySheet: $('#daySheet'), sheetSolar: $('#sheetSolar'), sheetLunar: $('#sheetLunar'),
+  sheetBadges: $('#sheetBadges'), sheetFact: $('#sheetFact'), sheetDesc: $('#sheetDesc'),
+  memoInput: $('#memoInput'), memoSave: $('#memoSave'), memoDelete: $('#memoDelete'),
+  guideSheet: $('#guideSheet'), guideTabs: $$('.gtab'), installNowBtn: $('#installNowBtn'),
+  printSheet: $('#printSheet'), printMonthBtn: $('#printMonthBtn'), printYearBtn: $('#printYearBtn'),
+  btnInstall: $('#btnInstall'), btnGuideTop: $('#btnGuideTop'), btnCard: $('#btnCard'), btnPrint: $('#btnPrint'),
+  toast: $('#toast'),
+  printArea: $('#printArea')
+};
+
+/* ── render: header / strip / controls ── */
+function renderHeader(){
+  els.monthTitle.textContent = YEAR + '년 ' + state.month + '월';
+  document.title = YEAR + '년 ' + state.month + '월 · 2027 큰글씨 달력';
+  els.prevBtn.disabled = state.month <= 1;
+  els.nextBtn.disabled = state.month >= 12;
+}
+function buildStrip(){
+  let html = '';
+  for (let m = 1; m <= 12; m++) html += '<button type="button" class="mchip" data-month="' + m + '" aria-pressed="false">' + m + '월</button>';
+  els.monthStrip.innerHTML = html;
+  $$('.mchip', els.monthStrip).forEach(b => b.addEventListener('click', () => setMonth(Number(b.dataset.month))));
+}
+function renderStrip(){
+  $$('.mchip', els.monthStrip).forEach(b => {
+    const act = Number(b.dataset.month) === state.month;
+    b.classList.toggle('active', act);
+    b.setAttribute('aria-pressed', act ? 'true' : 'false');
+    if (act) {
+      const sr = els.monthStrip.getBoundingClientRect();
+      const br = b.getBoundingClientRect();
+      const target = els.monthStrip.scrollLeft + (br.left - sr.left) - (els.monthStrip.clientWidth - br.width) / 2;
+      els.monthStrip.scrollLeft = Math.max(0, target);
+    }
+  });
+}
+function applyControls(){
+  els.body.dataset.size = state.size;
+  $$('button', els.sizeSeg).forEach(b => b.classList.toggle('active', b.dataset.size === state.size));
+  $$('.chip', els.toggles).forEach(b => {
+    const on = !!state[b.dataset.toggle];
+    b.classList.toggle('active', on);
+    b.setAttribute('aria-pressed', on ? 'true' : 'false');
+  });
+}
+
+/* ── render: grid ── */
+function renderGrid(){
+  const m = state.month;
+  const fd = firstDow(m), dim = daysInMonth(m);
+  const rows = Math.ceil((fd + dim) / 7);
+  const frag = document.createDocumentFragment();
+  for (let i = 0; i < rows * 7; i++) {
+    const day = i - fd + 1;
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    if (day < 1 || day > dim) {
+      const pm = m === 1 ? 12 : m - 1;
+      const other = day < 1 ? daysInMonth(pm) + day : day - dim;
+      btn.className = 'cell cell--out';
+      btn.tabIndex = -1;
+      btn.disabled = true;
+      btn.setAttribute('aria-hidden', 'true');
+      btn.innerHTML = '<span class="num">' + other + '</span>';
+      frag.appendChild(btn);
+      continue;
+    }
+    const iso = isoOf(YEAR, m, day);
+    const dow = (fd + day - 1) % 7;
+    const lunar = lunarOf(m, day);
+    const hol = HOLIDAYS[iso];
+    const ev = EVENTS[iso];
+    const son = isSon(lunar);
+    const memo = memos[iso];
+    const isToday = iso === TODAY.iso;
+
+    btn.className = 'cell';
+    if (dow === 0) btn.classList.add('cell--sun');
+    if (dow === 6) btn.classList.add('cell--sat');
+    if (hol) btn.classList.add('cell--hol');
+    if (isToday) btn.classList.add('cell--today');
+    btn.dataset.date = iso;
+
+    const num = document.createElement('span');
+    num.className = 'num';
+    num.appendChild(document.createTextNode(String(day)));
+    if (memo) {
+      const md = document.createElement('span');
+      md.className = 'memo-dot';
+      md.setAttribute('aria-hidden', 'true');
+      num.appendChild(md);
+    }
+    btn.appendChild(num);
+
+    let labelLines = null, labelCls = '';
+    if (hol) { labelLines = hol.lines; labelCls = 'label--hol'; }
+    else if (ev && state.anniv) { labelLines = ev.lines; labelCls = 'label--ev'; }
+    else if (isToday) { labelLines = ['오늘']; labelCls = 'label--today'; }
+    if (labelLines) {
+      const lab = document.createElement('span');
+      lab.className = 'label ' + labelCls;
+      labelLines.forEach(line => {
+        const s = document.createElement('span');
+        s.className = 'label-line';
+        s.textContent = line;
+        lab.appendChild(s);
+      });
+      btn.appendChild(lab);
+    }
+
+    if (state.lunar && lunar) {
+      const key = (lunar[1] === 1 || lunar[1] === 15);
+      const l = document.createElement('span');
+      l.className = 'lunar' + (key ? ' lunar--key' : '');
+      if (son && state.son) {
+        const sd = document.createElement('span');
+        sd.className = 'son-dot';
+        sd.setAttribute('aria-hidden', 'true');
+        l.appendChild(sd);
+      }
+      l.appendChild(document.createTextNode(lunar[0] + '.' + lunar[1]));
+      btn.appendChild(l);
+    }
+
+    const aria = [m + '월 ' + day + '일 ' + DOW_FULL[dow]];
+    if (lunar) aria.push('음력 ' + lunar[0] + '월 ' + lunar[1] + '일');
+    if (hol) aria.push(hol.name + (hol.altOf ? ' (' + hol.altOf + ')' : ''));
+    if (ev) aria.push(ev.name);
+    if (son) aria.push('손 없는 날');
+    if (isToday) aria.push('오늘');
+    if (memo) aria.push('메모 있음');
+    btn.setAttribute('aria-label', aria.join(', '));
+
+    btn.addEventListener('click', () => openDaySheet(iso));
+    frag.appendChild(btn);
+  }
+  els.grid.innerHTML = '';
+  els.grid.appendChild(frag);
+  fitGrid();
+  fitGrid();
+  requestAnimationFrame(fitGrid);
+}
+
+/* shrink any text that would spill out of its 53px-wide cell (keeps zero overflow) */
+function fitGrid(){
+  $$('.cell:not(.cell--out)', els.grid).forEach(cell => {
+    const avail = cell.clientWidth - 2;
+    if (avail <= 0) return;
+    $$('.label-line, .lunar, .num', cell).forEach(el => {
+      let fs = parseFloat(getComputedStyle(el).fontSize);
+      const min = fs * 0.72;
+      let guard = 0;
+      while (el.offsetWidth > avail && fs > min && guard++ < 24) {
+        fs -= 0.5;
+        el.style.fontSize = fs + 'px';
+      }
+    });
+  });
+}
+
+/* ── render: yearly overview ── */
+function renderYearly(){
+  const build = (obj, wrap, kind) => {
+    wrap.innerHTML = '';
+    const groups = new Map();
+    Object.keys(obj).sort().forEach(iso => {
+      const mm = Number(iso.slice(5, 7));
+      if (!groups.has(mm)) groups.set(mm, []);
+      groups.get(mm).push(iso);
+    });
+    groups.forEach((isos, mm) => {
+      const mh = document.createElement('div');
+      mh.className = 'ymonth';
+      mh.textContent = mm + '월';
+      wrap.appendChild(mh);
+      isos.forEach(iso => {
+        const item = obj[iso];
+        const y = Number(iso.slice(0,4)), mo = Number(iso.slice(5,7)), dd = Number(iso.slice(8,10));
+        const dow = new Date(y, mo-1, dd).getDay();
+        const lunar = lunarOf(mo, dd);
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'yitem';
+        btn.dataset.date = iso;
+        const dcls = (dow === 0 ? 'sun' : dow === 6 ? 'sat' : '') + (kind === 'hol' ? ' hol' : '');
+        let note;
+        if (kind === 'hol') note = item.altOf ? ('대체공휴일 · ' + item.altOf) : ('음력 ' + lunar[0] + '.' + lunar[1]);
+        else note = '음력 ' + lunar[0] + '.' + lunar[1];
+        btn.innerHTML =
+          '<span class="ydate ' + dcls + '">' + mo + '.' + dd + '<small>' + DOW_KR[dow] + '</small></span>' +
+          '<span class="yname ' + (kind === 'hol' ? '' : 'ev') + '">' + item.name + '</span>' +
+          '<span class="ynote">' + note + '</span>';
+        btn.addEventListener('click', () => goDate(iso));
+        wrap.appendChild(btn);
+      });
+    });
+  };
+  build(HOLIDAYS, els.yHolidays, 'hol');
+  build(EVENTS, els.yEvents, 'ev');
+  els.yLong.innerHTML = LONG_WEEKENDS.map(w => '<span class="lw"><b>' + w.label + '</b> ' + w.days + '</span>').join('');
+}
+
+/* ── navigation / toggles ── */
+function setMonth(m){
+  m = Math.min(12, Math.max(1, m));
+  state.month = m;
+  saveState();
+  renderHeader();
+  renderStrip();
+  renderGrid();
+}
+function setSize(size){
+  if (['normal','large','xlarge'].indexOf(size) === -1) return;
+  state.size = size;
+  saveState();
+  applyControls();
+  renderGrid();
+}
+function setToggle(key, val){
+  if (['lunar','son','anniv'].indexOf(key) === -1) return;
+  state[key] = !!val;
+  saveState();
+  applyControls();
+  renderGrid();
+}
+function goDate(iso){
+  const m = Number(iso.slice(5, 7));
+  if (state.month !== m) setMonth(m);
+  openDaySheet(iso);
+}
+
+/* ── sheets ── */
+function showSheet(sheet){
+  closeSheets(true);
+  els.backdrop.hidden = false;
+  sheet.hidden = false;
+  els.body.classList.add('locked');
+  const closeBtn = $('.sheet-close', sheet);
+  if (closeBtn) closeBtn.focus({ preventScroll: true });
+}
+function closeSheets(keepLocked){
+  [els.daySheet, els.guideSheet, els.printSheet].forEach(s => { s.hidden = true; });
+  els.backdrop.hidden = true;
+  els.body.classList.remove('locked');
+  if (!keepLocked) selectedIso = null;
+}
+
+function switchGuideTab(tab){
+  const t = (tab === 'howto') ? 'howto' : 'install';
+  els.guideTabs.forEach(b => {
+    const on = b.dataset.tab === t;
+    b.classList.toggle('active', on);
+    b.setAttribute('aria-selected', on ? 'true' : 'false');
+  });
+  $('#gpanel-install').hidden = (t !== 'install');
+  $('#gpanel-howto').hidden = (t !== 'howto');
+  els.guideSheet.scrollTop = 0;
+}
+function openGuide(tab){
+  switchGuideTab(tab || 'install');
+  showSheet(els.guideSheet);
+}
+
+function toast(msg){
+  els.toast.textContent = msg;
+  els.toast.hidden = false;
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => { els.toast.hidden = true; }, 2400);
+}
+
+/* ── day detail sheet ── */
+function openDaySheet(iso){
+  selectedIso = iso;
+  const y = Number(iso.slice(0,4)), m = Number(iso.slice(5,7)), d = Number(iso.slice(8,10));
+  const dow = new Date(y, m-1, d).getDay();
+  const lunar = lunarOf(m, d);
+  const ly = lunarYearOf(iso);
+  const hol = HOLIDAYS[iso];
+  const ev = EVENTS[iso];
+  const son = isSon(lunar);
+  const isToday = iso === TODAY.iso;
+
+  const dcls = dow === 0 ? 'sun' : dow === 6 ? 'sat' : '';
+  els.sheetSolar.innerHTML = y + '년 ' + m + '월 ' + d + '일 <span class="dow ' + dcls + '">' + DOW_FULL[dow] + '</span>';
+  els.sheetLunar.innerHTML = '<span class="eum-badge">음력</span> <span class="lunar-big">' + ly + '년 ' + lunar[0] + '월 ' + lunar[1] + '일</span>';
+
+  const badges = [];
+  if (hol) badges.push('<span class="badge badge--hol">' + hol.name + (hol.altOf ? ' (' + hol.altOf + ')' : '') + '</span>');
+  if (ev) badges.push('<span class="badge badge--ev">' + ev.name + '</span>');
+  if (lunar[1] === 1) badges.push('<span class="badge badge--key">음력 초하루</span>');
+  if (lunar[1] === 15) badges.push('<span class="badge badge--key">음력 보름</span>');
+  if (isToday) badges.push('<span class="badge badge--today">오늘</span>');
+  els.sheetBadges.innerHTML = badges.join('');
+
+  els.sheetFact.innerHTML =
+    '<span class="fact-k ' + (son ? 'yes' : 'no') + '">손 없는 날</span>' +
+    '<span class="fact-v ' + (son ? 'yes' : 'no') + '">' +
+    (son ? ('맞습니다 — 음력 ' + lunar[1] + '일 (끝자리가 9·0인 날)') : ('아닙니다 — 음력 ' + lunar[1] + '일')) + '</span>';
+
+  const desc = [];
+  if (hol) desc.push(hol.desc);
+  if (ev) desc.push(ev.name + ': ' + ev.desc);
+  if (son) desc.push('손 없는 날은 음력 9·10·19·20·29·30일로, 이사·수리·장을 보기에 좋은 날로 여겨옵니다.');
+  els.sheetDesc.innerHTML = desc.map(t => '<p>' + t + '</p>').join('');
+
+  els.memoInput.value = memos[iso] || '';
+  showSheet(els.daySheet);
+}
+
+els.memoSave.addEventListener('click', () => {
+  if (!selectedIso) return;
+  const val = els.memoInput.value.trim();
+  if (val) memos[selectedIso] = val; else delete memos[selectedIso];
+  saveMemos();
+  renderGrid();
+  toast(val ? '메모를 저장했습니다' : '메모를 지웠습니다');
+});
+els.memoDelete.addEventListener('click', () => {
+  if (!selectedIso) return;
+  els.memoInput.value = '';
+  if (memos[selectedIso]) {
+    delete memos[selectedIso];
+    saveMemos();
+    renderGrid();
+    toast('메모를 지웠습니다');
+  }
+});
+
+/* ── month card export (canvas 1080×1440) ── */
+function roundRect(ctx, x, y, w, h, r){
+  const rr = Math.min(r, w/2, h/2);
+  ctx.beginPath();
+  ctx.moveTo(x + rr, y);
+  ctx.arcTo(x + w, y, x + w, y + h, rr);
+  ctx.arcTo(x + w, y + h, x, y + h, rr);
+  ctx.arcTo(x, y + h, x, y, rr);
+  ctx.arcTo(x, y, x + w, y, rr);
+  ctx.closePath();
+}
+const CARD_FONT = "'Pretendard','Noto Sans KR','Noto Sans CJK KR','Apple SD Gothic Neo','Malgun Gothic','맑은 고딕',sans-serif";
+function drawMonthCard(canvas, month){
+  const W = 1080, H = 1440;
+  canvas.width = W; canvas.height = H;
+  const ctx = canvas.getContext('2d');
+  const INK = '#111827', INK2 = '#374151', RED = '#C81E1E', BLUE = '#1D4ED8', TEAL = '#0F766E';
+  const GOLD = '#D97706', MEMO = '#2563EB';
+  const F = (w, s) => w + ' ' + s + 'px ' + CARD_FONT;
+
+  ctx.fillStyle = '#FFFFFF'; ctx.fillRect(0, 0, W, H);
+  ctx.fillStyle = RED; ctx.fillRect(0, 0, W, 20);
+
+  ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+  ctx.fillStyle = INK;
+  ctx.font = F(800, 94);
+  ctx.fillText(YEAR + '년 ' + month + '월', W/2, 116);
+  ctx.fillStyle = INK2;
+  ctx.font = F(800, 33);
+  ctx.fillText('음력 · 공휴일 · 손 없는 날', W/2, 190);
+
+  // geometry
+  const marginX = 30, gap = 6;
+  const gridW = W - marginX * 2;
+  const colW = gridW / 7;
+  const fd = firstDow(month), dim = daysInMonth(month);
+  const rows = Math.ceil((fd + dim) / 7);
+  const weekY = 258;
+  const gridTop = 292;
+  const gridBottom = 1336;
+  const rowH = Math.floor((gridBottom - gridTop) / rows);
+  const cellH = rowH - gap;
+
+  // weekday header
+  const week = ['일','월','화','수','목','금','토'];
+  ctx.font = F(800, 44);
+  for (let c = 0; c < 7; c++) {
+    ctx.fillStyle = c === 0 ? RED : c === 6 ? BLUE : INK2;
+    ctx.fillText(week[c], marginX + colW * c + colW / 2, weekY);
+  }
+
+  const rowsN = rows;
+  const numSize = Math.round(cellH * 0.36);
+  const labSize = Math.round(cellH * 0.135);
+  const lunSize = Math.round(cellH * 0.155);
+
+  for (let i = 0; i < rowsN * 7; i++) {
+    const day = i - fd + 1;
+    const col = i % 7, row = Math.floor(i / 7);
+    const x = marginX + colW * col + gap / 2;
+    const y = gridTop + rowH * row + gap / 2;
+    const w = colW - gap, h = cellH;
+    const cx = x + w / 2;
+
+    if (day < 1 || day > dim) {
+      const pm = month === 1 ? 12 : month - 1;
+      const other = day < 1 ? daysInMonth(pm) + day : day - dim;
+      ctx.fillStyle = '#D1D5DB';
+      ctx.font = F(700, numSize * 0.72);
+      ctx.fillText(String(other), cx, y + h * 0.32);
+      continue;
+    }
+    const iso = isoOf(YEAR, month, day);
+    const dow = col;
+    const lunar = lunarOf(month, day);
+    const hol = HOLIDAYS[iso];
+    const ev = EVENTS[iso];
+    const son = isSon(lunar);
+    const memo = memos[iso];
+    const isToday = iso === TODAY.iso;
+
+    // background / border
+    let bg = '#FFFFFF', border = '#E5E7EB', lw = 2;
+    if (dow === 0) { bg = '#FEF2F2'; border = '#F3C4C4'; }
+    if (dow === 6) { bg = '#EFF6FF'; border = '#BFDBFE'; }
+    if (hol) { bg = '#FEE2E2'; border = '#F87171'; lw = 3; }
+    if (isToday) {
+      if (!hol && dow !== 0) bg = dow === 6 ? '#EFF6FF' : '#FFFBEB';
+      border = '#F59E0B'; lw = 6;
+    }
+    roundRect(ctx, x, y, w, h, 14);
+    ctx.fillStyle = bg; ctx.fill();
+    ctx.lineWidth = lw; ctx.strokeStyle = border; ctx.stroke();
+
+    // day number
+    const numTxt = String(day);
+    ctx.font = F(800, numSize);
+    const numW = ctx.measureText(numTxt).width;
+    ctx.fillStyle = hol || dow === 0 ? RED : dow === 6 ? BLUE : INK;
+    ctx.textAlign = 'left'; ctx.textBaseline = 'middle';
+    const numX = cx - numW / 2;
+    const numY = y + 10 + numSize / 2;
+    ctx.fillText(numTxt, numX, numY);
+    if (memo) {
+      ctx.beginPath();
+      ctx.arc(numX + numW + 10, numY - numSize * 0.28, numSize * 0.085, 0, Math.PI * 2);
+      ctx.fillStyle = MEMO; ctx.fill();
+    }
+
+    // label lines
+    let lines = null, labColor = null;
+    if (hol) { lines = hol.lines; labColor = RED; }
+    else if (ev) { lines = ev.lines; labColor = TEAL; }
+    else if (isToday) { lines = ['오늘']; labColor = '#B45309'; }
+    let labEndY = numY + numSize / 2;
+    if (lines) {
+      ctx.font = F(800, labSize);
+      ctx.fillStyle = labColor;
+      ctx.textAlign = 'center';
+      let ly = numY + numSize / 2 + 6 + labSize / 2;
+      lines.forEach(line => {
+        ctx.fillText(line, cx, ly);
+        ly += labSize * 1.12;
+      });
+      labEndY = ly - labSize * 1.12 + labSize / 2;
+    }
+
+    // lunar date (always shown on the card)
+    const lunY = y + h - 12 - lunSize / 2;
+    const key = (lunar[1] === 1 || lunar[1] === 15);
+    const lunTxt = lunar[0] + '.' + lunar[1];
+    ctx.font = F(key ? 800 : 700, lunSize);
+    const lunW = ctx.measureText(lunTxt).width;
+    const eumSize = Math.round(lunSize * 0.78);
+    ctx.font = F(800, eumSize);
+    const eumW = key ? ctx.measureText('음').width + 3 : 0;
+    const dotW = son ? Math.round(lunSize * 0.30) + 5 : 0;
+    const totalW = dotW + eumW + lunW;
+    let sx = cx - totalW / 2;
+    if (son) {
+      ctx.beginPath();
+      ctx.arc(sx + lunSize * 0.15, lunY, Math.round(lunSize * 0.15), 0, Math.PI * 2);
+      ctx.fillStyle = GOLD; ctx.fill();
+      ctx.strokeStyle = '#FFFFFF'; ctx.lineWidth = 2; ctx.stroke();
+      sx += dotW;
+    }
+    ctx.textAlign = 'left';
+    if (key) {
+      ctx.fillStyle = '#FDE68A';
+      ctx.fillRect(sx - 2, lunY - lunSize * 0.40, totalW - dotW + 4, lunSize * 0.80);
+    }
+    if (key) {
+      ctx.font = F(800, eumSize);
+      ctx.fillStyle = '#111827';
+      ctx.fillText('음', sx, lunY);
+    }
+    ctx.font = F(key ? 800 : 700, lunSize);
+    ctx.fillStyle = key ? '#111827' : (hol || dow === 0 ? '#4B1113' : INK2);
+    ctx.fillText(lunTxt, sx + eumW, lunY);
+  }
+
+  // footer legend
+  ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+  ctx.font = F(700, 24);
+  ctx.fillStyle = '#4B5563';
+  ctx.fillText('빨간 날 = 일요일·공휴일   ·   파란 날 = 토요일   ·   금색 점 = 손 없는 날   ·   파란 점 = 메모', W/2, 1368);
+  ctx.fillText('노란 줄 = 음력 1일·15일   ·   2027 큰글씨 달력', W/2, 1408);
+}
+
+function exportMonthCardDataURL(month){
+  const c = document.createElement('canvas');
+  drawMonthCard(c, month);
+  return c.toDataURL('image/png');
+}
+function saveMonthCard(){
+  const canvas = document.createElement('canvas');
+  drawMonthCard(canvas, state.month);
+  const name = YEAR + '년-' + state.month + '월-큰글씨달력.png';
+  const finish = () => toast(state.month + '월 달력 사진을 저장했습니다');
+  if (canvas.toBlob) {
+    canvas.toBlob(function(blob){
+      if (!blob) { toast('사진을 만들지 못했습니다. 다시 시도해 주세요.'); return; }
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url; a.download = name;
+      document.body.appendChild(a); a.click(); a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 5000);
+      finish();
+    }, 'image/png');
+  } else {
+    const a = document.createElement('a');
+    a.href = canvas.toDataURL('image/png'); a.download = name;
+    document.body.appendChild(a); a.click(); a.remove();
+    finish();
+  }
+}
+
+/* ── print view builder ── */
+function buildPrintMonth(m){
+  const wrap = document.createElement('section');
+  wrap.className = 'pm';
+  const fd = firstDow(m), dim = daysInMonth(m);
+  const rows = Math.ceil((fd + dim) / 7);
+  let cells = '';
+  for (let i = 0; i < rows * 7; i++) {
+    const day = i - fd + 1;
+    if (day < 1 || day > dim) { cells += '<div class="pm-cell pm-out"></div>'; continue; }
+    const iso = isoOf(YEAR, m, day);
+    const dow = (fd + day - 1) % 7;
+    const lunar = lunarOf(m, day);
+    const hol = HOLIDAYS[iso];
+    const ev = EVENTS[iso];
+    const son = isSon(lunar);
+    const memo = memos[iso];
+    const isToday = iso === TODAY.iso;
+    let cls = 'pm-cell';
+    if (dow === 0) cls += ' pm-sun';
+    if (dow === 6) cls += ' pm-sat';
+    if (hol) cls += ' pm-hol';
+    let html = '<div class="' + cls + '">';
+    html += '<span class="pm-num">' + day + (memo ? '<span class="pm-memo"></span>' : '') + '</span>';
+    if (hol) html += '<span class="pm-lab hol">' + hol.lines.join('<br>') + '</span>';
+    else if (ev) html += '<span class="pm-lab ev">' + ev.lines.join('<br>') + '</span>';
+    else if (isToday) html += '<span class="pm-lab" style="color:#B45309">오늘</span>';
+    const key = (lunar[1] === 1 || lunar[1] === 15);
+    html += '<span class="pm-lun' + (key ? ' pm-key' : '') + '">' + (son ? '<span class="pm-dot"></span>' : '') + (key ? '음 ' : '') + lunar[0] + '.' + lunar[1] + '</span>';
+    if (memo) html += '<span class="pm-memo-txt">' + escHtml(memo) + '</span>';
+    html += '</div>';
+    cells += html;
+  }
+  wrap.innerHTML =
+    '<div class="pm-head"><span class="pm-title">' + YEAR + '년 ' + m + '월</span><span class="pm-sub">음력 · 공휴일 · 손 없는 날 · 메모</span></div>' +
+    '<div class="pm-week"><span class="sun">일</span><span>월</span><span>화</span><span>수</span><span>목</span><span>금</span><span class="sat">토</span></div>' +
+    '<div class="pm-grid">' + cells + '</div>' +
+    '<div class="pm-foot">2027 큰글씨 달력 · 공휴일 72일 · 대체공휴일 7일 · 공휴일·절기: 우주항공청 「2027년 월력요항」 기준</div>';
+  return wrap;
+}
+function buildPrintArea(months){
+  els.printArea.innerHTML = '';
+  months.forEach(m => els.printArea.appendChild(buildPrintMonth(m)));
+}
+function printMonths(months){
+  buildPrintArea(months);
+  closeSheets();
+  setTimeout(() => { window.print(); }, 60);
+}
+
+/* ── events wiring ── */
+els.prevBtn.addEventListener('click', () => setMonth(state.month - 1));
+els.nextBtn.addEventListener('click', () => setMonth(state.month + 1));
+els.todayBtn.addEventListener('click', () => {
+  if (TODAY.y === YEAR) { setMonth(TODAY.m); window.scrollTo(0, 0); toast('오늘은 ' + TODAY.m + '월 ' + TODAY.d + '일입니다'); }
+  else toast('오늘은 ' + YEAR + '년이 아닙니다');
+});
+$$('button', els.sizeSeg).forEach(b => b.addEventListener('click', () => setSize(b.dataset.size)));
+$$('.chip', els.toggles).forEach(b => b.addEventListener('click', () => setToggle(b.dataset.toggle, !state[b.dataset.toggle])));
+$$('[data-close]').forEach(b => b.addEventListener('click', () => closeSheets()));
+els.backdrop.addEventListener('click', () => closeSheets());
+document.addEventListener('keydown', e => { if (e.key === 'Escape') closeSheets(); });
+
+els.btnInstall.addEventListener('click', () => openGuide('install'));
+els.btnGuideTop.addEventListener('click', () => openGuide('install'));
+els.guideTabs.forEach(b => b.addEventListener('click', () => switchGuideTab(b.dataset.tab)));
+els.btnCard.addEventListener('click', saveMonthCard);
+els.btnPrint.addEventListener('click', () => showSheet(els.printSheet));
+els.printMonthBtn.addEventListener('click', () => printMonths([state.month]));
+els.printYearBtn.addEventListener('click', () => printMonths([1,2,3,4,5,6,7,8,9,10,11,12]));
+
+window.addEventListener('beforeinstallprompt', e => {
+  e.preventDefault();
+  deferredPrompt = e;
+  els.installNowBtn.hidden = false;
+});
+els.installNowBtn.addEventListener('click', async () => {
+  if (!deferredPrompt) return;
+  deferredPrompt.prompt();
+  let choice = null;
+  try { choice = await deferredPrompt.userChoice; } catch(e){}
+  deferredPrompt = null;
+  els.installNowBtn.hidden = true;
+  if (choice && choice.outcome === 'accepted') toast('홈 화면에 추가되었습니다');
+});
+
+window.addEventListener('beforeprint', () => { if (!els.printArea.children.length) buildPrintArea([1,2,3,4,5,6,7,8,9,10,11,12]); });
+window.addEventListener('resize', () => fitGrid());
+if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitGrid);
+
+/* ── init ── */
+buildStrip();
+applyControls();
+renderHeader();
+renderStrip();
+renderGrid();
+renderYearly();
+
+if ('serviceWorker' in navigator && location.protocol.indexOf('http') === 0) {
+  window.addEventListener('load', () => { navigator.serviceWorker.register('./sw.js').catch(() => {}); });
+}
+
+/* test / debug hook */
+window.__CAL2027__ = {
+  YEAR: YEAR, LUNAR_2027: LUNAR_2027, HOLIDAYS: HOLIDAYS, EVENTS: EVENTS,
+  LONG_WEEKENDS: LONG_WEEKENDS, SON_DAYS: SON_DAYS,
+  getState: () => Object.assign({}, state),
+  getMemos: () => Object.assign({}, memos),
+  setMonth: setMonth, setSize: setSize, setToggle: setToggle, goDate: goDate,
+  openDaySheet: openDaySheet, closeSheets: closeSheets,
+  openGuide: openGuide, switchGuideTab: switchGuideTab,
+  lunarOf: lunarOf, isSon: isSon, lunarYearOf: lunarYearOf,
+  drawMonthCard: drawMonthCard, exportMonthCardDataURL: exportMonthCardDataURL,
+  buildPrintArea: buildPrintArea
+};
+})();
+</script>
+</body>
+</html>
