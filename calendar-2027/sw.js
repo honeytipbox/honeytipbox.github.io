@@ -1,27 +1,36 @@
-/* 큰글씨 달력 — minimal offline cache service worker */
-const CACHE = 'cal2027-v3';
+/* 큰글씨 달력 — minimal offline cache service worker (v4) */
+const CACHE = 'cal2027-v4';
+const OLD_CACHES = ['cal2027-v1', 'cal2027-v2', 'cal2027-v3'];
 const ASSETS = [
   './',
   './index.html',
-  './manifest.json',
-  './icon-192.png',
-  './icon-512.png',
+  './manifest.json?v=4',
+  './icon-192.png?v=4',
+  './icon-512.png?v=4',
   './og-800x420.png'
 ];
+
+function purgeStaleCaches() {
+  return caches.keys().then((keys) => {
+    const stale = keys.filter((k) => k !== CACHE).concat(OLD_CACHES);
+    const unique = stale.filter((k, i) => stale.indexOf(k) === i);
+    return Promise.all(unique.map((k) => caches.delete(k)));
+  });
+}
 
 self.addEventListener('install', (event) => {
   event.waitUntil(
     caches.open(CACHE)
       .then((cache) => cache.addAll(ASSETS))
-      .then(() => self.skipWaiting())
+      .then(() => purgeStaleCaches())   /* old v1/v2/v3 caches gone as soon as v4 installs */
+      .then(() => self.skipWaiting())    /* new worker takes over immediately */
   );
 });
 
 self.addEventListener('activate', (event) => {
   event.waitUntil(
-    caches.keys()
-      .then((keys) => Promise.all(keys.filter((k) => k !== CACHE).map((k) => caches.delete(k))))
-      .then(() => self.clients.claim())
+    purgeStaleCaches()
+      .then(() => self.clients.claim())  /* control open pages right away */
   );
 });
 

@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#C81E1E">
+<meta name="theme-color" content="#E8F2FC">
 <title>큰글씨 달력</title>
 <meta name="description" content="어르신도 쉽게 읽는 큰글씨 달력. 2027년 음력·공휴일·손 없는 날·메모까지 한눈에.">
-<link rel="manifest" href="manifest.json">
-<link rel="icon" type="image/png" href="icon-192.png">
-<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="manifest" href="manifest.json?v=4">
+<link rel="icon" type="image/png" href="icon-192.png?v=4">
+<link rel="apple-touch-icon" href="icon-192.png?v=4">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="큰글씨 달력">
 <meta name="mobile-web-app-capable" content="yes">
@@ -19,21 +19,27 @@
 <meta property="og:type" content="website">
 <style>
 :root{
-  --paper:#FFFFFF; --ink:#111827; --ink2:#374151; --muted:#4B5563;
+  /* 사용자 커스텀 3색: 연하늘 메뉴(#E8F2FC) + 크림 달력(#FFFBF2) + 네이비 포인트(#1E3A5F) */
+  --navy:#1E3A5F; --navy-dk:#152C48;
+  --sky:#E8F2FC; --sky-line:#C6DCF2; --sky-track:#D9E7F8; --sky-track-line:#C0D7EF;
+  --page:#F4F8FC;
+  --cream:#FFFBF2; --cream-line:#EADFC7;
+  --paper:#FFFFFF; --ink:#1E3A5F; --ink2:#374151; --muted:#4B5563;
   --red:#C81E1E; --red-dk:#A31515;
   --sun-bg:#FEF2F2; --sun-line:#F9C9C9;
   --hol-bg:#FEE2E2; --hol-line:#F87171;
   --blue:#1D4ED8; --sat-bg:#EFF6FF; --sat-line:#BFDBFE;
   --teal:#0F766E;
-  --gold:#D97706; --gold-soft:#FEF3C7; --gold-ink:#92400E;
+  --gold:#D97706; --gold-soft:#FEF3C7; --gold-ink:#B45309; --gold-ink-dk:#92400E;
   --memo:#2563EB;
-  --line:#E5E7EB; --line2:#CBD5E1;
+  --line:#EFE5D0; --line2:#D0DEEE;
   --num:30px; --lun:16px; --lab:13px; --cell-h:70px;
+  --bar-h:64px;   /* fixed bottom bar: 54px button + 4+4 padding + 1.5px top border (실제 높이는 .bottom-bar 가 결정) */
 }
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html{-webkit-text-size-adjust:100%}
 body{
-  margin:0; background:var(--paper); color:var(--ink);
+  margin:0; background:var(--page); color:var(--ink);
   font-family:'Pretendard Variable','Pretendard','Noto Sans KR','Noto Sans CJK KR','Apple SD Gothic Neo','Malgun Gothic','맑은 고딕',system-ui,sans-serif;
   overflow-x:hidden;
 }
@@ -47,46 +53,50 @@ body[data-size="xlarge"]{ --num:37px; --lun:18.5px; --lab:14.5px; --cell-h:82px;
 button{font-family:inherit}
 [hidden]{display:none !important}
 
+/* ── Top menu band (연하늘 #E8F2FC) ───────── */
+.menu-band{background:var(--sky);border-bottom:1.5px solid var(--sky-line);box-shadow:0 4px 12px rgba(30,58,95,.10);padding-bottom:2px}
+
 /* ── Header ─────────────────────────────── */
-.app-header{padding:6px 8px 0;max-width:600px;margin:0 auto}
+.app-header{padding:4px 8px 0;max-width:600px;margin:0 auto}
 .title-row{display:flex;align-items:center;justify-content:space-between;gap:6px;min-height:44px}
 #monthTitle{margin:0;font-size:36px;line-height:1.05;font-weight:800;letter-spacing:-1px;color:var(--ink);white-space:nowrap}
-.guide-top-btn{flex:0 0 auto;height:44px;padding:0 12px;border-radius:12px;border:2px solid #1D4ED8;background:#EFF6FF;color:#1E3A8A;font-size:15.5px;font-weight:800;white-space:nowrap;display:inline-flex;align-items:center;gap:3px}
+.guide-top-btn{flex:0 0 auto;height:44px;padding:0 13px;border-radius:12px;border:1.5px solid var(--navy);background:var(--navy);color:#FFFFFF;font-size:15.5px;font-weight:800;white-space:nowrap;display:inline-flex;align-items:center;justify-content:center;box-shadow:0 2px 4px rgba(13,28,50,.22)}
+#guideTitle{font-size:18px;font-weight:800;color:var(--ink);letter-spacing:-.3px}
 .guide-top-btn:active{filter:brightness(.96)}
-.nav-row{display:flex;gap:6px;margin-top:4px}
+.nav-row{display:flex;gap:6px;margin-top:3px}
 .nav-btn{flex:1;height:48px;border-radius:12px;border:2px solid var(--line2);background:#fff;font-size:19px;font-weight:800;color:var(--ink);display:flex;align-items:center;justify-content:center}
 .nav-btn:disabled{opacity:.35}
-.nav-btn:active{background:#F1F5F9}
-.today-btn{width:72px;height:48px;border-radius:12px;border:2px solid #F59E0B;background:var(--gold-soft);color:var(--gold-ink);font-weight:800;font-size:19px;flex:0 0 auto}
+.nav-btn:active{background:#E4EFFA}
+.today-btn{width:72px;height:48px;border-radius:12px;border:2px solid var(--gold-ink);background:var(--gold-soft);color:var(--gold-ink);font-weight:800;font-size:19px;flex:0 0 auto}
 .today-btn:active{filter:brightness(.96)}
 
 /* ── Month quick-jump strip ─────────────── */
-.month-strip{display:flex;gap:5px;overflow-x:auto;padding:5px 8px 3px;scrollbar-width:none;max-width:600px;margin:0 auto}
+.month-strip{display:flex;gap:5px;overflow-x:auto;padding:3px 8px 2px;scrollbar-width:none;max-width:600px;margin:0 auto}
 .month-strip::-webkit-scrollbar{display:none}
-.mchip{flex:0 0 auto;min-width:52px;height:46px;padding:0 9px;border-radius:10px;border:1.5px solid var(--line2);background:#fff;font-size:18px;font-weight:800;color:#1F2937}
-.mchip.active{background:var(--ink);color:#fff;border-color:var(--ink)}
+.mchip{flex:0 0 auto;min-width:52px;height:46px;padding:0 9px;border-radius:10px;border:1.5px solid var(--line2);background:#FFFFFF;font-size:18px;font-weight:800;color:var(--navy)}
+.mchip.active{background:var(--navy);color:#FFFFFF;border-color:var(--navy);box-shadow:0 2px 4px rgba(30,58,95,.20)}
 @media (min-width:560px){
   .month-strip{flex-wrap:wrap;overflow:visible}
   .mchip{flex:1 1 auto}
 }
 
 /* ── Controls (size + toggles) ──────────── */
-.controls{padding:3px 8px 0;display:flex;flex-direction:column;gap:5px;max-width:600px;margin:0 auto}
-.size-seg{display:flex;align-items:center;gap:4px;background:#F1F5F9;padding:3px;border-radius:13px}
-.seg-label{flex:0 0 auto;font-size:14px;font-weight:800;color:#475569;padding:0 4px 0 6px;white-space:nowrap}
-.size-seg button{flex:1;height:42px;border:0;border-radius:10px;background:transparent;font-size:17px;font-weight:800;color:#475569;white-space:nowrap}
-.size-seg button.active{background:var(--ink);color:#fff;box-shadow:0 1px 3px rgba(0,0,0,.25)}
+.controls{padding:2px 8px 0;display:flex;flex-direction:column;gap:4px;max-width:600px;margin:0 auto}
+.size-seg{display:flex;align-items:center;gap:4px;background:var(--sky-track);box-shadow:inset 0 0 0 1.5px var(--sky-track-line);padding:2px;border-radius:13px}
+.seg-label{flex:0 0 auto;font-size:14px;font-weight:800;color:var(--navy);padding:0 4px 0 6px;white-space:nowrap}
+.size-seg button{flex:1;height:42px;border:0;border-radius:10px;background:transparent;font-size:17px;font-weight:800;color:var(--navy);white-space:nowrap}
+.size-seg button.active{background:var(--navy);color:#FFFFFF;box-shadow:0 1px 3px rgba(20,40,70,.28)}
 .toggles{display:flex;gap:5px}
-.chip{flex:1;height:46px;border-radius:12px;border:2px solid var(--line2);background:#fff;font-size:17px;font-weight:800;color:#475569;display:flex;align-items:center;justify-content:center;gap:5px;padding:0 2px;white-space:nowrap}
-.chip .ind{width:17px;height:17px;border-radius:5px;border:2px solid #94A3B8;background:#fff;display:inline-flex;align-items:center;justify-content:center;font-size:12px;line-height:1;color:#fff;flex:0 0 auto}
-.chip.active{background:var(--ink);color:#fff;border-color:var(--ink)}
-.chip.active .ind{background:#F59E0B;border-color:#F59E0B}
+.chip{flex:1;height:46px;border-radius:12px;border:2px solid var(--line2);background:#FFFFFF;font-size:17px;font-weight:800;color:var(--navy);display:flex;align-items:center;justify-content:center;gap:5px;padding:0 2px;white-space:nowrap}
+.chip .ind{width:17px;height:17px;border-radius:5px;border:2px solid #8FA9C4;background:#fff;display:inline-flex;align-items:center;justify-content:center;font-size:12px;line-height:1;color:#fff;flex:0 0 auto}
+.chip.active{background:var(--navy);color:#FFFFFF;border-color:var(--navy)}
+.chip.active .ind{background:#FCD34D;border-color:#FCD34D;color:#78350F}
 .chip.active .ind::after{content:'✓';font-weight:900}
 
 /* ── Calendar grid ──────────────────────── */
-main{max-width:600px;margin:0 auto}
-.cal{padding-top:4px;overflow-x:clip}
-.weekdays{display:grid;grid-template-columns:repeat(7,1fr);padding:0 2px;height:30px;align-items:center;text-align:center;font-size:17px;font-weight:800;color:#374151}
+main{max-width:600px;margin:0 auto;padding:4px 5px calc(var(--bar-h) + 6px + env(safe-area-inset-bottom))}
+.cal{background:var(--cream);border:1.5px solid var(--cream-line);border-radius:18px;padding:3px 2px 4px;box-shadow:0 4px 14px rgba(122,92,32,.10),0 1px 2px rgba(15,23,42,.05);overflow-x:clip}
+.weekdays{display:grid;grid-template-columns:repeat(7,1fr);padding:0 2px;height:26px;align-items:center;text-align:center;font-size:17px;font-weight:800;color:#374151}
 .weekdays .sun{color:var(--red)}
 .weekdays .sat{color:var(--blue)}
 .grid{display:grid;grid-template-columns:repeat(7,1fr);gap:2px;padding:0 2px}
@@ -95,50 +105,46 @@ main{max-width:600px;margin:0 auto}
 @keyframes slideFromRight{from{transform:translateX(28px);opacity:.35}to{transform:translateX(0);opacity:1}}
 @keyframes slideFromLeft{from{transform:translateX(-28px);opacity:.35}to{transform:translateX(0);opacity:1}}
 @media (prefers-reduced-motion: reduce){.grid.slide-next,.grid.slide-prev{animation:none}}
-.cell{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;min-height:var(--cell-h);padding:3px 0 4px;border-radius:9px;border:1.5px solid var(--line);background:#fff;color:var(--ink);cursor:pointer;appearance:none;overflow:visible}
+.cell{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;min-height:var(--cell-h);padding:1px 0 1px;border-radius:9px;border:1.5px solid var(--line);background:#fff;color:var(--ink);cursor:pointer;appearance:none;overflow:visible}
 .cell:active{filter:brightness(.96)}
-.cell--out{border-color:transparent;background:transparent;color:#9CA3AF;opacity:.6;pointer-events:none;cursor:default;padding-top:6px}
+.cell--out{border-color:transparent;background:transparent;color:#6B6457;opacity:1;pointer-events:none;cursor:default;padding-top:6px}
 .cell--out .num{font-size:calc(var(--num)*.7);font-weight:600}
 .cell--sun{background:var(--sun-bg);border-color:var(--sun-line)}
 .cell--sat{background:var(--sat-bg);border-color:var(--sat-line)}
-.cell--hol{background:var(--hol-bg);border-color:var(--hol-line);border-width:2px}
-.cell--today{box-shadow:inset 0 0 0 3px #F59E0B;border-color:#F59E0B}
-.cell--today:not(.cell--hol):not(.cell--sun):not(.cell--sat){background:#FFFBEB}
-.cell .num{position:relative;display:inline-flex;align-items:flex-start;font-size:var(--num);font-weight:800;line-height:1.02;letter-spacing:-.02em;color:var(--ink)}
+.cell--hol{background:var(--hol-bg);border-color:var(--hol-line);border-width:2px 1.5px}
+.cell--today{box-shadow:inset 0 0 0 3px #B45309;border-color:#B45309}
+.cell--today:not(.cell--hol):not(.cell--sun):not(.cell--sat){background:var(--gold-soft)}
+.cell .num{position:relative;display:inline-flex;align-items:flex-start;font-size:var(--num);font-weight:800;line-height:1;letter-spacing:-.02em;color:var(--ink)}
 .cell--sat .num{color:var(--blue)}
 .cell--sun .num,.cell--hol .num{color:var(--red)}
 .memo-dot{width:9px;height:9px;margin-left:2px;margin-top:1px;border-radius:50%;background:var(--memo);box-shadow:0 0 0 1.5px #fff;flex:0 0 auto}
-.label{display:flex;flex-direction:column;align-items:center;margin-top:1px;font-size:var(--lab);font-weight:800;line-height:1.12;letter-spacing:-.02em}
+.label{display:flex;flex-direction:column;align-items:center;margin-top:0;font-size:var(--lab);font-weight:800;line-height:1.04;letter-spacing:-.02em}
 .label--hol{color:var(--red)}
 .label--ev{color:var(--teal)}
-.label--today{color:#B45309}
+.label--today{color:var(--gold-ink)}
 .label-line{display:inline-block;white-space:nowrap}
-.lunar{display:inline-flex;align-items:center;margin-top:1px;font-size:var(--lun);font-weight:600;line-height:1.15;color:var(--ink2);white-space:nowrap;letter-spacing:-.01em}
+.lunar{display:inline-flex;align-items:center;margin-top:0;font-size:var(--lun);font-weight:600;line-height:1.04;color:var(--ink2);white-space:nowrap;letter-spacing:-.02em}
 .cell--sun .lunar,.cell--hol .lunar{color:#4B1113}
-.cell .lunar--key{font-weight:800;color:#111827;background:linear-gradient(to top,#FDE68A 46%,transparent 46%);border-radius:2px;padding:0 1px}
-.son-dot{width:6px;height:6px;border-radius:50%;background:#F59E0B;box-shadow:0 0 0 1.5px #fff;margin-right:2px;flex:0 0 auto;align-self:center}
+.cell .lunar--key{font-weight:800;color:var(--ink);background:linear-gradient(to top,#FDE68A 46%,transparent 46%);border-radius:2px;padding:0 1px}
+.son-dot{width:5px;height:5px;border-radius:50%;background:#D97706;box-shadow:0 0 0 1.5px #fff;margin-right:1px;flex:0 0 auto;align-self:center}
 .eum{font-size:.78em;font-weight:800;margin-right:1.5px}
 
-.legend{display:flex;flex-wrap:wrap;justify-content:center;gap:2px 10px;margin:6px 8px 0;font-size:12px;font-weight:600;color:#4B5563}
+.legend{display:flex;flex-wrap:wrap;justify-content:center;gap:2px 10px;margin:3px 8px 0;font-size:12px;font-weight:600;color:#4B5563}
 .legend span{display:inline-flex;align-items:center;gap:4px;white-space:nowrap}
 .lg-dot{width:8px;height:8px;border-radius:50%;display:inline-block}
 .lg-swatch{width:14px;height:10px;border-radius:3px;display:inline-block;border:1px solid #F87171;background:#FEE2E2}
 .lg-hl{width:16px;height:5px;border-radius:2px;background:#FDE68A;display:inline-block}
 
-/* ── Yearly overview (scales with 보통/크게/아주 크게) ── */
-.yearly{margin:10px 6px 0;border:1.5px solid var(--line);border-radius:14px;background:#fff;overflow:hidden}
-.yearly summary{list-style:none;padding:13px 34px 13px 12px;cursor:pointer;display:flex;flex-direction:column;gap:5px;position:relative}
-.yearly summary::-webkit-details-marker{display:none}
-.yearly summary::after{content:'▾';position:absolute;right:10px;top:12px;font-size:24px;font-weight:800;color:#374151;transition:transform .15s}
-.yearly[open] summary::after{transform:rotate(180deg)}
-.yearly-title{font-size:var(--y-title);line-height:1.25;font-weight:800;letter-spacing:-.5px;color:#111827;word-break:keep-all}
-.yearly-sub{font-size:var(--y-sub);line-height:1.35;font-weight:700;color:#374151;letter-spacing:-.2px;word-break:keep-all}
+/* ── Yearly overview sheet (scales with 보통/크게/아주 크게) ── */
+.yearly-title{margin:2px 0 0;font-size:var(--y-title);line-height:1.25;font-weight:800;letter-spacing:-.5px;color:var(--ink);word-break:keep-all}
+.yearly-sub{margin:5px 0 0;font-size:var(--y-sub);line-height:1.35;font-weight:700;color:#374151;letter-spacing:-.2px;word-break:keep-all}
 .ysub-i{white-space:nowrap}
-.yearly-body{padding:0 10px 12px}
-.yearly-body h3{font-size:var(--y-h3);line-height:1.3;font-weight:800;margin:16px 4px 6px;color:#111827;letter-spacing:-.3px;word-break:keep-all}
-.ymonth{font-size:var(--y-month);line-height:1.25;font-weight:800;color:#111827;margin:12px 0 4px;padding:4px 10px;background:#F3F4F6;border-radius:8px;letter-spacing:-.2px}
-.yitem{width:100%;display:flex;align-items:center;gap:var(--y-gap);min-height:54px;padding:8px 6px;border:0;border-bottom:1px solid #EEF2F6;background:#fff;text-align:left;font-size:var(--y-item);font-weight:800;color:#111827;cursor:pointer}
-.yitem:active{background:#F8FAFC}
+.yearly-hint{margin:8px 0 0;padding:8px 10px;border-radius:10px;background:var(--sky);border:1.5px solid var(--sky-line);font-size:15.5px;line-height:1.35;font-weight:700;color:var(--navy);word-break:keep-all}
+.yearly-body{padding:0 0 8px}
+.yearly-body h3{font-size:var(--y-h3);line-height:1.3;font-weight:800;margin:16px 4px 6px;color:var(--ink);letter-spacing:-.3px;word-break:keep-all}
+.ymonth{font-size:var(--y-month);line-height:1.25;font-weight:800;color:var(--ink);margin:12px 0 4px;padding:4px 10px;background:var(--sky);border-radius:8px;letter-spacing:-.2px}
+.yitem{width:100%;display:flex;align-items:center;gap:var(--y-gap);min-height:54px;padding:8px 6px;border:0;border-bottom:1px solid #F0E8D8;background:#fff;text-align:left;font-size:var(--y-item);font-weight:800;color:var(--ink);cursor:pointer}
+.yitem:active{background:#F4F8FC}
 .ydate{flex:0 0 auto;min-width:var(--y-datew);display:inline-flex;align-items:baseline;gap:2px;font-size:var(--y-date);font-weight:800;letter-spacing:-.3px;white-space:nowrap}
 .ydate small{font-size:var(--y-datesm);font-weight:800}
 .ydate.sat{color:var(--blue)}
@@ -147,18 +153,25 @@ main{max-width:600px;margin:0 auto}
 .yname.ev{color:var(--teal)}
 .ynote{margin-left:auto;flex:0 0 auto;font-size:var(--y-note);font-weight:700;color:#374151;text-align:right;letter-spacing:-.2px;white-space:nowrap}
 .lw-list{display:flex;flex-wrap:wrap;gap:7px;padding:2px 4px 4px}
-.lw{font-size:var(--y-lw);font-weight:700;padding:8px 11px;border-radius:10px;background:#F8FAFC;border:1px solid var(--line);color:#111827}
+.lw{font-size:var(--y-lw);font-weight:700;padding:8px 11px;border-radius:10px;background:#FFFBF2;border:1px solid var(--cream-line);color:var(--ink)}
 .lw b{font-weight:800}
-.foot{margin:14px 12px 4px;font-size:12px;line-height:1.5;color:#6B7280;text-align:center}
+.foot{margin:12px 4px 0;font-size:12px;line-height:1.5;color:#5A6472;text-align:center}
+
+/* ── Fixed bottom action row: [📅 공휴일·명절] [📤 친구에게 공유] ── */
+.bottom-bar{position:fixed;left:0;right:0;bottom:0;z-index:40;display:flex;justify-content:center;align-items:stretch;gap:8px;background:#fff;border-top:1.5px solid var(--sky-line);box-shadow:0 -4px 16px rgba(30,58,95,.08);padding:4px 10px calc(4px + env(safe-area-inset-bottom))}
+.yearly-open-btn,.kakao-share-btn{display:flex;align-items:center;justify-content:center;min-height:54px;padding:0 6px;border-radius:14px;font-weight:800;letter-spacing:-.4px;white-space:nowrap;max-width:420px}
+.yearly-open-btn{flex:1.12 1 0;min-width:0;border:0;background:var(--navy);color:#fff;font-size:19px;box-shadow:0 2px 0 rgba(13,28,50,.55)}
+.kakao-share-btn{flex:1 1 0;min-width:0;border:2px solid #E5B800;background:#FEE500;color:#191919;font-size:19px;box-shadow:0 2px 0 rgba(130,105,0,.28)}
+.yearly-open-btn:active,.kakao-share-btn:active{filter:brightness(.94)}
 
 /* ── Sheets / backdrop ──────────────────── */
-.backdrop{position:fixed;inset:0;background:rgba(17,24,39,.5);z-index:50}
-.sheet{position:fixed;left:0;right:0;bottom:0;z-index:60;background:#fff;border-radius:22px 22px 0 0;box-shadow:0 -8px 30px rgba(0,0,0,.28);max-height:92vh;overflow-y:auto;padding:6px 16px calc(12px + env(safe-area-inset-bottom));max-width:600px;margin:0 auto;animation:sheetUp .18s ease-out}
+.backdrop{position:fixed;inset:0;background:rgba(15,29,46,.5);z-index:50}
+.sheet{position:fixed;left:0;right:0;bottom:0;z-index:60;background:#fff;border-radius:22px 22px 0 0;box-shadow:0 -8px 30px rgba(15,29,46,.28);max-height:92vh;overflow-y:auto;padding:6px 16px calc(12px + env(safe-area-inset-bottom));max-width:600px;margin:0 auto;animation:sheetUp .18s ease-out}
 @keyframes sheetUp{from{transform:translateY(24px);opacity:.6}to{transform:translateY(0);opacity:1}}
-.sheet-handle{width:44px;height:5px;border-radius:3px;background:#CBD5E1;margin:0 auto 2px}
-.sheet-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:2px}
-.sheet-kicker{font-size:15px;font-weight:800;color:#6B7280}
-.sheet-close{height:44px;padding:0 12px;border-radius:10px;border:2px solid var(--line2);background:#fff;font-size:17px;font-weight:800;color:#111827;flex:0 0 auto}
+.sheet-handle{width:44px;height:5px;border-radius:3px;background:#B9CCE2;margin:0 auto 2px}
+.sheet-head{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:0 8px;margin:0 -8px 2px;background:var(--sky);border-radius:12px;box-shadow:inset 0 0 0 1.5px var(--sky-line)}
+.sheet-kicker{font-size:15px;font-weight:800;color:var(--navy)}
+.sheet-close{height:44px;padding:0 12px;border-radius:10px;border:1.5px solid var(--navy);background:#FFFFFF;font-size:17px;font-weight:800;color:var(--navy);flex:0 0 auto}
 
 /* day detail */
 .d-solar{font-size:30px;font-weight:800;letter-spacing:-.5px;line-height:1.2;margin-top:2px}
@@ -167,26 +180,26 @@ main{max-width:600px;margin:0 auto}
 .d-solar .dow.sat{color:var(--blue)}
 .d-lunar{display:flex;align-items:center;gap:7px;flex-wrap:wrap;margin-top:8px}
 .eum-badge{font-size:18px;font-weight:800;color:#fff;background:var(--ink);border-radius:8px;padding:3px 8px}
-.lunar-big{font-size:27px;font-weight:800;letter-spacing:-.4px;color:#111827}
+.lunar-big{font-size:27px;font-weight:800;letter-spacing:-.4px;color:var(--ink)}
 .d-badges{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
 .badge{display:inline-flex;align-items:center;gap:5px;font-size:16.5px;font-weight:800;padding:6px 10px;border-radius:10px;border:2px solid transparent}
 .badge--hol{background:var(--hol-bg);color:#B91C1C;border-color:var(--hol-line)}
 .badge--ev{background:#E6FFFA;color:#0F766E;border-color:#5EEAD4}
-.badge--son{background:var(--gold-soft);color:var(--gold-ink);border-color:#F59E0B}
+.badge--son{background:var(--gold-soft);color:var(--gold-ink-dk);border-color:#F59E0B}
 .badge--key{background:#FEF9C3;color:#713F12;border-color:#FDE047}
-.badge--today{background:#F59E0B;color:#fff;border-color:#D97706}
+.badge--today{background:var(--gold-soft);color:var(--gold-ink);border-color:var(--gold-ink)}
 .son-dot-inline{width:9px;height:9px;border-radius:50%;background:#D97706;display:inline-block}
 .d-fact{display:flex;gap:8px;align-items:baseline;margin-top:12px;font-size:17px;font-weight:700;flex-wrap:wrap}
 .fact-k{flex:0 0 auto;font-size:14.5px;font-weight:800;color:#fff;background:#6B7280;padding:2px 8px;border-radius:6px}
-.fact-k.yes{background:#F59E0B;color:#fff}
-.fact-v.yes{color:#92400E;font-weight:800}
+.fact-k.yes{background:var(--gold-ink);color:#fff}
+.fact-v.yes{color:var(--gold-ink-dk);font-weight:800}
 .fact-v.no{color:#4B5563}
 .d-desc{margin-top:8px}
 .d-desc p{margin:4px 0;font-size:17.5px;line-height:1.55;color:#374151;font-weight:500;word-break:keep-all}
-.memo-box{margin-top:14px;border-top:1.5px dashed #CBD5E1;padding-top:12px}
+.memo-box{margin-top:14px;border-top:1.5px dashed #D8CBB0;padding-top:12px}
 .memo-label{display:block;font-size:19px;font-weight:800;margin-bottom:6px}
 .memo-input{width:100%;min-height:84px;font-family:inherit;font-size:20px;font-weight:600;line-height:1.4;padding:10px 12px;border-radius:12px;border:2px solid var(--line2);color:var(--ink);resize:none}
-.memo-input:focus{outline:none;border-color:var(--blue);box-shadow:0 0 0 3px rgba(29,78,216,.15)}
+.memo-input:focus{outline:none;border-color:var(--navy);box-shadow:0 0 0 3px rgba(30,58,95,.18)}
 .memo-actions{display:flex;gap:8px;margin-top:8px}
 .btn-primary{flex:1;height:52px;border-radius:12px;background:var(--ink);color:#fff;border:0;font-size:20px;font-weight:800}
 .btn-outline{flex:1;height:52px;border-radius:12px;background:#fff;color:var(--ink);border:2px solid var(--line2);font-size:20px;font-weight:800}
@@ -194,53 +207,40 @@ main{max-width:600px;margin:0 auto}
 .btn-primary:active,.btn-outline:active,.btn-ghost:active{filter:brightness(.95)}
 
 /* guide modal (사용법) */
-.install-lead{font-size:16.5px;line-height:1.55;color:#374151;font-weight:600;margin:6px 0 10px;word-break:keep-all}
-.btn-install{width:100%;height:56px;border-radius:14px;background:var(--red);color:#fff;border:0;font-size:21px;font-weight:800;margin:2px 0 10px}
-.guide-tabs{display:flex;gap:5px;background:#F1F5F9;padding:3px;border-radius:13px;margin:1px 0 3px}
-.gtab{flex:1;height:42px;border:0;border-radius:10px;background:transparent;font-size:16px;font-weight:800;color:#475569;white-space:nowrap}
-.gtab.active{background:var(--ink);color:#fff;box-shadow:0 1px 3px rgba(0,0,0,.25)}
-.safe-banner{display:flex;flex-wrap:wrap;gap:3px 12px;justify-content:center;background:#ECFDF5;border:1.5px solid #6EE7B7;border-radius:12px;padding:3px 10px;font-size:14.5px;font-weight:800;color:#065F46;margin-bottom:3px}
-.warn-card{background:#FFFBEB;border:2px solid #F59E0B;border-radius:14px;padding:4px 9px}
-.warn-head{font-size:16px;font-weight:800;color:#92400E;margin-bottom:2px;line-height:1.3}
-.warn-badge{display:inline-block;background:#D97706;color:#fff;font-size:12.5px;font-weight:800;padding:2px 7px;border-radius:6px;margin-right:4px;vertical-align:2px}
-.guide{border:1.5px solid var(--line);border-radius:14px;padding:4px 9px;margin-top:2px}
-.guide-head{display:flex;align-items:center;gap:6px;margin-bottom:0}
-.guide-head h3{margin:0;font-size:18px;font-weight:800}
-.guide-body{display:flex;gap:9px;align-items:center}
-.phone-svg{flex:0 0 56px;width:56px;height:80px}
-.steps{margin:0;padding:0;list-style:none;flex:1}
-.steps li{display:flex;align-items:flex-start;gap:6px;font-size:15.5px;line-height:1.24;font-weight:600;color:#374151;margin-bottom:2px;word-break:keep-all}
-.steps li:last-child{margin-bottom:0}
-.step-n{flex:0 0 22px;width:22px;height:22px;border-radius:50%;background:var(--ink);color:#fff;font-size:13px;font-weight:800;display:inline-flex;align-items:center;justify-content:center;margin-top:1px}
-.steps b{font-weight:800;color:#111827}
-.step-sub{display:inline-block;margin-top:0;font-size:13px;line-height:1.22;font-weight:700;color:#4B5563}
-.step-sub b{color:#374151;font-weight:800}
 
-/* how-to cards (달력 쓰는 법) */
-.how-card{display:flex;gap:10px;align-items:flex-start;border:1.5px solid var(--line);border-radius:14px;padding:10px;margin-top:8px}
-.how-num{flex:0 0 30px;width:30px;height:30px;border-radius:50%;background:var(--red);color:#fff;font-size:17px;font-weight:800;display:flex;align-items:center;justify-content:center;margin-top:1px}
+/* how-to cards (달력 사용법) — 4 cards + share block fit one 390x844 sheet */
+#guideSheet{max-height:calc(100vh - 6px);padding:4px 14px calc(8px + env(safe-area-inset-bottom))}
+.how-card{display:flex;gap:9px;align-items:flex-start;border:1.5px solid var(--cream-line);border-radius:13px;padding:7px 9px;margin-top:6px;background:var(--cream)}
+.how-num{flex:0 0 28px;width:28px;height:28px;border-radius:50%;background:var(--navy);color:#fff;font-size:16px;font-weight:800;display:flex;align-items:center;justify-content:center;margin-top:1px}
 .how-body{flex:1;min-width:0}
-.how-title{font-size:18.5px;font-weight:800;margin-bottom:5px}
-.how-mock{display:flex;flex-wrap:wrap;gap:5px;align-items:center;padding:6px;border:2.5px solid #DC2626;border-radius:12px;background:#fff;margin-bottom:6px}
-.mk{display:inline-flex;align-items:center;justify-content:center;height:34px;padding:0 8px;border-radius:8px;border:1.5px solid var(--line2);font-size:14px;font-weight:800;color:var(--ink);white-space:nowrap}
-.mk.on{background:var(--ink);color:#fff;border-color:var(--ink)}
-.mk.today{background:var(--gold-soft);border-color:#F59E0B;color:var(--gold-ink)}
-.mk-day{display:inline-flex;flex-direction:column;align-items:center;justify-content:center;width:52px;min-height:58px;border-radius:9px;border:2px solid #F59E0B;background:#FFFBEB;font-size:22px;font-weight:800;line-height:1.05;color:#111827}
-.mk-day small{font-size:11.5px;font-weight:700;color:var(--ink2);margin-top:2px}
-.mk-memo{display:inline-flex;align-items:center;height:34px;padding:0 10px;border-radius:9px;border:2px solid var(--blue);background:#EFF6FF;font-size:14px;font-weight:800;color:#1E3A8A;white-space:nowrap}
-.how-line{margin:0;font-size:16px;line-height:1.5;font-weight:600;color:#374151;word-break:keep-all}
-.how-line b{color:#111827;font-weight:800}
+.how-title{font-size:17.5px;line-height:1.2;font-weight:800;margin-bottom:3px;color:var(--navy)}
+.how-mock{display:flex;flex-wrap:wrap;gap:5px;align-items:center;padding:4px;border:2px solid var(--sky-line);border-radius:11px;background:#fff;margin-bottom:4px}
+.mk{display:inline-flex;align-items:center;justify-content:center;height:30px;padding:0 8px;border-radius:8px;border:1.5px solid var(--line2);font-size:13.5px;font-weight:800;color:var(--ink);white-space:nowrap}
+.mk.on{background:var(--navy);color:#fff;border-color:var(--navy)}
+.mk.today{background:var(--gold-soft);border-color:var(--gold-ink);color:var(--gold-ink)}
+.mk-day{display:inline-flex;flex-direction:column;align-items:center;justify-content:center;width:48px;min-height:50px;border-radius:9px;border:2px solid var(--gold-ink);background:var(--gold-soft);font-size:19px;font-weight:800;line-height:1.05;color:var(--ink)}
+.mk-day small{font-size:10.5px;font-weight:700;color:var(--ink2);margin-top:1px}
+.mk-memo{display:inline-flex;align-items:center;height:30px;padding:0 9px;border-radius:9px;border:2px solid var(--navy);background:var(--sky);font-size:13.5px;font-weight:800;color:var(--navy);white-space:nowrap}
+.how-line{margin:0;font-size:15px;line-height:1.4;font-weight:600;color:#374151;word-break:keep-all}
+.how-line b{color:var(--ink);font-weight:800}
+
+/* creator credit pill — in the 달력 사용법 modal header, left of ✕ 닫기 */
+.head-right{display:flex;align-items:center;gap:6px;flex:0 0 auto}
+.credit-pill{display:inline-flex;align-items:center;height:36px;padding:0 10px;border-radius:999px;border:1.5px solid var(--navy);background:#FFFFFF;font-size:13.5px;font-weight:800;color:var(--navy);text-decoration:none;white-space:nowrap;letter-spacing:-.2px}
+.credit-pill:active{background:var(--sky)}
+
 /* toast */
-.toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom));transform:translateX(-50%);background:#111827;color:#fff;font-size:16.5px;font-weight:700;padding:11px 18px;border-radius:999px;z-index:80;box-shadow:0 6px 18px rgba(0,0,0,.25);max-width:90vw;text-align:center}
+.toast{position:fixed;left:50%;bottom:calc(var(--bar-h) + 14px + env(safe-area-inset-bottom));transform:translateX(-50%);background:var(--navy);color:#fff;font-size:16.5px;font-weight:700;padding:11px 18px;border-radius:999px;z-index:80;box-shadow:0 6px 18px rgba(15,29,46,.25);max-width:90vw;text-align:center}
 
 </style>
 </head>
 <body data-size="large">
 <div id="app">
+  <div class="menu-band">
   <header class="app-header">
     <div class="title-row">
       <h1 id="monthTitle">2027년 1월</h1>
-      <button type="button" id="btnGuideTop" class="guide-top-btn">❓ 사용법</button>
+      <button type="button" id="btnGuideTop" class="guide-top-btn">달력 사용법</button>
     </div>
     <nav class="nav-row" aria-label="달 이동">
       <button type="button" id="prevBtn" class="nav-btn">◀ 이전 달</button>
@@ -264,6 +264,7 @@ main{max-width:600px;margin:0 auto}
       <button type="button" class="chip active" data-toggle="anniv" aria-pressed="true"><span class="ind" aria-hidden="true"></span>기념일</button>
     </div>
   </div>
+  </div>
 
   <main>
     <section class="cal" aria-label="월간 달력">
@@ -274,30 +275,17 @@ main{max-width:600px;margin:0 auto}
       <div class="legend" aria-hidden="true">
         <span><i class="lg-swatch"></i>빨간 날 = 일요일·공휴일</span>
         <span><i class="lg-dot" style="background:#1D4ED8"></i>토요일</span>
-        <span><i class="lg-dot" style="background:#F59E0B"></i>손 없는 날</span>
+        <span><i class="lg-dot" style="background:#D97706"></i>손 없는 날</span>
         <span><i class="lg-dot" style="background:#2563EB"></i>메모</span>
         <span><i class="lg-hl"></i>음력 1일·15일</span>
       </div>
     </section>
-
-    <details class="yearly" id="yearly">
-      <summary>
-        <span class="yearly-title">2027년 공휴일·명절 한눈에 보기</span>
-        <span class="yearly-sub"><span class="ysub-i">공휴일 72일 ·</span> <span class="ysub-i">대체공휴일 7일 ·</span> <span class="ysub-i">주 5일제 휴일 119일</span></span>
-      </summary>
-      <div class="yearly-body">
-        <h3>🎉 빨간 날 · 공휴일 (일요일 포함 72일)</h3>
-        <div id="yHolidays"></div>
-        <h3>🌾 명절 · 절기 · 기념일</h3>
-        <div id="yEvents"></div>
-        <h3>🏖️ 길게 쉬는 연휴 (3일 이상 · 10번)</h3>
-        <div class="lw-list" id="yLong"></div>
-      </div>
-    </details>
-
-    <footer class="foot">공휴일·절기: 우주항공청 「2027년 월력요항」(2026. 6. 29. 발표) 기준 · 음력: 한국천문연구원 음양력 기준</footer>
-    <div style="height:10px"></div>
   </main>
+
+  <div class="bottom-bar" id="bottomBar">
+    <button type="button" class="yearly-open-btn" id="btnYearly">📅 공휴일·명절</button>
+    <button type="button" class="kakao-share-btn" id="btnShare">📤 친구에게 공유</button>
+  </div>
 
   <div class="backdrop" id="backdrop" hidden></div>
 
@@ -322,26 +310,43 @@ main{max-width:600px;margin:0 auto}
     </div>
   </section>
 
+  <section class="sheet" id="yearlySheet" role="dialog" aria-modal="true" aria-labelledby="yearlyTitle" hidden>
+    <div class="sheet-handle" aria-hidden="true"></div>
+    <div class="sheet-head">
+      <span class="sheet-kicker">2027년 한 해</span>
+      <button type="button" class="sheet-close" data-close>✕ 닫기</button>
+    </div>
+    <h2 class="yearly-title" id="yearlyTitle">공휴일·명절 한눈에 보기</h2>
+    <p class="yearly-sub"><span class="ysub-i">공휴일 72일 ·</span> <span class="ysub-i">대체공휴일 7일 ·</span> <span class="ysub-i">주 5일제 휴일 119일</span></p>
+    <p class="yearly-hint">공휴일·명절을 누르면 그 날짜의 자세히 보기와 메모가 바로 열려요.</p>
+    <div class="yearly-body">
+      <h3>🎉 빨간 날 · 공휴일 (일요일 포함 72일)</h3>
+      <div id="yHolidays"></div>
+      <h3>🌾 명절 · 절기 · 기념일</h3>
+      <div id="yEvents"></div>
+      <h3>🏖️ 길게 쉬는 연휴 (3일 이상 · 10번)</h3>
+      <div class="lw-list" id="yLong"></div>
+      <p class="foot">공휴일·절기: 우주항공청 「2027년 월력요항」(2026. 6. 29. 발표) 기준 · 음력: 한국천문연구원 음양력 기준</p>
+    </div>
+  </section>
+
   <section class="sheet" id="guideSheet" role="dialog" aria-modal="true" aria-labelledby="guideTitle" hidden>
     <div class="sheet-handle" aria-hidden="true"></div>
     <div class="sheet-head">
-      <span class="sheet-kicker" id="guideTitle">사용법</span>
-      <button type="button" class="sheet-close" data-close>✕ 닫기</button>
+      <span class="sheet-kicker" id="guideTitle">달력 사용법</span>
+      <span class="head-right">
+        <a class="credit-pill" href="https://honeytipbox.github.io/" target="_blank" rel="noopener">🍯 꿀팁왔숑</a>
+        <button type="button" class="sheet-close" data-close>✕ 닫기</button>
+      </span>
     </div>
 
-    <div class="guide-tabs" role="tablist" aria-label="사용법 목차">
-      <button type="button" class="gtab active" role="tab" data-tab="howto" aria-selected="true">📖 달력 쓰는 법</button>
-      <button type="button" class="gtab" role="tab" data-tab="install" aria-selected="false">📲 바로가기 추가</button>
-    </div>
-
-    <!-- TAB 1 (default) : 달력 쓰는 법 -->
-    <div class="gtab-panel" id="gpanel-howto" role="tabpanel">
+    <div class="howto" id="howtoPanel">
       <div class="how-card">
         <div class="how-num">1</div>
         <div class="how-body">
           <div class="how-title">달을 옮길 때</div>
           <div class="how-mock"><span class="mk">◀ 이전 달</span><span class="mk today">오늘</span><span class="mk">다음 달 ▶</span></div>
-          <p class="how-line"><b>◀ 이전 달</b>·<b>다음 달 ▶</b>을 누르면 달이 넘어가고, <b>오늘</b>을 누르면 이번 달로 돌아와요. <b>화면을 왼쪽·오른쪽으로 슥 밀어도</b> 달이 넘어가요! 위 <b>1월~12월</b>을 눌러 바로 갈 수도 있어요.</p>
+          <p class="how-line"><b>◀ 이전 달</b>·<b>다음 달 ▶</b>을 누르거나 <b>화면을 왼쪽·오른쪽으로 슥 밀어도</b> 달이 넘어가요. <b>오늘</b>은 이번 달로, 위 <b>1월~12월</b>은 그 달로 바로 가요.</p>
         </div>
       </div>
       <div class="how-card">
@@ -369,116 +374,6 @@ main{max-width:600px;margin:0 auto}
         </div>
       </div>
     </div>
-
-    <!-- TAB 2 : 바로가기 추가 -->
-    <div class="gtab-panel" id="gpanel-install" role="tabpanel" hidden>
-      <div class="safe-banner">
-        <span>✓ 인터넷 없이 열림</span><span>✓ 돈 안 듦</span><span>✓ 광고 없음</span>
-      </div>
-      <button type="button" class="btn-install" id="installNowBtn" hidden>지금 홈 화면에 추가하기</button>
-
-      <div class="warn-card">
-        <div class="warn-head"><span class="warn-badge">먼저 확인!</span>카카오톡·피클 등 앱 안에서 열었다면?</div>
-        <div class="guide-body">
-          <svg class="phone-svg" viewBox="0 0 76 108" aria-hidden="true">
-            <rect x="7" y="2" width="62" height="104" rx="11" fill="#fff" stroke="#111827" stroke-width="3"/>
-            <rect x="12" y="8" width="52" height="14" rx="5" fill="#FEE500"/>
-            <circle cx="23" cy="15" r="4" fill="#3C1E1E"/><rect x="30" y="12" width="26" height="6" rx="3" fill="#fff" opacity=".7"/>
-            <rect x="12" y="30" width="52" height="7" rx="3" fill="#E5E7EB"/>
-            <rect x="12" y="43" width="24" height="23" rx="5" fill="#FEE2E2" stroke="#F87171"/>
-            <rect x="40" y="43" width="24" height="23" rx="5" fill="#EFF6FF" stroke="#BFDBFE"/>
-            <circle cx="59" cy="15" r="11.5" fill="#FEE2E2" stroke="#DC2626" stroke-width="3"/>
-            <circle cx="54.5" cy="15" r="1.9" fill="#111827"/><circle cx="59" cy="15" r="1.9" fill="#111827"/><circle cx="63.5" cy="15" r="1.9" fill="#111827"/>
-            <path d="M31 9 L45 14" stroke="#DC2626" stroke-width="2.6" stroke-linecap="round"/>
-            <polygon points="47.5,14.5 40.4,13.8 44.1,8.6" fill="#DC2626"/>
-            <rect x="7" y="82" width="62" height="24" rx="11" fill="#fff" stroke="#111827" stroke-width="3"/>
-            <rect x="15" y="89" width="10" height="9" rx="2" fill="none" stroke="#111827" stroke-width="2"/>
-            <path d="M20 86 v6 M17.6 88.2 L20 86 L22.4 88.2" fill="none" stroke="#111827" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-          </svg>
-          <ol class="steps">
-            <li><span class="step-n">1</span><span>오른쪽 위 <b>⋮</b> 점 3개를 누르세요</span></li>
-            <li><span class="step-n">2</span><span><b>Chrome 브라우저에서 열기</b>를 누르세요<br><small class="step-sub">카카오톡은 <b>⋮</b> → <b>다른 브라우저로 열기</b></small></span></li>
-            <li><span class="step-n">3</span><span>크롬이 열리면 아래 <b>갤럭시 · 크롬</b> 순서대로 하세요</span></li>
-          </ol>
-        </div>
-      </div>
-
-      <div class="guide">
-        <div class="guide-head"><h3>🌐 갤럭시 · 크롬</h3></div>
-        <div class="guide-body">
-          <svg class="phone-svg" viewBox="0 0 76 108" aria-hidden="true">
-            <rect x="7" y="2" width="62" height="104" rx="11" fill="#fff" stroke="#111827" stroke-width="3"/>
-            <rect x="12" y="12" width="40" height="12" rx="6" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1.5"/>
-            <rect x="12" y="34" width="52" height="7" rx="3" fill="#E5E7EB"/>
-            <rect x="12" y="47" width="24" height="22" rx="5" fill="#FEE2E2" stroke="#F87171"/>
-            <rect x="40" y="47" width="24" height="22" rx="5" fill="#EFF6FF" stroke="#BFDBFE"/>
-            <rect x="12" y="77" width="52" height="7" rx="3" fill="#E5E7EB"/>
-            <circle cx="59" cy="18" r="11.5" fill="#FEE2E2" stroke="#DC2626" stroke-width="3"/>
-            <circle cx="54.5" cy="18" r="1.9" fill="#111827"/><circle cx="59" cy="18" r="1.9" fill="#111827"/><circle cx="63.5" cy="18" r="1.9" fill="#111827"/>
-            <path d="M31 7 L45 13.5" stroke="#DC2626" stroke-width="2.6" stroke-linecap="round"/>
-            <polygon points="47.5,14.5 40.4,13.8 44.1,8.6" fill="#DC2626"/>
-          </svg>
-          <ol class="steps">
-            <li><span class="step-n">1</span><span>오른쪽 위 <b>⋮</b> 점 3개 누르기</span></li>
-            <li><span class="step-n">2</span><span><b>설치 및 바로가기 만들기</b> 누르기</span></li>
-            <li><span class="step-n">3</span><span><b>바로가기 만들기</b> 누르기<br><small class="step-sub"><b>앱 설치</b> 말고 이걸 누르면 바탕화면에 바로 아이콘이 생겨요!</small></span></li>
-            <li><span class="step-n">4</span><span><b>추가</b> 누르기 → 바탕화면에 빨간 <b>큰글씨 달력</b> 아이콘 완성!</span></li>
-          </ol>
-        </div>
-      </div>
-
-      <div class="guide">
-        <div class="guide-head"><h3>🌐 갤럭시 · 삼성 인터넷</h3></div>
-        <div class="guide-body">
-          <svg class="phone-svg" viewBox="0 0 76 108" aria-hidden="true">
-            <rect x="7" y="2" width="62" height="104" rx="11" fill="#fff" stroke="#111827" stroke-width="3"/>
-            <rect x="12" y="11" width="52" height="12" rx="6" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1.5"/>
-            <rect x="12" y="32" width="52" height="7" rx="3" fill="#E5E7EB"/>
-            <rect x="12" y="45" width="24" height="22" rx="5" fill="#FEE2E2" stroke="#F87171"/>
-            <rect x="40" y="45" width="24" height="22" rx="5" fill="#EFF6FF" stroke="#BFDBFE"/>
-            <rect x="7" y="82" width="62" height="24" rx="11" fill="#fff" stroke="#111827" stroke-width="3"/>
-            <rect x="16" y="90" width="10" height="8" rx="2" fill="none" stroke="#111827" stroke-width="2"/>
-            <circle cx="57" cy="94" r="11.5" fill="#FEE2E2" stroke="#DC2626" stroke-width="3"/>
-            <line x1="52" y1="89.5" x2="62" y2="89.5" stroke="#111827" stroke-width="2.4" stroke-linecap="round"/>
-            <line x1="52" y1="94" x2="62" y2="94" stroke="#111827" stroke-width="2.4" stroke-linecap="round"/>
-            <line x1="52" y1="98.5" x2="62" y2="98.5" stroke="#111827" stroke-width="2.4" stroke-linecap="round"/>
-            <path d="M37 77 L49 85.5" stroke="#DC2626" stroke-width="2.6" stroke-linecap="round"/>
-            <polygon points="51.4,87.2 44.7,85.9 48.2,81" fill="#DC2626"/>
-          </svg>
-          <ol class="steps">
-            <li><span class="step-n">1</span><span>오른쪽 아래 <b>≡</b> 줄 3개를 누르세요</span></li>
-            <li><span class="step-n">2</span><span><b>현재 페이지 추가</b>를 누르세요</span></li>
-            <li><span class="step-n">3</span><span><b>홈 화면</b>을 누르고 <b>추가</b>하면 끝!</span></li>
-          </ol>
-        </div>
-      </div>
-
-      <div class="guide">
-        <div class="guide-head"><h3>🍎 아이폰 · 사파리</h3></div>
-        <div class="guide-body">
-          <svg class="phone-svg" viewBox="0 0 76 108" aria-hidden="true">
-            <rect x="7" y="2" width="62" height="104" rx="11" fill="#fff" stroke="#111827" stroke-width="3"/>
-            <rect x="12" y="11" width="52" height="12" rx="6" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1.5"/>
-            <rect x="12" y="32" width="52" height="7" rx="3" fill="#E5E7EB"/>
-            <rect x="12" y="45" width="24" height="22" rx="5" fill="#FEE2E2" stroke="#F87171"/>
-            <rect x="40" y="45" width="24" height="22" rx="5" fill="#EFF6FF" stroke="#BFDBFE"/>
-            <rect x="7" y="82" width="62" height="24" rx="11" fill="#F8FAFC" stroke="#111827" stroke-width="3"/>
-            <circle cx="38" cy="94" r="11.5" fill="#FEE2E2" stroke="#DC2626" stroke-width="3"/>
-            <path d="M38 87.5 v7.5" stroke="#111827" stroke-width="2.4" stroke-linecap="round"/>
-            <path d="M34.8 90.4 L38 87.2 L41.2 90.4" fill="none" stroke="#111827" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
-            <path d="M33 94 v4.2 h10 V94" fill="none" stroke="#111827" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-            <path d="M38 72 L38 79.5" stroke="#DC2626" stroke-width="2.6" stroke-linecap="round"/>
-            <polygon points="38,82 34.6,76.3 41.4,76.3" fill="#DC2626"/>
-          </svg>
-          <ol class="steps">
-            <li><span class="step-n">1</span><span>사파리에서 <b>공유</b>(네모+위화살표) 누르기<br><small class="step-sub">최신 iOS는 <b>⋯</b> → <b>공유</b></small></span></li>
-            <li><span class="step-n">2</span><span>아래로 내려 <b>홈 화면에 추가</b> 누르기<br><small class="step-sub">안 보이면 맨 아래 <b>동작 편집</b></small></span></li>
-            <li><span class="step-n">3</span><span><b>웹 앱으로 열기</b> 켜고 오른쪽 위 <b>추가</b> 누르기 → 끝!</span></li>
-          </ol>
-        </div>
-      </div>
-    </div>
-
   </section>
 
   <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
@@ -605,7 +500,6 @@ let memos = (function(){
 function saveMemos(){ safeSet(MEMO_KEY, JSON.stringify(memos)); }
 
 let selectedIso = null;
-let deferredPrompt = null;
 let toastTimer = 0;
 
 /* ── DOM refs ── */
@@ -617,12 +511,13 @@ const els = {
   sizeSeg: $('.size-seg'),
   toggles: $('.toggles'),
   grid: $('#grid'),
-  yearly: $('#yearly'), yHolidays: $('#yHolidays'), yEvents: $('#yEvents'), yLong: $('#yLong'),
+  yHolidays: $('#yHolidays'), yEvents: $('#yEvents'), yLong: $('#yLong'),
+  yearlySheet: $('#yearlySheet'), btnYearly: $('#btnYearly'), bottomBar: $('#bottomBar'),
   backdrop: $('#backdrop'),
   daySheet: $('#daySheet'), sheetSolar: $('#sheetSolar'), sheetLunar: $('#sheetLunar'),
   sheetBadges: $('#sheetBadges'), sheetFact: $('#sheetFact'), sheetDesc: $('#sheetDesc'),
   memoInput: $('#memoInput'), memoSave: $('#memoSave'), memoDelete: $('#memoDelete'),
-  guideSheet: $('#guideSheet'), guideTabs: $$('.gtab'), installNowBtn: $('#installNowBtn'),
+  guideSheet: $('#guideSheet'), btnShare: $('#btnShare'),
   btnGuideTop: $('#btnGuideTop'),
   toast: $('#toast')
 };
@@ -870,33 +765,60 @@ function showSheet(sheet){
   if (closeBtn) closeBtn.focus({ preventScroll: true });
 }
 function closeSheets(keepLocked){
-  [els.daySheet, els.guideSheet].forEach(s => { s.hidden = true; });
+  [els.daySheet, els.guideSheet, els.yearlySheet].forEach(s => { s.hidden = true; });
   els.backdrop.hidden = true;
   els.body.classList.remove('locked');
   if (!keepLocked) selectedIso = null;
 }
 
-function switchGuideTab(tab){
-  const t = (tab === 'install') ? 'install' : 'howto';
-  els.guideTabs.forEach(b => {
-    const on = b.dataset.tab === t;
-    b.classList.toggle('active', on);
-    b.setAttribute('aria-selected', on ? 'true' : 'false');
-  });
-  $('#gpanel-install').hidden = (t !== 'install');
-  $('#gpanel-howto').hidden = (t !== 'howto');
+function openGuide(){
+  showSheet(els.guideSheet);
   els.guideSheet.scrollTop = 0;
 }
-function openGuide(tab){
-  switchGuideTab(tab || 'howto');
-  showSheet(els.guideSheet);
+function openYearly(){
+  showSheet(els.yearlySheet);
+  els.yearlySheet.scrollTop = 0;
 }
 
 function toast(msg){
   els.toast.textContent = msg;
   els.toast.hidden = false;
   clearTimeout(toastTimer);
-  toastTimer = setTimeout(() => { els.toast.hidden = true; }, 2400);
+  toastTimer = setTimeout(() => { els.toast.hidden = true; }, 3200);
+}
+
+/* ── 공유: 카톡·친구에게 달력 보내기 (외부 SDK 없음 · 네트워크 요청 없음) ── */
+const SHARE_TITLE = '큰글씨 달력 (2027년)';
+const SHARE_TEXT = '빨간 날·음력·손 없는 날 한눈에 보이는 큰글씨 달력! 인터넷 없이 무료·광고 없이 쓸 수 있어서 보내 드려요.';
+const SHARE_URL = 'https://honeytipbox.github.io/calendar-2027/';
+function copyShareByTextarea(text){
+  try {
+    const ta = document.createElement('textarea');
+    ta.value = text;
+    ta.setAttribute('readonly', '');
+    ta.style.position = 'fixed'; ta.style.top = '0'; ta.style.left = '0'; ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.focus(); ta.select();
+    let ok = false;
+    try { ok = document.execCommand('copy'); } catch(e){ ok = false; }
+    document.body.removeChild(ta);
+    return !!ok;
+  } catch(e){ return false; }
+}
+async function copyShareText(text){
+  try {
+    if (navigator.clipboard && navigator.clipboard.writeText) { await navigator.clipboard.writeText(text); return true; }
+  } catch(e){}
+  return copyShareByTextarea(text);
+}
+async function shareCalendar(){
+  const payload = { title: SHARE_TITLE, text: SHARE_TEXT, url: SHARE_URL };
+  if (navigator.share) {
+    try { await navigator.share(payload); return; }               /* 공유 창에서 전송 완료 */
+    catch (err) { if (err && err.name === 'AbortError') return; } /* 사용자가 닫으면 조용히 끝 */
+  }
+  const ok = await copyShareText(SHARE_TEXT + '\n' + SHARE_URL);
+  toast(ok ? '추천 멘트와 링크가 복사됐어요! 카톡에 붙여넣기 하세요' : '복사가 안 됐어요. 길게 눌러 직접 복사해 주세요');
 }
 
 /* ── day detail sheet ── */
@@ -961,10 +883,10 @@ els.memoDelete.addEventListener('click', () => {
 const SWIPE_MIN_X = 55, SWIPE_RATIO = 1.4;
 let touchStart = null;
 function swipeBlocked(target){
-  if (!els.daySheet.hidden || !els.guideSheet.hidden) return true;
+  if (!els.daySheet.hidden || !els.guideSheet.hidden || !els.yearlySheet.hidden) return true;
   if (els.body.classList.contains('locked')) return true;
   if (!target || !target.closest) return false;
-  return !!target.closest('.month-strip, .sheet, .modal, .backdrop, input, textarea, select');
+  return !!target.closest('.month-strip, .sheet, .modal, .backdrop, .bottom-bar, input, textarea, select');
 }
 document.addEventListener('touchstart', e => {
   if (!e.touches || e.touches.length !== 1 || swipeBlocked(e.target)) { touchStart = null; return; }
@@ -997,23 +919,9 @@ $$('[data-close]').forEach(b => b.addEventListener('click', () => closeSheets())
 els.backdrop.addEventListener('click', () => closeSheets());
 document.addEventListener('keydown', e => { if (e.key === 'Escape') closeSheets(); });
 
-els.btnGuideTop.addEventListener('click', () => openGuide('howto'));
-els.guideTabs.forEach(b => b.addEventListener('click', () => switchGuideTab(b.dataset.tab)));
-
-window.addEventListener('beforeinstallprompt', e => {
-  e.preventDefault();
-  deferredPrompt = e;
-  els.installNowBtn.hidden = false;
-});
-els.installNowBtn.addEventListener('click', async () => {
-  if (!deferredPrompt) return;
-  deferredPrompt.prompt();
-  let choice = null;
-  try { choice = await deferredPrompt.userChoice; } catch(e){}
-  deferredPrompt = null;
-  els.installNowBtn.hidden = true;
-  if (choice && choice.outcome === 'accepted') toast('홈 화면에 추가되었습니다');
-});
+els.btnGuideTop.addEventListener('click', () => openGuide());
+els.btnYearly.addEventListener('click', () => openYearly());
+els.btnShare.addEventListener('click', () => shareCalendar());
 
 window.addEventListener('resize', () => fitGrid());
 if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitGrid);
@@ -1038,7 +946,8 @@ window.__CAL2027__ = {
   getMemos: () => Object.assign({}, memos),
   setMonth: setMonth, setSize: setSize, setToggle: setToggle, goDate: goDate,
   openDaySheet: openDaySheet, closeSheets: closeSheets,
-  openGuide: openGuide, switchGuideTab: switchGuideTab,
+  openGuide: openGuide, openYearly: openYearly, shareCalendar: shareCalendar,
+  SHARE_TITLE: SHARE_TITLE, SHARE_TEXT: SHARE_TEXT, SHARE_URL: SHARE_URL,
   lunarOf: lunarOf, isSon: isSon, lunarYearOf: lunarYearOf
 };
 })();
