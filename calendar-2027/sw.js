@@ -1,5 +1,5 @@
-/* 2027 큰글씨 달력 — minimal offline cache service worker */
-const CACHE = 'cal2027-v1';
+/* 큰글씨 달력 — minimal offline cache service worker */
+const CACHE = 'cal2027-v3';
 const ASSETS = [
   './',
   './index.html',
