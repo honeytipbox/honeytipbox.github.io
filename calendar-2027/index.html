@@ -6,9 +6,9 @@
 <meta name="theme-color" content="#E8F2FC">
 <title>큰글씨 달력</title>
 <meta name="description" content="어르신도 쉽게 읽는 큰글씨 달력. 2027년 음력·공휴일·손 없는 날·메모까지 한눈에.">
-<link rel="manifest" href="manifest.json?v=5">
-<link rel="icon" type="image/png" href="icon-192.png?v=5">
-<link rel="apple-touch-icon" href="icon-192.png?v=5">
+<link rel="manifest" href="manifest.json?v=6">
+<link rel="icon" type="image/png" href="icon-192.png?v=6">
+<link rel="apple-touch-icon" href="icon-192.png?v=6">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="큰글씨 달력">
 <meta name="mobile-web-app-capable" content="yes">
@@ -241,7 +241,7 @@ main{max-width:600px;margin:0 auto;padding:4px 5px calc(var(--bar-h) + 6px + env
 .credit-pill:active{background:var(--sky)}
 
 /* toast */
-.toast{position:fixed;left:50%;bottom:calc(var(--bar-h) + 14px + env(safe-area-inset-bottom));transform:translateX(-50%);background:var(--navy);color:#fff;font-size:16.5px;font-weight:700;padding:11px 18px;border-radius:999px;z-index:80;box-shadow:0 6px 18px rgba(15,29,46,.25);max-width:90vw;text-align:center}
+.toast{position:fixed;left:50%;bottom:calc(var(--bar-h) + 14px + env(safe-area-inset-bottom));transform:translateX(-50%);background:var(--navy);color:#fff;font-size:16.5px;font-weight:700;padding:11px 18px;border-radius:999px;z-index:80;box-shadow:0 6px 18px rgba(15,29,46,.25);max-width:90vw;text-align:center;cursor:pointer;pointer-events:auto;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
 
 </style>
 </head>
@@ -809,12 +809,15 @@ function fitYearly(){
   });
 }
 
-function toast(msg){
+const TOAST_MS = 3200;
+const TOAST_COPY_MS = 5000;
+function toast(msg, ms){
   els.toast.textContent = msg;
   els.toast.hidden = false;
   clearTimeout(toastTimer);
-  toastTimer = setTimeout(() => { els.toast.hidden = true; }, 3200);
+  toastTimer = setTimeout(() => { els.toast.hidden = true; }, ms || TOAST_MS);
 }
+function hideToast(){ clearTimeout(toastTimer); toastTimer = 0; els.toast.hidden = true; }
 
 /* ── 공유: 카톡·친구에게 달력 보내기 (외부 SDK 없음 · 네트워크 요청 없음) ── */
 const SHARE_TITLE = '큰글씨 달력 (2027년)';
@@ -847,7 +850,8 @@ async function shareCalendar(){
     catch (err) { if (err && err.name === 'AbortError') return; } /* 사용자가 닫으면 조용히 끝 */
   }
   const ok = await copyShareText(SHARE_TEXT + '\n' + SHARE_URL);
-  toast(ok ? '추천 멘트와 링크가 복사됐어요! 카톡에 붙여넣기 하세요' : '복사가 안 됐어요. 길게 눌러 직접 복사해 주세요');
+  if (ok) toast('추천 멘트와 링크가 복사됐어요! 카톡에 붙여넣기 하세요', TOAST_COPY_MS);
+  else toast('복사가 안 됐어요. 길게 눌러 직접 복사해 주세요');
 }
 
 /* ── day detail sheet ── */
@@ -951,6 +955,7 @@ document.addEventListener('keydown', e => { if (e.key === 'Escape') closeSheets(
 els.btnGuideTop.addEventListener('click', () => openGuide());
 els.btnYearly.addEventListener('click', () => openYearly());
 els.btnShare.addEventListener('click', () => shareCalendar());
+els.toast.addEventListener('click', () => hideToast());
 
 window.addEventListener('resize', () => { fitGrid(); fitYearly(); });
 if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitGrid);

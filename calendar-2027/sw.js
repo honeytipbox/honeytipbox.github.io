@@ -1,12 +1,12 @@
-/* 큰글씨 달력 — minimal offline cache service worker (v4.1) */
-const CACHE = 'cal2027-v5';
-const OLD_CACHES = ['cal2027-v1', 'cal2027-v2', 'cal2027-v3', 'cal2027-v4'];
+/* 큰글씨 달력 — minimal offline cache service worker (v4.2 + final yellow icon) */
+const CACHE = 'cal2027-v6';
+const OLD_CACHES = ['cal2027-v1', 'cal2027-v2', 'cal2027-v3', 'cal2027-v4', 'cal2027-v5'];
 const ASSETS = [
   './',
   './index.html',
-  './manifest.json?v=5',
-  './icon-192.png?v=5',
-  './icon-512.png?v=5',
+  './manifest.json?v=6',
+  './icon-192.png?v=6',
+  './icon-512.png?v=6',
   './og-800x420.png'
 ];
 
@@ -22,7 +22,7 @@ self.addEventListener('install', (event) => {
   event.waitUntil(
     caches.open(CACHE)
       .then((cache) => cache.addAll(ASSETS))
-      .then(() => purgeStaleCaches())   /* old v1/v2/v3/v4 caches gone as soon as v5 installs */
+      .then(() => purgeStaleCaches())   /* old v1/v2/v3/v4/v5 caches gone as soon as v6 installs */
       .then(() => self.skipWaiting())    /* new worker takes over immediately */
   );
 });
